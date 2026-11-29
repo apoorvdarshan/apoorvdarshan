@@ -6,7 +6,7 @@
 
 ## Mobile Apps
 <ul>
-  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 17K+" src="https://apoorvdarshan.com/badges/downloads/v1/17K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
+  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 18K+" src="https://apoorvdarshan.com/badges/downloads/v1/18K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
   <li>📈 <strong><a href="https://github.com/apoorvdarshan/verceltics">verceltics</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&amp;v=3"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Open-source iOS hub for hosting, domains, analytics, and uptime</li>
   <li>🤖 <strong><a href="https://github.com/apoorvdarshan/scowld">scowld</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&amp;v=3"> <img alt="Downloads: 800+" src="https://apoorvdarshan.com/badges/downloads/v1/800%2B.svg"> - iOS AI companion with a live VRM avatar that sees you</li>
   <li>🚫 <strong><a href="https://github.com/apoorvdarshan/quit-all">quit-all</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - iOS app to quit smoking, alcohol, social media, and more</li>
@@ -15,7 +15,7 @@
 
 ## Games
 <ul>
-  <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 80+" src="https://apoorvdarshan.com/badges/downloads/v1/80%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
+  <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 90+" src="https://apoorvdarshan.com/badges/downloads/v1/90%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
 </ul>
 
 ## Chrome Extensions
@@ -28,7 +28,7 @@
 
 ## AI & Agents
 <ul>
-<li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
+<li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 300+" src="https://apoorvdarshan.com/badges/downloads/v1/300%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
 <li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-chatgpt-image-gen">OpenCode ChatGPT Image Gen</a></strong> - Generate and edit images with a ChatGPT subscription</li>
 <li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-gemini-imagegen-plugin">opencode-gemini-imagegen-plugin</a></strong> - Generate images with Gemini (Nano Banana)</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>
