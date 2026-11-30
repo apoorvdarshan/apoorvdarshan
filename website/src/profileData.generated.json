@@ -68,6 +68,14 @@
   ],
   "games": [
     {
+      "name": "Last Bus to Bellwick",
+      "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
+      "description": "First-person horror on a night bus. Decide who gets aboard.",
+      "status": "",
+      "marker": "🚌",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "abysm",
       "url": "https://github.com/apoorvdarshan/abysm",
       "description": "Calm pixel-art dive past 75 real sea creatures to Challenger Deep",
