@@ -108,6 +108,11 @@ When a new top item pushes a section past 10 `<li>` entries, move the last `<li>
 
 ## Formatting Patterns
 
+For projects with a private repository, put `(closed source)` immediately after
+the project name in the profile README. Link the name to the project's verified
+public website when available. Otherwise, leave the name unlinked. Use the same
+label and destination in the mirrored portfolio and applicable résumé entry.
+
 ### Project sections (HTML, inside `<ul>`)
 **AI & Agents**, **Apps & Utilities**, **Web Apps & Tools**, **Creative, 3D & Vision**, and **Experiments & Fun** are top-level `##` sections (peers to Mobile Apps/Games/Chrome Extensions); first 10 as `<li>`, rest inside `<details>` as `<div>&bull; ...`:
 ```html
