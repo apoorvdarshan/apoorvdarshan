@@ -25,9 +25,9 @@
     "eslint": "latest",
     "eslint-plugin-react-hooks": "latest",
     "eslint-plugin-react-refresh": "latest",
-    "fast-check": "4.10.3",
+    "fast-check": "4.11.0",
     "globals": "latest",
-    "wrangler": "4.165.0"
+    "wrangler": "4.168.0"
   },
   "overrides": {
     "miniflare": {
