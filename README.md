@@ -275,6 +275,7 @@
 [![Cloudflare](https://img.shields.io/badge/-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
 [![Tailscale](https://img.shields.io/badge/-Tailscale-242424?style=flat-square&logo=tailscale&logoColor=white)](https://tailscale.com/)
 [![Bitwarden](https://img.shields.io/badge/-Bitwarden-175DDC?style=flat-square&logo=bitwarden&logoColor=white)](https://bitwarden.com/)
+[![OBS Studio](https://img.shields.io/badge/-OBS_Studio-302E31?style=flat-square&logo=obsstudio&logoColor=white)](https://obsproject.com/)
 
 ## Currently Reading
 

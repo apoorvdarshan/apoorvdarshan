@@ -2217,6 +2217,11 @@
         "name": "Bitwarden",
         "badgeUrl": "https://img.shields.io/badge/-Bitwarden-175DDC?style=flat-square&logo=bitwarden&logoColor=white",
         "url": "https://bitwarden.com/"
+      },
+      {
+        "name": "OBS Studio",
+        "badgeUrl": "https://img.shields.io/badge/-OBS_Studio-302E31?style=flat-square&logo=obsstudio&logoColor=white",
+        "url": "https://obsproject.com/"
       }
     ]
   },
