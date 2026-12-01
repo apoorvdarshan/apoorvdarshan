@@ -1,23 +1,23 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-11-28",
-  "checked_on": "2026-11-30",
+  "target_as_of": "2026-11-29",
+  "checked_on": "2026-12-01",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
-      "as_of": "2026-11-27",
-      "first_time": 11197,
-      "redownload": 568,
-      "ios_total_downloads": 11765,
-      "other_platform_downloads": 5251,
-      "display_total": 16448,
+      "as_of": "2026-11-28",
+      "first_time": 11240,
+      "redownload": 573,
+      "ios_total_downloads": 11813,
+      "other_platform_downloads": 5285,
+      "display_total": 16525,
       "badge": "16K+",
-      "android_as_of": "2026-11-25",
+      "android_as_of": "2026-11-26",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
       "name": "verceltics",
-      "as_of": "2026-11-27",
+      "as_of": "2026-11-28",
       "first_time": 1523,
       "redownload": 58,
       "ios_total_downloads": 1581,
@@ -27,17 +27,17 @@
     },
     "6760672848": {
       "name": "scowld",
-      "as_of": "2026-11-27",
-      "first_time": 836,
-      "redownload": 58,
-      "ios_total_downloads": 894,
+      "as_of": "2026-11-28",
+      "first_time": 848,
+      "redownload": 59,
+      "ios_total_downloads": 907,
       "other_platform_downloads": 0,
-      "display_total": 836,
+      "display_total": 848,
       "badge": "800+"
     },
     "6760978934": {
       "name": "quit-all",
-      "as_of": "2026-11-27",
+      "as_of": "2026-11-28",
       "first_time": 159,
       "redownload": 5,
       "ios_total_downloads": 164,
@@ -47,25 +47,25 @@
     },
     "6792598227": {
       "name": "pcm-notes",
-      "as_of": "2026-11-27",
-      "first_time": 121,
+      "as_of": "2026-11-28",
+      "first_time": 123,
       "redownload": 8,
-      "ios_total_downloads": 129,
+      "ios_total_downloads": 131,
       "other_platform_downloads": 0,
-      "display_total": 121,
+      "display_total": 123,
       "badge": "100+"
     },
     "6783505799": {
       "name": "abysm",
-      "as_of": "2026-11-27",
-      "first_time": 93,
+      "as_of": "2026-11-28",
+      "first_time": 94,
       "redownload": 4,
-      "ios_total_downloads": 97,
+      "ios_total_downloads": 98,
       "other_platform_downloads": 0,
-      "display_total": 93,
+      "display_total": 94,
       "badge": "90+"
     }
   },
-  "as_of": "2026-11-27",
-  "latest_as_of": "2026-11-27"
+  "as_of": "2026-11-28",
+  "latest_as_of": "2026-11-28"
 }
