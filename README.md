@@ -31,7 +31,6 @@
 <ul>
 <li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Detailed notification banners and clean tab titles for OpenCode in Rex</li>
 <li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 300+" src="https://apoorvdarshan.com/badges/downloads/v1/300%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
-<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>
 <li>🌙 <strong><a href="https://github.com/apoorvdarshan/macbook-24x7-agents">macbook-24x7-agents</a></strong> - Run agents with the lid closed and display off; reversible</li>
 <li>🤝 <strong><a href="https://github.com/apoorvdarshan/linkedin-connection-sender">linkedin-connection-sender</a></strong> - Send requests by country/role at a human pace</li>
