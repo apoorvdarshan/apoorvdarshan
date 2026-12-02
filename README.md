@@ -29,7 +29,7 @@
 
 ## AI & Agents
 <ul>
-<li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex-notify">opencode-rex-notify</a></strong> - Detailed OpenCode notification banners in Rex terminal</li>
+<li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Detailed notification banners and clean tab titles for OpenCode in Rex</li>
 <li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 300+" src="https://apoorvdarshan.com/badges/downloads/v1/300%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
 <li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>

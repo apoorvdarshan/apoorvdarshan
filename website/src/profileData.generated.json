@@ -126,9 +126,9 @@
   ],
   "projects": [
     {
-      "name": "opencode-rex-notify",
-      "url": "https://github.com/apoorvdarshan/opencode-rex-notify",
-      "description": "Detailed OpenCode notification banners in Rex terminal",
+      "name": "opencode-rex",
+      "url": "https://github.com/apoorvdarshan/opencode-rex",
+      "description": "Detailed notification banners and clean tab titles for OpenCode in Rex",
       "status": "",
       "marker": "🔔",
       "starBadgeUrl": ""
@@ -588,9 +588,9 @@
       "name": "AI & Agents",
       "items": [
         {
-          "name": "opencode-rex-notify",
-          "url": "https://github.com/apoorvdarshan/opencode-rex-notify",
-          "description": "Detailed OpenCode notification banners in Rex terminal",
+          "name": "opencode-rex",
+          "url": "https://github.com/apoorvdarshan/opencode-rex",
+          "description": "Detailed notification banners and clean tab titles for OpenCode in Rex",
           "status": "",
           "marker": "🔔",
           "starBadgeUrl": ""
