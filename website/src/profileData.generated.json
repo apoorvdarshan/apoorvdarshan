@@ -144,6 +144,14 @@
       "metric": "downloads"
     },
     {
+      "name": "OpenCode Image Gen",
+      "url": "https://github.com/apoorvdarshan/opencode-image-gen",
+      "description": "Generate and edit images with ChatGPT, SuperGrok, or Gemini",
+      "status": "",
+      "marker": "🖼️",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "fud-mail",
       "url": "https://github.com/apoorvdarshan/fud-mail",
       "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
@@ -596,6 +604,14 @@
           "starBadgeUrl": "",
           "downloads": "300+",
           "metric": "downloads"
+        },
+        {
+          "name": "OpenCode Image Gen",
+          "url": "https://github.com/apoorvdarshan/opencode-image-gen",
+          "description": "Generate and edit images with ChatGPT, SuperGrok, or Gemini",
+          "status": "",
+          "marker": "🖼️",
+          "starBadgeUrl": ""
         },
         {
           "name": "fud-mail",
