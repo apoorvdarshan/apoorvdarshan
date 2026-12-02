@@ -136,9 +136,9 @@
       "metric": "downloads"
     },
     {
-      "name": "OpenCode ChatGPT Image Gen",
-      "url": "https://github.com/apoorvdarshan/opencode-chatgpt-image-gen",
-      "description": "Generate and edit images with a ChatGPT subscription",
+      "name": "OpenCode ChatGPT & Grok Image Gen",
+      "url": "https://github.com/apoorvdarshan/opencode-chatgpt-grok-image-gen",
+      "description": "Generate and edit images with ChatGPT or SuperGrok",
       "status": "",
       "marker": "🖼️",
       "starBadgeUrl": ""
@@ -598,9 +598,9 @@
           "metric": "downloads"
         },
         {
-          "name": "OpenCode ChatGPT Image Gen",
-          "url": "https://github.com/apoorvdarshan/opencode-chatgpt-image-gen",
-          "description": "Generate and edit images with a ChatGPT subscription",
+          "name": "OpenCode ChatGPT & Grok Image Gen",
+          "url": "https://github.com/apoorvdarshan/opencode-chatgpt-grok-image-gen",
+          "description": "Generate and edit images with ChatGPT or SuperGrok",
           "status": "",
           "marker": "🖼️",
           "starBadgeUrl": ""
