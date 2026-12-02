@@ -23,7 +23,7 @@
 <ul>
   <li>🗺️ <strong><a href="https://github.com/apoorvdarshan/x-country-filter">x-country-filter</a></strong> <img alt="Users: 100+" src="https://apoorvdarshan.com/badges/users/v1/100%2B.svg"> - Hide X (Twitter) posts from selected countries</li>
   <li>🆕 <strong><a href="https://github.com/apoorvdarshan/newest-youtube-search">newest-youtube-search</a></strong> - True newest-first YouTube search</li>
-  <li>⏸️ <strong><a href="https://github.com/apoorvdarshan/streaming-autopause">streaming-autopause</a></strong> <img alt="Users: 8" src="https://apoorvdarshan.com/badges/users/v1/8.svg"> - Auto-pauses Netflix &amp; Prime Video when you switch away</li>
+  <li>⏸️ <strong><a href="https://github.com/apoorvdarshan/streaming-autopause">streaming-autopause</a></strong> <img alt="Users: 9" src="https://apoorvdarshan.com/badges/users/v1/9.svg"> - Auto-pauses Netflix &amp; Prime Video when you switch away</li>
   <li>🎬 <strong><a href="https://github.com/apoorvdarshan/streaming-indian-filter">streaming-indian-filter</a></strong> - Hides Indian Netflix &amp; Prime Video titles (personal preference)</li>
 </ul>
 
@@ -220,8 +220,8 @@
       <div>&bull; 📏 <strong><a href="https://github.com/PyCQA/docformatter/pull/360">docformatter</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&amp;v=3"> - Fix crashes on blank lines with trailing whitespace</div>
       <div>&bull; 📧 <strong><a href="https://github.com/resend/resend-mcp/pull/166">resend-mcp</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&amp;v=3"> - feat: better order of validation for command running</div>
       <div>&bull; 📬 <strong><a href="https://github.com/mjs/imapclient/pull/644">IMAPClient</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=mjs/imapclient&amp;v=3"> - fix: reset IMAP state to AUTH after unselect_folder()</div>
-      <div>&bull; 🤖 <strong><a href="https://github.com/giselles-ai/giselle/pull/2739">giselle</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&amp;v=3"> - fix: use continue instead of return in handleEdgesChange</div>
       <div>&bull; 🔀 <strong><a href="https://github.com/OpenRouterTeam/awesome-openrouter/pull/103">awesome-openrouter</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&amp;v=3"> - add Fud AI to the OpenRouter app directory</div>
+      <div>&bull; 🤖 <strong><a href="https://github.com/giselles-ai/giselle/pull/2739">giselle</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&amp;v=3"> - fix: use continue instead of return in handleEdgesChange</div>
       <div>&bull; 🏦 <strong><a href="https://github.com/guibranco/BancosBrasileiros/pull/895">BancosBrasileiros</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&amp;v=3"> - fix: redirected bank URLs reported by link checker</div>
       <div>&bull; 🐍 <strong><a href="https://github.com/netromdk/vermin/pull/344">vermin</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=netromdk/vermin&amp;v=3"> - fix: detect keyword arguments correctly for chained receivers</div>
       <div>&bull; 🍴 <strong><a href="https://github.com/fork-commit-merge/fork-commit-merge/pull/6370">fork-commit-merge</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&amp;v=3"> - solve: filter even numbers from array</div>
