@@ -126,6 +126,14 @@
   ],
   "projects": [
     {
+      "name": "opencode-rex-notify",
+      "url": "https://github.com/apoorvdarshan/opencode-rex-notify",
+      "description": "Detailed OpenCode notification banners in Rex terminal",
+      "status": "",
+      "marker": "🔔",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "dot-bridge",
       "url": "https://github.com/apoorvdarshan/dot-bridge",
       "description": "Connect ChatGPT dots to your Mac through MCP",
@@ -579,6 +587,14 @@
     {
       "name": "AI & Agents",
       "items": [
+        {
+          "name": "opencode-rex-notify",
+          "url": "https://github.com/apoorvdarshan/opencode-rex-notify",
+          "description": "Detailed OpenCode notification banners in Rex terminal",
+          "status": "",
+          "marker": "🔔",
+          "starBadgeUrl": ""
+        },
         {
           "name": "dot-bridge",
           "url": "https://github.com/apoorvdarshan/dot-bridge",
