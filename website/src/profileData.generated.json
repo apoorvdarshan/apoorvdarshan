@@ -128,7 +128,7 @@
     {
       "name": "opencode-rex",
       "url": "https://github.com/apoorvdarshan/opencode-rex",
-      "description": "Detailed notification banners and clean tab titles for OpenCode in Rex",
+      "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
       "status": "",
       "marker": "🔔",
       "starBadgeUrl": ""
@@ -590,7 +590,7 @@
         {
           "name": "opencode-rex",
           "url": "https://github.com/apoorvdarshan/opencode-rex",
-          "description": "Detailed notification banners and clean tab titles for OpenCode in Rex",
+          "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
           "status": "",
           "marker": "🔔",
           "starBadgeUrl": ""
