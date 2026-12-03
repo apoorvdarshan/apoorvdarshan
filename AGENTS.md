@@ -98,6 +98,8 @@ When a new top item pushes a section past 10 `<li>` entries, move the last `<li>
 
 - npm counts are lifetime package downloads from publication through the latest completed reporting date, including repeat/CI downloads. Six packages are explicitly mapped in `~/apoorvdarshan/website/scripts/automation/npm-downloads.json`; audit totals and source URLs live in `profile-automation/npm-downloads.json`. No npm key or 2FA bypass is needed. The final distribution step combines npm with configured stable GitHub asset download events; do not add Homebrew again when its cask uses those same assets.
 
+- itch.io game downloads (currently Last Bus to Bellwick) refresh daily from the account's own `my-games` API listing, using the `ITCH_API_KEY` Actions secret in a header. The total covers every file on the page, including the free demo. Games are mapped in `~/apoorvdarshan/website/scripts/automation/itch-downloads.json`; the audit snapshot is `profile-automation/itch-downloads.json`.
+
 - Android reporting uses a dedicated read-only service account with GitHub OIDC, covering current/future Play Console apps without per-app keys. Only configured packages are read or saved; explicitly validate lifetime history/metric and map a production app before adding it. Sum Daily User Installs once per overview date; never use the zero-filled legacy Total User Installs column or add device/country dimensions. Preserve old verified counts on failure. See `~/apoorvdarshan/website/scripts/automation/README.md`.
 
 ## Description Length

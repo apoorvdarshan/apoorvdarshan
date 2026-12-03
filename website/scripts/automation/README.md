@@ -151,9 +151,27 @@ A follow-up probe confirmed that adding the email identity scope does not resolv
 
 ### Failure and recovery behavior
 
+## Daily itch.io downloads
+
+`itch_downloads.py` refreshes the games in `itch-downloads.json` (currently Last Bus to Bellwick) once per UTC day in the six-hour workflow. `refresh_itch_downloads` in manual dispatch rechecks the same day.
+
+The metric is **lifetime itch.io downloads**: the dashboard total for the game page. It counts every download of any file, including the free demo and repeat downloads, so it is not unique players or purchases.
+
+**Source.** itch.io's server-side API, `GET https://itch.io/api/1/key/my-games`, lists the account's own games with `downloads_count`. itch.io publishes no public download count, so this needs the account's API key: the `ITCH_API_KEY` Actions secret, sent only in the `Authorization: Bearer` header and never written to the snapshot, logs or summary. One request covers every configured game.
+
+Before a count is accepted, the listing must contain the configured numeric `game_id` exactly once, with a page URL equal to the configured `page`, and the game must be published. The total must be an exact non-negative integer and may not be lower than the last verified total. A game with 0 downloads stays under `pending` with no tile.
+
+The first verified count adds the maroon `/badges/downloads/v1/<encoded-label>.svg` tile to the game's README entry and the `↓` count to its resume entry; later runs replace them. Entries are matched by the configured `link` (the game's own website, since the game is closed source).
+
+The public audit snapshot is `profile-automation/itch-downloads.json`, with each verified total, label, check date, game id, page and configuration fingerprint. A failed check, including a missing or rejected key, keeps the last verified count and fails the final health step.
+
+Local check: `ITCH_API_KEY=... PROFILE_README_PATH=/path/to/README.md PROFILE_RESUME_PATH=/path/to/resume/Apoorv_Darshan_Resume.tex python3 scripts/automation/itch_downloads.py`.
+
+Source: [itch.io server-side API](https://itch.io/docs/api/serverside).
+
 - Android retries HTTP 429/5xx, timeouts, interrupted response bodies and connection failures up to four total attempts. Backoff starts at 2, 4 and 8 seconds; a valid `Retry-After` can extend the wait, capped at 60 seconds per retry. HTTP 401/403 fails immediately for that run, since retrying a permission problem seconds later is unhelpful.
 - A failed fetch or validation never replaces the saved count with zero, marks it fresh, or writes a partial history. The last verified snapshot stays intact; the next six-hour run retries. Once access recovers, the normal fetch replaces the snapshot automatically. A valid reporting response showing no new installs is handled separately from a failed request.
-- Android, ASC, npm and PyPI fetch failures allow other valid updates, signed commits, the resume build and deployment to proceed with the previous verified counts. **After publishing**, a final health step marks the workflow failed and adds an explicit summary if any download source or Play authentication failed. A fallback run must not appear entirely green. Earlier build/deployment failures remain visible too; retained data does not imply a successful deployment.
+- Android, ASC, npm, PyPI and itch.io fetch failures allow other valid updates, signed commits, the resume build and deployment to proceed with the previous verified counts. **After publishing**, a final health step marks the workflow failed and adds an explicit summary if any download source or Play authentication failed. A fallback run must not appear entirely green. Earlier build/deployment failures remain visible too; retained data does not imply a successful deployment.
 - Reporting dates stay attached to the snapshots; old totals are never described as freshly fetched. No switch to public Play Store milestone estimates, new API key, publishing key or owner credential happens automatically.
 
 

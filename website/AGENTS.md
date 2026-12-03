@@ -29,6 +29,10 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 
 - Chrome Web Store public listings may use README `Users: N` shields; sync maps those into the same `downloads` / ↓ chip on the site.
 
+## itch.io downloads
+
+- `scripts/automation/itch-downloads.json` maps games to their itch.io id and page. `itch_downloads.py` refreshes their lifetime download totals daily from the account's `my-games` API listing with the `ITCH_API_KEY` secret; the audit snapshot is `profile-automation/itch-downloads.json`. See the automation README.
+
 ## npm downloads
 
 - `scripts/automation/npm-downloads.json` explicitly maps six projects to npm packages. Their lifetime package downloads refresh daily without a token or 2FA bypass; public audit data lives in `~/apoorvdarshan/apoorvdarshan-automation/npm-downloads.json`. The npm snapshot remains npm-only. The final distribution step adds configured stable release asset events; Homebrew fetches of the same assets are already included. README, website and resume share the same rounded labels. Preserve the ASC/Android and extension counts independently. See `scripts/automation/README.md`.
