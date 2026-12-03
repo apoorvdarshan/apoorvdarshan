@@ -73,7 +73,9 @@
       "description": "First-person horror on a night bus. Decide who gets aboard.",
       "status": "closed source",
       "marker": "🚌",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "downloads": "3",
+      "metric": "downloads"
     },
     {
       "name": "abysm",
