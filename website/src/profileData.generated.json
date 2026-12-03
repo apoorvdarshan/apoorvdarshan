@@ -21,7 +21,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
       "downloads": "18K+",
       "metric": "downloads",
-      "starCount": "575"
+      "starCount": "580"
     },
     {
       "name": "verceltics",
@@ -114,7 +114,7 @@
       "status": "",
       "marker": "⏸️",
       "starBadgeUrl": "",
-      "downloads": "9",
+      "downloads": "10+",
       "metric": "users"
     },
     {
@@ -1133,7 +1133,7 @@
       "status": "",
       "marker": "🔴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=3",
-      "starCount": "85k"
+      "starCount": "86k"
     },
     {
       "name": "spring-boot",
@@ -1223,7 +1223,7 @@
       "status": "",
       "marker": "🔍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&v=3",
-      "starCount": "41k"
+      "starCount": "42k"
     },
     {
       "name": "Cap",
@@ -1466,7 +1466,7 @@
       "status": "",
       "marker": "🌀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=3",
-      "starCount": "6.9k"
+      "starCount": "7k"
     },
     {
       "name": "up-for-grabs.net",
@@ -1496,21 +1496,21 @@
       "starCount": "5.7k"
     },
     {
-      "name": "tortoise-orm",
-      "url": "https://github.com/tortoise/tortoise-orm/pull/2243",
-      "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
-      "status": "",
-      "marker": "🐢",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=3",
-      "starCount": "5.6k"
-    },
-    {
       "name": "zenml",
       "url": "https://github.com/zenml-io/zenml/pull/4496",
       "description": "fix: include git submodule files in code archive",
       "status": "",
       "marker": "🔮",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zenml-io/zenml&v=3",
+      "starCount": "5.6k"
+    },
+    {
+      "name": "tortoise-orm",
+      "url": "https://github.com/tortoise/tortoise-orm/pull/2243",
+      "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
+      "status": "",
+      "marker": "🐢",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=3",
       "starCount": "5.6k"
     },
     {
@@ -1757,21 +1757,21 @@
       "starCount": "1.5k"
     },
     {
-      "name": "jsonpickle",
-      "url": "https://github.com/jsonpickle/jsonpickle/pull/612",
-      "description": "fix: NumPy view py/id desync when base is shared",
-      "status": "",
-      "marker": "🥒",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jsonpickle/jsonpickle&v=3",
-      "starCount": "1.3k"
-    },
-    {
       "name": "awesome-ai-companion",
       "url": "https://github.com/DasterProkio/awesome-ai-companion/pull/10",
       "description": "docs: add Scowld companion client",
       "status": "",
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=DasterProkio/awesome-ai-companion&v=3",
+      "starCount": "1.3k"
+    },
+    {
+      "name": "jsonpickle",
+      "url": "https://github.com/jsonpickle/jsonpickle/pull/612",
+      "description": "fix: NumPy view py/id desync when base is shared",
+      "status": "",
+      "marker": "🥒",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jsonpickle/jsonpickle&v=3",
       "starCount": "1.3k"
     },
     {
@@ -1808,7 +1808,7 @@
       "status": "",
       "marker": "🧹",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=3",
-      "starCount": "966"
+      "starCount": "968"
     },
     {
       "name": "ccextractor",
@@ -1817,7 +1817,7 @@
       "status": "",
       "marker": "📺",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=3",
-      "starCount": "921"
+      "starCount": "920"
     },
     {
       "name": "decorator",
@@ -1835,7 +1835,7 @@
       "status": "",
       "marker": "🧬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=yukinarit/pyserde&v=3",
-      "starCount": "854"
+      "starCount": "855"
     },
     {
       "name": "pygraphviz",
@@ -1871,7 +1871,7 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=3",
-      "starCount": "688"
+      "starCount": "689"
     },
     {
       "name": "python-barcode",
@@ -1907,7 +1907,7 @@
       "status": "",
       "marker": "📧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=3",
-      "starCount": "588"
+      "starCount": "589"
     },
     {
       "name": "IMAPClient",
@@ -1925,7 +1925,7 @@
       "status": "",
       "marker": "🔀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=3",
-      "starCount": "563"
+      "starCount": "565"
     },
     {
       "name": "giselle",
@@ -1961,7 +1961,7 @@
       "status": "",
       "marker": "🍴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=3",
-      "starCount": "524"
+      "starCount": "525"
     },
     {
       "name": "poetry-core",
@@ -2123,7 +2123,7 @@
       "status": "",
       "marker": "🍎",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=3",
-      "starCount": "45"
+      "starCount": "47"
     },
     {
       "name": "elemo",
