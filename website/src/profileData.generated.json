@@ -203,6 +203,14 @@
       "starCount": "5"
     },
     {
+      "name": "marketing-calendar",
+      "url": "https://github.com/apoorvdarshan/marketing-calendar",
+      "description": "Local calendar of scheduled marketing posts with previews and status",
+      "status": "",
+      "marker": "🗓️",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "store-release",
       "url": "https://github.com/apoorvdarshan/store-release",
       "description": "Ship iOS and Android apps to the stores with GitHub Actions",
@@ -668,6 +676,14 @@
     {
       "name": "Apps & Utilities",
       "items": [
+        {
+          "name": "marketing-calendar",
+          "url": "https://github.com/apoorvdarshan/marketing-calendar",
+          "description": "Local calendar of scheduled marketing posts with previews and status",
+          "status": "",
+          "marker": "🗓️",
+          "starBadgeUrl": ""
+        },
         {
           "name": "store-release",
           "url": "https://github.com/apoorvdarshan/store-release",
