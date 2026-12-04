@@ -203,6 +203,14 @@
       "starCount": "5"
     },
     {
+      "name": "job-calendar",
+      "url": "https://github.com/apoorvdarshan/job-calendar",
+      "description": "Local calendar of job applications, founder messages and follow-ups",
+      "status": "",
+      "marker": "🦊",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "marketing-calendar",
       "url": "https://github.com/apoorvdarshan/marketing-calendar",
       "description": "Local calendar of scheduled marketing posts with previews and status",
@@ -676,6 +684,14 @@
     {
       "name": "Apps & Utilities",
       "items": [
+        {
+          "name": "job-calendar",
+          "url": "https://github.com/apoorvdarshan/job-calendar",
+          "description": "Local calendar of job applications, founder messages and follow-ups",
+          "status": "",
+          "marker": "🦊",
+          "starBadgeUrl": ""
+        },
         {
           "name": "marketing-calendar",
           "url": "https://github.com/apoorvdarshan/marketing-calendar",
