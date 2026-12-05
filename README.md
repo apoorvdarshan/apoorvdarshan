@@ -42,6 +42,7 @@
 
 ## Apps & Utilities
 <ul>
+<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
 <li>🦊 <strong><a href="https://github.com/apoorvdarshan/job-calendar">job-calendar</a></strong> - Local calendar of job applications, founder messages and follow-ups</li>
 <li>🗓️ <strong><a href="https://github.com/apoorvdarshan/marketing-calendar">marketing-calendar</a></strong> - Local calendar of scheduled marketing posts with previews and status</li>
 <li>🚀 <strong><a href="https://github.com/apoorvdarshan/store-release">store-release</a></strong> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Ship iOS and Android apps to the stores with GitHub Actions</li>

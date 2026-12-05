@@ -203,6 +203,14 @@
       "starCount": "5"
     },
     {
+      "name": "coincide",
+      "url": "https://github.com/apoorvdarshan/coincide",
+      "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
+      "status": "",
+      "marker": "✉️",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "job-calendar",
       "url": "https://github.com/apoorvdarshan/job-calendar",
       "description": "Local calendar of job applications, founder messages and follow-ups",
@@ -684,6 +692,14 @@
     {
       "name": "Apps & Utilities",
       "items": [
+        {
+          "name": "coincide",
+          "url": "https://github.com/apoorvdarshan/coincide",
+          "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
+          "status": "",
+          "marker": "✉️",
+          "starBadgeUrl": ""
+        },
         {
           "name": "job-calendar",
           "url": "https://github.com/apoorvdarshan/job-calendar",
