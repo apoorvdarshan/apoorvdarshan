@@ -108,7 +108,7 @@ function InternalLink({ to, onNavigate, children, className = '' }) {
   return <a className={className} href={to} onClick={handleClick}>{children}</a>
 }
 
-function BrandIcon({ item }) {
+function BrandMark({ item }) {
   const icon = item.icon
   if (icon?.kind === 'path') {
     return <svg className="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icon.d} /></svg>
@@ -119,6 +119,16 @@ function BrandIcon({ item }) {
   }
   if (icon?.kind === 'image') return <img className="brand-icon brand-icon-image" src={icon.src} alt="" loading="lazy" />
   return <span className="brand-icon brand-icon-letter" aria-hidden="true">{item.name.charAt(0)}</span>
+}
+
+function BrandIcon({ item }) {
+  const colorSrc = item.icon?.colorSrc
+  return (
+    <span className={`brand-icon-box${colorSrc ? ' has-color-logo' : ''}`}>
+      <BrandMark item={item} />
+      {colorSrc && <img className="brand-icon brand-icon-color" src={colorSrc} alt="" loading="lazy" />}
+    </span>
+  )
 }
 
 function BrandGrid({ items }) {
