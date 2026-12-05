@@ -129,15 +129,33 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .brand-icon-image { border-radius: .45em; object-fit: cover; filter: grayscale(1); opacity: .8; }
 .brand-icon-letter { display: flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: .45em; font-weight: 700; line-height: 1; }
 .brand-label { font-size: .62em; line-height: 1.25; text-align: center; overflow-wrap: anywhere; transition: color .18s; }
-.brand-tile:hover .brand-tile-inner, .brand-tile:focus-visible .brand-tile-inner { transform: translateY(-3px) scale(1.14); }
+/* Lit state: real colours. Mouse and keyboard get it on hover/focus, touch gets it while pressed. */
+.brand-tile:focus-visible .brand-tile-inner { transform: translateY(-3px) scale(1.14); }
 .brand-tile:active .brand-tile-inner { transform: scale(.94); transition-duration: .06s; }
-.brand-tile:hover .brand-icon, .brand-tile:focus-visible .brand-icon { color: var(--brand, var(--text)); }
-.brand-tile:hover .brand-icon-image, .brand-tile:focus-visible .brand-icon-image { filter: none; opacity: 1; }
-.brand-tile:hover .has-color-logo > :first-child, .brand-tile:focus-visible .has-color-logo > :first-child { opacity: 0; }
-.brand-tile:hover .brand-icon-color, .brand-tile:focus-visible .brand-icon-color { opacity: 1; }
-.brand-tile:hover .brand-label, .brand-tile:focus-visible .brand-label { color: var(--text); }
-:root[data-theme="dark"] .brand-tile:hover [data-tone="dark"] .brand-icon, :root[data-theme="dark"] .brand-tile:focus-visible [data-tone="dark"] .brand-icon,
-:root[data-theme="light"] .brand-tile:hover [data-tone="light"] .brand-icon, :root[data-theme="light"] .brand-tile:focus-visible [data-tone="light"] .brand-icon { color: var(--text); }
+.brand-tile:is(:focus-visible, :active) .brand-icon { color: var(--brand, var(--text)); }
+.brand-tile:is(:focus-visible, :active) .brand-icon-image { filter: none; opacity: 1; }
+.brand-tile:is(:focus-visible, :active) .has-color-logo > :first-child { opacity: 0; }
+.brand-tile:is(:focus-visible, :active) .brand-icon-color { opacity: 1; }
+.brand-tile:is(:focus-visible, :active) .brand-label { color: var(--text); }
+:root[data-theme="dark"] .brand-tile:is(:focus-visible, :active) [data-tone="dark"] .brand-icon,
+:root[data-theme="light"] .brand-tile:is(:focus-visible, :active) [data-tone="light"] .brand-icon { color: var(--text); }
+@media (hover: hover) {
+  .brand-tile:hover .brand-tile-inner { transform: translateY(-3px) scale(1.14); }
+  .brand-tile:hover:active .brand-tile-inner { transform: scale(.94); }
+  .brand-tile:hover .brand-icon { color: var(--brand, var(--text)); }
+  .brand-tile:hover .brand-icon-image { filter: none; opacity: 1; }
+  .brand-tile:hover .has-color-logo > :first-child { opacity: 0; }
+  .brand-tile:hover .brand-icon-color { opacity: 1; }
+  .brand-tile:hover .brand-label { color: var(--text); }
+  :root[data-theme="dark"] .brand-tile:hover [data-tone="dark"] .brand-icon,
+  :root[data-theme="light"] .brand-tile:hover [data-tone="light"] .brand-icon { color: var(--text); }
+}
+@media screen and (max-width: 600px) {
+  .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75em .25em; }
+  .brand-icon-box { width: 1.75em; height: 1.75em; }
+  .brand-label { font-size: .58em; }
+  .brand-tile-inner { gap: .35em; padding: .3em 0; }
+}
 .link-columns li { margin-bottom: 0; padding-bottom: .5em; break-inside: avoid; }
 .resume-links { flex-flow: row; gap: 1.2em; }
 .resume-links li { padding-left: 0; }
