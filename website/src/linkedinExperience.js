@@ -1,30 +1,24 @@
 export const linkedinExperience = [
   {
-    role: 'Developer',
-    company: 'Extensions for Chrome',
-    type: 'Self-employed',
-    dates: 'Jul 2026 – Present',
-    duration: '1 mo',
-    summary: 'Self-employed; building browser extensions end-to-end.',
-    description: ['Building and shipping browser extensions solo from idea to published extension.'],
-  },
-  {
-    role: 'Developer',
-    company: 'Google Play',
-    type: 'Self-employed',
-    dates: 'Apr 2026 – Present',
-    duration: '4 mos',
-    summary: 'Self-employed; shipping Android apps to Google Play.',
-    description: ['Solo indie dev shipping Android apps end-to-end to Play Store.'],
-  },
-  {
-    role: 'Developer',
-    company: 'App Store',
-    type: 'Self-employed',
+    role: 'Founder & Indie Developer',
+    company: 'Fud AI',
     dates: 'Feb 2026 – Present',
+    duration: '11 mos',
+    summary: 'Indie developer building my own products, led by Fud AI.',
+    description: [
+      "I'm an indie developer building my own products, led by Fud AI, an open-source AI calorie tracker for iOS and Android. I design, build and ship mobile apps, web apps and games end to end, solo.",
+    ],
+  },
+  {
+    role: 'Open Source Contributor',
+    company: 'Omi',
+    dates: 'Jul 2026 – Dec 2026',
     duration: '6 mos',
-    summary: 'Self-employed; shipping iOS apps to the App Store.',
-    description: ['Indie dev building and shipping iOS apps solo, from idea to launch.'],
+    location: 'San Francisco, California, United States · Remote',
+    summary: '135 merged pull requests in Omi’s open-source AI wearable project.',
+    description: [
+      "I contributed to Omi's open-source AI wearable project, with 135 pull requests merged across the mobile, desktop, and web apps, as well as the backend, SDKs, and CLI. Much of my work focused on making recording, device sync, and transcription more reliable. During my most active month I was the #2 contributor by merged PRs, out of 100+ developers.",
+    ],
   },
   {
     role: 'Full Stack Developer',
