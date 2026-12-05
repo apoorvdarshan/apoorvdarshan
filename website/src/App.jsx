@@ -108,6 +108,29 @@ function InternalLink({ to, onNavigate, children, className = '' }) {
   return <a className={className} href={to} onClick={handleClick}>{children}</a>
 }
 
+function BrandIcon({ item }) {
+  const icon = item.icon
+  if (icon?.kind === 'path') {
+    return <svg className="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icon.d} /></svg>
+  }
+  if (icon?.kind === 'mask') {
+    const mask = `url("${icon.src}") center / contain no-repeat`
+    return <span className="brand-icon brand-icon-mask" style={{ mask, WebkitMask: mask }} aria-hidden="true" />
+  }
+  if (icon?.kind === 'image') return <img className="brand-icon brand-icon-image" src={icon.src} alt="" loading="lazy" />
+  return <span className="brand-icon brand-icon-letter" aria-hidden="true">{item.name.charAt(0)}</span>
+}
+
+function IconLinkList({ items }) {
+  return (
+    <ul className="icon-list link-columns">
+      {items.map((item) => (
+        <li key={item.name}><BrandIcon item={item} /><ExternalLink href={item.url}>{item.name}</ExternalLink></li>
+      ))}
+    </ul>
+  )
+}
+
 function StarBadge({ item }) {
   const [liveCount, setLiveCount] = useState(null)
   const [liveUnavailable, setLiveUnavailable] = useState(false)
@@ -217,6 +240,10 @@ function DetailList({ items }) {
   )
 }
 
+function sectionSlug(name) {
+  return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
 function projectSectionGroups() {
   return profile.projectSections?.length
     ? profile.projectSections
@@ -261,13 +288,9 @@ function ReadmeDetails() {
       <section>
         <h2>What I use</h2>
         <h3>Hardware</h3>
-        <ul className="bullet-list link-columns">
-          {(profile.uses?.hardware ?? []).map((item) => <li key={item.name}><ExternalLink href={item.url}>{item.name}</ExternalLink></li>)}
-        </ul>
+        <IconLinkList items={profile.uses?.hardware ?? []} />
         <h3>Software</h3>
-        <ul className="bullet-list link-columns">
-          {(profile.uses?.software ?? []).map((item) => <li key={item.name}><ExternalLink href={item.url}>{item.name}</ExternalLink></li>)}
-        </ul>
+        <IconLinkList items={profile.uses?.software ?? []} />
       </section>
 
       {profile.currentlyReading.length > 0 && (
@@ -294,7 +317,7 @@ function ReadmeDetails() {
 
       <section>
         <h2>Connect</h2>
-        <ul className="bullet-list link-columns">{profile.connect.map((item) => <li key={item.name}><ExternalLink href={item.url}>{item.name}</ExternalLink></li>)}</ul>
+        <IconLinkList items={profile.connect} />
       </section>
 
       <section>
@@ -398,12 +421,11 @@ function HomePage({ navigate }) {
         <section key={projectSection.name}>
           <h2>{projectSection.name}</h2>
           <EntryList items={projectSection.items} limit={3} />
+          {projectSection.items.length > 3 && (
+            <p className="after-list"><InternalLink to={`/projects#${sectionSlug(projectSection.name)}`} onNavigate={navigate}>View all {projectSection.items.length} →</InternalLink></p>
+          )}
         </section>
       ))}
-
-      <section>
-        <p className="after-list"><InternalLink to="/projects" onNavigate={navigate}>View all {profile.projects.length} projects →</InternalLink></p>
-      </section>
 
       <section>
         <h2>Open source</h2>
@@ -426,7 +448,7 @@ function ProjectsPage() {
     <>
       <PageHeading title="Projects">Every project listed in Apoorv’s GitHub profile README. Each title opens the project or its live site.</PageHeading>
       {projectSectionGroups().map((projectSection) => (
-        <section className="detail-section" key={projectSection.name}>
+        <section className="detail-section" id={sectionSlug(projectSection.name)} key={projectSection.name}>
           <h2>{projectSection.name}</h2>
           <DetailList items={projectSection.items} />
         </section>
@@ -511,10 +533,27 @@ function App() {
     if (schema) schema.textContent = JSON.stringify(structuredData(path))
   }, [path])
 
+  const scrollToHash = () => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    const target = id && document.getElementById(id)
+    if (!target) return false
+    target.scrollIntoView({ block: 'start' })
+    return true
+  }
+
+  useEffect(() => {
+    scrollToHash()
+  }, [path])
+
   const navigate = (to) => {
-    if (to === path) return
+    const [toPath, hash] = to.split('#')
+    if (toPath === path && !hash) return
     window.history.pushState({}, '', to)
-    setPath(to)
+    setPath(toPath)
+    if (hash) {
+      if (toPath === path) scrollToHash()
+      return
+    }
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
   }

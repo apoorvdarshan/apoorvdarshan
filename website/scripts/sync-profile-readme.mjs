@@ -1,6 +1,31 @@
 import { htmlText, decodeEntities } from './html-text.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import * as simpleIcons from 'simple-icons'
+
+const ICONS_BY_SLUG = new Map(Object.values(simpleIcons).filter((icon) => icon?.slug).map((icon) => [icon.slug, icon]))
+// Colourful logos whose official one-colour mark reads better on the site.
+const ICON_SLUG_OVERRIDES = { 'Google Chrome': 'googlechrome' }
+
+// Website-only icon for a README badge: a one-colour path (drawn in the text
+// colour), a white-glyph SVG used as a mask, or a small image shown in greyscale.
+function badgeIcon(name, badgeUrl) {
+  let logo = ''
+  try {
+    logo = new URL(badgeUrl).searchParams.get('logo') || ''
+  } catch {
+    return undefined
+  }
+  const slug = ICON_SLUG_OVERRIDES[name] || (logo.startsWith('data:') ? '' : logo.toLowerCase().replace(/[^a-z0-9]/g, ''))
+  if (slug && ICONS_BY_SLUG.has(slug)) return { kind: 'path', d: ICONS_BY_SLUG.get(slug).path }
+  if (!logo.startsWith('data:')) return undefined
+  if (logo.startsWith('data:image/svg+xml;base64,')) {
+    const svg = Buffer.from(logo.split(',')[1], 'base64').toString('utf8')
+    const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map((match) => match[1].toLowerCase())
+    if (fills.length && fills.every((fill) => fill === '#fff' || fill === '#ffffff' || fill === 'white')) return { kind: 'mask', src: logo }
+  }
+  return { kind: 'image', src: logo }
+}
 
 const README_URL = 'https://raw.githubusercontent.com/apoorvdarshan/apoorvdarshan/main/README.md'
 const OUTPUT_URL = new URL('../src/profileData.generated.json', import.meta.url)
@@ -102,7 +127,9 @@ function badgeLinks(value) {
     const match = line.match(/^\[!\[([^\]]+)\]\([^)]*\)\]\(([^)]+)\)/)
     if (!match) return []
     const sourceName = plainText(match[1]).replace(/^[-★\s]+$/, 'X')
-    return [{ name: sourceName === 'Twitter' ? 'X' : sourceName, url: decode(match[2]) }]
+    const name = sourceName === 'Twitter' ? 'X' : sourceName
+    const icon = badgeIcon(name, decode(line.match(/^\[!\[[^\]]+\]\(([^)]*)\)/)?.[1] ?? ''))
+    return [{ name, url: decode(match[2]), ...(icon && { icon }) }]
   })
 }
 
@@ -111,10 +138,14 @@ function badgeTiles(value) {
     const match = line.match(/^\[!\[([^\]]+)\]\(([^)]*)\)\]\(([^)]+)\)/)
     if (!match) return []
     const sourceName = plainText(match[1]).replace(/^[-★\s]+$/, 'X')
+    const name = sourceName === 'Twitter' ? 'X' : sourceName
+    const badgeUrl = decode(match[2])
+    const icon = badgeIcon(name, badgeUrl)
     return [{
-      name: sourceName === 'Twitter' ? 'X' : sourceName,
-      badgeUrl: decode(match[2]),
+      name,
+      badgeUrl,
       url: decode(match[3]),
+      ...(icon && { icon }),
     }]
   })
 }
