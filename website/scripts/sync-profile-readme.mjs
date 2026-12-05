@@ -9,20 +9,31 @@ const ICON_SLUG_OVERRIDES = { 'Google Chrome': 'googlechrome' }
 
 // Website-only icon for a README badge: a one-colour path (drawn in the text
 // colour), a white-glyph SVG used as a mask, or a small image shown in greyscale.
+function brandColor(hex) {
+  if (!/^[0-9a-f]{6}$/i.test(hex || '')) return {}
+  const [r, g, b] = [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  // Near-black and near-white brand colours vanish on one of the two themes.
+  return { color: `#${hex.toUpperCase()}`, ...(luminance < 0.2 && { tone: 'dark' }), ...(luminance > 0.85 && { tone: 'light' }) }
+}
+
 function badgeIcon(name, badgeUrl) {
   let logo = ''
+  let badgeHex = ''
   try {
-    logo = new URL(badgeUrl).searchParams.get('logo') || ''
+    const url = new URL(badgeUrl)
+    logo = url.searchParams.get('logo') || ''
+    badgeHex = decodeURIComponent(url.pathname).match(/-([0-9a-fA-F]{6})$/)?.[1] || ''
   } catch {
     return undefined
   }
   const slug = ICON_SLUG_OVERRIDES[name] || (logo.startsWith('data:') ? '' : logo.toLowerCase().replace(/[^a-z0-9]/g, ''))
-  if (slug && ICONS_BY_SLUG.has(slug)) return { kind: 'path', d: ICONS_BY_SLUG.get(slug).path }
+  if (slug && ICONS_BY_SLUG.has(slug)) return { kind: 'path', d: ICONS_BY_SLUG.get(slug).path, ...brandColor(ICONS_BY_SLUG.get(slug).hex) }
   if (!logo.startsWith('data:')) return undefined
   if (logo.startsWith('data:image/svg+xml;base64,')) {
     const svg = Buffer.from(logo.split(',')[1], 'base64').toString('utf8')
     const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map((match) => match[1].toLowerCase())
-    if (fills.length && fills.every((fill) => fill === '#fff' || fill === '#ffffff' || fill === 'white')) return { kind: 'mask', src: logo }
+    if (fills.length && fills.every((fill) => fill === '#fff' || fill === '#ffffff' || fill === 'white')) return { kind: 'mask', src: logo, ...brandColor(badgeHex) }
   }
   return { kind: 'image', src: logo }
 }

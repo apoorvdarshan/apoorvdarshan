@@ -121,11 +121,18 @@ function BrandIcon({ item }) {
   return <span className="brand-icon brand-icon-letter" aria-hidden="true">{item.name.charAt(0)}</span>
 }
 
-function IconLinkList({ items }) {
+function BrandGrid({ items }) {
   return (
-    <ul className="icon-list link-columns">
+    <ul className="brand-grid">
       {items.map((item) => (
-        <li key={item.name}><BrandIcon item={item} /><ExternalLink href={item.url}>{item.name}</ExternalLink></li>
+        <li key={item.name}>
+          <ExternalLink className="brand-tile" href={item.url}>
+            <span className="brand-tile-inner" data-tone={item.icon?.tone} style={item.icon?.color ? { '--brand': item.icon.color } : undefined}>
+              <BrandIcon item={item} />
+              <span className="brand-label">{item.name}</span>
+            </span>
+          </ExternalLink>
+        </li>
       ))}
     </ul>
   )
@@ -288,9 +295,9 @@ function ReadmeDetails() {
       <section>
         <h2>What I use</h2>
         <h3>Hardware</h3>
-        <IconLinkList items={profile.uses?.hardware ?? []} />
+        <BrandGrid items={profile.uses?.hardware ?? []} />
         <h3>Software</h3>
-        <IconLinkList items={profile.uses?.software ?? []} />
+        <BrandGrid items={profile.uses?.software ?? []} />
       </section>
 
       {profile.currentlyReading.length > 0 && (
@@ -317,7 +324,7 @@ function ReadmeDetails() {
 
       <section>
         <h2>Connect</h2>
-        <IconLinkList items={profile.connect} />
+        <BrandGrid items={profile.connect} />
       </section>
 
       <section>
