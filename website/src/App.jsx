@@ -325,7 +325,7 @@ function ExperienceList({ limit }) {
         <li key={`${item.role}-${item.company}-${item.dates}`}>
           <strong>{item.role}</strong> · {item.company}
           <span className="item-status">({item.dates})</span>
-          <span className="entry-summary"> — {item.summary}</span>
+          <span className="entry-summary entry-summary-block">{item.summary}</span>
         </li>
       ))}
     </ul>
@@ -350,7 +350,7 @@ function EducationList({ limit }) {
         <li key={`${item.institution}-${item.program}-${item.dates}`}>
           <strong>{item.institution}</strong>
           <span className="item-status">({item.dates})</span>
-          <span className="entry-summary"> — {item.program}{item.grade && `; ${item.grade}`}{item.note && `; ${item.note}`}</span>
+          <span className="entry-summary entry-summary-block">{item.program}{item.grade && `; ${item.grade}`}{item.note && `; ${item.note}`}</span>
         </li>
       ))}
     </ul>
