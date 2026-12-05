@@ -7,22 +7,53 @@ const ICONS_BY_SLUG = new Map(Object.values(simpleIcons).filter((icon) => icon?.
 // Colourful logos whose official one-colour mark reads better on the site.
 const ICON_SLUG_OVERRIDES = { 'Google Chrome': 'googlechrome' }
 
+// Official full-colour logos in public/brand, shown on hover over the one-colour mark.
+const COLOR_LOGOS = {
+  'Google Chrome': 'chrome.svg', Cloudflare: 'cloudflare.svg', Obsidian: 'obsidian.svg', Raycast: 'raycast.svg',
+  Bitwarden: 'bitwarden.svg', 'OBS Studio': 'obs.svg', LinkedIn: 'linkedin.svg', 'Product Hunt': 'producthunt.svg',
+  YouTube: 'youtube.svg', Twitch: 'twitch.svg', Instagram: 'instagram-icon.svg', GitLab: 'gitlab.svg',
+  'Email 1': 'gmail.svg', 'Email 2': 'gmail.svg', 'Email 3': 'gmail.svg', 'Schedule a Meeting': 'google-meet.svg',
+  Bluesky: 'bluesky.svg', Mastodon: 'mastodon.svg', Pinterest: 'pinterest.svg', Spotify: 'spotify.svg',
+}
+// App icons and pictures with no one-colour mark: greyscale at rest, full colour on hover.
+const APP_ICONS = {
+  Rex: 'rex.png', OpenCode: 'opencode.png', Browse: 'browse.png', TryCua: 'trycua.png', CodexBar: 'codexbar.png',
+  'Wispr Flow': 'wisprflow.png', TrustMRR: 'trustmrr.png', 'ViewSonic VX2779-HD-PRO': 'viewsonic.png', Profile: 'profile.jpg',
+}
+
 // Website-only icon for a README badge: a one-colour path (drawn in the text
 // colour), a white-glyph SVG used as a mask, or a small image shown in greyscale.
+function brandColor(hex) {
+  if (!/^[0-9a-f]{6}$/i.test(hex || '')) return {}
+  const [r, g, b] = [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  // Near-black and near-white brand colours vanish on one of the two themes.
+  return { color: `#${hex.toUpperCase()}`, ...(luminance < 0.2 && { tone: 'dark' }), ...(luminance > 0.85 && { tone: 'light' }) }
+}
+
 function badgeIcon(name, badgeUrl) {
+  if (APP_ICONS[name]) return { kind: 'image', src: `/brand/${APP_ICONS[name]}` }
+  const icon = monoBadgeIcon(name, badgeUrl)
+  return icon && COLOR_LOGOS[name] ? { ...icon, colorSrc: `/brand/${COLOR_LOGOS[name]}` } : icon
+}
+
+function monoBadgeIcon(name, badgeUrl) {
   let logo = ''
+  let badgeHex = ''
   try {
-    logo = new URL(badgeUrl).searchParams.get('logo') || ''
+    const url = new URL(badgeUrl)
+    logo = url.searchParams.get('logo') || ''
+    badgeHex = decodeURIComponent(url.pathname).match(/-([0-9a-fA-F]{6})$/)?.[1] || ''
   } catch {
     return undefined
   }
   const slug = ICON_SLUG_OVERRIDES[name] || (logo.startsWith('data:') ? '' : logo.toLowerCase().replace(/[^a-z0-9]/g, ''))
-  if (slug && ICONS_BY_SLUG.has(slug)) return { kind: 'path', d: ICONS_BY_SLUG.get(slug).path }
+  if (slug && ICONS_BY_SLUG.has(slug)) return { kind: 'path', d: ICONS_BY_SLUG.get(slug).path, ...brandColor(ICONS_BY_SLUG.get(slug).hex) }
   if (!logo.startsWith('data:')) return undefined
   if (logo.startsWith('data:image/svg+xml;base64,')) {
     const svg = Buffer.from(logo.split(',')[1], 'base64').toString('utf8')
     const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map((match) => match[1].toLowerCase())
-    if (fills.length && fills.every((fill) => fill === '#fff' || fill === '#ffffff' || fill === 'white')) return { kind: 'mask', src: logo }
+    if (fills.length && fills.every((fill) => fill === '#fff' || fill === '#ffffff' || fill === 'white')) return { kind: 'mask', src: logo, ...brandColor(badgeHex) }
   }
   return { kind: 'image', src: logo }
 }
