@@ -1,93 +1,100 @@
 {
   "version": 1,
   "metric": "lifetime npm package downloads",
-  "checked_on": "2026-12-03",
-  "as_of": "2026-12-01",
+  "checked_on": "2026-12-05",
+  "as_of": "2026-12-03",
   "packages": {
+    "coincide-mail": {
+      "name": "coincide",
+      "created": "2026-12-05",
+      "downloads": 0,
+      "badge": "0",
+      "reports": []
+    },
     "dot-bridge": {
       "name": "dot-bridge",
       "created": "2026-11-27",
-      "downloads": 387,
+      "downloads": 398,
       "badge": "300+",
       "reports": [
         {
           "start": "2026-11-27",
-          "end": "2026-12-01",
-          "downloads": 387,
-          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-01/dot-bridge"
+          "end": "2026-12-03",
+          "downloads": 398,
+          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-03/dot-bridge"
         }
       ]
     },
     "browser-cookie-bridge": {
       "name": "browser-cookie-bridge",
       "created": "2026-08-10",
-      "downloads": 3869,
+      "downloads": 3928,
       "badge": "3K+",
       "reports": [
         {
           "start": "2026-08-10",
-          "end": "2026-12-01",
-          "downloads": 3869,
-          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-01/browser-cookie-bridge"
+          "end": "2026-12-03",
+          "downloads": 3928,
+          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-03/browser-cookie-bridge"
         }
       ]
     },
     "hash-harbor": {
       "name": "hash-harbor",
       "created": "2026-07-26",
-      "downloads": 878,
+      "downloads": 889,
       "badge": "800+",
       "reports": [
         {
           "start": "2026-07-26",
-          "end": "2026-12-01",
-          "downloads": 878,
-          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-01/hash-harbor"
+          "end": "2026-12-03",
+          "downloads": 889,
+          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-03/hash-harbor"
         }
       ]
     },
     "tethershot": {
       "name": "TetherShot",
       "created": "2026-06-10",
-      "downloads": 5128,
+      "downloads": 5140,
       "badge": "5K+",
       "reports": [
         {
           "start": "2026-06-10",
-          "end": "2026-12-01",
-          "downloads": 5128,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-01/tethershot"
+          "end": "2026-12-03",
+          "downloads": 5140,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-03/tethershot"
         }
       ]
     },
     "@apoorvdarshan/crossposter": {
       "name": "crossposter",
       "created": "2026-06-05",
-      "downloads": 4812,
+      "downloads": 4857,
       "badge": "4K+",
       "reports": [
         {
           "start": "2026-06-05",
-          "end": "2026-12-01",
-          "downloads": 4812,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-01/@apoorvdarshan%2Fcrossposter"
+          "end": "2026-12-03",
+          "downloads": 4857,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-03/@apoorvdarshan%2Fcrossposter"
         }
       ]
     },
     "@apoorvdarshan/xscore": {
       "name": "Xscore",
       "created": "2026-03-18",
-      "downloads": 496,
-      "badge": "400+",
+      "downloads": 501,
+      "badge": "500+",
       "reports": [
         {
           "start": "2026-03-18",
-          "end": "2026-12-01",
-          "downloads": 496,
-          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-01/@apoorvdarshan%2Fxscore"
+          "end": "2026-12-03",
+          "downloads": 501,
+          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-03/@apoorvdarshan%2Fxscore"
         }
       ]
     }
   },
-  "config_sha256": "3e53715eaa91f9b992ce37c424d4487ea6de1c5098975ccb630d0a7ae4b35230"
+  "config_sha256": "48e371e7cd238153a1104301d47200db10cfcb4fd4e673227f94db89bab843f0"
 }

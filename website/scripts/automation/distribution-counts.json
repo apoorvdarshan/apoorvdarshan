@@ -1,6 +1,13 @@
 {
   "releases": [
     {
+      "name": "coincide",
+      "repo": "apoorvdarshan/coincide",
+      "asset_pattern": "Coincide(-[0-9]+\\.[0-9]+\\.[0-9]+)?\\.dmg$",
+      "npm": "coincide-mail",
+      "homebrew": "apoorvdarshan/tap/coincide"
+    },
+    {
       "name": "dot-bridge",
       "repo": "apoorvdarshan/dot-bridge",
       "asset_pattern": "dot-bridge-(macos\\.zip|[0-9]+\\.[0-9]+\\.[0-9]+\\.tgz)",

@@ -83,5 +83,17 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(row['homebrew']['counted_via'], 'github_release_downloads')
 
 
+    def test_zero_downloads_shows_no_count_anywhere(self):
+        item = {'name': 'app', 'repo': 'owner/app'}
+        readme = '<li>X <strong><a href="https://github.com/owner/app">app</a></strong> - An app</li>\n'
+        resume = '    \\resumeProjectHeading{\\textbf{\\href{https://github.com/owner/app}{app}} \\textnormal{ -- An app}}{}\n'
+        new_readme, new_resume = update_copy(readme, resume, item, '0')
+        self.assertEqual(new_readme, readme)
+        self.assertEqual(new_resume, resume)
+        new_readme, new_resume = update_copy(readme, resume, item, '5')
+        self.assertIn('Downloads: 5', new_readme)
+        self.assertIn('downarrow$ 5', new_resume)
+
+
 if __name__ == '__main__':
     unittest.main()
