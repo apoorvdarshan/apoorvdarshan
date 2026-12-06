@@ -28,7 +28,7 @@
     "fast-check": "4.11.0",
     "globals": "latest",
     "simple-icons": "16.39.0",
-    "wrangler": "4.168.0"
+    "wrangler": "4.170.0"
   },
   "overrides": {
     "miniflare": {
