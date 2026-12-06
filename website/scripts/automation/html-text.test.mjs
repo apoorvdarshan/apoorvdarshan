@@ -24,15 +24,16 @@ test('entities decode once and malformed markup is parsed as text', () => {
   assert.equal(htmlText('&lt;script&gt;'), '<script>')
 })
 
-test('currently reading preserves the book title and link and excludes adjacent sections', () => {
+test('books preserve the title, link and reading status and exclude adjacent sections', () => {
   const readme = `
 ## What I Use
 ### Hardware
 ### Software
 [![Reader](https://img.shields.io/badge/reader)](https://example.com/reader)
-## Currently Reading
+## Books
 <ul>
-  <li><strong><a href="https://example.com/kindle?a=1&amp;b=2">A Reader's Book</a></strong> - An Author (Kindle edition)</li>
+  <li><strong><a href="https://example.com/kindle?a=1&amp;b=2">A Reader's Book</a></strong> <em>(currently reading)</em> - An Author (Kindle edition)</li>
+  <li><strong><a href="https://example.com/done">A Finished Book</a></strong> - An Author</li>
 </ul>
 ## Resume
 <ul>
@@ -41,10 +42,16 @@ test('currently reading preserves the book title and link and excludes adjacent 
 `
   const profile = parseReadme(readme)
   assert.deepEqual(profile.uses.software.map(({ name }) => name), ['Reader'])
-  assert.deepEqual(profile.currentlyReading, [{
+  assert.deepEqual(profile.books, [{
     name: "A Reader's Book",
     url: 'https://example.com/kindle?a=1&b=2',
     description: 'An Author (Kindle edition)',
+    status: 'currently reading',
+  }, {
+    name: 'A Finished Book',
+    url: 'https://example.com/done',
+    description: 'An Author',
+    status: '',
   }])
-  assert.deepEqual(parseReadme(readme.slice(readme.indexOf('## Resume'))).currentlyReading, [])
+  assert.deepEqual(parseReadme(readme.slice(readme.indexOf('## Resume'))).books, [])
 })

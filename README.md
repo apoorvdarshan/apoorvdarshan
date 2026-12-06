@@ -280,9 +280,10 @@
 [![Bitwarden](https://img.shields.io/badge/-Bitwarden-175DDC?style=flat-square&logo=bitwarden&logoColor=white)](https://bitwarden.com/)
 [![OBS Studio](https://img.shields.io/badge/-OBS_Studio-302E31?style=flat-square&logo=obsstudio&logoColor=white)](https://obsproject.com/)
 
-## Currently Reading
+## Books
 
 <ul>
+  <li><strong><a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/">Harry Potter and the Chamber of Secrets</a></strong> <em>(currently reading)</em> - J.K. Rowling</li>
   <li><strong><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/">Harry Potter and the Philosopher's Stone</a></strong> - J.K. Rowling</li>
 </ul>
 

@@ -310,13 +310,14 @@ function ReadmeDetails() {
         <BrandGrid items={profile.uses?.software ?? []} />
       </section>
 
-      {profile.currentlyReading.length > 0 && (
-        <section id="currently-reading">
-          <h2>Currently Reading</h2>
+      {profile.books.length > 0 && (
+        <section id="books">
+          <h2>Books</h2>
           <ul className="bullet-list">
-            {profile.currentlyReading.map(({ name, url, description }) => (
+            {profile.books.map(({ name, url, description, status }) => (
               <li key={url}>
                 <ExternalLink href={url}>{name}</ExternalLink>
+                {status && <span className="item-status">({status})</span>}
                 {description && <> — {description}</>}
               </li>
             ))}
