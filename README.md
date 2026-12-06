@@ -284,7 +284,7 @@
 
 <ul>
   <li><strong><a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/">Harry Potter and the Chamber of Secrets</a></strong> <em>(currently reading)</em> - J.K. Rowling</li>
-  <li><strong><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/">Harry Potter and the Philosopher's Stone</a></strong> <em>(read)</em> - J.K. Rowling</li>
+  <li><strong><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/">Harry Potter and the Philosopher's Stone</a></strong> - J.K. Rowling</li>
 </ul>
 
 ## Resume
