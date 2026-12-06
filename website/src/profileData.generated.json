@@ -2362,11 +2362,18 @@
       }
     ]
   },
-  "currentlyReading": [
+  "books": [
+    {
+      "name": "Harry Potter and the Chamber of Secrets",
+      "url": "https://www.jkrowling.com/book/harry-potter-chamber-secrets/",
+      "description": "J.K. Rowling",
+      "status": "currently reading"
+    },
     {
       "name": "Harry Potter and the Philosopher's Stone",
       "url": "https://www.jkrowling.com/book/harry-potter-philosophers-stone/",
-      "description": "J.K. Rowling"
+      "description": "J.K. Rowling",
+      "status": "read"
     }
   ],
   "connect": [
