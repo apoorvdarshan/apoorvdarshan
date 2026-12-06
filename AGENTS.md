@@ -53,11 +53,11 @@ The README has these sections in order:
 11. **GitHub Activity** — contribution graph
 12. **My Agent Setup** — harnesses, workspace, tools, and rules
 13. **What I Use** — Hardware + Software shields.io logo tiles (Connect-style); syncs to site `uses` (GitHub + site only — **not** the resume)
-
-14. **Resume** — shields.io View/Download badges + Connect Resume badge → https://apoorvdarshan.com/resume
-15. **Connect** — shields.io badge links to social profiles
-16. **Recognition** — awards and achievements
-17. **Philosophy** — quote + random facts
+14. **Reading** — books I'm reading or have read (HTML `<ul>` of `<li>`); syncs to site `books` (GitHub + site only — **not** the resume)
+15. **Resume** — shields.io View/Download badges + Connect Resume badge → https://apoorvdarshan.com/resume
+16. **Connect** — shields.io badge links to social profiles
+17. **Recognition** — awards and achievements
+18. **Philosophy** — quote + random facts
 
 The five AI/Apps/Web/Creative/Experiments headings are top-level peers to **Mobile Apps**, **Games**, and **Chrome Extensions** — there is no longer a **Projects** heading.
 
@@ -75,6 +75,13 @@ The five AI/Apps/Web/Creative/Experiments headings are top-level peers to **Mobi
 | Open Source | **By star count** (descending). Fetch stars: `gh api repos/OWNER/REPO --jq '.stargazers_count'` |
 
 When a new top item pushes a section past 10 `<li>` entries, move the last `<li>` into the top of its **Show More** block as a `<div>&bull; ...</div>`.
+
+## Reading
+
+- Newest first: add a new book at the top, so the list runs in descending chronological order.
+- The book being read carries `<em>(currently reading)</em>` and stays at the top. When it is finished, replace that tag with the finish month and year, e.g. `<em>(Dec 2026)</em>` — the finish date, not the start date.
+- Finished books show only their finish date; never a `(read)` tag.
+- Format: `<li><strong><a href="URL">Title</a></strong> <em>(status or date)</em> - Author</li>`, linking to a verified page for the book.
 
 ## Profile Update Star Audit
 
