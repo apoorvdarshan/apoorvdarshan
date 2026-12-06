@@ -253,7 +253,7 @@ export function parseReadme(readme) {
         software: badgeTiles(section(usesSection, '### Software')),
       }
     })(),
-    books: htmlEntries(readme, '## Books', '## Resume')
+    books: htmlEntries(readme, '## Reading', '## Resume')
       .map(({ name, url, description, status }) => ({ name, url, description, status })),
     connect: badgeLinks(section(readme, '## Connect', '### Recognition')),
     recognition: markdownBullets(section(readme, '### Recognition', '### Philosophy')),

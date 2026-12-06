@@ -30,7 +30,7 @@ test('books preserve the title, link and reading status and exclude adjacent sec
 ### Hardware
 ### Software
 [![Reader](https://img.shields.io/badge/reader)](https://example.com/reader)
-## Books
+## Reading
 <ul>
   <li><strong><a href="https://example.com/kindle?a=1&amp;b=2">A Reader's Book</a></strong> <em>(currently reading)</em> - An Author (Kindle edition)</li>
   <li><strong><a href="https://example.com/done">A Finished Book</a></strong> <em>(Dec 2026)</em> - An Author</li>

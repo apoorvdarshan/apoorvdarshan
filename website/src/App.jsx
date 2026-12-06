@@ -312,7 +312,7 @@ function ReadmeDetails() {
 
       {profile.books.length > 0 && (
         <section id="books">
-          <h2>Books</h2>
+          <h2>Reading</h2>
           <ul className="bullet-list">
             {profile.books.map(({ name, url, description, status }) => (
               <li key={url}>
