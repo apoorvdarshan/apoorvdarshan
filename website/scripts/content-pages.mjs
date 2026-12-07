@@ -210,7 +210,6 @@ function contactBlock() {
   return section('Get in touch', `<ul class="bullet-list plain-list">
 <li>Email ${link(`mailto:${CONTACT.email}`, CONTACT.email)}</li>
 <li>${external(CONTACT.booking, 'Book a call')}</li>
-<li>${external(CONTACT.upwork, 'Hire me on Upwork')}</li>
 <li>${link('/contact', 'More ways to reach me')}</li>
 </ul>`)
 }
@@ -566,7 +565,6 @@ function buildSitePages(content, pages) {
         `Call: ${external(CONTACT.booking, 'book a time on cal.com')}`,
         `GitHub: ${external(CONTACT.github, 'github.com/apoorvdarshan')}`,
         `LinkedIn: ${external(CONTACT.linkedin, 'linkedin.com/in/apoorvdarshan')}`,
-        `Upwork: ${external(CONTACT.upwork, 'upwork.com/freelancers/apoorvdarshan')}`,
       ])),
       section('Looking to hire?', `<p>${link('/hire', 'See what I build and the work behind it')}.</p>`),
     ].join('\n'),

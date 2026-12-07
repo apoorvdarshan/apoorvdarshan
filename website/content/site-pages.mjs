@@ -12,7 +12,6 @@ export const CONTACT = {
   booking: 'https://cal.com/apoorvdarshan',
   github: 'https://github.com/apoorvdarshan',
   linkedin: 'https://www.linkedin.com/in/apoorvdarshan/',
-  upwork: 'https://www.upwork.com/freelancers/apoorvdarshan',
 }
 
 // README section name → hub page. Order follows the README.
