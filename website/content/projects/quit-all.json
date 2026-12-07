@@ -1,0 +1,49 @@
+{
+  "slug": "quit-all",
+  "name": "quit-all",
+  "title": "Quit All",
+  "tagline": "iOS app for quitting smoking, vaping, alcohol, social media and other habits, built around streaks and a craving button.",
+  "summary": [
+    "Quit All is an iOS app for people trying to stop one or more habits. It covers nine: smoking, vaping, alcohol, porn, social media, weed, gambling, overspending and caffeine. Each habit gets a streak counter with progress toward the next milestone, and an SOS button for cravings opens a full-screen takeover of GIFs, offline video loops and memes meant to interrupt the urge.",
+    "The app is written in Swift and SwiftUI and keeps its data in CoreData on the device, with no backend for user data. Craving patterns are analysed on the device as hourly heatmaps and trigger summaries. GIFs come from KLIPY through a Cloudflare Worker proxy, so the API key never ships in the app, and bundled MP4 loops cover the offline case. Property-based tests check that the proxy cannot leak its key or leave the KLIPY origin.",
+    "The repository is a monorepo holding the iOS app and its marketing site, which is static HTML built from TypeScript templates and served by Cloudflare Workers. The app is sold through a paywall with a 7-day free trial, using RevenueCat and StoreKit 2. Releases are built, signed and uploaded by GitHub Actions."
+  ],
+  "features": [
+    "Tracks nine habits in one app, each with its own streak",
+    "SOS craving button with KLIPY GIFs, bundled offline video loops and more than 2,790 curated memes",
+    "On-device pattern detection with hourly heatmaps and trigger analysis",
+    "Cost calculator showing money saved, hours reclaimed and a 5-year projection",
+    "Nine progressive health milestones with shareable cards",
+    "Home and Lock Screen widgets",
+    "Relapse flow that logs activity, mood and a plan",
+    "Notifications timed to the user's own high-risk hours"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "CoreData",
+    "WidgetKit",
+    "RevenueCat",
+    "StoreKit 2",
+    "TypeScript",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "iOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/quit-all"
+    },
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/quit-all-break-every-habit/id6760978934"
+    },
+    {
+      "label": "Website",
+      "url": "https://quit-all.com"
+    }
+  ],
+  "license": "MIT"
+}

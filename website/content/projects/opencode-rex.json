@@ -1,0 +1,36 @@
+{
+  "slug": "opencode-rex",
+  "name": "opencode-rex",
+  "title": "opencode-rex",
+  "tagline": "An OpenCode plugin that reports done and error status to the Rex terminal, resumes sessions after restarts and cleans tab titles.",
+  "summary": [
+    "opencode-rex is a plugin for people who run the OpenCode coding agent inside the Rex terminal. OpenCode already tells Rex when a session is working or blocked, but it never reports that a session finished or failed, so a finished session in a background tab looks idle. The plugin adds both states, and Rex's own notifications and tab indicators then cover every case.",
+    "Status is reported over Rex's OSC 7501 program status protocol. A finished session produces a notification with the session title and a plain-text preview of the reply, and a failed one produces an error notification. The plugin also implements the Program Resume Protocol (OSC 7577): it reports the command opencode --session with the current session id, so each tab reopens its own session after Rex restarts.",
+    "A third part replaces OpenCode's hardcoded \"OC | \" terminal title prefix with the plain session title. Each part can be turned off through plugin options. The done and error status is adapted from opencode-rex-status by Martin Miglio. The plugin requires OpenCode 2.2 or later and is installed by cloning the repository into OpenCode's plugin folder."
+  ],
+  "features": [
+    "Done notification with the session title and a preview of the reply",
+    "Error notification when a session fails",
+    "Tabs flagged until opened after a session finishes or fails",
+    "Session resume after a Rex update, crash or reboot through OSC 7577",
+    "Resume report updates when you switch sessions and is removed on the home screen",
+    "Plain session titles without the \"OC | \" prefix",
+    "Status part runs only inside Rex unless forced by an option"
+  ],
+  "stack": [
+    "JavaScript",
+    "OpenCode plugin API",
+    "OSC 7501",
+    "OSC 7577"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/opencode-rex"
+    }
+  ],
+  "license": "MIT"
+}

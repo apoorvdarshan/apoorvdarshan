@@ -1,0 +1,36 @@
+{
+  "slug": "dob-selector",
+  "name": "dob-selector",
+  "title": "DOB Selector",
+  "tagline": "Intentionally bad date picker: you choose a birth date by dragging Earth around the Sun, one orbit per year.",
+  "summary": [
+    "DOB Selector is a joke date picker, made as an entry in the bad-UI genre. To select a birth date the user drags Earth around the Sun along an elliptical orbit. Each complete orbit represents one year: dragging clockwise moves forward in time and counterclockwise moves back. It is meant to be absurd to use, and according to Apoorv Darshan's profile it went viral on Reddit.",
+    "It is a small static page written in JavaScript, CSS and HTML. The orbit follows Kepler's laws for an ellipse. The page is styled as a vintage computer terminal and has touch controls, so it also works on phones. A live version is hosted online."
+  ],
+  "features": [
+    "Select a date by dragging Earth around the Sun",
+    "One full orbit per year, clockwise forward and counterclockwise back",
+    "Elliptical orbit following Kepler's laws",
+    "Touch controls for mobile",
+    "Vintage computer terminal look"
+  ],
+  "stack": [
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/dob-selector"
+    },
+    {
+      "label": "Website",
+      "url": "https://dob-selector.apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

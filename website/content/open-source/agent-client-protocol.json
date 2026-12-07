@@ -1,0 +1,16 @@
+{
+  "slug": "agent-client-protocol",
+  "name": "agent-client-protocol",
+  "repo": "agentclientprotocol/agent-client-protocol",
+  "kind": "listing",
+  "title": "Coincide added to the Agent Client Protocol clients page",
+  "tagline": "Added Coincide to the Desktop and Web section of the clients list in docs/get-started/clients.mdx.",
+  "prs": [
+    {
+      "number": 2742,
+      "title": "docs(clients): add Coincide to Desktop and Web",
+      "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
+      "merged_at": "2026-11-02"
+    }
+  ]
+}

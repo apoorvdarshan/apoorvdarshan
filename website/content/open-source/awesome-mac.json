@@ -1,0 +1,34 @@
+{
+  "slug": "awesome-mac",
+  "name": "awesome-mac",
+  "repo": "abordage/awesome-mac",
+  "kind": "listing",
+  "title": "TetherShot and three other projects added to awesome-mac",
+  "tagline": "Four pull requests added Apoorv's TetherShot, Browser Cookie Bridge, MacBook 24x7 Agents and Hash Harbor to repositories.yaml.",
+  "prs": [
+    {
+      "number": 23,
+      "title": "docs(list): add TetherShot to screen capture",
+      "url": "https://github.com/abordage/awesome-mac/pull/23",
+      "merged_at": "2026-09-14"
+    },
+    {
+      "number": 18,
+      "title": "Add Browser Cookie Bridge",
+      "url": "https://github.com/abordage/awesome-mac/pull/18",
+      "merged_at": "2026-08-12"
+    },
+    {
+      "number": 16,
+      "title": "Add MacBook 24x7 Agents",
+      "url": "https://github.com/abordage/awesome-mac/pull/16",
+      "merged_at": "2026-08-12"
+    },
+    {
+      "number": 12,
+      "title": "Add Hash Harbor",
+      "url": "https://github.com/abordage/awesome-mac/pull/12",
+      "merged_at": "2026-07-27"
+    }
+  ]
+}

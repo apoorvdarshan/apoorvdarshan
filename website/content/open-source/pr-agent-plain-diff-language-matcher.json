@@ -1,0 +1,27 @@
+{
+  "slug": "pr-agent-plain-diff-language-matcher",
+  "name": "pr-agent",
+  "repo": "The-PR-Agent/pr-agent",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Sharing the language matcher with pr-agent's plain diff provider",
+  "tagline": "Replaced PlainDiffGitProvider's own extension lookup with the shared build_language_file_matcher.",
+  "problem": [
+    "In plain-diff mode, PlainDiffGitProvider.get_languages classified some files under the wrong language or under none. It built a private extension-to-language map, lowercased every extension, and looked files up with os.path.splitext(). A file named upper.C was counted as C instead of C++, full filenames such as Dockerfile were dropped, and multipart suffixes were truncated to their last part."
+  ],
+  "change": [
+    "The pull request removed the private map and called build_language_file_matcher from pr_agent.algo.language_handler on the language_extension_map_org setting. The returned matcher is applied to each filename in the diff. Case-sensitive extensions, full filename rules and multipart suffixes now behave in plain-diff mode as they do in the other local providers. A regression test, test_get_languages_matches_case_sensitive_and_full_filenames, feeds a diff containing upper.C and Dockerfile and asserts that get_languages returns {\"C++\": 50.0, \"Dockerfile\": 50.0}."
+  ],
+  "files": [
+    "pr_agent/git_providers/plain_diff_provider.py",
+    "tests/unittest/test_plain_diff_provider.py"
+  ],
+  "prs": [
+    {
+      "number": 2895,
+      "title": "fix: share language matcher with plain diff provider",
+      "url": "https://github.com/The-PR-Agent/pr-agent/pull/2895",
+      "merged_at": "2026-08-31"
+    }
+  ]
+}

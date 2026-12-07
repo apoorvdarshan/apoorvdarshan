@@ -1,0 +1,33 @@
+{
+  "slug": "django-oauth-toolkit-netlify-wildcard-redirect",
+  "name": "django-oauth-toolkit",
+  "repo": "django-oauth/django-oauth-toolkit",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Accepting Netlify double-dash wildcard redirect URIs",
+  "tagline": "Fixed AllowedURIValidator so wildcard redirect URIs such as https://*--sitename.netlify.app pass validation.",
+  "problem": [
+    "A wildcard redirect URI for Netlify deploy previews, https://*--sitename.netlify.app, was rejected by the application form and admin validator with 'Enter a valid URL.' Netlify preview hostnames use a double dash, as in deploy-preview-42--sitename.netlify.app. In oauth2_provider/validators.py the validator removed the leading * and then stripped only one leading hyphen.",
+    "That left -sitename.netlify.app, a hostname starting with a hyphen, which URIValidator rejects. According to the pull request, the authorization flow accepted these URIs at runtime, but every save of the affected Application in the Django admin failed validation, which made the record impossible to edit there."
+  ],
+  "change": [
+    "The merged change strips up to two leading hyphens after the wildcard: if the remaining netloc starts with two hyphens both are removed, otherwise a single leading hyphen is removed as before. Longer runs are left in place, so https://*---sitename.netlify.app is still rejected by URIValidator.",
+    "Tests in tests/test_validators.py and tests/test_models.py add the double-dash form as valid and check that x-sitename.netlify.app and evil--othersite.netlify.app do not match the pattern. docs/settings.rst documents the double-dash form, and notes that the single-dash form is too broad for Netlify. CHANGELOG.md and AUTHORS were updated."
+  ],
+  "files": [
+    "oauth2_provider/validators.py",
+    "tests/test_validators.py",
+    "tests/test_models.py",
+    "docs/settings.rst",
+    "CHANGELOG.md",
+    "AUTHORS"
+  ],
+  "prs": [
+    {
+      "number": 1750,
+      "title": "Fix wildcard redirect URI validation for Netlify double-dash deploy previews",
+      "url": "https://github.com/django-oauth/django-oauth-toolkit/pull/1750",
+      "merged_at": "2026-07-23"
+    }
+  ]
+}

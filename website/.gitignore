@@ -4,3 +4,4 @@ dist
 *.local
 profile-readme/
 __pycache__/
+src/contentIndex.generated.json

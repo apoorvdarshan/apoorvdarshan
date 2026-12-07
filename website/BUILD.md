@@ -16,8 +16,35 @@ The build produces `dist/`; `npm run dev` serves a local preview. No credentials
 are required for tests. CI never deploys pull requests. Build reads public profile
 metadata; a network failure may require a retry.
 
+## Content pages
+
+`scripts/content-pages.mjs` builds static pages from `content/`:
+
+- `content/projects/<slug>.json`: one page per project at `/projects/<slug>`.
+  A file is used only while its `name` matches a project in the profile README;
+  download and star counts on the page come from the README sync.
+- `content/open-source/<slug>.json`: one page per merged contribution at
+  `/open-source/<slug>`, matched to the README entry by repository. Entries
+  with `"kind": "listing"` share `/open-source/directory-listings`.
+- `content/omi/*.json`: `/open-source/omi` and one page per area.
+- `content/site-pages.mjs`: the hire, about and contact pages, the category
+  hubs and the contact details.
+- `content/publish.json`: `{"openSource": false}` leaves the open-source and
+  Omi pages out of the build.
+
+`npm run content-index` writes `src/contentIndex.generated.json`, which the
+React pages use to link a README entry to its page. `npm run build` then writes
+the pages and `sitemap.xml` into `dist/`. The pages are plain HTML that reuse
+the built stylesheet and do not load the React bundle. Text in the JSON files is
+escaped, so it must be plain text. Describe only what the project README or the
+pull request shows.
+
 ## Interfaces
 - `/`: HTML SPA and generated routes, with public profile data.
+- `/projects/<slug>`, `/categories/<slug>`, `/open-source/<slug>`,
+  `/open-source/omi/<area>`, `/hire`, `/hire/<service>`, `/about`, `/contact`,
+  `/recognition`, `/uses`, `/reading`: static content pages.
+- `/sitemap.xml`: generated at build time from the pages above.
 - `/resume`, `/Apoorv_Darshan_Resume.pdf`: published PDF (LaTeX source lives in the repository's `resume/`).
 - `/badges/downloads/v1/<label>.svg` and `/badges/users/v1/<label>.svg`: GET/HEAD,
   bounded numeric labels (`4`, `40+`, `1K+`), SVG on success, 404 malformed,

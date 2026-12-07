@@ -1,0 +1,30 @@
+{
+  "slug": "codexbar-minimax-region-endpoint",
+  "name": "CodexBar",
+  "repo": "steipete/CodexBar",
+  "kind": "fix",
+  "language": "Swift",
+  "title": "Fixing MiniMax usage fetching for global-region API keys in CodexBar",
+  "tagline": "Apoorv's MiniMax region fix landed as an authored commit in pull request #344, which also added a retry against the China host.",
+  "problem": [
+    "CodexBar could not fetch MiniMax usage after an API key was added in settings. Apoorv reported this in issue #276 and traced it in pull request #277: users on the global region with sk-cp- API keys got a \"credentials invalid\" error because the usage fetcher used a hardcoded China endpoint. The API region picker in settings was also hidden unless the auth mode allowed cookies."
+  ],
+  "change": [
+    "Pull request #277 was closed and its work was carried into #344, which contains Apoorv's commit \"fix: use region-specific API endpoint for MiniMax usage fetch\". By then region-specific endpoints had already landed through #234, so the part cherry-picked from #277 was the settings change: the MiniMax API region picker in MiniMaxProviderImplementation.swift is now always visible.",
+    "The other commits in #344 were written by its author. They made MiniMaxUsageFetcher retry the China mainland host when the global host rejects the token with invalidCredentials, and added MiniMaxAPITokenFetchTests in Tests/CodexBarTests. The changelog entry for #344 credits apoorvdarshan by name."
+  ],
+  "files": [
+    "Sources/CodexBar/Providers/MiniMax/MiniMaxProviderImplementation.swift",
+    "Sources/CodexBarCore/Providers/MiniMax/MiniMaxUsageFetcher.swift",
+    "Tests/CodexBarTests/MiniMaxAPITokenFetchTests.swift",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 344,
+      "title": "MiniMax: make region picker visible + retry China API host",
+      "url": "https://github.com/steipete/CodexBar/pull/344",
+      "merged_at": "2026-02-10"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "poetry-core-version-difference-local",
+  "name": "poetry-core",
+  "repo": "python-poetry/poetry-core",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing Version.difference with local variants in poetry-core",
+  "tagline": "Made Version.difference exclude a subtracted local variant of the same public version.",
+  "problem": [
+    "Subtracting a local variant from its public version had no effect. With public = Version.parse(\"2.12.1\") and local = Version.parse(\"2.12.1+cpu\"), public.difference(local) returned public unchanged. A public Version uses PEP 440 weak equality and allows every local variant of itself, so the result still allowed the version that had just been removed. The pull request body says constraint solving could then make no progress, and links python-poetry/poetry#10965."
+  ],
+  "change": [
+    "The pull request added a branch to Version.difference in src/poetry/core/constraints/version/version.py. When the other constraint is a Version that self allows, it builds a half-open VersionRange from self up to self.next_postrelease(), or self.next_devrelease() for dev versions, and subtracts the other version from that range. The return type widened to VersionConstraint. Two tests were added. They check that the removed local variant is rejected, that the public version and other local variants such as 2.12.1+aaa and 2.12.1+zzz are still allowed, and that 2.12.1.post0 stays excluded."
+  ],
+  "files": [
+    "src/poetry/core/constraints/version/version.py",
+    "tests/constraints/version/test_version.py"
+  ],
+  "prs": [
+    {
+      "number": 953,
+      "title": "Fix `Version.difference` with a local variant of the same version",
+      "url": "https://github.com/python-poetry/poetry-core/pull/953",
+      "merged_at": "2026-08-09"
+    }
+  ]
+}

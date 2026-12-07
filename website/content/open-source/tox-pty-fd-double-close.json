@@ -1,0 +1,28 @@
+{
+  "slug": "tox-pty-fd-double-close",
+  "name": "tox",
+  "repo": "tox-dev/tox",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a double close of the child pty fd in tox",
+  "tagline": "Stopped get_stream_file_no from closing the child pty file descriptor a second time on generator teardown.",
+  "problem": [
+    "Parallel tox runs under a tty failed intermittently with \"Bad file descriptor\" or \"Input/output error\", a regression in 4.56.2. In get_stream_file_no, the child pty fd was closed once the child process had inherited it, then closed again in the finally block on generator teardown. In a serial run the second close was a suppressed EBADF. In a parallel run the freed fd number could already be reused by a sibling run, so the second close shut that run's descriptor."
+  ],
+  "change": [
+    "The pull request added a child_fd_open flag in src/tox/execute/local_sub_process/__init__.py. It is set to False after the first os.close(child_fd), and the teardown loop skips the child fd when the flag is False. Each fd is now closed exactly once. The master fd is still closed on teardown, and the early-teardown path still closes both. A new test, test_get_stream_file_no_closes_each_pty_fd_once, patches _pty and os.close and asserts that each of the two fds is closed once. A changelog fragment was added as docs/changelog/3975.bugfix.rst."
+  ],
+  "files": [
+    "src/tox/execute/local_sub_process/__init__.py",
+    "tests/execute/local_subprocess/test_local_subprocess.py",
+    "docs/changelog/3975.bugfix.rst"
+  ],
+  "prs": [
+    {
+      "number": 3976,
+      "title": "Don't double-close the child pty fd (fixes parallel Bad file descriptor) (#3975)",
+      "url": "https://github.com/tox-dev/tox/pull/3976",
+      "merged_at": "2026-07-08"
+    }
+  ]
+}

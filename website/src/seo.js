@@ -29,6 +29,19 @@ export const SOCIAL_PROFILES = [
   'https://www.linkedin.com/in/apoorvdarshan/',
   'https://x.com/apoorvdarshan',
   'https://www.youtube.com/@apoorvdarshan',
+  'https://www.producthunt.com/@apoorvdarshan',
+  'https://gitlab.com/apoorvdarshan',
+  'https://orcid.org/0009-0006-8989-0151',
+  'https://www.credly.com/users/apoorvdarshan',
+  'https://news.ycombinator.com/user?id=apoorvdarshan',
+  'https://apoorvdarshan.medium.com',
+  'https://bsky.app/profile/apoorvdarshan.com',
+  'https://mastodon.social/@apoorvcodes',
+  'https://dev.to/apoorvdarshan',
+  'https://www.indiehackers.com/apoorvdarshan',
+  'https://apoorvdarshan.itch.io/',
+  'https://www.twitch.tv/apoorvv',
+  'https://www.instagram.com/apoorvxi',
 ]
 
 export function canonicalUrl(path) {
@@ -47,6 +60,8 @@ export function structuredData(path) {
         '@type': 'Person',
         '@id': personId,
         name: 'Apoorv Darshan',
+        givenName: 'Apoorv',
+        familyName: 'Darshan',
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/android-chrome-512x512.png`,
         email: 'mailto:ad13dtu@gmail.com',

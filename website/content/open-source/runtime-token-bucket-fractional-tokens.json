@@ -1,0 +1,27 @@
+{
+  "slug": "runtime-token-bucket-fractional-tokens",
+  "name": "runtime",
+  "repo": "dotnet/runtime",
+  "kind": "fix",
+  "language": "C#",
+  "title": "Fixing TokenBucketRateLimiter AttemptAcquire(0) with fractional tokens",
+  "tagline": "Made the zero-permit probe in TokenBucketRateLimiter fail when the bucket holds less than one whole token.",
+  "problem": [
+    "TokenBucketRateLimiter keeps its token count as a fractional value. Calling AttemptAcquire(0) is a probe that reports whether any permits are available. The probe checked _tokenCount > 0, so it returned a successful lease when the bucket held a fraction such as 0.5. At the same moment GetStatistics().CurrentAvailablePermits truncated the count to a long and reported 0. The two answers contradicted each other, as reported in issue 118192."
+  ],
+  "change": [
+    "The pull request changed three availability checks in TokenBucketRateLimiter.cs to require at least one whole token. AttemptAcquireCore and AcquireAsyncCore moved from _tokenCount > 0 to _tokenCount >= 1, and TryLeaseUnsynchronized moved from _tokenCount != 0 to _tokenCount >= 1. The probe now agrees with CurrentAvailablePermits. A new test, AttemptAcquireZeroWithFractionalTokensReportsUnavailable, checks that fractional tokens are not treated as available permits."
+  ],
+  "files": [
+    "src/libraries/System.Threading.RateLimiting/src/System/Threading/RateLimiting/TokenBucketRateLimiter.cs",
+    "src/libraries/System.Threading.RateLimiting/tests/TokenBucketRateLimiterTests.cs"
+  ],
+  "prs": [
+    {
+      "number": 124498,
+      "title": "Fix TokenBucketRateLimiter AttemptAcquire(0) with fractional tokens",
+      "url": "https://github.com/dotnet/runtime/pull/124498",
+      "merged_at": "2026-03-26"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "flutter-scrollable-overlay-test-imports",
+  "name": "flutter",
+  "repo": "flutter/flutter",
+  "kind": "tests",
+  "language": "Dart",
+  "title": "Removing the Material import from a Flutter widgets test",
+  "tagline": "Rewrote scrollable_in_overlay_test.dart to use only the widgets library and took it off the cross-import allowlist.",
+  "problem": [
+    "The widgets test scrollable_in_overlay_test.dart imported package:flutter/material.dart. Its regression test for issue 44269 built a TabBar with a TabController inside an OverlayEntry and pumped it under MaterialApp and Material. Because of that import, the file was listed in the allowlist in dev/bots/check_tests_cross_imports.dart. The tracking issue 177414 asks that tests live in the library they test, and that widgets tests which do not need Material or Cupertino be refactored to drop the dependency."
+  ],
+  "change": [
+    "The pull request changed the import to package:flutter/widgets.dart. The TabBar and its TabController were replaced with a horizontal SingleChildScrollView wrapping a Row with a single Text, and the MaterialApp and Material wrappers were replaced with a Directionality set to TextDirection.ltr around the Overlay. The file's entry was then removed from the allowlist in check_tests_cross_imports.dart. The diff was 7 additions and 11 deletions across those two files."
+  ],
+  "files": [
+    "packages/flutter/test/widgets/scrollable_in_overlay_test.dart",
+    "dev/bots/check_tests_cross_imports.dart"
+  ],
+  "prs": [
+    {
+      "number": 182546,
+      "title": "Remove material imports from navigator_on_did_remove_page_test and scrollable_in_overlay_test",
+      "url": "https://github.com/flutter/flutter/pull/182546",
+      "merged_at": "2026-05-01"
+    }
+  ]
+}

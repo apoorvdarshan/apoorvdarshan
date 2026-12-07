@@ -1,0 +1,37 @@
+{
+  "slug": "typeshed",
+  "name": "typeshed",
+  "repo": "python/typeshed",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Two stub fixes in typeshed: frozendict and functools.partial",
+  "tagline": "Removed a wrong frozendict.__init__ from the builtins stub and added functools.partial.__get__ for Python 3.14.",
+  "problem": [
+    "Type checkers rejected frozendict(a=1), frozendict({...}) and frozendict([...]) with errors such as \"Expected 0 positional arguments\" or \"Too many arguments\". The stub for the Python 3.15 frozendict builtin had __new__ overloads for keyword arguments, a mapping and an iterable of pairs, but it also declared def __init__(self) -> None. Type checkers validate a constructor call against both __new__ and __init__.",
+    "Python 3.14 made functools.partial a descriptor by adding a __get__ method. The stub in stdlib/functools.pyi did not declare it, so the stub and the runtime disagreed on 3.14."
+  ],
+  "change": [
+    "The first pull request deleted the argument-less __init__ from frozendict in stdlib/builtins.pyi, leaving the __new__ overloads to govern construction. It added check_frozendict-py315.py, which asserts the inferred types for the empty, keyword, mapping, iterable and mixed forms.",
+    "The second pull request added two positional-only __get__ overloads to partial, gated on sys.version_info >= (3, 14). Access with instance None returns Self, and access on an object returns Callable[..., _T]. Two __get__ overrides in stubs/boltons/boltons/funcutils.pyi received a type: ignore[override] comment."
+  ],
+  "files": [
+    "stdlib/builtins.pyi",
+    "stdlib/@tests/test_cases/builtins/check_frozendict-py315.py",
+    "stdlib/functools.pyi",
+    "stubs/boltons/boltons/funcutils.pyi"
+  ],
+  "prs": [
+    {
+      "number": 15977,
+      "title": "Add `functools.partial.__get__` for Python 3.14",
+      "url": "https://github.com/python/typeshed/pull/15977",
+      "merged_at": "2026-09-06"
+    },
+    {
+      "number": 15989,
+      "title": "Fix frozendict constructor: drop the argument-less __init__ (#15985)",
+      "url": "https://github.com/python/typeshed/pull/15989",
+      "merged_at": "2026-07-08"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "lithosai-bar",
+  "name": "lithosai-bar",
+  "title": "LithosAI Bar",
+  "tagline": "macOS menu bar app showing LithosAI balance, daily usage and per-model spend.",
+  "summary": [
+    "LithosAI Bar is a macOS menu bar app for people who pay for LithosAI inference and want to see their spend without opening the console. The menu bar item shows the provider mark and the remaining balance or this month's cost. The dropdown adds today's usage, a token breakdown, a 30-day spend trend and a per-model breakdown. It has no Dock icon and no window.",
+    "LithosAI has no public usage or billing API keyed by the inference token, so the app reads the signed-in console session from a Chromium browser. It copies the cookie database, derives the AES key from the browser's Keychain entry, decrypts the two session cookies and calls the console API. The endpoints were found by reading the console's JavaScript bundle and are undocumented.",
+    "The app needs Full Disk Access and a browser logged in to the LithosAI console. Chrome, Brave, Edge, Chromium and Vivaldi are supported. It is signed with a Developer ID, and a build script produces a notarized DMG. A --verify flag prints account, balance and spend without launching the UI."
+  ],
+  "features": [
+    "Remaining balance or month spend in the menu bar, switchable from the dropdown",
+    "Today's usage with a token breakdown",
+    "30-day spend trend",
+    "Per-model spend breakdown",
+    "Reads the console session from Chrome, Brave, Edge, Chromium or Vivaldi",
+    "Headless --verify mode for diagnostics",
+    "Optional start at login",
+    "Error log at ~/Library/Logs/lithosai-bar.log"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "Swift Package Manager",
+    "macOS Keychain"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/lithosai-bar"
+    }
+  ],
+  "license": "MIT"
+}

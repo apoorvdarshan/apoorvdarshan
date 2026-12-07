@@ -1,0 +1,127 @@
+{
+  "slug": "backend-transcription",
+  "title": "Omi backend: transcription, speaker ID and fair use",
+  "tagline": "Backend fixes for live and synced transcription, speaker identification, people records, custom vocabulary and fair use.",
+  "overview": [
+    "The Omi backend, in the backend directory, is a Python service that receives audio over the listen WebSocket and the offline sync endpoints, sends it to speech-to-text providers, and builds conversations from the transcript. It also identifies speakers, both from stored speech profiles and from spoken introductions such as My name is Sarah, and applies fair-use stages that can limit cloud transcription for an account.",
+    "Apoorv's merged pull requests in this part of the backend fixed how transcript text and times are stored: casing lowered by str.capitalize, synced transcript times shifted from the file clock, and a silence timeout shortened by a calendar meeting. Others fixed speaker and people handling, including names with accented letters, case-insensitive lookup, and duplicate people created by racing requests. Three changed fair-use and metering behaviour, and one made the vocabulary endpoint refuse lists over 100 terms."
+  ],
+  "highlights": [
+    {
+      "number": 22340,
+      "title": "fix(speaker-id): detect introduced names that contain accented letters",
+      "url": "https://github.com/BasedHardware/omi/pull/22340",
+      "merged_at": "2026-11-09",
+      "what": "The self-introduction patterns captured names with ASCII-only character classes, so one accented letter made the whole introduction match nothing. The PR added a shared _LATIN_NAME class covering extended Latin letters and included the Russian letter Yo."
+    },
+    {
+      "number": 22439,
+      "title": "fix(people): create a person once when requests for a new name race",
+      "url": "https://github.com/BasedHardware/omi/pull/22439",
+      "merged_at": "2026-10-29",
+      "what": "POST /v1/users/people looked a name up and then created the person in a separate write, so two concurrent requests could each create one. Creation now goes through get_or_create_person_by_name, which re-checks the name inside a Firestore transaction."
+    },
+    {
+      "number": 22298,
+      "title": "fix(backend): stop capping live transcription after a fair-use restriction expires",
+      "url": "https://github.com/BasedHardware/omi/pull/22298",
+      "merged_at": "2026-10-19",
+      "what": "get_enforcement_stage returned the raw stored fair-use stage, so live listen kept capping cloud transcription after a 30-day restriction had expired. It now runs the state through normalize_expired_restriction_state before caching the stage."
+    },
+    {
+      "number": 22292,
+      "title": "fix(stt): keep provider casing in pre-recorded transcript segments",
+      "url": "https://github.com/BasedHardware/omi/pull/22292",
+      "merged_at": "2026-10-19",
+      "what": "Pre-recorded post-processing built each segment's text with str.capitalize, which lowercases everything after the first character, so names and acronyms lost their casing in synced transcripts. The fix capitalizes only the first character."
+    },
+    {
+      "number": 22326,
+      "title": "fix(sync): keep synced transcript times on the VAD file clock",
+      "url": "https://github.com/BasedHardware/omi/pull/22326",
+      "merged_at": "2026-10-19",
+      "what": "The legacy offline-sync path anchored each transcript at the VAD file's timestamp although the transcript started at its first word, so synced lines landed early. The PR carries the first word's offset and adds it back to each line."
+    },
+    {
+      "number": 14300,
+      "title": "fix(backend): meter custom-STT LLM post-processing without skipping STT-credit bypass",
+      "url": "https://github.com/BasedHardware/omi/pull/14300",
+      "merged_at": "2026-09-19",
+      "what": "Custom-STT sessions skip managed STT credits, and after an earlier revert their LLM post-processing ran uncapped. The PR kept the STT-credit skip but metered and capped structuring, summary and memory work from the listening allowance. Lookup errors fail open."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22340,
+      "title": "fix(speaker-id): detect introduced names that contain accented letters",
+      "url": "https://github.com/BasedHardware/omi/pull/22340",
+      "merged_at": "2026-11-09"
+    },
+    {
+      "number": 22439,
+      "title": "fix(people): create a person once when requests for a new name race",
+      "url": "https://github.com/BasedHardware/omi/pull/22439",
+      "merged_at": "2026-10-29"
+    },
+    {
+      "number": 22296,
+      "title": "fix(listen): never let a calendar meeting shorten the silence timeout",
+      "url": "https://github.com/BasedHardware/omi/pull/22296",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22326,
+      "title": "fix(sync): keep synced transcript times on the VAD file clock",
+      "url": "https://github.com/BasedHardware/omi/pull/22326",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22336,
+      "title": "fix(backend): stop the fair-use case page showing an expired restriction",
+      "url": "https://github.com/BasedHardware/omi/pull/22336",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22292,
+      "title": "fix(stt): keep provider casing in pre-recorded transcript segments",
+      "url": "https://github.com/BasedHardware/omi/pull/22292",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22401,
+      "title": "fix(backend): refuse a custom vocabulary over 100 terms",
+      "url": "https://github.com/BasedHardware/omi/pull/22401",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22382,
+      "title": "fix(people): find an existing person by name regardless of case",
+      "url": "https://github.com/BasedHardware/omi/pull/22382",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22333,
+      "title": "fix(speaker-id): keep the casing of names detected from introductions",
+      "url": "https://github.com/BasedHardware/omi/pull/22333",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22298,
+      "title": "fix(backend): stop capping live transcription after a fair-use restriction expires",
+      "url": "https://github.com/BasedHardware/omi/pull/22298",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 18881,
+      "title": "fix(backend): drop a speaker profile when its teaching sample is deleted",
+      "url": "https://github.com/BasedHardware/omi/pull/18881",
+      "merged_at": "2026-09-28"
+    },
+    {
+      "number": 14300,
+      "title": "fix(backend): meter custom-STT LLM post-processing without skipping STT-credit bypass",
+      "url": "https://github.com/BasedHardware/omi/pull/14300",
+      "merged_at": "2026-09-19"
+    }
+  ]
+}

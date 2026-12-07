@@ -1,0 +1,27 @@
+{
+  "slug": "websockets-threading-rejected-handshake",
+  "name": "websockets",
+  "repo": "python-websockets/websockets",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Handling rejected handshakes in the websockets threading server",
+  "tagline": "Replaced an assertion in the threading server with an explicit path that closes the connection when a handshake is rejected.",
+  "problem": [
+    "The threading server in src/websockets/sync/server.py did not handle a rejected opening handshake explicitly. When process_request or process_response returned an HTTP response, handshake() returned normally while the protocol state was not OPEN. The next line was assert connection.protocol.state is OPEN. Under python -O the assertion is removed, so the handler ran on a closed connection and the server logged 'connection handler failed'."
+  ],
+  "change": [
+    "The pull request replaced the assertion with a check: if the protocol state is not OPEN, the server closes the socket, joins recv_events_thread and returns without calling the handler. The pull request describes this as mirroring the asyncio implementation. In tests/sync/test_server.py, test_process_request_returns_response is now wrapped in assertNoLogs for the websockets logger at ERROR level. The tests where process_request or process_response raise RuntimeError('BOOM') now assert that exactly one record, 'opening handshake failed', is logged with that exception."
+  ],
+  "files": [
+    "src/websockets/sync/server.py",
+    "tests/sync/test_server.py"
+  ],
+  "prs": [
+    {
+      "number": 1726,
+      "title": "Handle rejected handshakes cleanly in the threading server",
+      "url": "https://github.com/python-websockets/websockets/pull/1726",
+      "merged_at": "2026-07-13"
+    }
+  ]
+}

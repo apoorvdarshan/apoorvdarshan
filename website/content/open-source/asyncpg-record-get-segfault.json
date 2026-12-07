@@ -1,0 +1,27 @@
+{
+  "slug": "asyncpg-record-get-segfault",
+  "name": "asyncpg",
+  "repo": "MagicStack/asyncpg",
+  "kind": "fix",
+  "language": "C",
+  "title": "Fixing a segfault in asyncpg's Record.get()",
+  "tagline": "Added the missing return NULL after the argument-count error in record_get().",
+  "problem": [
+    "Calling asyncpg.Record.get() with the wrong number of positional arguments, such as r.get() or r.get(\"a\", 2, 3), could crash the interpreter with a segfault. Depending on stack contents it could instead return the default without raising TypeError. In record_get() the wrong-count branch set a TypeError with PyErr_Format() but did not return, so execution continued into record_item_by_name() with key uninitialised. Release builds also warned: 'key' may be used uninitialized."
+  ],
+  "change": [
+    "The pull request added return NULL directly after the PyErr_Format() call in asyncpg/protocol/record/recordobj.c. The function now stops as soon as the error is set, and the caller sees \"Record.get() expected 1 or 2 arguments, got N\". Valid calls with one or two arguments are unchanged. A new test, test_record_get_invalid_args in tests/test_record.py, asserts that TypeError is raised for r.get(), r.get('a', 2, 3) and r.get(default=2)."
+  ],
+  "files": [
+    "asyncpg/protocol/record/recordobj.c",
+    "tests/test_record.py"
+  ],
+  "prs": [
+    {
+      "number": 1333,
+      "title": "Fix segfault in Record.get() with invalid positional argument count",
+      "url": "https://github.com/MagicStack/asyncpg/pull/1333",
+      "merged_at": "2026-09-21"
+    }
+  ]
+}

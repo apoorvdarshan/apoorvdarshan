@@ -1,0 +1,44 @@
+{
+  "slug": "last-bus-to-bellwick",
+  "name": "Last Bus to Bellwick",
+  "title": "Last Bus to Bellwick",
+  "tagline": "A first-person 3D horror game aboard a rural night bus, where you decide which waiting passengers to let aboard.",
+  "summary": [
+    "Last Bus to Bellwick is a first-person 3D horror game set in the driver's cab of a rural night bus. At each stop a passenger waits behind closed glass doors. The player checks their story against the route and the faces in the rearview mirror, then opens the doors or drives on. The people let aboard become clues at later stops.",
+    "The campaign has ten five-stop chapters, with 50 encounters and 45 different passengers, including six folklore visitors and human-looking impostors. Dashboard instruments test each rider: a ticket punch counts holes, a bell tests whether the echo comes early, and a step scale shows whether the rider has weight. The game is built in Godot 4, with the bus, passengers and stops modelled in the engine and passenger voices from bundled ElevenLabs recordings with subtitles.",
+    "The game is closed source. On Windows and Mac, a free demo covers all five stops of Chapter 1 and the full game has all ten chapters. The Android and iOS builds carry all ten chapters, with Chapter 1 free and one purchase, handled through RevenueCat, opening the other nine. The mobile builds are played entirely by touch."
+  ],
+  "features": [
+    "Ten chapters of five stops each, opened in order and replayable from an illustrated route book",
+    "Field kit of ticket punch, bell and step scale, with further tests added in later chapters",
+    "Infrared inspection camera on the dash and live saloon CCTV on the monitor",
+    "Optional lost-property handover in each chapter, scored separately from boarding",
+    "Each route keeps its own unfinished shift, autosaved every five seconds and at stops",
+    "Dispatch radio hints, a log book and a review of calls on the duty report",
+    "Voiced passengers and driver exchanges with matching subtitles",
+    "Touch controls on phones and tablets, with larger buttons and text"
+  ],
+  "stack": [
+    "Godot 4",
+    "GDScript",
+    "RevenueCat",
+    "ElevenLabs voice recordings",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://last-bus-to-bellwick.apoorvdarshan.com/"
+    },
+    {
+      "label": "itch.io",
+      "url": "https://apoorvdarshan.itch.io/last-bus-to-bellwick"
+    }
+  ]
+}

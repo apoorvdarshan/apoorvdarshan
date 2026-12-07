@@ -1,0 +1,157 @@
+{
+  "slug": "web-app",
+  "title": "Omi web app contributions",
+  "tagline": "Fixes to the Omi web app: the Conversations page, Tasks page, Memories page, date filters and failed-request handling.",
+  "overview": [
+    "The Omi web app, in the web/app directory, gives browser access to the same account data as the mobile and desktop apps. Its Conversations page has folder tabs, a Starred tab and a date filter. Its Tasks page has list and hub views with keyboard shortcuts and bulk actions. React hooks such as useConversations, useActionItems and useMemories fetch from the backend and cache the lists.",
+    "Apoorv's merged pull requests here fixed list and cache behaviour in those hooks: a Starred tab that only filtered the newest 50 conversations, filter changes dropped while a fetch was in flight, stale errors shown above cached lists, and task list reloads that hit the rate limit after bulk deletes. Others added error messages and rollbacks for failed star, move and complete requests, and corrected keyboard shortcuts and Select All on the Tasks page. Two changed the web/frontend site."
+  ],
+  "highlights": [
+    {
+      "number": 22305,
+      "title": "fix(web): fetch starred conversations from the server for the Starred tab",
+      "url": "https://github.com/BasedHardware/omi/pull/22305",
+      "merged_at": "2026-10-19",
+      "what": "The Starred tab sent the same request as All and filtered the newest 50 conversations in the browser, so older starred conversations never showed. The tab now asks the server for starred=true and caches the starred list under its own key."
+    },
+    {
+      "number": 22259,
+      "title": "fix(web): coalesce task list reloads after deletes",
+      "url": "https://github.com/BasedHardware/omi/pull/22259",
+      "merged_at": "2026-10-19",
+      "what": "Every task delete triggered its own full list read, so bulk-deleting tasks sent many reads at once, hit the 429 rate limit and raced. fetchItems now runs one read at a time and queues one follow-up read."
+    },
+    {
+      "number": 22279,
+      "title": "fix(web): make the 7-day and this-week date presets cover the whole range",
+      "url": "https://github.com/BasedHardware/omi/pull/22279",
+      "merged_at": "2026-10-19",
+      "what": "The date filter held a single day, so Last 7 days and This week queried only one local day and hid later conversations. DateFilter now works with an inclusive range of local days and the timeline queries the whole range."
+    },
+    {
+      "number": 22349,
+      "title": "fix(web): load a conversations filter picked while the list is loading",
+      "url": "https://github.com/BasedHardware/omi/pull/22349",
+      "merged_at": "2026-10-19",
+      "what": "useConversations let one list fetch run at a time, so a folder or date change made during a fetch was dropped and the old response rendered under the new tab. The hook now records the active cache key and releases the guard when it changes."
+    },
+    {
+      "number": 22351,
+      "title": "fix(web): take back a conversation star the server did not save",
+      "url": "https://github.com/BasedHardware/omi/pull/22351",
+      "merged_at": "2026-10-19",
+      "what": "A conversation star stayed filled when the PATCH request failed, and nothing reported it. handleStarToggle now shows an error toast and rethrows, and ConversationTile restores the previous value and ignores clicks while its request is running."
+    },
+    {
+      "number": 22284,
+      "title": "fix(web): keep Tasks list shortcuts on the rows the search shows",
+      "url": "https://github.com/BasedHardware/omi/pull/22284",
+      "merged_at": "2026-10-19",
+      "what": "With a search active on the Tasks list, Space and the arrow keys resolved against the unfiltered list, so shortcuts could act on a hidden task. TaskHub now filters the rows once and resolves focus, selection and shortcuts against them."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22917,
+      "title": "fix(web): sync a conversation tile's star when the list updates",
+      "url": "https://github.com/BasedHardware/omi/pull/22917",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22915,
+      "title": "fix(web): clear the old conversations list when switching to an uncached filter",
+      "url": "https://github.com/BasedHardware/omi/pull/22915",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22800,
+      "title": "fix(web): make Tasks Select All use the rows the view shows",
+      "url": "https://github.com/BasedHardware/omi/pull/22800",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22349,
+      "title": "fix(web): load a conversations filter picked while the list is loading",
+      "url": "https://github.com/BasedHardware/omi/pull/22349",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22396,
+      "title": "fix(web): clear the conversations error when a cached filter is shown",
+      "url": "https://github.com/BasedHardware/omi/pull/22396",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22284,
+      "title": "fix(web): keep Tasks list shortcuts on the rows the search shows",
+      "url": "https://github.com/BasedHardware/omi/pull/22284",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22305,
+      "title": "fix(web): fetch starred conversations from the server for the Starred tab",
+      "url": "https://github.com/BasedHardware/omi/pull/22305",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22329,
+      "title": "fix(web): let Enter reopen completed tasks on the Tasks page",
+      "url": "https://github.com/BasedHardware/omi/pull/22329",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22351,
+      "title": "fix(web): take back a conversation star the server did not save",
+      "url": "https://github.com/BasedHardware/omi/pull/22351",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22380,
+      "title": "fix(web): keep a task's completion date when reopening it fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22380",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22279,
+      "title": "fix(web): make the 7-day and this-week date presets cover the whole range",
+      "url": "https://github.com/BasedHardware/omi/pull/22279",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22259,
+      "title": "fix(web): coalesce task list reloads after deletes",
+      "url": "https://github.com/BasedHardware/omi/pull/22259",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22392,
+      "title": "fix(web): tell the user when moving conversations to a folder fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22392",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22443,
+      "title": "fix(web): clear the memories error when a cached category is shown",
+      "url": "https://github.com/BasedHardware/omi/pull/22443",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22436,
+      "title": "fix(web): tell the user when completing a task on Home fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22436",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 18882,
+      "title": "fix(web): repair the footer support email link",
+      "url": "https://github.com/BasedHardware/omi/pull/18882",
+      "merged_at": "2026-09-26"
+    },
+    {
+      "number": 13684,
+      "title": "fix(web): consolidate app-store hardware product branding (#5855)",
+      "url": "https://github.com/BasedHardware/omi/pull/13684",
+      "merged_at": "2026-09-13"
+    }
+  ]
+}

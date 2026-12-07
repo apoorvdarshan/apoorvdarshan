@@ -1,0 +1,115 @@
+{
+  "slug": "backend-chat-and-mcp",
+  "title": "Omi backend: chat, calendar tools and MCP",
+  "tagline": "Backend fixes for AI chat, its calendar tools and citations, BYOK failure notifications, and the hosted MCP server.",
+  "overview": [
+    "Omi's backend runs the AI chat used by the mobile, desktop and web apps. During a chat turn the model can call tools that read the user's conversations, tasks and calendar, and the answer cites conversations by number. The backend also hosts an MCP server and matching REST routes under /v1/mcp, which let outside clients list conversations and create or update tasks. Users can supply their own LLM keys, known as BYOK.",
+    "Apoorv's merged pull requests here fixed the calendar tool's date windows for future ranges, duplicate citation numbers within one chat turn, and the timezone the chat uses for relative times. On the MCP side they fixed pagination past hidden rows, Dream duplicate captures showing in conversation cards, task creation that returned a finished task with the same title, and the transcript character budget. One added push notifications for BYOK key failures."
+  ],
+  "highlights": [
+    {
+      "number": 22294,
+      "title": "fix(chat): give each conversation one citation number per turn",
+      "url": "https://github.com/BasedHardware/omi/pull/22294",
+      "merged_at": "2026-10-19",
+      "what": "Chat cites conversations by position in a per-turn list. A conversation returned by two tool calls got two numbers and two cards, and concurrent tool calls appended to the same list without a lock. The PR gave each conversation one number per turn."
+    },
+    {
+      "number": 22378,
+      "title": "fix(mcp): keep get_conversations offset pages full past hidden rows",
+      "url": "https://github.com/BasedHardware/omi/pull/22378",
+      "merged_at": "2026-10-19",
+      "what": "With offset greater than zero, get_conversations read limit plus one rows and dropped hidden rows afterwards, so pages came back short or without a next cursor. The reader now continues in keyset order until the page is full."
+    },
+    {
+      "number": 22323,
+      "title": "fix(mcp): create a new task when a finished one has the same title",
+      "url": "https://github.com/BasedHardware/omi/pull/22323",
+      "merged_at": "2026-10-19",
+      "what": "MCP create_action_item derives its retry key from the task title, so once a task was finished every later create with that title returned the finished task. A reuse_finished flag now lets the MCP create skip completed, cancelled and superseded matches."
+    },
+    {
+      "number": 21719,
+      "title": "fix(calendar-tools): read long future ranges from their soonest events",
+      "url": "https://github.com/BasedHardware/omi/pull/21719",
+      "merged_at": "2026-10-16",
+      "what": "get_calendar_events_tool read every range over 30 days by walking backwards from the end, so a question about the next two months left out the soonest events. The backward walk now runs only when the range has already ended."
+    },
+    {
+      "number": 13857,
+      "title": "fix: wire device timezone into AI chat for relative times (Fixes #4643)",
+      "url": "https://github.com/BasedHardware/omi/pull/13857",
+      "merged_at": "2026-09-15",
+      "what": "AI chat often defaulted to UTC because the user's timezone was only saved during push registration. The PR accepted an optional time_zone on POST /v2/messages, added PUT /v1/users/time-zone, and had the mobile and web apps send the device timezone."
+    },
+    {
+      "number": 7323,
+      "title": "fix(backend): notify users about BYOK LLM key failures",
+      "url": "https://github.com/BasedHardware/omi/pull/7323",
+      "merged_at": "2026-07-07",
+      "what": "The PR added rate-limited FCM notifications for actionable BYOK LLM failures: invalid key, permission denied and quota exhaustion. Notifications are deduplicated per user, provider and reason with a Redis SET NX lock, and permanently invalid FCM tokens are removed."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22844,
+      "title": "fix(mcp): index the saved task description on idempotent create",
+      "url": "https://github.com/BasedHardware/omi/pull/22844",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22807,
+      "title": "fix(mcp): charge the transcript budget for original_text",
+      "url": "https://github.com/BasedHardware/omi/pull/22807",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22378,
+      "title": "fix(mcp): keep get_conversations offset pages full past hidden rows",
+      "url": "https://github.com/BasedHardware/omi/pull/22378",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22419,
+      "title": "fix(mcp): hide Dream duplicate captures from MCP conversation cards",
+      "url": "https://github.com/BasedHardware/omi/pull/22419",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22323,
+      "title": "fix(mcp): create a new task when a finished one has the same title",
+      "url": "https://github.com/BasedHardware/omi/pull/22323",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22294,
+      "title": "fix(chat): give each conversation one citation number per turn",
+      "url": "https://github.com/BasedHardware/omi/pull/22294",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 21714,
+      "title": "fix(calendar-tools): keep a future search start date in the window",
+      "url": "https://github.com/BasedHardware/omi/pull/21714",
+      "merged_at": "2026-10-16"
+    },
+    {
+      "number": 21719,
+      "title": "fix(calendar-tools): read long future ranges from their soonest events",
+      "url": "https://github.com/BasedHardware/omi/pull/21719",
+      "merged_at": "2026-10-16"
+    },
+    {
+      "number": 13857,
+      "title": "fix: wire device timezone into AI chat for relative times (Fixes #4643)",
+      "url": "https://github.com/BasedHardware/omi/pull/13857",
+      "merged_at": "2026-09-15"
+    },
+    {
+      "number": 7323,
+      "title": "fix(backend): notify users about BYOK LLM key failures",
+      "url": "https://github.com/BasedHardware/omi/pull/7323",
+      "merged_at": "2026-07-07"
+    }
+  ]
+}

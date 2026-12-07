@@ -1,0 +1,32 @@
+{
+  "slug": "elemo-project-endpoints-openapi",
+  "name": "elemo",
+  "repo": "opcotech/elemo",
+  "kind": "feature",
+  "language": "Go",
+  "title": "Adding project endpoints to elemo's OpenAPI spec",
+  "tagline": "Added five project endpoints and a Project schema to the OpenAPI spec, with regenerated code and a skeleton controller.",
+  "problem": [
+    "elemo's OpenAPI specification in api/openapi/openapi.yaml had no project endpoints. Issue 297 asked for them. The Go server interfaces and the web client are generated from that file, so without the paths and a Project schema there were no generated request and response types for listing, creating, reading, updating or deleting projects."
+  ],
+  "change": [
+    "The pull request added a Project tag, a Project schema and five operations to the spec: GET and POST on /v1/namespaces/{id}/projects, and GET, PATCH and DELETE on /v1/projects/{id}, with request bodies and OAuth scopes. The operation IDs are v1NamespacesProjectsGet, v1NamespacesProjectsCreate, v1ProjectGet, v1ProjectUpdate and v1ProjectDelete. The Go server code and the web client under web/src/lib/client were regenerated.",
+    "A new file, internal/transport/http/project.go, defines a ProjectController interface and a skeleton projectController wired into the HTTP server through NewProjectController. Each of its five handler methods is a stub that panics with 'not implemented'. An ErrNoProjectService error was added to errors.go."
+  ],
+  "files": [
+    "api/openapi/openapi.yaml",
+    "internal/transport/http/project.go",
+    "internal/transport/http/server.go",
+    "internal/transport/http/errors.go",
+    "internal/transport/http/api/server.go",
+    "web/src/lib/client/sdk.gen.ts"
+  ],
+  "prs": [
+    {
+      "number": 394,
+      "title": "feat: add project endpoints to OpenAPI spec",
+      "url": "https://github.com/opcotech/elemo/pull/394",
+      "merged_at": "2026-08-06"
+    }
+  ]
+}

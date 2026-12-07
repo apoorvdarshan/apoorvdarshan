@@ -1,0 +1,33 @@
+{
+  "slug": "spring-boot-testresttemplate-cookie-handling",
+  "name": "spring-boot",
+  "repo": "spring-projects/spring-boot",
+  "kind": "feature",
+  "language": "Java",
+  "title": "Aligning TestRestTemplate cookie handling with RestTemplate",
+  "tagline": "Stopped TestRestTemplate from ignoring cookies by default and added an HttpCookieHandling setting for HTTP clients.",
+  "problem": [
+    "A TestRestTemplate backed by Apache HttpComponents ignored cookies, while one backed by Jetty kept a cookie jar internally. Issue 48607 reported that the different ClientHttpRequestFactory implementations handled cookies differently by default and that no setting controlled it, unlike redirects. Tests that tracked sessions by hand, or assumed independent requests, could break after switching client libraries.",
+    "The cause on the HttpComponents side was in TestRestTemplate itself. It always installed a CookieSpecCustomizer on the default request config, and that customizer told the client to ignore cookies unless HttpClientOption.ENABLE_COOKIES was passed. RestTemplate had no such override and used the client library's default."
+  ],
+  "change": [
+    "The pull request made TestRestTemplate install the CookieSpecCustomizer only when HttpClientOption.ENABLE_COOKIES is present, so the default is now the library's own, as with RestTemplate. The sentence saying Apache's client is configured to ignore cookies was removed from the testing documentation. HttpClientOption.ENABLE_COOKIES was deprecated since 4.1.0 for removal in 4.3.0.",
+    "It also added an HttpCookieHandling enum with ENABLE_WHEN_POSSIBLE, ENABLE and DISABLE, a cookieHandling component on HttpClientSettings, a cookieHandling property on HttpClientSettingsProperties, RestTemplateBuilder.cookieHandling() and TestRestTemplate.withCookieHandling(). The HttpComponents, JDK and Jetty builders apply the setting. The Reactor Netty and simple request factory builders throw IllegalArgumentException for ENABLE because they have no cookie support."
+  ],
+  "files": [
+    "module/spring-boot-http-client/src/main/java/org/springframework/boot/http/client/HttpCookieHandling.java",
+    "module/spring-boot-http-client/src/main/java/org/springframework/boot/http/client/HttpClientSettings.java",
+    "module/spring-boot-http-client/src/main/java/org/springframework/boot/http/client/HttpComponentsHttpClientBuilder.java",
+    "module/spring-boot-restclient/src/main/java/org/springframework/boot/restclient/RestTemplateBuilder.java",
+    "module/spring-boot-resttestclient/src/main/java/org/springframework/boot/resttestclient/TestRestTemplate.java",
+    "documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/test-utilities.adoc"
+  ],
+  "prs": [
+    {
+      "number": 49261,
+      "title": "Update TestRestTemplate's default cookie handling to match RestTemplate's",
+      "url": "https://github.com/spring-projects/spring-boot/pull/49261",
+      "merged_at": "2026-03-12"
+    }
+  ]
+}

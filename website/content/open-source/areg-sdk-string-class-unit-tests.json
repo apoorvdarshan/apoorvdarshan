@@ -1,0 +1,28 @@
+{
+  "slug": "areg-sdk-string-class-unit-tests",
+  "name": "areg-sdk",
+  "repo": "aregtech/areg-sdk",
+  "kind": "tests",
+  "language": "C++",
+  "title": "Adding unit tests for the String class in areg-sdk",
+  "tagline": "Added tests/units/StringTest.cpp with 138 unit tests for the String class.",
+  "problem": [
+    "Issue #122 asked for unit tests for the areg-sdk String class. The unit test build list in tests/units/CMakeLists.txt had StringDefsTest and StringUtilsTest files but no test file for String itself, so its constructors, operators and conversion methods had no dedicated coverage in the unit test project."
+  ],
+  "change": [
+    "The pull request added tests/units/StringTest.cpp, 1,565 lines with 138 tests, and listed it in tests/units/CMakeLists.txt. Per the pull request body the tests cover constructors, assignment, comparison, concatenation, search, substring, manipulation, trim, case conversion, numeric conversions, format, validation and edge cases.",
+    "The body also notes three library bugs found while writing the tests: an infinite loop in replace(char, char) with replaceAll=true, a crash in the trimLeft(TEString&) copy variant, and an off-by-one in the startPos calculation of findLast(phrase). The tests were written to work around them."
+  ],
+  "files": [
+    "tests/units/StringTest.cpp",
+    "tests/units/CMakeLists.txt"
+  ],
+  "prs": [
+    {
+      "number": 675,
+      "title": "Add comprehensive unit tests for String class (#122)",
+      "url": "https://github.com/aregtech/areg-sdk/pull/675",
+      "merged_at": "2026-08-24"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "teammates-replace-file-saver",
+  "name": "TEAMMATES",
+  "repo": "TEAMMATES/teammates",
+  "kind": "refactor",
+  "language": "TypeScript",
+  "title": "Replacing file-saver with native browser APIs in TEAMMATES",
+  "tagline": "Removed the file-saver dependency and replaced its four saveAs() call sites with a small Angular service.",
+  "problem": [
+    "The TEAMMATES web app used the file-saver library for downloads: feedback session results as CSV, the student list from the course details page, and the proof of submission. Issue 13481 notes that file-saver is not a native ESM module and has not seen active maintenance in almost five years. All browsers the project officially supports handle the download attribute on anchor elements natively, which makes the library redundant for these uses."
+  ],
+  "change": [
+    "The pull request added FileSaveService in src/web/services/file-save.service.ts. Its saveFile(blob, filename) method calls URL.createObjectURL(), creates an anchor element with the download attribute set, appends it to the document body, clicks it, removes it and revokes the URL. The four saveAs() call sites in three components and FeedbackSessionActionsService were switched to the injected service, and file-saver and @types/file-saver were removed from package.json and package-lock.json."
+  ],
+  "files": [
+    "src/web/services/file-save.service.ts",
+    "src/web/services/feedback-session-actions.service.ts",
+    "src/web/app/pages-instructor/instructor-course-details-page/instructor-course-details-page.component.ts",
+    "src/web/app/pages-instructor/instructor-session-result-page/instructor-session-result-page.component.ts",
+    "src/web/app/pages-session/session-submission-page/saving-complete-modal/saving-complete-modal.component.ts",
+    "package.json"
+  ],
+  "prs": [
+    {
+      "number": 13553,
+      "title": "[#13481] Replace file-saver with native browser APIs",
+      "url": "https://github.com/TEAMMATES/teammates/pull/13553",
+      "merged_at": "2026-02-19"
+    }
+  ]
+}

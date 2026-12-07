@@ -1,0 +1,30 @@
+{
+  "slug": "box-frozen-box-nested-lists",
+  "name": "Box",
+  "repo": "cdgriffith/Box",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing serialization of a frozen Box with nested lists",
+  "tagline": "Made Box.to_dict() convert Boxes held inside tuples, so a frozen_box containing lists can be written to YAML.",
+  "problem": [
+    "Box({'a': [{'b': 123}, {'b': 222}]}, frozen_box=True).to_yaml() raised ruamel.yaml.representer.RepresenterError: cannot represent an object: Box({'b': 123}). A frozen_box stores lists as tuples of Boxes through _recursive_tuples, to keep them immutable. Box.to_dict() only recursed into Box and BoxList values, so a tuple fell through unchanged and the Boxes inside it reached the YAML representer. This was issue 272."
+  ],
+  "change": [
+    "The pull request added a helper, _to_native_tuple, in box/box.py. It walks a tuple and converts Box members with to_dict(), BoxList members with to_list() and nested tuples recursively, then returns a tuple. to_dict() now calls it for tuple values. The tuple type is kept, so Box({'a': (1, 2)}).to_dict() still returns {'a': (1, 2)}.",
+    "A test, test_frozen_box_with_lists_is_serializable, checks that the nested values are plain dicts and that the result round-trips through to_yaml() and to_json(). The test also covers a list nested inside another list. The diff added a changelog entry to CHANGES.rst and set __version__ in box/__init__.py to 7.4.1."
+  ],
+  "files": [
+    "box/box.py",
+    "test/test_box.py",
+    "CHANGES.rst",
+    "box/__init__.py"
+  ],
+  "prs": [
+    {
+      "number": 315,
+      "title": "Fix serialization of frozen_box with nested lists (#272)",
+      "url": "https://github.com/cdgriffith/Box/pull/315",
+      "merged_at": "2026-11-04"
+    }
+  ]
+}

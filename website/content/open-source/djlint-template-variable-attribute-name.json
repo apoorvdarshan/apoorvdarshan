@@ -1,0 +1,30 @@
+{
+  "slug": "djlint-template-variable-attribute-name",
+  "name": "djLint",
+  "repo": "djlint/djLint",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Keeping template variables in attribute names on one line in djLint",
+  "tagline": "Extended djLint's attribute pattern so an attribute name containing a template tag is formatted as one attribute.",
+  "problem": [
+    "djLint split an HTML attribute into three lines when its name contained a template variable. An input tag with data-{{ st_controller }}-target= \"documentFile\" was reformatted with data- on one line, {{ st_controller }} on the next and -target=\"documentFile\" on a third.",
+    "The cause was Config.attribute_pattern in src/djlint/settings.py. Its name subpattern accepted only plain name characters, so the match stopped at {{. The variable was then matched by the standalone template tag branch and the rest became a separate attribute. Attribute expansion puts each token on its own line."
+  ],
+  "change": [
+    "The pull request rewrote the name subpattern. A name now starts with a name character, or with a {{ ... }} variable that is followed by a name character or an equals sign. After that it may continue with more name characters or with embedded {{ ... }} or {% ... %} tags. The template tag alternatives use atomic groups.",
+    "Three cases were added to tests/test_html/test_attributes.py: a variable in the middle of a name, a variable at the start of a name, and a variable as the whole name. Each expects the attribute on a single line. CHANGELOG.md got an entry under Unreleased."
+  ],
+  "files": [
+    "src/djlint/settings.py",
+    "tests/test_html/test_attributes.py",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 2206,
+      "title": "fix: keep template variable in HTML attribute name on one line (#1185)",
+      "url": "https://github.com/djlint/djLint/pull/2206",
+      "merged_at": "2026-07-11"
+    }
+  ]
+}

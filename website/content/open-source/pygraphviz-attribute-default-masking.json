@@ -1,0 +1,28 @@
+{
+  "slug": "pygraphviz-attribute-default-masking",
+  "name": "pygraphviz",
+  "repo": "pygraphviz/pygraphviz",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing masked node and edge defaults in pygraphviz",
+  "tagline": "Made Attribute.__getitem__ read node and edge defaults directly so a same-named graph attribute no longer hides them.",
+  "problem": [
+    "AGraph.edge_attr and AGraph.node_attr returned an empty string for a default when an attribute of the same name was also set at graph level, for example in a subgraph. For AGraph(\"digraph { edge[penwidth=2]; subgraph { penwidth=1; } }\"), g.edge_attr['penwidth'] returned '' where '2' was expected. This was issue #563.",
+    "Attribute.__getitem__ looked the value up with gv.agget(self.handle, name). When a same-named attribute exists at graph level, agget returns an empty string and not None, so the if item is None fallback never ran and the empty string was returned in place of the node or edge default."
+  ],
+  "change": [
+    "The pull request made Attribute.__getitem__ in pygraphviz/agraph.py read the default directly with gv.agattr followed by gv.agattrdefval, the same calls the iteritems() iterator already used for these maps. The agget lookup was removed. A new test, test_default_not_masked_by_graph_attribute, checks an edge default of penwidth 2 and a node default of shape box, each with a conflicting subgraph attribute."
+  ],
+  "files": [
+    "pygraphviz/agraph.py",
+    "pygraphviz/tests/test_attribute_defaults.py"
+  ],
+  "prs": [
+    {
+      "number": 639,
+      "title": "Fix graph-level attribute masking node/edge default (gh-563)",
+      "url": "https://github.com/pygraphviz/pygraphviz/pull/639",
+      "merged_at": "2026-07-09"
+    }
+  ]
+}

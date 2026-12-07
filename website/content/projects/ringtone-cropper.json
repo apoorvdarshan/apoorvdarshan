@@ -1,0 +1,43 @@
+{
+  "slug": "ringtone-cropper",
+  "name": "ringtone-cropper",
+  "title": "Ringtone Cropper",
+  "tagline": "Browser editor that turns an audio file or a YouTube link into a ringtone for Android or iPhone.",
+  "summary": [
+    "Ringtone Cropper is a web editor for making ringtones for Android and iPhone from an audio file, a video file or a permitted YouTube link. The user picks a section of up to 40 seconds on a waveform, adjusts fades and volume, previews it and downloads the result. No account is needed. The phone's own apps then apply the file as a ringtone, and the repository gives the steps for both platforms.",
+    "Files chosen from the device are processed in the browser with ffmpeg.wasm and are not uploaded. For a YouTube link, a Cloudflare Worker validates and rate-limits the request and a Cloudflare Container running Node.js and yt-dlp fetches the original audio stream, which is sent to the browser without an intermediate lossy conversion. Cropping and export then run locally. The editor opens on the loudest stretch of the track as a first suggestion.",
+    "Sources can be up to 20 minutes or 100 MiB. The gateway allows ten imports per minute per IP, and private, live or restricted videos can fail to import. A separate local editor in the repository runs Node, FFmpeg and yt-dlp on the user's own computer."
+  ],
+  "features": [
+    "Input from an audio or video file, drag and drop, or a YouTube link",
+    "Waveform selection with 15, 30 and 40 second presets and exact start and end times",
+    "Repeat preview, fade in and out, and optional volume normalization",
+    "Export as 320 kb/s MP3, 320 kb/s AAC in M4A or M4R, or WAV",
+    "Local files are processed in the browser and not uploaded",
+    "Light, dark and system appearance",
+    "Separate local editor that runs without hosted infrastructure"
+  ],
+  "stack": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "ffmpeg.wasm",
+    "Cloudflare Workers",
+    "Cloudflare Containers",
+    "Node.js",
+    "yt-dlp"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/ringtone-cropper"
+    },
+    {
+      "label": "Website",
+      "url": "https://ringtone.apoorvdarshan.com"
+    }
+  ]
+}

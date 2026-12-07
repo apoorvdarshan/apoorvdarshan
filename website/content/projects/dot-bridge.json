@@ -1,0 +1,42 @@
+{
+  "slug": "dot-bridge",
+  "name": "dot-bridge",
+  "title": "dot-bridge",
+  "tagline": "MCP server and macOS menu bar app that lets a ChatGPT dot read files, run commands and start Codex tasks on your Mac.",
+  "summary": [
+    "dot-bridge lets a ChatGPT dot, asked from a phone or the web, work on the user's own Mac. It exposes local tools through a custom Model Context Protocol plugin and does not need the ChatGPT desktop app. The Mac runs the tools, and the plugin appears under Plugins in ChatGPT. It is for people who want to inspect a project or start a Codex task without being at the machine.",
+    "A Node server provides the MCP endpoint and a Cloudflare tunnel gives it a public address, temporary by default or a fixed hostname on the user's own domain. ChatGPT connects over OAuth. A six-digit pairing code is not enough on its own: the Mac owner must approve the matching request locally within 60 seconds. A small native SwiftUI app controls the bridge, shows live activity and can revoke individual connections.",
+    "Approved clients can run commands with the macOS user's permissions. The allowed folders constrain the file tools but are not a shell sandbox. Which tools ChatGPT can call depends on the ChatGPT plan and workspace permissions. It installs through Homebrew or npm and needs macOS 15 or later for the app."
+  ],
+  "features": [
+    "Read-only tools: computer_info, list_files, read_file and codex_task_status",
+    "Write tools: write_file, run_command and start_codex_task",
+    "Pairing that requires local approval on the Mac for each connection",
+    "Live activity list and per-connection revocation",
+    "Temporary Cloudflare quick tunnel by default, or a permanent URL on your own domain",
+    "Native SwiftUI menu bar app, or a terminal-only CLI",
+    "Configurable allowed folders, port and state directory"
+  ],
+  "stack": [
+    "Node.js",
+    "Model Context Protocol SDK",
+    "Express",
+    "Zod",
+    "Swift",
+    "SwiftUI",
+    "cloudflared"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/dot-bridge"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/apoorvdarshan/dot-bridge/releases"
+    }
+  ]
+}

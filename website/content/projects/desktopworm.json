@@ -1,0 +1,41 @@
+{
+  "slug": "desktopworm",
+  "name": "DesktopWorm",
+  "title": "DesktopWorm",
+  "tagline": "A native macOS desktop C. elegans whose behavior is driven by the 302-neuron OpenWorm c302 connectome.",
+  "summary": [
+    "DesktopWorm is a native macOS app that puts a simulated Caenorhabditis elegans on the desktop. The worm crawls across the screen, treats a slow-moving cursor as a weak chemical attractant and reverses after fast nearby cursor movement. It is for people curious about connectomes who want to watch one drive a small animal.",
+    "The model uses the complete hermaphrodite connectome from OpenWorm c302: all 302 neurons, 5,806 neuron-to-neuron edges, all 95 body-wall muscles and 926 neuron-to-muscle edges, with chemical synapses and gap junctions. A floating Living Connectome window shows every neuron in a nervous-system schematic with live activity. The body is an articulated 40-point centerline that moves with a head-to-tail curvature wave.",
+    "The project is explicit about what is real and what is modelled. Neuron identities, edges, weights and muscle lists come from c302 data. The neural dynamics, cursor-to-sensory conversion, body mechanics and rendering are modelling choices, and neuron positions are a schematic, not microscopy coordinates. It is described as a connectome-constrained interactive visualization, not a faithful digital organism. The release is Developer ID signed but not yet notarized."
+  ],
+  "features": [
+    "Worm that crawls over the desktop in a transparent overlay",
+    "Cursor chemotaxis in stages: sample a target, reorient, then approach",
+    "Reversal after fast nearby cursor movement, plus pauses, head sweeps and omega turns",
+    "Living Connectome window with all 302 neurons and activity-weighted connections",
+    "Menu-bar item to inject touch or food stimuli, set crawl speed, pause or reset",
+    "Body segments fold along screen edges instead of being clipped",
+    "Requests no Accessibility, keyboard, camera, microphone or network permissions",
+    "Universal build for Apple silicon and Intel Macs on macOS 13 or later"
+  ],
+  "stack": [
+    "Swift",
+    "AppKit",
+    "Swift Package Manager",
+    "OpenWorm c302 connectome data"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/DesktopWorm"
+    },
+    {
+      "label": "Download",
+      "url": "https://github.com/apoorvdarshan/DesktopWorm/releases/latest"
+    }
+  ],
+  "license": "MIT"
+}

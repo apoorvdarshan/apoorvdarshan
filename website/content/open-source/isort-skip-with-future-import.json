@@ -1,0 +1,29 @@
+{
+  "slug": "isort-skip-with-future-import",
+  "name": "isort",
+  "repo": "PyCQA/isort",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Honoring isort: skip when a __future__ import is present",
+  "tagline": "Stopped isort from moving an import marked with # isort: skip below the import block when earlier imports precede it.",
+  "problem": [
+    "A per-line # isort: skip directive was ignored when a __future__ import was in the same block. Given from __future__ import annotations, then from foo import bar  # isort: skip, then from bar import baz, isort moved the skipped import below from bar import baz. This was issue 2092.",
+    "isort collapses a contiguous run of imports into one sorted block, placed at the position of the first import in the run. A skipped line is kept out of the sort, so it can only land before or after the whole block. When any import preceded it, most commonly a __future__ import, the block was inserted ahead of the skipped line."
+  ],
+  "change": [
+    "The pull request made a per-line isort: skip import act as a section boundary when earlier imports have already been collected into the current section. In process() in isort/core.py, the existing branch gained the condition contains_imports and _has_skip_comment(import_statement). The collected imports are flushed and the skipped statement is emitted in place.",
+    "The new helper _has_skip_comment checks for isort:skip and isort: skip. The contains_imports guard leaves a skipped import that is alone in its section on the existing path. A regression test, test_isort_skip_is_honored_with_future_import_issue_2092, covers the reported case, an interleaved skip, and idempotency."
+  ],
+  "files": [
+    "isort/core.py",
+    "tests/unit/test_regressions.py"
+  ],
+  "prs": [
+    {
+      "number": 2574,
+      "title": "Honor `# isort: skip` when a __future__ import is present (#2092)",
+      "url": "https://github.com/PyCQA/isort/pull/2574",
+      "merged_at": "2026-07-04"
+    }
+  ]
+}

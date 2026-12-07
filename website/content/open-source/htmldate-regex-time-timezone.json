@@ -1,0 +1,30 @@
+{
+  "slug": "htmldate-regex-time-timezone",
+  "name": "htmldate",
+  "repo": "adbar/htmldate",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Preserving time and time zone for regex-extracted dates in htmldate",
+  "tagline": "Made htmldate keep the time of day and time zone when a date is extracted by regex and the output format asks for them.",
+  "problem": [
+    "find_date dropped the time and time zone for dates found in JSON-LD or free text. With outputformat=\"%Y-%m-%d %H:%M:%S%z\" and a datePublished of 2024-11-06T08:37:00+05:30, it returned 2024-11-06 00:00:00 instead. Dates found in HTML markup, such as an article:published_time meta tag, went through custom_parse and kept both parts.",
+    "The regexes JSON_PUBLISHED, JSON_MODIFIED and TIMESTAMP_PATTERN in htmldate/extractors.py captured only the YYYY-MM-DD part in group 1. pattern_search converted just that substring with convert_date, so anything after the date was discarded. A timestamp sitting in the body text of the page behaved the same way."
+  ],
+  "change": [
+    "The pull request added a TIME_TZ_RE sub-pattern for an optional ISO 8601 time and time zone suffix, and the three regexes now capture it as a second group. In pattern_search, when the suffix is present and the output format contains a time or time zone directive, the date plus suffix is parsed with custom_parse. Otherwise the previous date-only conversion is used.",
+    "test_free_text_timezone in tests/unit_tests.py covers datePublished, dateModified and a timestamp in body text, each expecting the output 2024-11-06 08:37:00+0530, and checks that the default date-only output is unchanged. The diff also changed how reset_caches in htmldate/meta.py calls cache_clear on charset_normalizer functions."
+  ],
+  "files": [
+    "htmldate/extractors.py",
+    "htmldate/meta.py",
+    "tests/unit_tests.py"
+  ],
+  "prs": [
+    {
+      "number": 194,
+      "title": "Preserve time and timezone for regex-extracted dates (#174)",
+      "url": "https://github.com/adbar/htmldate/pull/194",
+      "merged_at": "2026-07-30"
+    }
+  ]
+}

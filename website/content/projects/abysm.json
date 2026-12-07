@@ -1,0 +1,47 @@
+{
+  "slug": "abysm",
+  "name": "abysm",
+  "title": "ABYSM",
+  "tagline": "Calm pixel-art exploration game for iPhone and iPad: a free-swim dive from the surface to the Challenger Deep.",
+  "summary": [
+    "ABYSM is a calm deep-sea exploration game for iPhone and iPad. The player sinks from the sunlit surface to the bottom of the ocean, the Challenger Deep at 10,935 m, and meets the real creatures that live at each depth on the way down. There are no goals, timers or combat. The ocean is built to scale across five zones, from the Sunlight Zone to the Hadal Zone.",
+    "The game is written in Swift with SpriteKit and is made of a small number of scenes and nodes. Pixel textures and dithered depth gradients are generated procedurally instead of shipping as large pre-baked art, and the ambient audio is generated and mixed by depth with AVFoundation. Game controllers are supported through the GameController framework, with Core Haptics for rumble. All text sits in one String Catalog covering 16 languages.",
+    "The dive is free down to a gate at 1,000 m, where an in-app purchase called Unlock the Deep, handled through RevenueCat, opens the rest. The game has no account, ads or tracking, and saves the current dive locally. Unit and UI tests run in GitHub Actions, and releases are built and uploaded from there."
+  ],
+  "features": [
+    "75 real sea creatures placed at their true depths, each with a one-line fact",
+    "8 real ocean landmarks, including the RMS Titanic at 3,800 m and the USS Johnston at 6,241 m",
+    "A headlamp that lights a circle in the darkening water",
+    "Surface breaching, then sinking back down",
+    "Original pixel art, procedurally generated ambient audio and haptics",
+    "Game controller support or an on-screen joystick",
+    "Playable in 16 languages"
+  ],
+  "stack": [
+    "Swift",
+    "SpriteKit",
+    "GameController",
+    "AVFoundation",
+    "Core Haptics",
+    "RevenueCat"
+  ],
+  "platforms": [
+    "iOS",
+    "iPadOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/abysm"
+    },
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/app/abysm-dive-the-deep-sea/id6783505799"
+    },
+    {
+      "label": "Website",
+      "url": "https://abysm.apoorvdarshan.com/"
+    }
+  ],
+  "license": "MIT"
+}

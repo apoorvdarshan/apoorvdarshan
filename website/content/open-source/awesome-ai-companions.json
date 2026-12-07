@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-ai-companions",
+  "name": "awesome-ai-companions",
+  "repo": "tomasz-buczek/awesome-ai-companions",
+  "kind": "listing",
+  "title": "Scowld added to awesome-ai-companions",
+  "tagline": "Added Scowld, an MIT-licensed iOS AI companion, to the Open Source & Self-Hosted section of the README.",
+  "prs": [
+    {
+      "number": 18,
+      "title": "Add Scowld to open-source companions",
+      "url": "https://github.com/tomasz-buczek/awesome-ai-companions/pull/18",
+      "merged_at": "2026-09-14"
+    }
+  ]
+}

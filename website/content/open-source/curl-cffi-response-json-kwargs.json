@@ -1,0 +1,27 @@
+{
+  "slug": "curl-cffi-response-json-kwargs",
+  "name": "curl_cffi",
+  "repo": "lexiforest/curl_cffi",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing Response.json() keyword arguments in curl_cffi with orjson",
+  "tagline": "Made Response.json() use the standard library json parser whenever keyword arguments are passed.",
+  "problem": [
+    "Calling response.json(parse_float=Decimal) raised TypeError when orjson was installed and worked when it was not. Response.json(**kw) in curl_cffi/requests/models.py forwarded its keyword arguments straight to loads(). That name was bound to orjson.loads when orjson could be imported and to json.loads otherwise. orjson.loads() accepts no keyword arguments, while the standard library json.loads() does. This was issue 639."
+  ],
+  "change": [
+    "The pull request imported the standard library loads under the name _stdlib_loads and made Response.json() choose between the two parsers per call. With no keyword arguments it still uses orjson.loads when available. When any keyword argument is passed it uses _stdlib_loads. A regression test, test_json_kwargs_with_orjson, checks that r.json(parse_float=Decimal) returns a Decimal."
+  ],
+  "files": [
+    "curl_cffi/requests/models.py",
+    "tests/unittest/test_requests.py"
+  ],
+  "prs": [
+    {
+      "number": 796,
+      "title": "fix(requests): fall back to stdlib json in Response.json() when kwargs are passed (#639)",
+      "url": "https://github.com/lexiforest/curl_cffi/pull/796",
+      "merged_at": "2026-09-17"
+    }
+  ]
+}

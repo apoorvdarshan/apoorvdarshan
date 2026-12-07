@@ -1,0 +1,28 @@
+{
+  "slug": "jsonpickle-numpy-view-id-desync",
+  "name": "jsonpickle",
+  "repo": "jsonpickle/jsonpickle",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a py/id desync for NumPy views in jsonpickle",
+  "tagline": "Stopped the decorative values entry of a referenced NumPy array from allocating py/id references during encoding.",
+  "problem": [
+    "Round-tripping a non-contiguous NumPy view whose base is shared with another view raised ValueError: strides is incompatible with shape of requested array and size of buffer. This was issue 449. When a view is stored by reference to a base array, the handler also emits a values entry for human readability. That entry was flattened through the pickler context, which registered py/id references. Restore ignores values when a base is present, so it registered no matching references, and later py/id references resolved to the wrong object."
+  ],
+  "change": [
+    "The pull request added _flatten_values_for_readability to the handler in jsonpickle/ext/numpy.py. It copies the pickler context's _objs and _flattened state, flattens the values, then restores the saved state, so the decorative entry no longer consumes a py/id slot. Both places in flatten that emitted values for a referenced array now call this helper. A test, test_shared_base_after_referenced_object, was added to tests/numpy_test.py, along with a CHANGES.rst entry."
+  ],
+  "files": [
+    "jsonpickle/ext/numpy.py",
+    "tests/numpy_test.py",
+    "CHANGES.rst"
+  ],
+  "prs": [
+    {
+      "number": 612,
+      "title": "Fix numpy view py/id desync when base is shared (#449)",
+      "url": "https://github.com/jsonpickle/jsonpickle/pull/612",
+      "merged_at": "2026-07-21"
+    }
+  ]
+}

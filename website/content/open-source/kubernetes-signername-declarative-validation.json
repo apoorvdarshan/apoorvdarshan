@@ -1,0 +1,32 @@
+{
+  "slug": "kubernetes-signername-declarative-validation",
+  "name": "kubernetes",
+  "repo": "kubernetes/kubernetes",
+  "kind": "refactor",
+  "language": "Go",
+  "title": "Migrating ClusterTrustBundle signerName to declarative validation",
+  "tagline": "Tagged ClusterTrustBundleSpec.SignerName with +k8s:immutable and marked the hand-written check as covered by declarative validation.",
+  "problem": [
+    "The rule that spec.signerName of a ClusterTrustBundle cannot change after creation existed only as hand-written Go. ValidateClusterTrustBundleUpdate in pkg/apis/certificates/validation/validation.go called apivalidation.ValidateImmutableField directly, and the API types carried no validation tag for it. The pull request is part of the KEP-5073 declarative validation migration tracked in issue #136785, which moves rules like this one into tags on the API types."
+  ],
+  "change": [
+    "The pull request added +k8s:alpha(since:\"1.37\")=+k8s:optional and +k8s:alpha(since:\"1.37\")=+k8s:immutable tags to ClusterTrustBundleSpec.SignerName in the certificates v1alpha1 and v1beta1 types. Regenerating zz_generated.validations.go produced Validate_ClusterTrustBundle and Validate_ClusterTrustBundleSpec, which call validate.Immutable on signerName. The existing ValidateImmutableField call stayed in place and was marked with WithOrigin(\"immutable\").MarkAlpha().MarkCoveredByDeclarative().",
+    "A new declarative_validation_test.go in pkg/registry/certificates/clustertrustbundle runs VerifyValidationEquivalence and VerifyUpdateValidationEquivalence for both API versions. It covers an unchanged signerName, a changed one, one set from unset, and one unset from set, and expects the same \"field is immutable\" error from both validation paths."
+  ],
+  "files": [
+    "staging/src/k8s.io/api/certificates/v1alpha1/types.go",
+    "staging/src/k8s.io/api/certificates/v1beta1/types.go",
+    "pkg/apis/certificates/validation/validation.go",
+    "pkg/apis/certificates/v1alpha1/zz_generated.validations.go",
+    "pkg/apis/certificates/v1beta1/zz_generated.validations.go",
+    "pkg/registry/certificates/clustertrustbundle/declarative_validation_test.go"
+  ],
+  "prs": [
+    {
+      "number": 137095,
+      "title": "Migrate ClusterTrustBundle.Spec.SignerName to +k8s:immutable declarative validation",
+      "url": "https://github.com/kubernetes/kubernetes/pull/137095",
+      "merged_at": "2026-05-08"
+    }
+  ]
+}

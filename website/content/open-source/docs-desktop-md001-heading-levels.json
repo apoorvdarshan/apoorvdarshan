@@ -1,0 +1,31 @@
+{
+  "slug": "docs-desktop-md001-heading-levels",
+  "name": "docs-desktop",
+  "repo": "dotnet/docs-desktop",
+  "kind": "docs",
+  "language": "Markdown",
+  "title": "Fixing MD001 heading levels in the WinForms advanced docs",
+  "tagline": "Corrected 35 skipped heading levels across 26 Markdown files in dotnet-desktop-guide/winforms/advanced.",
+  "problem": [
+    "Articles under dotnet-desktop-guide/winforms/advanced had headings that skipped a level, which violates the markdownlint rule MD001 (heading-increment). A page went from its # title straight to a ### procedure heading, or from a ## section to a #### step heading. The pull request counted 35 such violations in 26 files and describes itself as a partial fix for issue #29 in the repository."
+  ],
+  "change": [
+    "The pull request changed each offending heading so that levels increase one at a time. The common edits were ### to ## for a procedure heading that follows the H1 title, and #### to ### for a step heading that follows an H2 section. The diff is 35 changed lines, one per heading, and no article text was altered."
+  ],
+  "files": [
+    "dotnet-desktop-guide/winforms/advanced/com-interop-by-displaying-a-windows-form-shadow.md",
+    "dotnet-desktop-guide/winforms/advanced/how-to-align-drawn-text.md",
+    "dotnet-desktop-guide/winforms/advanced/how-to-arrange-mdi-child-forms.md",
+    "dotnet-desktop-guide/winforms/advanced/how-to-create-a-path-gradient.md",
+    "dotnet-desktop-guide/winforms/advanced/how-to-create-application-settings.md",
+    "dotnet-desktop-guide/winforms/advanced/how-to-draw-cardinal-splines.md"
+  ],
+  "prs": [
+    {
+      "number": 2197,
+      "title": "Fix MD001 heading level violations in winforms/advanced",
+      "url": "https://github.com/dotnet/docs-desktop/pull/2197",
+      "merged_at": "2026-02-26"
+    }
+  ]
+}

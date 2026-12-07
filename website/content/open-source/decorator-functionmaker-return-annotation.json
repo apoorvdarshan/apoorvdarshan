@@ -1,0 +1,28 @@
+{
+  "slug": "decorator-functionmaker-return-annotation",
+  "name": "decorator",
+  "repo": "micheles/decorator",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing FunctionMaker.create() with a return annotation",
+  "tagline": "Made FunctionMaker.create() accept a signature string that ends with a return annotation such as -> int.",
+  "problem": [
+    "FunctionMaker.create(\"add3(a: int, b: int) -> int\", \"return add(a, b)\", evaldict={\"add\": add}) raised SyntaxError: unmatched ')'. The parser assumed the signature string always ended with a right parenthesis. It removed the last character with rest[:-1] and then appended a parenthesis again when building the def line. With a return annotation this generated def add3(a: int, b: int) -> in):, which does not compile. This was issue 138."
+  ],
+  "change": [
+    "The pull request changed create() in src/decorator/__init__.py to split the string with rest.rpartition(')'), which separates the argument list from an optional return annotation. The annotation is stored on the FunctionMaker and reattached after the closing parenthesis through a %(return_annotation)s placeholder in both the def and async def templates. A signature without an annotation yields an empty tail. test_return_annotation covers both forms."
+  ],
+  "files": [
+    "src/decorator/__init__.py",
+    "tests/test.py",
+    "CHANGES.md"
+  ],
+  "prs": [
+    {
+      "number": 186,
+      "title": "Fix FunctionMaker.create() with return type annotation (#138)",
+      "url": "https://github.com/micheles/decorator/pull/186",
+      "merged_at": "2026-07-09"
+    }
+  ]
+}

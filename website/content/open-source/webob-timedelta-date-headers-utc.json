@@ -1,0 +1,32 @@
+{
+  "slug": "webob-timedelta-date-headers-utc",
+  "name": "WebOb",
+  "repo": "Pylons/webob",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Making WebOb's timedelta date headers UTC-based",
+  "tagline": "Based date headers computed from a timedelta on UTC instead of naive local time, so they are no longer off by the UTC offset.",
+  "problem": [
+    "Setting Response.expires with a timedelta produced a header that was off by the machine's UTC offset. This was issue 430. In webob/datetime_utils.py, the _now hook was datetime.now, which returns naive local time. The delta was added to that value, and the result was passed to calendar.timegm, which reads its argument as UTC, and serialized as GMT. The changelog notes the same error affected reading back a delta-seconds header such as Response.retry_after, while Response.cache_expires was already correct."
+  ],
+  "change": [
+    "The work landed as an authored commit. Apoorv's pull request 491 fixed the timedelta headers by using a UTC-based now. Pull request 496 combined it with pull requests 475 and 480, which rewrote the same lines, and credited each author through their own commits. In the merged code, _now in datetime_utils.py points at a new utcnow() helper built on datetime.now(timezone.utc) that returns a naive UTC datetime.",
+    "The combined pull request also replaced the deprecated datetime.utcnow() calls, which was issue 473, and made serialize_cookie_date() convert a timezone-aware datetime to UTC before serializing it. Naive datetimes are still treated as UTC there. CHANGES.txt records the timedelta fix with a link to pull request 491."
+  ],
+  "files": [
+    "src/webob/datetime_utils.py",
+    "src/webob/cookies.py",
+    "src/webob/response.py",
+    "tests/test_datetime_utils.py",
+    "tests/test_cookies.py",
+    "CHANGES.txt"
+  ],
+  "prs": [
+    {
+      "number": 496,
+      "title": "Replace deprecated utcnow() and fix UTC-based timedelta date headers",
+      "url": "https://github.com/Pylons/webob/pull/496",
+      "merged_at": "2026-08-03"
+    }
+  ]
+}

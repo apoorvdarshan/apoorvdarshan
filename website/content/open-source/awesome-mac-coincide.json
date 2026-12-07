@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-mac-coincide",
+  "name": "awesome-mac",
+  "repo": "jaywcjlove/awesome-mac",
+  "kind": "listing",
+  "title": "Coincide added to awesome-mac",
+  "tagline": "Added Coincide, an open-source native Mac workspace for coding agents, to the IDEs section of awesome-mac in four README languages.",
+  "prs": [
+    {
+      "number": 4143,
+      "title": "Add Coincide to IDEs",
+      "url": "https://github.com/jaywcjlove/awesome-mac/pull/4143",
+      "merged_at": "2026-11-02"
+    }
+  ]
+}

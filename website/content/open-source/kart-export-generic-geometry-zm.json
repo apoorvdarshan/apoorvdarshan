@@ -1,0 +1,28 @@
+{
+  "slug": "kart-export-generic-geometry-zm",
+  "name": "kart",
+  "repo": "koordinates/kart",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing kart export for GEOMETRY Z, M and ZM types",
+  "tagline": "Registered the Z, M and ZM variants of the generic GEOMETRY type in Kart's OGR type table so export no longer raises KeyError.",
+  "problem": [
+    "kart export crashed with KeyError: 'GEOMETRY Z' when a dataset's geometry type was the generic GEOMETRY with a Z, M or ZM suffix. _build_geometry_dicts() in kart/tabular/ogr_adapter.py registered the dimension variants for every named type such as POINT and LINESTRING, but only the base entry for GEOMETRY. The export code looks the type up in KART_GEOM_TYPE_TO_OGR_GEOM_TYPE with a direct subscript, so the missing keys raised. This was issue 1063."
+  ],
+  "change": [
+    "The pull request added three link_together calls next to the existing GEOMETRY entry, mapping GEOMETRY Z, GEOMETRY M and GEOMETRY ZM to ogr.wkbUnknown plus 1000, 2000 and 3000, the same offsets used for the named types. link_together fills both directions of the mapping. In tests/test_ogr_adapter.py, test_ogr_geometry_type_roundtrip had skipped the suffixes for GEOMETRY, and that exclusion was removed. A CHANGELOG.md entry was added."
+  ],
+  "files": [
+    "kart/tabular/ogr_adapter.py",
+    "tests/test_ogr_adapter.py",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 1120,
+      "title": "Fix export crash for generic GEOMETRY Z/M/ZM geometry types (#1063)",
+      "url": "https://github.com/koordinates/kart/pull/1120",
+      "merged_at": "2026-07-10"
+    }
+  ]
+}

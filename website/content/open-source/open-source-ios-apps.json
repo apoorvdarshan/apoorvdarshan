@@ -1,0 +1,28 @@
+{
+  "slug": "open-source-ios-apps",
+  "name": "open-source-ios-apps",
+  "repo": "dkhamsing/open-source-ios-apps",
+  "kind": "listing",
+  "title": "Fud AI, Verceltics and Scowld added to open-source-ios-apps",
+  "tagline": "Three pull requests added Apoorv's iOS apps Scowld, Verceltics and Fud AI as entries in the list's contents.json.",
+  "prs": [
+    {
+      "number": 2468,
+      "title": "Add Fud AI by @apoorvdarshan",
+      "url": "https://github.com/dkhamsing/open-source-ios-apps/pull/2468",
+      "merged_at": "2026-10-25"
+    },
+    {
+      "number": 2421,
+      "title": "Add Verceltics by @apoorvdarshan",
+      "url": "https://github.com/dkhamsing/open-source-ios-apps/pull/2421",
+      "merged_at": "2026-10-08"
+    },
+    {
+      "number": 2313,
+      "title": "Add Scowld by @apoorvdarshan",
+      "url": "https://github.com/dkhamsing/open-source-ios-apps/pull/2313",
+      "merged_at": "2026-08-08"
+    }
+  ]
+}

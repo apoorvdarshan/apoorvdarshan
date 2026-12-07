@@ -1,0 +1,27 @@
+{
+  "slug": "mpmath-plot-leftover-figure",
+  "name": "mpmath",
+  "repo": "mpmath/mpmath",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Closing the leftover figure when an mpmath plot fails",
+  "tagline": "Made plot(), cplot() and splot() close the matplotlib figure they created when the plotted function raises.",
+  "problem": [
+    "After a failed call such as plot(lambda t: 'a', (0, 2)), the next successful plot showed an extra blank window. plot(), cplot() and splot() in mpmath/visualization.py create the matplotlib figure first and only call show() or savefig() at the end. If the user's function raised an exception not listed in plot_ignore, the exception propagated and the figure was never closed, so it stayed registered with matplotlib. This was issue 1007."
+  ],
+  "change": [
+    "The pull request added an except Exception branch around the function evaluation in each of the three functions. The handler closes the figure with pylab.close(fig) or plt.close(fig) and re-raises. Successful plotting is unchanged. A test, test_issue_1007, calls all three functions on the mp and fp contexts with a function that raises and asserts that pylab.get_fignums() is empty afterwards."
+  ],
+  "files": [
+    "mpmath/visualization.py",
+    "mpmath/tests/test_visualization.py"
+  ],
+  "prs": [
+    {
+      "number": 1123,
+      "title": "Close leftover figure in plot/cplot/splot on error (fixes #1007)",
+      "url": "https://github.com/mpmath/mpmath/pull/1123",
+      "merged_at": "2026-07-10"
+    }
+  ]
+}

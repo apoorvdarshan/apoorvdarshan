@@ -1,0 +1,55 @@
+{
+  "slug": "fud-ai",
+  "name": "fud-ai",
+  "title": "Fud AI",
+  "tagline": "Open-source calorie and nutrition tracker for iPhone, iPad and Android that logs food by voice, photo, barcode or text.",
+  "summary": [
+    "Fud AI is an open-source calorie and nutrition tracker for iPhone, iPad and Android. Food can be logged by voice, photo, barcode, typed text or manual entry, and every AI estimate is shown for review and correction before it is saved. The app also tracks macros, detailed nutrients, water, fasting, weight, body fat and workouts. The core tracker needs no account and has no ads or analytics.",
+    "AI requests work on a bring-your-own-key basis: the user picks one of 16 providers, such as Gemini, OpenAI, Claude or a local Ollama server, and requests go directly from the device to that provider. Keys are stored in the iOS Keychain or in EncryptedSharedPreferences on Android. On-device options and an optional hosted Plus or Pro subscription are available for people who do not want to manage a key. The Coach chat fetches only the ranges of logged data it needs through tool calls.",
+    "The iOS app is written in Swift and SwiftUI and the Android app in Kotlin and Jetpack Compose. Data is stored locally, with optional sync to Apple Health or Health Connect and an optional iCloud or Google Drive backup that is off by default. Both apps are localized into 19 languages."
+  ],
+  "features": [
+    "Food logging by photo (up to 10 images at once), barcode, voice, text or manual entry, with a review step before saving",
+    "Bring-your-own-key access to 16 AI providers, with a configurable fallback provider and on-device options",
+    "AI Coach chat that reads profile, weight, nutrition and workout data through tool calls",
+    "Calorie and macro targets from Katch-McArdle or Mifflin-St Jeor BMR, with weekly adaptive goal correction",
+    "Workout diary with sets, reps, weight and RPE, plus a library of 877 exercises",
+    "Two-way Apple Health sync on iOS and Health Connect sync on Android",
+    "Listen-only Bluetooth scale support that logs weight while the app is open",
+    "Home and Lock Screen widgets, an Apple Watch app and Siri Shortcuts on iOS, Glance widgets on Android"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
+    "HealthKit",
+    "Health Connect",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "watchOS",
+    "Android"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/fud-ai"
+    },
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/fud-ai-calorie-tracker/id6758935726"
+    },
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.apoorvdarshan.calorietracker"
+    },
+    {
+      "label": "Website",
+      "url": "https://fud-ai.app"
+    }
+  ],
+  "license": "MIT"
+}

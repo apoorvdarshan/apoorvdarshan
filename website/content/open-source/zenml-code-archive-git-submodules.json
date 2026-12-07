@@ -1,0 +1,27 @@
+{
+  "slug": "zenml-code-archive-git-submodules",
+  "name": "zenml",
+  "repo": "zenml-io/zenml",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Including git submodule files in ZenML's code archive",
+  "tagline": "Split the git ls-files call in CodeArchive.get_files() so tracked files inside submodules are added to the archive.",
+  "problem": [
+    "With allow_download_from_artifact_store enabled and a repository that uses git submodules, the code archive ZenML uploaded to the artifact store was incomplete. CodeArchive.get_files() in zenml/utils/code_utils.py listed files with a single git ls-files call using --cached, --others, --modified and --exclude-standard. Without --recurse-submodules, git reported only the submodule directory reference and none of the files inside it. Issue 4408 reports the missing files causing FileNotFoundError when the pipeline ran."
+  ],
+  "change": [
+    "The pull request split the listing into two git ls-files calls. The first uses --cached with --recurse-submodules and returns tracked files, including submodule contents. The second uses --others and --modified for untracked and modified files. Two calls are needed because --recurse-submodules is only compatible with --cached. The outputs are joined and empty entries are skipped. New unit tests in tests/unit/utils/test_code_utils.py check both calls and the fallback when git fails."
+  ],
+  "files": [
+    "src/zenml/utils/code_utils.py",
+    "tests/unit/utils/test_code_utils.py"
+  ],
+  "prs": [
+    {
+      "number": 4496,
+      "title": "Include git submodule files in code archive",
+      "url": "https://github.com/zenml-io/zenml/pull/4496",
+      "merged_at": "2026-03-03"
+    }
+  ]
+}

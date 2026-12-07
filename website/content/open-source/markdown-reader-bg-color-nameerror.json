@@ -1,0 +1,26 @@
+{
+  "slug": "markdown-reader-bg-color-nameerror",
+  "name": "markdown-reader",
+  "repo": "petertzy/markdown-reader",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a NameError when cancelling markdown-reader's colour picker",
+  "tagline": "Moved the text_area check inside the if color block so cancelling the background colour picker no longer raises NameError.",
+  "problem": [
+    "Cancelling the background colour picker in markdown-reader crashed with a NameError. In choose_bg_color in markdown_reader/ui.py, text_area was assigned only inside the if color: block, but the following if text_area: check sat outside that block. When the dialog was cancelled, color was empty, text_area was never defined, and the check raised."
+  ],
+  "change": [
+    "The pull request indented the if text_area: block so it sits inside if color:. The call to text_area.config(bg=color), the assignment to self.current_bg_color and the call to self.update_preview() now run only when a colour was chosen. The pull request notes this matches the pattern already used by choose_fg_color(). The change is four lines in one file."
+  ],
+  "files": [
+    "markdown_reader/ui.py"
+  ],
+  "prs": [
+    {
+      "number": 84,
+      "title": "Fix NameError in choose_bg_color when color picker is cancelled",
+      "url": "https://github.com/petertzy/markdown-reader/pull/84",
+      "merged_at": "2026-02-18"
+    }
+  ]
+}

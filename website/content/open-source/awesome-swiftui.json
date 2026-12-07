@@ -1,0 +1,22 @@
+{
+  "slug": "awesome-swiftui",
+  "name": "awesome-swiftui",
+  "repo": "onmyway133/awesome-swiftui",
+  "kind": "listing",
+  "title": "Fud AI and Verceltics added to awesome-swiftui",
+  "tagline": "Two pull requests added Fud AI and Verceltics to the iOS list under Open source apps in awesome-swiftui.",
+  "prs": [
+    {
+      "number": 76,
+      "title": "Add Fud AI to iOS open source apps",
+      "url": "https://github.com/onmyway133/awesome-swiftui/pull/76",
+      "merged_at": "2026-10-25"
+    },
+    {
+      "number": 59,
+      "title": "Add Verceltics to iOS open source apps",
+      "url": "https://github.com/onmyway133/awesome-swiftui/pull/59",
+      "merged_at": "2026-10-08"
+    }
+  ]
+}

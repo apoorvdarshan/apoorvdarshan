@@ -1,0 +1,29 @@
+{
+  "slug": "tensorflow-read-only-resource-inputs-unsorted",
+  "name": "tensorflow",
+  "repo": "tensorflow/tensorflow",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing resource misclassification for unsorted read-only inputs",
+  "tagline": "Replaced a sorted-order scan with a set lookup so unsorted _read_only_resource_inputs lists classify resources correctly.",
+  "problem": [
+    "When an op's _read_only_resource_inputs attribute listed indices out of order, for example [2, 0], TensorFlow classified read-only resource inputs as read-write. Two functions in auto_control_deps_utils.py, _get_read_only_resource_input_indices_op and get_read_write_resource_inputs, walked the op inputs with a single pointer into the attribute list and assumed that list was sorted.",
+    "With an unsorted list the pointer never matched the earlier indices, so those inputs fell into the writes set. According to the pull request, this injected spurious control dependencies and serialized operations that should have been able to run in parallel."
+  ],
+  "change": [
+    "The pull request replaced the pointer-based scan in both functions with a set built from the attribute values. Each resource input index is now checked for membership in that set, so the result no longer depends on the order of the list. _get_read_only_resource_input_indices_op still returns the indices in input order.",
+    "Apoorv added testReadOnlyResourceInputsUnsorted to auto_control_deps_test.py. It uses mocked ops to cover the unsorted case [2, 0], an empty index list where all resource inputs count as writes, and a mixed case where index 0 is a read and index 2 is a write."
+  ],
+  "files": [
+    "tensorflow/python/framework/auto_control_deps_utils.py",
+    "tensorflow/python/framework/auto_control_deps_test.py"
+  ],
+  "prs": [
+    {
+      "number": 110665,
+      "title": "Fix resource misclassification for unsorted _read_only_resource_inputs",
+      "url": "https://github.com/tensorflow/tensorflow/pull/110665",
+      "merged_at": "2026-06-29"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "burn-store-adapter-unused-tensors",
+  "name": "burn",
+  "repo": "tracel-ai/burn",
+  "kind": "fix",
+  "language": "Rust",
+  "title": "Fixing false unused-tensor reports in burn-store adapters",
+  "tagline": "Tracked consumed source tensor paths separately so tensors matched through an adapter's alternative name are not reported unused.",
+  "problem": [
+    "burn-store reported tensors as unused even though it had applied them. When the Applier found a tensor through an adapter's alternative parameter name, for example norm.weight supplying norm.gamma with PyTorchToBurnAdapter, it recorded only the Burn target path in visited_paths. ApplyResult::unused was computed from visited_paths, so the source path was listed as unused. Issue #5483 says loading any PyTorch normalization layer produced two phantom unused entries per layer."
+  ],
+  "change": [
+    "The pull request added a consumed_paths set to Applier in crates/burn-store/src/applier.rs. Whenever a tensor is supplied, the path it was read from, original or alternative, is inserted into that set, and the unused list is now filtered against consumed_paths in place of visited_paths. visited_paths still tracks target paths for the missing-tensor report. The normalization renaming tests now assert that only an unrelated tensor, unused.weight, is reported as unused."
+  ],
+  "files": [
+    "crates/burn-store/src/applier.rs"
+  ],
+  "prs": [
+    {
+      "number": 5536,
+      "title": "fix(store): exclude adapter-matched tensors from unused",
+      "url": "https://github.com/tracel-ai/burn/pull/5536",
+      "merged_at": "2026-08-31"
+    }
+  ]
+}

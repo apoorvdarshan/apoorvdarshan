@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-cloudflare",
+  "name": "awesome-cloudflare",
+  "repo": "zhuima/awesome-cloudflare",
+  "kind": "listing",
+  "title": "Verceltics added to awesome-cloudflare",
+  "tagline": "Added Verceltics to the developer tools section of README.md and the Others section of README-EN.md.",
+  "prs": [
+    {
+      "number": 252,
+      "title": "Add Verceltics to 开发者工具 / Others",
+      "url": "https://github.com/zhuima/awesome-cloudflare/pull/252",
+      "merged_at": "2026-11-06"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "jupyterlab-theme-settings-non-english-locales",
+  "name": "jupyterlab",
+  "repo": "jupyterlab/jupyterlab",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Fixing JupyterLab theme settings in non-English locales",
+  "tagline": "Fixed theme CSS overrides being dropped and the theme dropdown failing validation when the UI language was not English.",
+  "problem": [
+    "With a non-English UI language, theme CSS overrides such as code-font-family and ui-font-family were silently ignored. ThemeManager._initOverrideProps() in packages/apputils/src/thememanager.ts read the CSS property name for each override from the description field in the settings schema. The i18n system translates description fields, so CSS.supports() received a translated string instead of font-family and validation always failed. This was issue 18520.",
+    "The theme dropdown in settings also showed the error \"must be equal to one of the allowed values\" in non-English locales. _loadTheme() set the schema enum for the theme property to the translated displayName of each theme, while the stored value was the untranslated name. This was issue 18543."
+  ],
+  "change": [
+    "The pull request hardcoded the mapping from override key to CSS property in the switch statement of _initOverrideProps(), covering font-family, font-size and background. A key with no mapping now logs a console warning and skips validation. The descriptions in packages/apputils-extension/schema/themes.json were rewritten as readable text, for example \"Font family used for code\", since they no longer drive validation.",
+    "For the dropdown, _loadTheme() now deletes enum and sets oneOf, with const holding the untranslated theme name and title holding the translated displayName. The stored value stays the untranslated name and the dropdown shows the translated one. The pull request description says this follows the pattern already used in kernels-settings.json."
+  ],
+  "files": [
+    "packages/apputils/src/thememanager.ts",
+    "packages/apputils-extension/schema/themes.json"
+  ],
+  "prs": [
+    {
+      "number": 18530,
+      "title": "Fix theme settings broken in non-English locales",
+      "url": "https://github.com/jupyterlab/jupyterlab/pull/18530",
+      "merged_at": "2026-02-20"
+    }
+  ]
+}

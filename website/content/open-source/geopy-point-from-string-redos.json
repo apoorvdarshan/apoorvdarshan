@@ -1,0 +1,28 @@
+{
+  "slug": "geopy-point-from-string-redos",
+  "name": "geopy",
+  "repo": "geopy/geopy",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Guarding geopy's Point.from_string against ReDoS",
+  "tagline": "Capped the input length in Point.from_string() at 256 characters so long strings are rejected before regex matching.",
+  "problem": [
+    "geopy.Point parses coordinate strings with POINT_PATTERN. The pattern starts with .*? so that a coordinate can follow some leading text, and it matches whitespace in several overlapping places. On a long input that does not match, the regex backtracks quadratically. The pull request gives Point('<' + ' ' * 3000 + 'X') as an example that took about 0.2 seconds and grew with input size. Issue 608 reported this as a ReDoS, CWE-1333."
+  ],
+  "change": [
+    "The pull request added a class constant, Point._MAX_STRING_LENGTH = 256, in geopy/point.py. from_string() now checks the length first and raises the usual ValueError, 'Failed to create Point instance from string: unknown format.', for longer strings. The description notes that the longest coordinate string in the test suite is 46 characters, and that atomic groups would need Python 3.11 while geopy supports 3.7.",
+    "A new test, test_point_from_string_rejects_overlong_input, passes a 100,000 character adversarial string and asserts that ValueError is raised in under one second. The test comment says the same input takes tens of seconds without the guard. A second test, test_point_from_string_tolerates_irrelevant_surroundings, checks that leading text and surrounding whitespace still parse."
+  ],
+  "files": [
+    "geopy/point.py",
+    "test/test_point.py"
+  ],
+  "prs": [
+    {
+      "number": 610,
+      "title": "Guard Point.from_string against ReDoS on very long inputs (#608)",
+      "url": "https://github.com/geopy/geopy/pull/610",
+      "merged_at": "2026-07-10"
+    }
+  ]
+}

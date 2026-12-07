@@ -1,0 +1,29 @@
+{
+  "slug": "simplejson-non-finite-decimal-encoding",
+  "name": "simplejson",
+  "repo": "simplejson/simplejson",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Making simplejson encode non-finite Decimals like floats",
+  "tagline": "Routed Decimal NaN and Infinity through the allow_nan and ignore_nan handling in both the Python and C encoders.",
+  "problem": [
+    "simplejson wrote invalid JSON for non-finite Decimal values. Both the pure-Python encoder and the C extension serialized a Decimal by calling str() on it, which bypassed the allow_nan and ignore_nan handling that floats go through. simplejson.dumps([Decimal('0.33'), Decimal('NaN'), Decimal('0.20')], ignore_nan=True) returned [0.33, NaN, 0.20], where a float NaN gives null. With allow_nan=False, Decimal('NaN') was written as NaN, where a float raises ValueError. This was issue #149."
+  ],
+  "change": [
+    "In simplejson/encoder.py the pull request added _encode_decimal. It calls str() once and looks at the first character after an optional minus sign. A digit means a finite Decimal, which is returned unchanged, so precision and trailing zeros are kept. Otherwise the value is passed to the float path as NaN or signed Infinity. Signaling NaN is mapped to a plain NaN.",
+    "In simplejson/_speedups.c the non-finite branch of encoder_encode_float was moved into a new encoder_encode_nonfinite function, and a new encoder_encode_decimal uses it. Decimal values and Decimal dict keys go through the new functions in both encoders. Regression tests were added in simplejson/tests/test_decimal.py."
+  ],
+  "files": [
+    "simplejson/encoder.py",
+    "simplejson/_speedups.c",
+    "simplejson/tests/test_decimal.py"
+  ],
+  "prs": [
+    {
+      "number": 381,
+      "title": "Handle non-finite Decimals like floats in the encoder (fixes #149)",
+      "url": "https://github.com/simplejson/simplejson/pull/381",
+      "merged_at": "2026-08-06"
+    }
+  ]
+}

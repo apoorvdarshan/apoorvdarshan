@@ -1,0 +1,36 @@
+{
+  "slug": "ccextractor",
+  "name": "ccextractor",
+  "repo": "CCExtractor/ccextractor",
+  "kind": "fix",
+  "language": "C",
+  "title": "Two C fixes in CCExtractor: Matroska open failure and config parsing",
+  "tagline": "Fixed a NULL file pointer crash in the Matroska parser and several bugs in the configuration file parser.",
+  "problem": [
+    "CCExtractor crashed when a Matroska file could not be opened. create_file() returns the result of fopen() without checking for NULL. matroska_loop() passed that pointer into matroska_parse(), which called feof() on it. The pull request notes the NULL pointer reached more than ten usage sites in the parser.",
+    "parse_file() in src/lib_ccx/configuration.c wrote each config line into a 128-byte buffer with no bounds check. The fgetc() result was stored in a char, which breaks EOF detection. The malloc(128) result was not checked, the buffer was not null-terminated, and the last line was dropped when the file had no trailing newline. Two keys in configuration_map were misspelled: FIX_PADDINDG and INVASTIGATE_PACKET."
+  ],
+  "change": [
+    "Pull request 2171 added a check in matroska_loop() in src/lib_ccx/matroska.c. When mkv_ctx->file is NULL, the code frees mkv_ctx and calls fatal() with EXIT_READ_ERROR and the message 'Could not open MKV file' followed by the file name. The program now stops with a read error instead of passing the NULL pointer to matroska_parse().",
+    "Pull request 2136 changed c to an int and removed the cast on fgetc(), returned early when the allocation fails, and wrote characters only while the index is below 127, terminating the string after each one. After the loop, a remaining non-empty line is passed to parse_opts(). The keys were corrected to FIX_PADDING and INVESTIGATE_PACKET, and docs/CHANGES.TXT was updated."
+  ],
+  "files": [
+    "src/lib_ccx/matroska.c",
+    "src/lib_ccx/configuration.c",
+    "docs/CHANGES.TXT"
+  ],
+  "prs": [
+    {
+      "number": 2171,
+      "title": "Fix null pointer dereference in Matroska parser on file open failure",
+      "url": "https://github.com/CCExtractor/ccextractor/pull/2171",
+      "merged_at": "2026-03-14"
+    },
+    {
+      "number": 2136,
+      "title": "Fix configuration file parsing bugs and typos",
+      "url": "https://github.com/CCExtractor/ccextractor/pull/2136",
+      "merged_at": "2026-02-25"
+    }
+  ]
+}

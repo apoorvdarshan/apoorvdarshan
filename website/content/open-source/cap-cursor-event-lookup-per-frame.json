@@ -1,0 +1,30 @@
+{
+  "slug": "cap-cursor-event-lookup-per-frame",
+  "name": "Cap",
+  "repo": "CapSoftware/Cap",
+  "kind": "refactor",
+  "language": "Rust",
+  "title": "Stopping Cap from scanning every cursor event on each frame",
+  "tagline": "Replaced per-frame linear scans of a recording's cursor moves and clicks with binary searches when the events are ordered.",
+  "problem": [
+    "During playback and export, Cap's renderer searched the whole recording's cursor move and click lists on every frame. CursorLayer::prepare and ProjectUniforms::new_inner run once per frame and receive the full CursorEvents for the segment. compute_cursor_idle_opacity found the last move with rposition, a scan from the end of the recording, and compute_cursor_fade_in did another reverse scan.",
+    "get_click_t scanned clicks from the front for the next click and from the back for the previous one, and collect_click_ripples filtered every click on every frame when ripples were on. The cost grew with recording length. The pull request's benchmark on a synthetic 60 minute capture measured the cursor stage at about 0.5 ms per frame at p50 and 1.6 ms at p95 on main."
+  ],
+  "change": [
+    "The pull request extended PrecomputedCursorTimeline, which already checked once whether moves were ordered, to also record whether clicks are non-decreasing and free of NaN. Both flags are exposed as CursorEventOrder and stored on ProjectUniforms by new_with_precomputed_cursor. For ordered events, the idle last-move lookup and get_click_t use partition_point, the fade-in search stops at the start of the current movement burst, and ripples narrow the click list before applying the existing age filter.",
+    "Unordered or NaN-containing events keep the original scans, and ProjectUniforms::new leaves the order unknown. Tests named ordered_cursor_lookups_match_linear_scans and ordered_click_ripple_window_matches_linear_scan compare the ordered paths with the original scans, and a GPU test requires byte-identical frames. In the same benchmark the 60 minute p50 dropped to about 30 microseconds."
+  ],
+  "files": [
+    "crates/rendering/src/cursor_interpolation.rs",
+    "crates/rendering/src/layers/cursor.rs",
+    "crates/rendering/src/lib.rs"
+  ],
+  "prs": [
+    {
+      "number": 2499,
+      "title": "perf(rendering): stop scanning every cursor event on each rendered frame",
+      "url": "https://github.com/CapSoftware/Cap/pull/2499",
+      "merged_at": "2026-10-19"
+    }
+  ]
+}

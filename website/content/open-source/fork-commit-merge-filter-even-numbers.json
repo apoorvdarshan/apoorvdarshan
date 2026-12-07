@@ -1,0 +1,26 @@
+{
+  "slug": "fork-commit-merge-filter-even-numbers",
+  "name": "fork-commit-merge",
+  "repo": "fork-commit-merge/fork-commit-merge",
+  "kind": "feature",
+  "language": "JavaScript",
+  "title": "Solving the even numbers task in fork-commit-merge",
+  "tagline": "Completed a practice task by filtering the even numbers out of an array with Array.prototype.filter().",
+  "problem": [
+    "fork-commit-merge is a repository of practice tasks. The file tasks/javascript/easy/even-numbers.js held an array of the numbers 1 to 10 and a TODO comment asking for a new array containing all even numbers, built with the .filter() method. The expected output noted in the file was [2, 4, 6, 8, 10], and the solution was missing."
+  ],
+  "change": [
+    "The pull request added two lines to the file. The first declares evenNumbers as array.filter((num) => num % 2 === 0), and the second logs it with console.log. No other file was touched. The pull request is titled \"Solve Easy Issue 2: Filter even numbers from array\"."
+  ],
+  "files": [
+    "tasks/javascript/easy/even-numbers.js"
+  ],
+  "prs": [
+    {
+      "number": 6370,
+      "title": "Solve Easy Issue 2: Filter even numbers from array",
+      "url": "https://github.com/fork-commit-merge/fork-commit-merge/pull/6370",
+      "merged_at": "2026-02-17"
+    }
+  ]
+}

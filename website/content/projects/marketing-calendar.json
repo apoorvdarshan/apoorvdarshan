@@ -1,0 +1,39 @@
+{
+  "slug": "marketing-calendar",
+  "name": "marketing-calendar",
+  "title": "Marketing Calendar",
+  "tagline": "A local web page that shows every scheduled marketing post with its text, preview and whether it went out.",
+  "summary": [
+    "Marketing Calendar is a small local page that shows every marketing post you or your coding agents have scheduled: which app, which platform, when, the exact text, a video preview, and afterwards whether it went out. It is for someone who schedules posts across several platforms through agents and wants one place to check them. It never posts anything itself.",
+    "It runs at localhost:6464 and needs only Python 3, with no packages. Posts live in a JSON Lines file outside the repository. Agents add or update a post by calling add.py with a JSON object, matched on product, platform, date and title. Runs of add.py take turns through a lock file and replace the file in one step, so concurrent reports do not overwrite each other.",
+    "The page tracks statuses such as scheduled, automation, posted, failed and missed. A post that was waiting on an automation is marked missed when no result arrives 30 minutes after its time. Failed and unconfirmed posts offer a ready prompt to paste to an agent. A launchd template keeps the server running on macOS."
+  ],
+  "features": [
+    "Month grid with cover thumbnails, app icons and platform logos",
+    "Day panel with playable video previews and a row per platform",
+    "Upcoming, History and Failed tabs",
+    "Filters by app or platform, remembered between visits",
+    "Posted, failed, missed and unconfirmed status tracking",
+    "Link checking for YouTube, DEV and Mastodon posts",
+    "Copyable retry and check prompts for agents",
+    "Dark and light themes, and a layout that adapts down to phone width"
+  ],
+  "stack": [
+    "Python",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "JSON Lines"
+  ],
+  "platforms": [
+    "macOS",
+    "Web browser"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/marketing-calendar"
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "coveragepy-one-line-class-branch",
+  "name": "coveragepy",
+  "repo": "coveragepy/coveragepy",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a false missing branch for one-line classes in coverage.py",
+  "tagline": "Recorded sequential line transitions in the sys.monitoring core so a one-line class body is not reported as a missing branch.",
+  "problem": [
+    "On Python 3.14, where the pull request notes sys.monitoring is the default core, a one-line class body followed by another statement was reported as a missing branch. With class Foo: ... on line 1 and pass on line 4, the report said line 1 didn't jump to line 4. The ctrace core and Python 3.13 reported the same file as fully covered. This was issue #2167.",
+    "The sysmon core records sequential transitions as self-arcs (n, n) and resolves them later, but only when the line has a single possible destination. The class body's exit arc (1, -1) gave line 1 a second destination, so (1, 1) was never resolved to (1, 4)."
+  ],
+  "change": [
+    "The pull request made sysmon_line_arcs in coverage/sysmon.py record the real transition between consecutive lines in a frame. CodeInfo gained a last_line field, and each line event adds the arc (last_line, line_number) when the two differ. sysmon_py_return clears last_line so recursive frames of the same code object are not joined by a false arc. test_bug_2167 in tests/test_arcs.py covers three one-line class cases, and CHANGES.rst got an entry."
+  ],
+  "files": [
+    "coverage/sysmon.py",
+    "tests/test_arcs.py",
+    "CHANGES.rst"
+  ],
+  "prs": [
+    {
+      "number": 2223,
+      "title": "Fix false missing branch for one-line class body with sysmon core (#2167)",
+      "url": "https://github.com/coveragepy/coveragepy/pull/2223",
+      "merged_at": "2026-10-28"
+    }
+  ]
+}

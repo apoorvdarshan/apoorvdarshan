@@ -1,0 +1,32 @@
+{
+  "slug": "jquery-createelementns-xml-documents",
+  "name": "jquery",
+  "repo": "jquery/jquery",
+  "kind": "fix",
+  "language": "JavaScript",
+  "title": "Making jQuery's CSS module work in XSLT-transformed documents",
+  "tagline": "Switched jQuery's internal element creation to createElementNS with the XHTML namespace so .style exists in XML documents.",
+  "problem": [
+    "In a page produced by an in-browser XSLT transformation, document.createElement(\"div\").style is undefined, because the element is created in the XML namespace and not the XHTML namespace. jQuery's CSS module created its probe elements that way: emptyStyle in src/css/finalPropName.js and the table, col, tr and td elements in src/css/support.js. The issue was tracked as gh-4730."
+  ],
+  "change": [
+    "The pull request added a createElement helper in src/var/createElement.js that calls document.createElementNS with the namespace http://www.w3.org/1999/xhtml, so the created elements have a style property in XML documents too. src/css/finalPropName.js, src/css/support.js and the two anchor elements used for cross-domain detection in src/ajax.js now use the helper.",
+    "Two iframe tests were added, served as application/xml by the mock server. One checks that jQuery does not throw and that .css('width') returns 100px in an XML document. The other checks that jQuery.ajax() still tells same-origin and cross-origin requests apart in an XML document."
+  ],
+  "files": [
+    "src/var/createElement.js",
+    "src/css/finalPropName.js",
+    "src/css/support.js",
+    "src/ajax.js",
+    "test/unit/css.js",
+    "test/unit/ajax.js"
+  ],
+  "prs": [
+    {
+      "number": 5775,
+      "title": "CSS: Use createElementNS to support XSLT documents",
+      "url": "https://github.com/jquery/jquery/pull/5775",
+      "merged_at": "2026-02-23"
+    }
+  ]
+}

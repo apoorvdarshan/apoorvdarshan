@@ -1,0 +1,32 @@
+{
+  "slug": "watchdog-symlink-snapshot-diff",
+  "name": "watchdog",
+  "repo": "gorakhargosh/watchdog",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Stopping watchdog from reporting symlink creation as a move",
+  "tagline": "Changed DirectorySnapshotDiff so creating or deleting a symlink is a create or delete event, not a move of its target.",
+  "problem": [
+    "PollingObserver reported the creation of a new symlink as a FileMovedEvent instead of a FileCreatedEvent, unlike the native observers. DirectorySnapshot builds its inode index with os.stat, which follows symlinks, so a new symlink reports the same (st_ino, st_dev) as its target. DirectorySnapshotDiff matches paths by inode to detect moves.",
+    "When a link such as data.trigger pointing at data was created, the new path's inode mapped back to the still-present data, and the diff emitted a move from data to data.trigger with nothing in files_created. Removing a symlink whose target remained was reported as a move onto the target."
+  ],
+  "change": [
+    "The pull request made the move detection in src/watchdog/utils/dirsnapshot.py stricter. A deleted path counts as moved only if the inode's new path is not already in the reference snapshot with that inode. A created path counts as moved only if the inode's old path no longer exists in the new snapshot with that inode. Real moves, including move-replace, are unchanged.",
+    "The same pull request changed InotifyEmitter.queue_events() in inotify.py to take a local reference to the watch group before the blocking read, so stopping the emitter cannot raise AttributeError on a cleared self._inotify. Tests were added in test_snapshot_diff.py and the fake poll in test_inotify_c.py was adjusted."
+  ],
+  "files": [
+    "src/watchdog/utils/dirsnapshot.py",
+    "src/watchdog/observers/inotify.py",
+    "tests/test_snapshot_diff.py",
+    "tests/test_inotify_c.py",
+    "changelog.rst"
+  ],
+  "prs": [
+    {
+      "number": 1176,
+      "title": "Fixed #1110 -- Do not report symlink create/delete as a move in DirectorySnapshotDiff",
+      "url": "https://github.com/gorakhargosh/watchdog/pull/1176",
+      "merged_at": "2026-10-18"
+    }
+  ]
+}

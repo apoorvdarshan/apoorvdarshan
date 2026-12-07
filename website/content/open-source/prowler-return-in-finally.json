@@ -1,0 +1,32 @@
+{
+  "slug": "prowler-return-in-finally",
+  "name": "prowler",
+  "repo": "prowler-cloud/prowler",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Removing return statements from finally blocks in Prowler",
+  "tagline": "Removed 16 return statements from finally blocks across five Prowler files so exceptions are no longer swallowed.",
+  "problem": [
+    "Several Prowler functions ended with a finally block that contained a return statement. A return inside finally discards any exception that is in flight, including BaseException types such as KeyboardInterrupt. Errors that the except clauses did not handle were therefore silently dropped and the function returned as if nothing had happened. The pattern appeared 16 times: 11 in iam_service.py, 2 in organizations_service.py, and once each in three other files."
+  ],
+  "change": [
+    "The pull request moved the initialisation of each return variable in front of its try block and replaced finally: return with a plain return after the try/except. For example, _get_roles in iam_service.py now sets roles = [] before try. update_check_metadata in custom_checks_metadata.py lost its outer try/finally and returns check_metadata at the end.",
+    "Functions still return their default values when a handled exception is caught, so existing error handling is preserved. Exceptions that no except clause handles now propagate to the caller. The Prowler SDK changelog in prowler/CHANGELOG.md gained an entry for the change."
+  ],
+  "files": [
+    "prowler/providers/aws/services/iam/iam_service.py",
+    "prowler/providers/aws/services/organizations/organizations_service.py",
+    "prowler/lib/check/custom_checks_metadata.py",
+    "prowler/providers/aws/services/iam/iam_user_two_active_access_key/iam_user_two_active_access_key.py",
+    "prowler/providers/gcp/gcp_provider.py",
+    "prowler/CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 10102,
+      "title": "fix: remove return statements from finally blocks",
+      "url": "https://github.com/prowler-cloud/prowler/pull/10102",
+      "merged_at": "2026-03-27"
+    }
+  ]
+}

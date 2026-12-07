@@ -1,0 +1,29 @@
+{
+  "slug": "ansible-config-default-type-all",
+  "name": "ansible",
+  "repo": "ansible/ansible",
+  "kind": "feature",
+  "language": "Python",
+  "title": "Making ansible-config check all plugin configs by default",
+  "tagline": "Changed the default of ansible-config's --type option from base to all for every action.",
+  "problem": [
+    "Running ansible-config validate on a configuration file with a plugin-owned section failed with: Found unknown section 'ssh_connection'. The --type option defaulted to base, so plugin configuration was left out unless the user passed -t all or a plugin type. Sections such as [ssh_connection] were reported as unknown, and the keys inside them were not validated at all."
+  ],
+  "change": [
+    "The pull request changed the default of -t/--type in lib/ansible/cli/config.py from 'base' to 'all'. The option is shared, so list, dump, view, init and validate all use the new default. Passing -t base keeps the previous base-only behaviour, and a specific plugin type still narrows the operation. The help text for the option and for validate was updated to say so.",
+    "The ansible-config integration target now checks that the help output of every action documents 'all' as the default, and runs init, validate and dump without an explicit type. A changelog fragment records the new default under breaking_changes and names -t base as the way to keep the old behaviour."
+  ],
+  "files": [
+    "lib/ansible/cli/config.py",
+    "test/integration/targets/ansible-config/tasks/main.yml",
+    "changelogs/fragments/86398-ansible-config-validate-default-all.yml"
+  ],
+  "prs": [
+    {
+      "number": 87212,
+      "title": "ansible-config: default to checking all plugin configs",
+      "url": "https://github.com/ansible/ansible/pull/87212",
+      "merged_at": "2026-07-17"
+    }
+  ]
+}

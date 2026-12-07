@@ -1,0 +1,31 @@
+{
+  "slug": "styled-components-website-wcag-accessibility",
+  "name": "styled-components-website",
+  "repo": "styled-components/styled-components-website",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Accessibility fixes for the styled-components website",
+  "tagline": "Added accessible names, alt text, nav landmark labels and keyboard support for the logo carousel on the styled-components site.",
+  "problem": [
+    "The styled-components website had accessibility violations, tracked in issue #904 against WCAG 2.1. The pull request lists what it addressed: icon-only buttons in the mobile navbar without an accessible name, showcase images and the previous and next preview images without alt text, nav landmarks without labels that screen readers could use to tell them apart, and a logo carousel whose pause control was not keyboard accessible."
+  ],
+  "change": [
+    "The pull request added aria-label to the sidebar and navigation toggle buttons in components/Nav/MobileNavbar.tsx and to the GitHub link in Social.tsx. Four nav elements got the labels Main, Social links, Documentation sidebar and Showcase navigation. Showcase images got alt text built from the item title, and the footer heart icon got aria-hidden. The logos track in components/UsersLogos/index.tsx got tabIndex 0, a role, an aria-label, and an onKeyDown handler for Enter and Space."
+  ],
+  "files": [
+    "components/Nav/MobileNavbar.tsx",
+    "components/Nav/Navbar.tsx",
+    "components/Nav/Sidebar.tsx",
+    "components/Nav/Social.tsx",
+    "components/Slider/Navigation.tsx",
+    "components/UsersLogos/index.tsx"
+  ],
+  "prs": [
+    {
+      "number": 993,
+      "title": "fix: improve accessibility across site",
+      "url": "https://github.com/styled-components/styled-components-website/pull/993",
+      "merged_at": "2026-03-19"
+    }
+  ]
+}

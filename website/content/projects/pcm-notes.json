@@ -1,0 +1,50 @@
+{
+  "slug": "pcm-notes",
+  "name": "pcm-notes",
+  "title": "PCM Notes",
+  "tagline": "Offline handwritten Physics, Chemistry and Maths revision notes for JEE and NEET, in a native iPhone and iPad reader.",
+  "summary": [
+    "PCM Notes turns a handwritten Physics, Chemistry and Mathematics archive into a native reader for iPhone and iPad. It is for students revising for JEE Main, JEE Advanced and NEET. The archive holds 91 chapters across 2,173 pages. Physics and Chemistry cover JEE and NEET revision, Mathematics is organised for JEE Main and Advanced, and Biology is not included.",
+    "All 91 chapter PDFs are bundled with the app, so reading works without a connection. A build tool converts the tracked JPEG pages into chapter PDFs during the Xcode build, and PDFKit renders them. A shared catalog.json file drives both the app and the website, and the build rejects a catalog that differs from the source page files. Progress, layout and appearance are stored locally in UserDefaults.",
+    "The app has no account, subscription or paywall. A Support tab offers four optional tips through StoreKit and RevenueCat, which add no content or features. The code is MIT-licensed. The handwritten notes, chapter PDFs, icon and branding are not covered by that license and remain all rights reserved."
+  ],
+  "features": [
+    "91 chapter PDFs bundled for fully offline reading",
+    "Full-screen PDF reader that opens straight from the chapter list",
+    "Per-chapter reading progress with one-tap resume",
+    "Page slider, previous and next controls, pinch-to-zoom and PDF sharing",
+    "Chapter sidebar and two-page spread on iPad and other wide displays",
+    "Chapter search by title or number within each subject",
+    "System, Light and Dark appearance",
+    "No account, advertising or tracking; only optional tips"
+  ],
+  "stack": [
+    "SwiftUI",
+    "PDFKit",
+    "StoreKit",
+    "RevenueCat",
+    "Swift Testing",
+    "HTML/CSS/JavaScript",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/pcm-notes"
+    },
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/pcm-notes-jee-neet/id6792598227"
+    },
+    {
+      "label": "Website",
+      "url": "https://pcm-notes.apoorvdarshan.com/"
+    }
+  ],
+  "license": "MIT"
+}

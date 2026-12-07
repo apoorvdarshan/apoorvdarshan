@@ -1,0 +1,31 @@
+{
+  "slug": "asttokens-lone-cr-indexerror",
+  "name": "asttokens",
+  "repo": "gristlabs/asttokens",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing an asttokens IndexError on lone carriage returns",
+  "tagline": "Made asttokens treat a lone carriage return as a line boundary, fixing an IndexError on source with mixed line endings.",
+  "problem": [
+    "asttokens.ASTTokens(src, parse=True) raised IndexError: list index out of range on valid source that mixed a lone carriage return with a line feed and ended with an attribute access. The minimal input from the pull request was \"\\ry.y\\n\". This was issue #105.",
+    "ast.parse() treats \\r, \\r\\n and \\n as line boundaries and put y.y on line 2. LineNumbers only recognised boundaries matched by a multiline ^. On Python 3.8 to 3.11 and PyPy, tokenize emitted the whole input as one NL token, so the AST positions landed on the ENDMARKER and MarkTokens.handle_attr() walked past the end of the token list."
+  ],
+  "change": [
+    "In asttokens/line_numbers.py the pull request computes line starts from the regex \\r\\n|\\r|\\n. In asttokens/util.py, generate_tokens() replaces each lone \\r with \\n before tokenizing. The replacement keeps the length the same, so token offsets still map to the original source, and \\r\\n is left unchanged. Tests were added for line numbers, for marking tokens in source with mixed line endings, and for generate_tokens()."
+  ],
+  "files": [
+    "asttokens/line_numbers.py",
+    "asttokens/util.py",
+    "tests/test_line_numbers.py",
+    "tests/test_mark_tokens.py",
+    "tests/test_util.py"
+  ],
+  "prs": [
+    {
+      "number": 174,
+      "title": "Fix IndexError on source mixing lone CR with LF line endings (#105)",
+      "url": "https://github.com/gristlabs/asttokens/pull/174",
+      "merged_at": "2026-07-12"
+    }
+  ]
+}

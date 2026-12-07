@@ -1,0 +1,52 @@
+{
+  "slug": "tethershot",
+  "name": "TetherShot",
+  "title": "TetherShot",
+  "tagline": "A native Mac app that captures your iPhone or Android screen over USB or Wi-Fi into a folder you choose and onto the clipboard.",
+  "summary": [
+    "TetherShot is a native macOS app for taking screenshots of a connected iPhone or Android phone from the Mac. A capture is saved as a PNG to a folder you choose and copied to the clipboard. It is for developers and anyone who often needs phone screenshots on their Mac without sending files across.",
+    "macOS exposes a tethered iPhone's screen as an AVFoundation source, and the app grabs one full-resolution frame from it over USB. Wi-Fi capture uses a RemoteXPC tunnel kept alive by a pymobiledevice3 daemon, so it works without a cable and while the phone is locked. Android phones are discovered through ADB and captured with the native screencap command. The backends share one capture protocol.",
+    "The app has a single-window dashboard and an optional menu-bar control, and it keeps capturing in the background when the window is closed. It runs on macOS 14 or later, on Apple silicon and Intel. It is local-first, with no account, analytics or servers. Installs are available through a Homebrew cask, a signed and notarized DMG, or npm, which builds from source."
+  ],
+  "features": [
+    "USB capture of a trusted iPhone at full resolution through AVFoundation",
+    "Wi-Fi iPhone capture over a RemoteXPC tunnel, after a one-time setup",
+    "Android capture through ADB over USB or wireless debugging",
+    "Every capture copied to the clipboard, on by default",
+    "Global hotkey, Command-Shift-7, to capture every connected device or one preferred phone",
+    "Any destination folder, timestamped filenames and optional per-device subfolders",
+    "USB and Wi-Fi appearances of the same phone merged into one device",
+    "In-app updates that verify the signed GitHub release before replacing the app"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "AVFoundation",
+    "CoreMediaIO",
+    "pymobiledevice3",
+    "ADB",
+    "Node.js"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/TetherShot"
+    },
+    {
+      "label": "Website",
+      "url": "https://tethershot.apoorvdarshan.com"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/tethershot"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "opencode-image-gen",
+  "name": "OpenCode Image Gen",
+  "title": "OpenCode Image Gen",
+  "tagline": "Archived OpenCode plugin for generating and editing images through ChatGPT, Grok Imagine or Gemini.",
+  "summary": [
+    "OpenCode Image Gen is a plugin for OpenCode V2 that adds image generation and editing tools for coding agents. It has three connectors: OpenAI GPT Image through a ChatGPT subscription or API key, xAI Grok Imagine through a SuperGrok subscription or API key, and Google Gemini with a Gemini API key. It is an MIT-licensed derivative of Marcio Costa Silva's opencode-image-gen.",
+    "The plugin reuses connections configured with OpenCode's /connect command. Before each model request it picks the connector that matches the session's provider, or a configured fallback, and narrows the tool schemas to the arguments that connector supports. The OpenAI subscription path sends requests through a Codex chat model that calls the hosted image_generation tool. Outputs are written inside the session working directory and never overwrite existing files.",
+    "The repository is archived and no longer maintained. OpenCode now has a built-in, experimental generate_image tool that works with connected providers' image models, and that is the recommended tool to use instead. The subscription path relied on an undocumented Codex endpoint that can change without notice."
+  ],
+  "features": [
+    "generate_image tool for new images from a text prompt",
+    "edit_image tool for reference-guided generation from one to five local images",
+    "OpenAI, xAI and Google connectors, selected from the session's provider",
+    "Optional fallback connector when the current provider cannot generate images",
+    "Configurable GPT Image and Gemini models",
+    "Automatic choice of the Codex dispatcher model based on the account's plan",
+    "Local conversion with Sharp so output matches the requested format",
+    "Result metadata names the connector, model and billing mode"
+  ],
+  "stack": [
+    "TypeScript",
+    "Bun",
+    "OpenCode plugin API",
+    "Sharp"
+  ],
+  "platforms": [
+    "OpenCode"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/opencode-image-gen"
+    }
+  ],
+  "license": "MIT"
+}

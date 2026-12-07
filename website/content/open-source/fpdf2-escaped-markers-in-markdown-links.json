@@ -1,0 +1,31 @@
+{
+  "slug": "fpdf2-escaped-markers-in-markdown-links",
+  "name": "fpdf2",
+  "repo": "py-pdf/fpdf2",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Handling escaped markdown markers inside fpdf2 markdown links",
+  "tagline": "Made fpdf2 consume escape backslashes inside markdown link labels and keep LINES re-serialization stable.",
+  "problem": [
+    "Escaping a markdown marker inside the display text of a link left the backslashes in the output. The text [\\**Issue\\** 1844](url) rendered as \\**Issue\\** instead of **Issue**. Link text was emitted as a single fragment without going through the escape handling used everywhere else. On the LINES re-serialization side the link text was written back verbatim, while text outside links was escaped, so a round trip produced double-escaped output."
+  ],
+  "change": [
+    "The pull request changed _parse_chars in fpdf/fpdf.py to parse a link label by calling itself on the label, passing the current emphasis state through a new _initial_emphasis argument. Each resulting fragment gets the link destination, the link underline and the link colour. Before that, a new helper, _markdown_escape_unbalanced_link_markers, escapes any marker kind that does not form complete pairs in the label, so an opening marker cannot span the link boundary.",
+    "Marker detection moved into a new _markdown_marker_at method that uses a MARKDOWN_MARKERS tuple. The LINES re-serialization now passes link text through the existing escape() helper. Per the changelog entry, balanced markdown styles inside link labels are parsed and unbalanced markers stay literal. Tests were added in test_markdown_parse.py and test_multi_cell_markdown.py."
+  ],
+  "files": [
+    "fpdf/fpdf.py",
+    "test/text/test_markdown_parse.py",
+    "test/text/test_multi_cell_markdown.py",
+    "test/text/multi_cell_markdown_dry_run_lines_output_escape.pdf",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 1883,
+      "title": "Handle escaped markdown markers inside markdown links",
+      "url": "https://github.com/py-pdf/fpdf2/pull/1883",
+      "merged_at": "2026-09-02"
+    }
+  ]
+}

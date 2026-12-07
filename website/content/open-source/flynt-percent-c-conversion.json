@@ -1,0 +1,29 @@
+{
+  "slug": "flynt-percent-c-conversion",
+  "name": "flynt",
+  "repo": "ikamensh/flynt",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Stopping flynt from converting %c formatting to f-strings",
+  "tagline": "Made flynt refuse to convert %c percent formatting, because the f-string :c format spec rejects string arguments.",
+  "problem": [
+    "flynt rewrote \"%c: \" % letter as f\"{letter:c}: \". When letter was a string such as \"a\", the original code printed a: and the rewritten code raised ValueError: Unknown format code 'c' for object of type 'str'. Percent formatting with %c accepts an integer or a single-character string, while the f-string :c format spec accepts only an integer.",
+    "In src/flynt/transform/percent_transformer.py, formatted_value() had no special handling for c. It is not in conversion_methods or integer_specificers, so it fell through to ast_formatted_value and was copied into the f-string as the format spec. This happened on every conversion path, since tuple, list, dict and generic arguments all go through formatted_value()."
+  ],
+  "change": [
+    "The pull request added a guard at the top of formatted_value(): if fmt_spec is c, it raises ConversionRefused with a message that f-strings behave differently from % formatting. flynt cannot know the argument type, so it leaves the expression alone. ConversionRefused is already caught in transform_chunk(), so the result is no change to that chunk. The guard applies at every aggressive level.",
+    "Two regression tests for the linked issue were added to test/test_edits.py. test_percent_c_string_no_change checks that the expression is unchanged and still evaluates. test_percent_c_no_change_aggressive sets state.aggressive to 2 and checks that the count of changes is 0 and the output equals the input."
+  ],
+  "files": [
+    "src/flynt/transform/percent_transformer.py",
+    "test/test_edits.py"
+  ],
+  "prs": [
+    {
+      "number": 254,
+      "title": "Don't convert %c percent formatting to f-strings (fixes #253)",
+      "url": "https://github.com/ikamensh/flynt/pull/254",
+      "merged_at": "2026-07-16"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "freecodecamp-ochenta-y-un-example",
+  "name": "freeCodeCamp",
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "kind": "docs",
+  "language": "Markdown",
+  "title": "Correcting the ochenta y un example in freeCodeCamp's Spanish course",
+  "tagline": "Replaced a wrong example in a Spanish numbers lesson so the ochenta y un rule is shown with the number 81.",
+  "problem": [
+    "A Spanish A1 lesson in freeCodeCamp's curriculum, in the block es-a1-learn-numbers-61-to-100, explained that ochenta y uno (81) becomes ochenta y un before a masculine noun. The example that followed the rule did not show it. It read \"Ochenta y cuatro años - Eighty-four years\", which uses 84, a number the rule does not apply to. This was issue #66540."
+  ],
+  "change": [
+    "The pull request changed one line in the challenge file. The example now reads \"Ochenta y un años - Eighty-one years\", so the sentence that introduces the rule is followed by the number it describes, in the shortened form used before a masculine noun. No other text in the lesson was touched."
+  ],
+  "files": [
+    "curriculum/challenges/english/blocks/es-a1-learn-numbers-61-to-100/6972c4b262c368b1f2ba7846.md"
+  ],
+  "prs": [
+    {
+      "number": 66544,
+      "title": "fix(curriculum): correct example for ochenta y uno gender rule",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/66544",
+      "merged_at": "2026-03-23"
+    }
+  ]
+}

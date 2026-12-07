@@ -1,0 +1,22 @@
+{
+  "slug": "awesome-swift-macos-apps",
+  "name": "awesome-swift-macos-apps",
+  "repo": "jaywcjlove/awesome-swift-macos-apps",
+  "kind": "listing",
+  "title": "Coincide and TetherShot added to awesome-swift-macos-apps",
+  "tagline": "Two pull requests added Apoorv's macOS apps Coincide and TetherShot to the list's README.",
+  "prs": [
+    {
+      "number": 196,
+      "title": "Add Coincide to AI",
+      "url": "https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/196",
+      "merged_at": "2026-11-02"
+    },
+    {
+      "number": 101,
+      "title": "Add TetherShot",
+      "url": "https://github.com/jaywcjlove/awesome-swift-macos-apps/pull/101",
+      "merged_at": "2026-08-23"
+    }
+  ]
+}

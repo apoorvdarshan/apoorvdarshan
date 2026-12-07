@@ -1,0 +1,27 @@
+{
+  "slug": "imapclient-unselect-folder-state",
+  "name": "IMAPClient",
+  "repo": "mjs/imapclient",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Resetting IMAP state after unselect_folder() in IMAPClient",
+  "tagline": "Made unselect_folder() set the connection state back to AUTH after a successful UNSELECT.",
+  "problem": [
+    "Calling enable(\"UTF8=ACCEPT\") after select_folder(\"INBOX\") and unselect_folder() raised IllegalStateError: ENABLE command illegal in state SELECTED. unselect_folder() in imapclient/imapclient.py sent UNSELECT with self._imap._simple_command(\"UNSELECT\") and never changed self._imap.state. imaplib.IMAP4.unselect() sets the state to AUTH on success, and close_folder() worked because it goes through imaplib's close. This was issue 639."
+  ],
+  "change": [
+    "The pull request made unselect_folder() keep the response type and set self._imap.state to \"AUTH\" when it is \"OK\", mirroring imaplib.IMAP4.unselect(). A test, test_unselect_resets_state_to_auth, sets the mocked state to SELECTED, calls unselect_folder() and asserts that the state is AUTH. The change is confined to unselect_folder()."
+  ],
+  "files": [
+    "imapclient/imapclient.py",
+    "tests/test_imapclient.py"
+  ],
+  "prs": [
+    {
+      "number": 644,
+      "title": "Reset IMAP state to AUTH after unselect_folder() (fixes #639)",
+      "url": "https://github.com/mjs/imapclient/pull/644",
+      "merged_at": "2026-09-05"
+    }
+  ]
+}

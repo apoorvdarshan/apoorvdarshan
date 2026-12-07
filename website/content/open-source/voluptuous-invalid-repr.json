@@ -1,0 +1,27 @@
+{
+  "slug": "voluptuous-invalid-repr",
+  "name": "voluptuous",
+  "repo": "alecthomas/voluptuous",
+  "kind": "feature",
+  "language": "Python",
+  "title": "Adding __repr__ to voluptuous Invalid errors",
+  "tagline": "Gave Invalid a __repr__ that includes the path and error type, the same context its __str__ already shows.",
+  "problem": [
+    "repr() of a voluptuous Invalid error dropped the path and error type. str(err) gave \"expected int for dictionary value @ data['k']\", but repr(err) gave TypeInvalid('expected int'), because Invalid defined __str__ and no __repr__. MultipleInvalid.__repr__ renders its errors list, so logging or inspecting a MultipleInvalid showed a list of sub-errors without their paths. This was issue 358."
+  ],
+  "change": [
+    "The pull request added a __repr__ method to Invalid in voluptuous/error.py that returns the class name wrapped around repr(str(self)). repr(err) now gives TypeInvalid(\"expected int for dictionary value @ data['k']\"), and the same text appears inside the MultipleInvalid repr. Validation behaviour is unchanged. A test, test_invalid_repr_includes_path_and_type, covers both cases."
+  ],
+  "files": [
+    "voluptuous/error.py",
+    "voluptuous/tests/tests.py"
+  ],
+  "prs": [
+    {
+      "number": 546,
+      "title": "Add __repr__ to Invalid so it surfaces the path and error type (#358)",
+      "url": "https://github.com/alecthomas/voluptuous/pull/546",
+      "merged_at": "2026-07-05"
+    }
+  ]
+}

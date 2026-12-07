@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { buildPages, contentIndex, renderPage, sitemapXml, slugify } from '../content-pages.mjs'
+import { HIRE_PAGES } from '../../content/site-pages.mjs'
+
+const TEMPLATE = `<!doctype html><html><head>
+<meta name="description" content="x" />
+<!-- SEO:canonical -->
+<!-- SEO:social -->
+<!-- SEO:structured-data -->
+<title>x</title>
+<script type="module" crossorigin src="/assets/index.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index.css">
+</head><body><div id="root"></div></body></html>`
+
+const built = await buildPages()
+
+test('every page has a unique, well-formed path and usable metadata', () => {
+  const paths = new Set()
+  for (const page of built.pages) {
+    assert.match(page.path, /^\/[a-z0-9]+(?:[-/][a-z0-9]+)*$/, page.path)
+    assert.ok(!paths.has(page.path), `duplicate ${page.path}`)
+    paths.add(page.path)
+    assert.ok(page.title.length >= 10 && page.title.length <= 110, `${page.path} title length ${page.title.length}`)
+    assert.ok(page.description.length >= 50 && page.description.length <= 160, `${page.path} description length ${page.description.length}`)
+    assert.ok(page.html.includes('<h1>'), `${page.path} has no heading`)
+  }
+  assert.ok(built.pages.length >= 20)
+})
+
+test('page titles and descriptions are not duplicated', () => {
+  for (const key of ['title', 'description']) {
+    const seen = new Map()
+    for (const page of built.pages) {
+      assert.ok(!seen.has(page[key]), `${page.path} repeats the ${key} of ${seen.get(page[key])}`)
+      seen.set(page[key], page.path)
+    }
+  }
+})
+
+test('internal links point at pages that exist', () => {
+  const known = new Set([...built.pages.map((page) => page.path), '/', '/projects', '/open-source', '/experience', '/education', '/resume'])
+  for (const page of built.pages) {
+    for (const [, href] of page.html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
+      assert.ok(known.has(href), `${page.path} links to missing ${href}`)
+    }
+  }
+})
+
+test('hire pages only cite projects that have a page', () => {
+  const projects = contentIndex(built).projects
+  for (const hire of HIRE_PAGES) {
+    const cited = hire.proof.filter((name) => projects[name])
+    assert.ok(cited.length >= 3, `${hire.slug} cites ${cited.length} projects with pages`)
+  }
+})
+
+test('rendered pages carry their own head and no app bundle', () => {
+  const page = built.pages[0]
+  const html = renderPage(TEMPLATE, page)
+  assert.ok(html.includes(`<link rel="canonical" href="https://apoorvdarshan.com${page.path}" />`))
+  assert.ok(!html.includes('type="module"'))
+  assert.ok(html.includes('application/ld+json'))
+  JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)[1])
+})
+
+test('content is escaped', () => {
+  const html = renderPage(TEMPLATE, { path: '/x', title: 'A <b> & "c"', description: 'd'.repeat(60), html: '<h1>x</h1>', schema: [] })
+  assert.ok(html.includes('<title>A &lt;b&gt; &amp; &quot;c&quot;</title>'))
+})
+
+test('the sitemap lists every page once with valid dates', () => {
+  const xml = sitemapXml(built.pages)
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+  assert.equal(new Set(locations).size, locations.length)
+  assert.equal(locations.length, built.pages.length + 5)
+  for (const [, date] of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert.match(date, /^\d{4}-\d{2}-\d{2}$/)
+})
+
+test('slugify', () => {
+  assert.equal(slugify('Creative, 3D & Vision'), 'creative-3d-and-vision')
+})

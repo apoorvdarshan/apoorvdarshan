@@ -1,0 +1,151 @@
+{
+  "slug": "backend-conversations-and-tasks",
+  "title": "Omi backend: conversations, memories and tasks",
+  "tagline": "Backend fixes for conversation finalization, merging, search, imports, memory lists and task caches and reminders.",
+  "overview": [
+    "After a recording ends, the Omi backend finalizes it into a conversation with a summary, memories and action items, which the apps call tasks. Conversations can be merged, searched and imported from other services, and developer webhooks fire when one is created. Memories and tasks are stored in Firestore, read through paged list endpoints, and tasks are served from a per-user list cache.",
+    "Apoorv's merged pull requests here fixed how the backend handles duplicate and overlapping conversations: the same audio captured by two devices, merges of conversations that overlap in time, and a webhook sent for a merge that later rolled back. Others fixed paged memory lists that stopped early at hidden rows, task list caches not invalidated by writes, reminders that kept an old title after a rename, and file-name and archive handling in the Limitless and Zoom importers."
+  ],
+  "highlights": [
+    {
+      "number": 22257,
+      "title": "fix(search): keep keyword hits that spoken-word hits push off page one",
+      "url": "https://github.com/BasedHardware/omi/pull/22257",
+      "merged_at": "2026-10-29",
+      "what": "On page 1 of conversation search, spoken-word hits were placed ahead of the Typesense hits and the page was cut, so some keyword hits never appeared on any page. Transcript-only hits now take only the slots the Typesense hits leave."
+    },
+    {
+      "number": 22320,
+      "title": "fix(merge): complete merges of conversations that overlap in time",
+      "url": "https://github.com/BasedHardware/omi/pull/22320",
+      "merged_at": "2026-10-19",
+      "what": "Merging two conversations that overlap in time failed, because the correction transfer expected each source's lines as one block and raised ReviewConflict. The merge now returns each line's merged index and passes those placements to the transfer."
+    },
+    {
+      "number": 22415,
+      "title": "fix(merge): hold the created webhook until the merge can no longer roll back",
+      "url": "https://github.com/BasedHardware/omi/pull/22415",
+      "merged_at": "2026-10-19",
+      "what": "The conversation_created webhook was submitted while a merged conversation was processed, before a step that could still roll the merge back. perform_merge_async now collects that send through a created_webhook_observer and releases it after the transfer returns."
+    },
+    {
+      "number": 22264,
+      "title": "fix(backend): re-arm a task's phone reminder when it is renamed",
+      "url": "https://github.com/BasedHardware/omi/pull/22264",
+      "merged_at": "2026-10-19",
+      "what": "Task writers re-sent the phone reminder message only when completion, status or due date changed, so a renamed task kept firing under its old title. All six writers now ask one predicate, action_item_write_affects_reminder, which includes description."
+    },
+    {
+      "number": 21713,
+      "title": "fix(memories): keep historical list pages full past hidden rows",
+      "url": "https://github.com/BasedHardware/omi/pull/21713",
+      "merged_at": "2026-10-16",
+      "what": "The historical memory index dropped rejected and invalidated rows after reading its windows, and callers treated a short page as the end of data. The fix grows each window, doubling, until it holds enough visible rows or is exhausted."
+    },
+    {
+      "number": 13703,
+      "title": "fix(backend): fold cross-device duplicate captures at finalization (#3244)",
+      "url": "https://github.com/BasedHardware/omi/pull/13703",
+      "merged_at": "2026-09-13",
+      "what": "When an Omi device and the macOS app heard the same room, the user saw the same conversation twice. The PR added a duplicate-capture policy at finalization that compares time-window coverage and word bigrams, and sends the duplicate through the existing discard exit."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22257,
+      "title": "fix(search): keep keyword hits that spoken-word hits push off page one",
+      "url": "https://github.com/BasedHardware/omi/pull/22257",
+      "merged_at": "2026-10-29"
+    },
+    {
+      "number": 22773,
+      "title": "fix(backend): break app catalog score ties by installs",
+      "url": "https://github.com/BasedHardware/omi/pull/22773",
+      "merged_at": "2026-10-29"
+    },
+    {
+      "number": 22777,
+      "title": "fix(workstreams): return the newest journal events from workstream detail",
+      "url": "https://github.com/BasedHardware/omi/pull/22777",
+      "merged_at": "2026-10-29"
+    },
+    {
+      "number": 22848,
+      "title": "fix(action-items): notify the sharer only when a task first completes",
+      "url": "https://github.com/BasedHardware/omi/pull/22848",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22275,
+      "title": "fix(memories): stop short-word memory searches from listing every memory",
+      "url": "https://github.com/BasedHardware/omi/pull/22275",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22375,
+      "title": "fix(action-items): page the idempotency lookup past deleted matches",
+      "url": "https://github.com/BasedHardware/omi/pull/22375",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22264,
+      "title": "fix(backend): re-arm a task's phone reminder when it is renamed",
+      "url": "https://github.com/BasedHardware/omi/pull/22264",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22277,
+      "title": "fix(tasks): invalidate cached task lists after workstream task writes",
+      "url": "https://github.com/BasedHardware/omi/pull/22277",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22415,
+      "title": "fix(merge): hold the created webhook until the merge can no longer roll back",
+      "url": "https://github.com/BasedHardware/omi/pull/22415",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22273,
+      "title": "fix(memories): resume ledger history pages after the last returned row",
+      "url": "https://github.com/BasedHardware/omi/pull/22273",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22270,
+      "title": "fix(imports): read Zoom's GMT file-name times as UTC",
+      "url": "https://github.com/BasedHardware/omi/pull/22270",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22251,
+      "title": "fix(tasks): invalidate cached task lists when a suggestion is accepted",
+      "url": "https://github.com/BasedHardware/omi/pull/22251",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22320,
+      "title": "fix(merge): complete merges of conversations that overlap in time",
+      "url": "https://github.com/BasedHardware/omi/pull/22320",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 21712,
+      "title": "fix(imports): skip macOS archive metadata in Limitless ZIP imports",
+      "url": "https://github.com/BasedHardware/omi/pull/21712",
+      "merged_at": "2026-10-16"
+    },
+    {
+      "number": 21713,
+      "title": "fix(memories): keep historical list pages full past hidden rows",
+      "url": "https://github.com/BasedHardware/omi/pull/21713",
+      "merged_at": "2026-10-16"
+    },
+    {
+      "number": 13703,
+      "title": "fix(backend): fold cross-device duplicate captures at finalization (#3244)",
+      "url": "https://github.com/BasedHardware/omi/pull/13703",
+      "merged_at": "2026-09-13"
+    }
+  ]
+}

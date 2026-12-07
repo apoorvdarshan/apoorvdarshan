@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Content pages
+
+- Added static pages for projects, open-source contributions, Omi work, hiring,
+  about and contact, with category hubs, breadcrumbs and structured data.
+- The sitemap is now generated at build time.
+
 ## 2026-10-12 — Security baseline
 
 - Added security reporting and contribution procedures, automated checks and

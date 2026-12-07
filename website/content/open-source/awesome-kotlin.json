@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-kotlin",
+  "name": "awesome-kotlin",
+  "repo": "Heapy/awesome-kotlin",
+  "kind": "listing",
+  "title": "Verceltics added to awesome-kotlin",
+  "tagline": "Added Apoorv's Android app Verceltics to the Android Projects subcategory in Android.awesome.kts.",
+  "prs": [
+    {
+      "number": 1207,
+      "title": "Add Verceltics to Android projects",
+      "url": "https://github.com/Heapy/awesome-kotlin/pull/1207",
+      "merged_at": "2026-10-30"
+    }
+  ]
+}

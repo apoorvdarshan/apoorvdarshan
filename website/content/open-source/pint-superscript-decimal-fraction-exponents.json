@@ -1,0 +1,28 @@
+{
+  "slug": "pint-superscript-decimal-fraction-exponents",
+  "name": "Pint",
+  "repo": "hgrecco/pint",
+  "kind": "feature",
+  "language": "Python",
+  "title": "Supporting decimal and fraction superscript exponents in Pint",
+  "tagline": "Taught Pint's string preprocessor to read U+22C5 as a decimal point and U+2E0D as a fraction slash in superscript exponents.",
+  "problem": [
+    "Unit strings with a superscript decimal point or fraction slash inside an exponent raised UndefinedUnitError. ureg.Unit(\"gr²\") worked, but ureg.Unit(\"gr⁰⋅³³³\") failed with '⋅' is not defined, and ureg.Unit(\"gr¹⸍³\") failed with '⸍' is not defined. The superscript handling in string_preprocessor only knew superscript digits, the minus sign, and the interpunct used for multiplication."
+  ],
+  "change": [
+    "The pull request extended two module-level values in pint/util.py. _pretty_table now maps ⋅ (U+22C5) to a full stop and ⸍ (U+2E0D) to a slash. _pretty_exp_re now accepts ⋅ as a decimal separator and ⸍ followed by superscript digits as a fraction part. The exponent is already wrapped as **(...), so gr¹⸍³ becomes gr**(1/3) and gr⁰⋅³³³ becomes gr**(0.333). The interpunct · (U+00B7) is a different character and still means multiplication. A new test, test_superscript in pint/testsuite/test_util.py, covers the existing forms, the interpunct case and the two new separators. CHANGES was updated."
+  ],
+  "files": [
+    "pint/util.py",
+    "pint/testsuite/test_util.py",
+    "CHANGES"
+  ],
+  "prs": [
+    {
+      "number": 2330,
+      "title": "Support superscript decimal point and fraction slash in exponents (#2250)",
+      "url": "https://github.com/hgrecco/pint/pull/2330",
+      "merged_at": "2026-07-26"
+    }
+  ]
+}

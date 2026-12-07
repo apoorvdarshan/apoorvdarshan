@@ -1,0 +1,29 @@
+{
+  "slug": "inflect-ordinal-negative-numbers",
+  "name": "inflect",
+  "repo": "jaraco/inflect",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Handling negative numbers in inflect's ordinal()",
+  "tagline": "Made ordinal() accept a leading minus sign and pick the suffix from the absolute value.",
+  "problem": [
+    "ordinal() mishandled negative numbers. p.ordinal(-1) raised TypeError: expected string or bytes-like object, got 'int'. p.ordinal(\"-1\") returned '-1th' and p.ordinal(\"-21\") returned '-21th'. The method decides whether its input is numeric with DIGIT.match(str(num)), and DIGIT does not match a leading minus. Negative input fell through to _sub_ord, which is meant for words such as \"one\"."
+  ],
+  "change": [
+    "The pull request widened the numeric check in inflect/__init__.py to also accept a string that starts with \"-\" followed by a digit. The suffix lookup now uses abs(n) % 100 and abs(n) % 10, because -1 % 10 is 9 in Python and would select the wrong suffix. ordinal(-1) now returns '-1st', ordinal(-2) returns '-2nd' and ordinal(-113) returns '-113th'.",
+    "Positive numbers, floats and word inputs are unchanged. A new test, test_negative_ordinals, covers ints and strings including the teens, and a newsfragments/192.bugfix.rst entry was added. The pull request left the separate ordinal(1.0) question from issue #192 alone, as its body states."
+  ],
+  "files": [
+    "inflect/__init__.py",
+    "tests/test_inflections.py",
+    "newsfragments/192.bugfix.rst"
+  ],
+  "prs": [
+    {
+      "number": 259,
+      "title": "Handle negative numbers in ordinal() (#192)",
+      "url": "https://github.com/jaraco/inflect/pull/259",
+      "merged_at": "2026-10-20"
+    }
+  ]
+}

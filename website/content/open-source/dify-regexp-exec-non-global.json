@@ -1,0 +1,31 @@
+{
+  "slug": "dify-regexp-exec-non-global",
+  "name": "dify",
+  "repo": "langgenius/dify",
+  "kind": "refactor",
+  "language": "TypeScript",
+  "title": "Replacing String.match() with RegExp.exec() in Dify's web app",
+  "tagline": "Swapped string.match(regex) for regex.exec(string) wherever the regex had no global flag, across 18 files in web/.",
+  "problem": [
+    "Dify's web code called String.match() with regular expressions that had no global flag in about 22 places. Issue 25199 tracked this under SonarQube rule S6594, which asks for RegExp.exec() in that case. Without the g flag, String.match() delegates to RegExp.exec() internally, so the two calls return the same result and the match() form only adds an indirection."
+  ],
+  "change": [
+    "The pull request rewrote each of those calls from string.match(regex) to regex.exec(string) in 18 files, including web/utils/format.ts, web/utils/urlValidation.ts, web/utils/error-parser.ts and the mermaid and block-input components. The change was 22 lines added and 22 removed. Calls that use a regex with the g flag were left as match(), because a global match returns every match and exec() does not."
+  ],
+  "files": [
+    "web/app/components/app/configuration/index.tsx",
+    "web/app/components/base/block-input/index.tsx",
+    "web/app/components/base/mermaid/utils.ts",
+    "web/utils/error-parser.ts",
+    "web/utils/format.ts",
+    "web/utils/urlValidation.ts"
+  ],
+  "prs": [
+    {
+      "number": 32386,
+      "title": "refactor(web): replace String.match() with RegExp.exec() for non-global regex",
+      "url": "https://github.com/langgenius/dify/pull/32386",
+      "merged_at": "2026-02-18"
+    }
+  ]
+}

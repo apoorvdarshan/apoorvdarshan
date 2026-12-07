@@ -1,0 +1,27 @@
+{
+  "slug": "kornia-nms-box-shape-validation",
+  "name": "kornia",
+  "repo": "kornia/kornia",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing the box shape check in kornia's nms",
+  "tagline": "Changed the nms shape guard from and to or so boxes that are not exactly (N, 4) raise ValueError.",
+  "problem": [
+    "kornia.geometry.bbox.nms documents boxes of shape (N, 4), but its guard joined the rank check and the last-dimension check with and. A tensor had to fail both checks to be rejected, so (N, 5) and (B, N, 4) inputs got through. According to the pull request, (N, 5) then failed later with an internal unpacking error, and (B, N, 4) could return meaningless indices or enter a runaway allocation path. This was issue #4019."
+  ],
+  "change": [
+    "The pull request changed the condition in kornia/geometry/bbox.py to boxes.ndim != 2 or boxes.shape[-1] != 4, so either problem raises ValueError with the message \"boxes expected as Nx4\". A parametrized test, test_invalid_boxes_shape, passes zero-filled boxes of shape (3, 5) and (2, 3, 4) and expects that ValueError for both."
+  ],
+  "files": [
+    "kornia/geometry/bbox.py",
+    "tests/geometry/test_bbox.py"
+  ],
+  "prs": [
+    {
+      "number": 4121,
+      "title": "fix(geometry): validate nms box shape",
+      "url": "https://github.com/kornia/kornia/pull/4121",
+      "merged_at": "2026-09-01"
+    }
+  ]
+}

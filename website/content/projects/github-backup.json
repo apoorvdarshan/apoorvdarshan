@@ -1,0 +1,39 @@
+{
+  "slug": "github-backup",
+  "name": "github-backup",
+  "title": "GitHub backup",
+  "tagline": "Scheduled GitHub Actions job that mirrors every repository of a GitHub account to private GitLab projects and verifies them.",
+  "summary": [
+    "GitHub backup makes private, cloud-only copies of all repositories owned by one GitHub account, including forks, archived and private repositories. Apoorv Darshan uses it for his own account. A daily GitHub Actions job copies each repository to its own private project on GitLab. No Mac, local cron or self-hosted runner is involved, and new repositories are discovered automatically.",
+    "All branches, tags, reachable history and Git LFS objects are copied, with original commit IDs and signatures preserved. Unchanged repositories are skipped and source code is never checked out or run. Refs are verified against GitHub after each write. Before a branch or tag is replaced, the old object is saved under a recovery tag, and leased pushes prevent overwriting concurrent changes. Destinations follow renames by stable GitHub repository ID.",
+    "This is a Git-data backup, not a full account export: issues, pull request discussions, release assets, wikis and packages are not copied. A separate health workflow checks every six hours that the last successful backup is under 30 hours old. Deletions are mirrored only after GitHub confirms them, with a limit of 10 per run."
+  ],
+  "features": [
+    "Daily backup of every owned repository, including private ones, forks and archives",
+    "Copies all branches, tags, history and Git LFS objects",
+    "Recovery tags saved before any rewritten branch or tag is replaced",
+    "Post-write verification of refs against GitHub",
+    "Rename tracking by stable GitHub repository ID",
+    "Deletion safeguard that stops the run when more than 10 sources look deleted",
+    "Freshness check every six hours",
+    "Git bundle fallback for a repository whose history GitLab rejects"
+  ],
+  "stack": [
+    "Python",
+    "GitHub Actions",
+    "Git",
+    "Git LFS",
+    "GitLab API",
+    "GitHub API"
+  ],
+  "platforms": [
+    "GitHub Actions"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/github-backup"
+    }
+  ],
+  "license": "MIT"
+}

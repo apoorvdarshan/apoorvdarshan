@@ -1,0 +1,55 @@
+{
+  "slug": "verceltics",
+  "name": "verceltics",
+  "title": "Verceltics",
+  "tagline": "Open-source native app for hosting, domains, deployments, analytics and uptime on iPhone, iPad and Android.",
+  "summary": [
+    "Verceltics is an independent, open-source operator workspace for developers who manage sites across several providers. It puts hosting platforms, domain registrars and site services behind one native interface on iPhone, iPad and Android. Version 2.1 has 27 separate integrations: 10 hosting platforms, 8 registrars and 9 site services, including Vercel, Cloudflare, Netlify, Google Search Console, Google Analytics and UptimeRobot.",
+    "The iOS app is native SwiftUI with Swift Charts. The Android app is a separate native Kotlin and Jetpack Compose app, with no shared cross-platform UI runtime. Credentials are stored in the device-only iOS Keychain or encrypted with Android Keystore, and requests go directly from the app to each provider's HTTPS API. No Verceltics credential proxy or provider-data server sits in between.",
+    "The app is on the App Store and Google Play, with Pro access sold as monthly, yearly or lifetime plans through RevenueCat. The source is MIT-licensed and can be built for personal use with your own provider credentials. Available data and operations vary with each provider's API, credential scope and account plan."
+  ],
+  "features": [
+    "27 integrations: 10 hosting platforms, 8 domain registrars and 9 site services",
+    "Separate Hosting, Registrars and Sites workspaces with provider-aware dashboards",
+    "Cloudflare accounts, zones, DNS editing, analytics, Pages, Workers, storage, security and cache",
+    "Search performance, indexing, GA4 reporting, Lighthouse and CrUX, uptime and response time",
+    "Credentials kept on the device in iOS Keychain or Android Keystore, with no proxy server",
+    "Detected writes, purchases and destructive requests require confirmation; cross-host redirects are blocked",
+    "Adaptive iPad layout with sidebar navigation and full-width charts",
+    "No app tracking, advertising SDK or provider-data telemetry"
+  ],
+  "stack": [
+    "SwiftUI",
+    "Swift Charts",
+    "Kotlin",
+    "Jetpack Compose",
+    "RevenueCat",
+    "Next.js",
+    "TypeScript",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "Android"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/verceltics"
+    },
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/verceltics/id6761645656"
+    },
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.apoorvdarshan.verceltics"
+    },
+    {
+      "label": "Website",
+      "url": "https://verceltics.com"
+    }
+  ],
+  "license": "MIT"
+}

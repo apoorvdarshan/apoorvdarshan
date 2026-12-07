@@ -1,0 +1,157 @@
+{
+  "slug": "sdks-cli-and-tooling",
+  "title": "Omi SDKs, CLI, plugins and CI tooling contributions",
+  "tagline": "Fixes to the Omi device SDKs in Go, Dart, TypeScript, React Native and Python, the Python CLI, a plugin and CI checks.",
+  "overview": [
+    "The Omi repository includes SDKs for building on the device and its speech-to-text services: device SDKs in Go, Dart and TypeScript under sdks/device, a React Native SDK and a Python SDK. It also has a Python command-line tool, omi, in sdks/python-cli, a plugins service, and CI scripts and checks under the .github directory, along with the documentation site.",
+    "Apoorv's merged pull requests here fixed the same Parakeet streaming bug in three SDKs, where a socket closed before the ready message lost a session's audio without an error, and two Whisper batching bugs. In the CLI they fixed retry handling, exit codes for empty error bodies, JSON output of search-screen, and two Windows differences. Others added authentication to the mentor plugin's transcript buffer, extended a CI checker, and repaired documentation links."
+  ],
+  "highlights": [
+    {
+      "number": 22395,
+      "title": "fix(dart-sdk): deliver the in-flight Whisper batch on stop",
+      "url": "https://github.com/BasedHardware/omi/pull/22395",
+      "merged_at": "2026-11-22",
+      "what": "The Dart WhisperTranscriber dropped a batch's transcript when the runner resolved after stop was called. Batches now run one at a time in input order, and stop queues the buffered tail behind them and completes after the transcript callbacks."
+    },
+    {
+      "number": 22301,
+      "title": "fix(go-sdk): report a Parakeet stream closed before ready",
+      "url": "https://github.com/BasedHardware/omi/pull/22301",
+      "merged_at": "2026-10-19",
+      "what": "The Parakeet server can accept a WebSocket and close it before sending ready. The Go SDK's AppendPCM then returned nil and dropped every chunk. The read loop now stores its error and AppendPCM returns stream closed before ready."
+    },
+    {
+      "number": 13685,
+      "title": "fix(plugins): bind mentor transcript buffer to authenticated uid",
+      "url": "https://github.com/BasedHardware/omi/pull/13685",
+      "merged_at": "2026-09-13",
+      "what": "POST /mentor in the basic plugin used a client-supplied session_id as the only identity for its Redis transcript buffer, with no caller authentication. The PR required a BASIC_MENTOR_WEBHOOK_SECRET and a uid, and keyed the buffer by the authenticated uid."
+    },
+    {
+      "number": 13595,
+      "title": "fix(ci): unwrap bash -c payloads in structured-string sink checker",
+      "url": "https://github.com/BasedHardware/omi/pull/13595",
+      "merged_at": "2026-09-13",
+      "what": "The structured-string sink checker tokenized each run line and matched sinks by basename, so a sink wrapped in bash -c stayed one token and was missed. The PR unwraps known shell -c payloads before applying the existing rules."
+    },
+    {
+      "number": 13593,
+      "title": "fix(react-native): remove stale JS entrypoints shadowing TypeScript SDK",
+      "url": "https://github.com/BasedHardware/omi/pull/13593",
+      "merged_at": "2026-09-12",
+      "what": "Metro resolved the React Native SDK's entry to a legacy src/index.js, which constructed NativeEventEmitter with the retired OmiModule bridge and threw during import. The PR removed the obsolete src/index.js and src/types.js so consumers get the TypeScript implementation."
+    },
+    {
+      "number": 13594,
+      "title": "fix(python-cli): treat empty HTTP error bodies as failures",
+      "url": "https://github.com/BasedHardware/omi/pull/13594",
+      "merged_at": "2026-09-12",
+      "what": "OmiClient._handle_response returned None for any empty body before checking the HTTP status, so an empty 404 made commands exit successfully. The empty-body shortcut now applies only to 2xx responses."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22395,
+      "title": "fix(dart-sdk): deliver the in-flight Whisper batch on stop",
+      "url": "https://github.com/BasedHardware/omi/pull/22395",
+      "merged_at": "2026-11-22"
+    },
+    {
+      "number": 22347,
+      "title": "fix(dart-sdk): report a Parakeet stream closed before ready",
+      "url": "https://github.com/BasedHardware/omi/pull/22347",
+      "merged_at": "2026-11-08"
+    },
+    {
+      "number": 22850,
+      "title": "fix(cli): structure unindexed and stats-error empty screen searches",
+      "url": "https://github.com/BasedHardware/omi/pull/22850",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22771,
+      "title": "fix(go-sdk): refuse Whisper audio appended after Stop",
+      "url": "https://github.com/BasedHardware/omi/pull/22771",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22303,
+      "title": "fix(cli): keep on-device and exact-text hits in search-screen JSON",
+      "url": "https://github.com/BasedHardware/omi/pull/22303",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22314,
+      "title": "fix(cli): keep config load and webhook target reports the same on Windows",
+      "url": "https://github.com/BasedHardware/omi/pull/22314",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22387,
+      "title": "fix(device-ts): report a Parakeet stream closed before ready",
+      "url": "https://github.com/BasedHardware/omi/pull/22387",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22301,
+      "title": "fix(go-sdk): report a Parakeet stream closed before ready",
+      "url": "https://github.com/BasedHardware/omi/pull/22301",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 18879,
+      "title": "fix(docs): point Discord links at the invite that answers on HTTPS",
+      "url": "https://github.com/BasedHardware/omi/pull/18879",
+      "merged_at": "2026-09-26"
+    },
+    {
+      "number": 13869,
+      "title": "chore(failure-class): desktop/windows scope hint for FC-runtime-image-boundary",
+      "url": "https://github.com/BasedHardware/omi/pull/13869",
+      "merged_at": "2026-09-15"
+    },
+    {
+      "number": 13685,
+      "title": "fix(plugins): bind mentor transcript buffer to authenticated uid",
+      "url": "https://github.com/BasedHardware/omi/pull/13685",
+      "merged_at": "2026-09-13"
+    },
+    {
+      "number": 13686,
+      "title": "fix(ci): shell-comparable JSON boolean for Agent VM SHA reuse guard",
+      "url": "https://github.com/BasedHardware/omi/pull/13686",
+      "merged_at": "2026-09-13"
+    },
+    {
+      "number": 13595,
+      "title": "fix(ci): unwrap bash -c payloads in structured-string sink checker",
+      "url": "https://github.com/BasedHardware/omi/pull/13595",
+      "merged_at": "2026-09-13"
+    },
+    {
+      "number": 13596,
+      "title": "test(sdk): BLE callback exception propagation for listen paths",
+      "url": "https://github.com/BasedHardware/omi/pull/13596",
+      "merged_at": "2026-09-13"
+    },
+    {
+      "number": 13594,
+      "title": "fix(python-cli): treat empty HTTP error bodies as failures",
+      "url": "https://github.com/BasedHardware/omi/pull/13594",
+      "merged_at": "2026-09-12"
+    },
+    {
+      "number": 13593,
+      "title": "fix(react-native): remove stale JS entrypoints shadowing TypeScript SDK",
+      "url": "https://github.com/BasedHardware/omi/pull/13593",
+      "merged_at": "2026-09-12"
+    },
+    {
+      "number": 13462,
+      "title": "fix(python-cli): abort retries when Retry-After exceeds 60s",
+      "url": "https://github.com/BasedHardware/omi/pull/13462",
+      "merged_at": "2026-09-11"
+    }
+  ]
+}

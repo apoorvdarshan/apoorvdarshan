@@ -1,0 +1,27 @@
+{
+  "slug": "python-barcode-code128-deterministic-build",
+  "name": "python-barcode",
+  "repo": "WhyNotHugo/python-barcode",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Making Code128 build() deterministic in python-barcode",
+  "tagline": "Reset Code128's charset and digit buffer at the start of _build() so repeated calls return the same output.",
+  "problem": [
+    "Calling build() more than once on the same Code128 instance could return different bit strings. With Code128(\"12A\"), the first call was correct and later calls diverged. _build mutated self._charset and self._digit_buffer while walking the code, and both were set only in __init__. After a build that ended in charset A or B, or with a digit still buffered, the next build started from that stale state and began with START_B instead of START_C."
+  ],
+  "change": [
+    "The fix set self._charset = \"C\" and self._digit_buffer = \"\" at the start of _build() in barcode/codex.py, so every build starts from the same state. Three tests in a new tests/test_code128.py assert that repeated build() and encoded calls are stable and that a reused instance matches a fresh one. Apoorv opened this as pull request #264. That pull request shows as closed, and the change landed on the main branch as a commit authored by Apoorv, 73316bf."
+  ],
+  "files": [
+    "barcode/codex.py",
+    "tests/test_code128.py"
+  ],
+  "prs": [
+    {
+      "number": 264,
+      "title": "Fix Code128 build() producing different output on repeated calls",
+      "url": "https://github.com/WhyNotHugo/python-barcode/commit/73316bf7e485b8aefcf89f3aaab8f76b8f261375",
+      "merged_at": "2026-07-27"
+    }
+  ]
+}

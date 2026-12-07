@@ -1,0 +1,26 @@
+{
+  "slug": "akka-net-removechild-log-level",
+  "name": "akka.net",
+  "repo": "akkadotnet/akka.net",
+  "kind": "fix",
+  "language": "C#",
+  "title": "Lowering the RemoveChild log level in Akka.NET",
+  "tagline": "Changed the 'trying to remove non-child' message in VirtualPathContainer.RemoveChild from Warning to Debug.",
+  "problem": [
+    "VirtualPathContainer.RemoveChild logged \"{0} trying to remove non-child {1}\" at Warning level whenever TryRemove on its children dictionary returned false. The pull request describes that result as meaning the child was already removed, not an error, and says the warnings were noise during high-load Ask operations that alarmed users during load testing. This was issue #8037."
+  ],
+  "change": [
+    "The pull request changed Log.Warning to Log.Debug in both RemoveChild overloads in src/core/Akka/Actor/ActorRef.cs, the one that takes a name and the one that takes a name and a child reference. The message text and the removal logic stayed the same. The message is still written, at Debug level."
+  ],
+  "files": [
+    "src/core/Akka/Actor/ActorRef.cs"
+  ],
+  "prs": [
+    {
+      "number": 8048,
+      "title": "Downgrade VirtualPathContainer RemoveChild log from Warning to Debug",
+      "url": "https://github.com/akkadotnet/akka.net/pull/8048",
+      "merged_at": "2026-02-24"
+    }
+  ]
+}

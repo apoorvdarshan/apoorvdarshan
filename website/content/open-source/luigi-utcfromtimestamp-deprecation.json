@@ -1,0 +1,27 @@
+{
+  "slug": "luigi-utcfromtimestamp-deprecation",
+  "name": "luigi",
+  "repo": "spotify/luigi",
+  "kind": "refactor",
+  "language": "Python",
+  "title": "Replacing deprecated utcfromtimestamp() calls in Luigi",
+  "tagline": "Replaced two datetime.utcfromtimestamp() calls in Luigi with equivalents that still return naive UTC datetimes.",
+  "problem": [
+    "Luigi called the deprecated datetime.utcfromtimestamp() in two places. luigi/parameter.py used datetime.datetime.utcfromtimestamp(0) to define the module constant _UNIX_EPOCH, and luigi/tools/range.py used datetime.utcfromtimestamp() in requires() to compute the current time from time.time() or from the task's now parameter. The pull request lists issues 3356 and 3317 as the reports it addresses."
+  ],
+  "change": [
+    "In luigi/parameter.py the pull request defined _UNIX_EPOCH as datetime.datetime(1970, 1, 1), which is the same value without the deprecated call. In luigi/tools/range.py it used datetime.fromtimestamp(ts, tz=timezone.utc).replace(tzinfo=None), which converts through UTC and then strips tzinfo. Both results stay naive datetimes, so code that compares them with other naive values keeps working as before."
+  ],
+  "files": [
+    "luigi/parameter.py",
+    "luigi/tools/range.py"
+  ],
+  "prs": [
+    {
+      "number": 3410,
+      "title": "Fix deprecated datetime.utcfromtimestamp() calls",
+      "url": "https://github.com/spotify/luigi/pull/3410",
+      "merged_at": "2026-04-06"
+    }
+  ]
+}

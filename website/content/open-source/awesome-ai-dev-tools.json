@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-ai-dev-tools",
+  "name": "awesome-ai-dev-tools",
+  "repo": "PierrunoYT/awesome-ai-dev-tools",
+  "kind": "listing",
+  "title": "Coincide added to awesome-ai-dev-tools",
+  "tagline": "Added Coincide, an open-source native macOS app for coding agents, to the list in README.md.",
+  "prs": [
+    {
+      "number": 104,
+      "title": "Add Coincide",
+      "url": "https://github.com/PierrunoYT/awesome-ai-dev-tools/pull/104",
+      "merged_at": "2026-11-02"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "browser-cookie-bridge",
+  "name": "browser-cookie-bridge",
+  "title": "Browser Cookie Bridge",
+  "tagline": "macOS app that moves signed-in sessions between Chromium browsers and into the ChatGPT Codex and Cursor built-in browsers.",
+  "summary": [
+    "Browser Cookie Bridge is a native macOS app for moving signed-in sessions between browser profiles, so the same sites do not need a fresh login in every browser. Sources are Brave, Chrome, Edge, Arc, Vivaldi, Opera and Comet. Destinations are any of those, the built-in browsers of ChatGPT Codex and Cursor, an encrypted file for Grok Bot, or an optional upload to the user's own Browserless account. Cursor import is marked experimental.",
+    "For Codex and Cursor the app reads the local Chromium profile, backs up the destination SQLite database, merges cookies into a working copy, validates it, then replaces the cookie database atomically, rolling back on failure. It refuses unknown database schemas. Browser-to-browser transfers go through unpacked extensions and a short-lived broker on loopback that holds data only in memory. Grok Bot exports are AES-256-GCM encrypted bundles that embed their own key.",
+    "Local transfers use no account, analytics or remote relay. Passwords, bookmarks, autofill and payment data are never read. Sync can run manually, at login or daily at a fixed time. The app is distributed as signed and notarized DMGs for Apple silicon and Intel, through Homebrew and on npm, and requires macOS 13.5 or later."
+  ],
+  "features": [
+    "Cookie and session transfer between seven Chromium browsers",
+    "Import into the ChatGPT Codex browser, with optional history and full site data",
+    "Experimental cookie import into Cursor's dedicated browser partition",
+    "Encrypted .bcbx export for Grok Bot",
+    "Optional manual upload of an authenticated profile to Browserless Cloud",
+    "Destination database backup, integrity check and rollback",
+    "Sync at login, daily at a fixed time, or on demand, from a menu bar app",
+    "Built-in updater that verifies the DMG checksum"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "Node.js",
+    "SQLite",
+    "Chromium extensions"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/browser-cookie-bridge"
+    },
+    {
+      "label": "Website",
+      "url": "https://cookiebridge.apoorvdarshan.com"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/browser-cookie-bridge"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
+    }
+  ],
+  "license": "MIT"
+}

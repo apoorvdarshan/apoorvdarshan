@@ -1,0 +1,27 @@
+{
+  "slug": "pyfiglet-isvalidfont-missing-font",
+  "name": "pyfiglet",
+  "repo": "pwaller/pyfiglet",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Returning False from pyfiglet's isValidFont for a missing font",
+  "tagline": "Made FigletFont.isValidFont return False for a .flf or .tlf name that does not exist, where it used to raise FileNotFoundError.",
+  "problem": [
+    "FigletFont.isValidFont(\"slantd.flf\") raised FileNotFoundError when no such font existed. For a name ending in .flf or .tlf, the method looked for a local file, then in the font directories, and then fell back to importlib.resources.files('pyfiglet.fonts').joinpath(font).open('rb'). When the font was in none of those places the fallback open raised, so a method that is meant to answer true or false threw an exception. This was issue 156."
+  ],
+  "change": [
+    "The pull request wrapped the font-opening block of isValidFont in pyfiglet/__init__.py in try/except FileNotFoundError and returned False from the handler. A test, test_is_valid_font_missing, checks that does_not_exist.flf and does_not_exist.tlf return False and that the bundled standard.flf is still reported as valid."
+  ],
+  "files": [
+    "pyfiglet/__init__.py",
+    "pyfiglet/tests/test_cli.py"
+  ],
+  "prs": [
+    {
+      "number": 161,
+      "title": "Return False from isValidFont for a missing font (#156)",
+      "url": "https://github.com/pwaller/pyfiglet/pull/161",
+      "merged_at": "2026-08-02"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "github-readme-contribution-merger",
+  "name": "github-readme-contribution-merger",
+  "title": "GitHub Readme Contribution Merger",
+  "tagline": "Combines the GitHub contribution graphs of several users into one embeddable SVG heatmap.",
+  "summary": [
+    "GitHub Readme Contribution Merger fetches contribution data for two to ten GitHub users, merges it and renders one SVG heatmap. The image can be embedded in a GitHub README, a profile or any Markdown or HTML page by pasting a URL. It is for people with more than one account, and for teams or friends who want a shared graph. Users need no signup and no API key.",
+    "A single endpoint, /api/merge, returns the SVG. It reads the last 12 months of contributions for each user from GitHub's GraphQL API and merges them by date. Sum mode shows combined totals. Overlay mode colors each day by its dominant contributor. The heatmap includes month and day labels, tooltips and a legend. Responses are cached at three levels with a five-minute lifetime.",
+    "The service is written in TypeScript and runs as a serverless function, with no external runtime dependencies beyond the platform's own package. The frontend is a single HTML file with plain CSS and JavaScript. It can be self-hosted with a GitHub personal access token that needs no special scopes."
+  ],
+  "features": [
+    "Merge 2 to 10 users into one contribution graph",
+    "Sum mode for totals and overlay mode with a color per user",
+    "Custom hex colors, with four intensity levels generated from each",
+    "Eight built-in themes in light and dark variants",
+    "Interactive builder to configure and preview the graph",
+    "Copyable Markdown and HTML embed snippets",
+    "Three layers of caching with a five-minute lifetime"
+  ],
+  "stack": [
+    "TypeScript",
+    "Node.js",
+    "GitHub GraphQL API",
+    "SVG",
+    "HTML",
+    "CSS"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger"
+    },
+    {
+      "label": "Website",
+      "url": "https://github-contribution-merger.apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

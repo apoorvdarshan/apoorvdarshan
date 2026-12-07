@@ -1,0 +1,29 @@
+{
+  "slug": "python-markdown2-header-ids-duplicates",
+  "name": "python-markdown2",
+  "repo": "trentm/python-markdown2",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing duplicate ids from python-markdown2's header-ids extra",
+  "tagline": "Made header_id_from_text track emitted ids so a suffixed id cannot collide with another header's slug.",
+  "problem": [
+    "The header-ids extra could emit the same id twice. De-duplication used only a counter per base slug. With the headers Chapter, Chapter and Chapter 2, the second Chapter became chapter-2, and Chapter 2 also slugified to chapter-2 and was emitted as is. The output had two h1 elements with the id chapter-2. This was issue #661."
+  ],
+  "change": [
+    "The pull request made header_id_from_text in lib/markdown2.py keep a set of ids already emitted, _header_ids_seen. After building a candidate id it keeps incrementing the base slug's counter until the id is not in the set, so the third header becomes chapter-2-2. The set is reset together with the existing counter when reset-count is set. A tm-cases test, header_ids_duplicate, uses the three headers from the issue."
+  ],
+  "files": [
+    "lib/markdown2.py",
+    "test/tm-cases/header_ids_duplicate.text",
+    "test/tm-cases/header_ids_duplicate.html",
+    "CHANGES.md"
+  ],
+  "prs": [
+    {
+      "number": 713,
+      "title": "Fix header-ids extra generating duplicate ids (#661)",
+      "url": "https://github.com/trentm/python-markdown2/pull/713",
+      "merged_at": "2026-07-20"
+    }
+  ]
+}

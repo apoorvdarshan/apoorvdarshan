@@ -1,0 +1,37 @@
+{
+  "slug": "claw-c",
+  "name": "claw-c",
+  "title": "claw-c",
+  "tagline": "A terminal AI coding agent in the style of Claude Code, written from scratch in C.",
+  "summary": [
+    "claw-c is an AI coding agent for the terminal, written in C. You type a prompt, the model replies, and it can run shell commands, read, write and edit files and search code. claw-c executes those tool calls, feeds the results back and loops until the task is done, up to 25 turns. It is a hobby project by Apoorv Darshan and is not affiliated with Anthropic or any provider.",
+    "Most of the plumbing is hand-written: a recursive descent JSON parser, an HTTP/1.1 client with chunked streaming, a server-sent events parser and a raw-mode REPL with history. TLS comes from mbedTLS over a POSIX TCP socket. There is no curl, libevent or external JSON library. It speaks three API formats, which cover ten providers including Anthropic, OpenAI, Gemini, OpenRouter and local Ollama.",
+    "The repository began as a clone of ultraworkers/claw-code, a Rust and Python reimplementation of Claude Code. That code was removed and rewritten in C, with the Rust version used as a behavioural reference. The tool runs shell commands on your machine, so use it with care."
+  ],
+  "features": [
+    "Six built-in tools: bash, read_file, write_file, edit_file, glob and grep",
+    "Ten providers across three API formats, detected from the model name",
+    "Interactive REPL and one-shot prompt mode",
+    "Streaming output through a hand-written SSE parser",
+    "First-run setup that saves provider, model and key to ~/.claw-c/config.json",
+    "Reads CLAUDE.md from the project and shows git branch and status",
+    "Custom endpoint flag for self-hosted servers",
+    "Dynamic or static build with make"
+  ],
+  "stack": [
+    "C",
+    "mbedTLS",
+    "POSIX sockets",
+    "Make"
+  ],
+  "platforms": [
+    "macOS",
+    "Linux"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/claw-c"
+    }
+  ]
+}

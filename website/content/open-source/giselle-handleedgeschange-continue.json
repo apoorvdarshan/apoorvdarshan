@@ -1,0 +1,26 @@
+{
+  "slug": "giselle-handleedgeschange-continue",
+  "name": "giselle",
+  "repo": "giselles-ai/giselle",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Fixing skipped edge removals in Giselle's workflow designer",
+  "tagline": "Replaced return with continue in handleEdgesChange so one missing connection no longer drops the rest of a batch.",
+  "problem": [
+    "In Giselle's workflow designer, handleEdgesChange loops over a batch of edge changes. For a remove change whose connection id was not found, it logged the warning \"Connection with id ... not found\" and then executed return. That left the whole callback, so every later edge change in the same batch was skipped without notice. This was issue #2491."
+  ],
+  "change": [
+    "The pull request replaced return with continue in internal-packages/workflow-designer-ui/src/editor/v2/components/v2-container.tsx. A failed connection lookup now skips only that one change, the warning is still logged, and the loop goes on to process the remaining changes in the batch. The diff is one line."
+  ],
+  "files": [
+    "internal-packages/workflow-designer-ui/src/editor/v2/components/v2-container.tsx"
+  ],
+  "prs": [
+    {
+      "number": 2739,
+      "title": "fix: use continue instead of return in handleEdgesChange",
+      "url": "https://github.com/giselles-ai/giselle/pull/2739",
+      "merged_at": "2026-02-27"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "up-for-grabs-net",
+  "name": "up-for-grabs.net",
+  "repo": "up-for-grabs/up-for-grabs.net",
+  "kind": "listing",
+  "title": "Seven projects added to up-for-grabs.net, plus a cursor fix",
+  "tagline": "Seven pull requests added Apoorv's projects under _data/projects, and one set the forks badge cursor to default.",
+  "prs": [
+    {
+      "number": 5708,
+      "title": "Add Verceltics project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5708",
+      "merged_at": "2026-04-05"
+    },
+    {
+      "number": 5695,
+      "title": "Add Fud AI project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5695",
+      "merged_at": "2026-04-02"
+    },
+    {
+      "number": 5667,
+      "title": "Add Nornlore project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5667",
+      "merged_at": "2026-03-27"
+    },
+    {
+      "number": 5649,
+      "title": "Add Daxerly project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5649",
+      "merged_at": "2026-03-21"
+    },
+    {
+      "number": 5648,
+      "title": "Add Billionaire Smash project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5648",
+      "merged_at": "2026-03-21"
+    },
+    {
+      "number": 5647,
+      "title": "Add Scowld project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5647",
+      "merged_at": "2026-03-21"
+    },
+    {
+      "number": 5561,
+      "title": "Add GitHub Readme Contribution Merger project",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5561",
+      "merged_at": "2026-03-16"
+    },
+    {
+      "number": 5560,
+      "title": "Fix forks badge cursor to not appear clickable",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/5560",
+      "merged_at": "2026-03-16"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "clawhub-retry-after-relative-delay",
+  "name": "clawhub",
+  "repo": "openclaw/clawhub",
+  "kind": "tests",
+  "language": "TypeScript",
+  "title": "A regression test for ClawHub's Retry-After header on 429",
+  "tagline": "Added a test that pins Retry-After on v1 search 429 responses to a relative delay in seconds, not a Unix epoch.",
+  "problem": [
+    "The linked issue reported that 429 responses from the ClawHub API set Retry-After to the absolute reset time in epoch seconds, for example 1771404540. It pointed at convex/lib/httpRateLimit.ts, where the header was built from Math.ceil(result.resetAt / 1000). RFC 9110 defines Retry-After as a delay in seconds or an HTTP date, so a client that reads the value as a delay would wait about 56 years."
+  ],
+  "change": [
+    "The pull request proposed computing the delay as the difference between the reset time and the current time, with a floor of one second. The diff that was merged contains a regression test and a changelog entry. The test, '429 Retry-After is a relative delay, not an absolute epoch', calls searchSkillsV1Handler with a blocked rate limit result, expects status 429, and asserts that Retry-After is between 1 and 120."
+  ],
+  "files": [
+    "convex/httpApiV1.handlers.test.ts",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 421,
+      "title": "fix: use relative delay for Retry-After header on 429",
+      "url": "https://github.com/openclaw/clawhub/pull/421",
+      "merged_at": "2026-02-25"
+    }
+  ]
+}

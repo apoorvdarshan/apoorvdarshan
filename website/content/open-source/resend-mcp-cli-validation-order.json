@@ -1,0 +1,31 @@
+{
+  "slug": "resend-mcp-cli-validation-order",
+  "name": "resend-mcp",
+  "repo": "resend/resend-mcp",
+  "kind": "feature",
+  "language": "TypeScript",
+  "title": "Adding --version and earlier flag validation to the resend-mcp CLI",
+  "tagline": "Added a --version flag and reported unknown CLI options before the API key check runs.",
+  "problem": [
+    "The resend-mcp command line had no version flag: its parser declared only the help and http booleans and the h alias. Configuration validation also ran before any check of the flags themselves. According to the pull request, an unknown flag passed without an API key was masked by the missing API key error, so the user was told about the key instead of the mistyped option."
+  ],
+  "change": [
+    "The pull request registered a version boolean with the alias v in src/cli/parse.ts and documented it in the help text. In resolveConfigOrExit in src/cli/index.ts, a version request now prints the version from package.json and exits with code 0 before config validation. A new getUnknownArgs function compares the parsed arguments with a set of known keys. If any are unknown, the CLI prints 'Unknown option' with the first one and exits with code 1. Tests cover parsing, the help text and both exits."
+  ],
+  "files": [
+    "src/cli/index.ts",
+    "src/cli/parse.ts",
+    "src/cli/help.ts",
+    "tests/cli/resolveConfigOrExit.test.ts",
+    "tests/cli/parse.test.ts",
+    "tests/cli/help.test.ts"
+  ],
+  "prs": [
+    {
+      "number": 166,
+      "title": "feat: better order of validation for command running",
+      "url": "https://github.com/resend/resend-mcp/pull/166",
+      "merged_at": "2026-07-10"
+    }
+  ]
+}

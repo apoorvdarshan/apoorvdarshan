@@ -1,0 +1,30 @@
+{
+  "slug": "pandas-interpolate-pyarrow-nas",
+  "name": "pandas",
+  "repo": "pandas-dev/pandas",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing interpolate() leaving NAs unfilled for pyarrow dtypes",
+  "tagline": "Removed a pyarrow-only fast path in ArrowExtensionArray.interpolate that skipped consecutive and trailing NAs and truncated integers.",
+  "problem": [
+    "Series.interpolate() with method=\"linear\" on a pyarrow-backed dtype left some missing values in place. With int64[pyarrow], [1, 2, 3, NA, NA, 6, 7] came back unchanged, while the same data as Int64 gave 1 through 7. A trailing NA, as in [1, 2, NA], was also left unfilled, and [1, NA, 2] was filled with 1 instead of 1.5. This was reported in issue 65345.",
+    "The interpolate method in pandas/core/arrays/arrow/array.py had a fast path for linear interpolation with limit_direction=\"forward\" and no limit or limit_area. It computed a midpoint from the two neighbouring values, so it could only fill an isolated NA between two valid values. For integer dtypes it divided with pc.divide_checked on the integer type and kept the integer dtype, while every other parameter combination upcast to float64[pyarrow]."
+  ],
+  "change": [
+    "The pull request removed the fast path, so pyarrow-backed arrays always go through the shared interpolation code that the other parameter combinations already used. Results now match the equivalent masked dtype such as Int64: consecutive and trailing NAs are filled, and integer input is upcast to float64[pyarrow].",
+    "The existing test_interpolate_linear was updated for the new expectation, and two regression tests were added in pandas/tests/extension/test_arrow.py: test_interpolate_linear_consecutive_na and test_interpolate_linear_int_fractional. The first uses [1, 2, 3, NA, NA, 6, 7] and the second uses [1, NA, 2], both as int64[pyarrow]. A release note was added to doc/source/whatsnew/v3.0.6.rst under fixed regressions."
+  ],
+  "files": [
+    "pandas/core/arrays/arrow/array.py",
+    "pandas/tests/extension/test_arrow.py",
+    "doc/source/whatsnew/v3.0.6.rst"
+  ],
+  "prs": [
+    {
+      "number": 66117,
+      "title": "BUG: interpolate leaving NAs unfilled for pyarrow dtypes",
+      "url": "https://github.com/pandas-dev/pandas/pull/66117",
+      "merged_at": "2026-09-16"
+    }
+  ]
+}

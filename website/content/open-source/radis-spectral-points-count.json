@@ -1,0 +1,26 @@
+{
+  "slug": "radis-spectral-points-count",
+  "name": "radis",
+  "repo": "radis/radis",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing the spectral_points value reported by RADIS",
+  "tagline": "Replaced a range-based formula with len(self.wavenumber) so spectral_points matches the number of points in the spectrum.",
+  "problem": [
+    "s.conditions['spectral_points'] did not match the number of points in the spectrum. The pull request gives the example of 150000.0 being reported where 150001 was expected. The value came from int(wavenum_max_calc - wavenum_min_calc) / wstep. Per the pull request, that formula used the calculation range, which includes the neighbour_lines buffer, and counted intervals where it should have counted points. This was issue #613."
+  ],
+  "change": [
+    "The pull request replaced the formula with len(self.wavenumber) at four places in radis/lbl/factory.py: the conditions written by eq_spectrum, eq_spectrum_gpu and non_eq_spectrum, and a fourth spectral_points assignment further down in the same file. The pull request reports that, with SpectrumFactory(2150, 2450, wstep=0.002), spectral_points now matches len(s.get_wavenumber())."
+  ],
+  "files": [
+    "radis/lbl/factory.py"
+  ],
+  "prs": [
+    {
+      "number": 918,
+      "title": "Fix inconsistent spectral_points reporting",
+      "url": "https://github.com/radis/radis/pull/918",
+      "merged_at": "2026-02-20"
+    }
+  ]
+}

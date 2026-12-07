@@ -1,0 +1,30 @@
+{
+  "slug": "mcp-server-kubernetes-server-version-sync",
+  "name": "mcp-server-kubernetes",
+  "repo": "Flux159/mcp-server-kubernetes",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Syncing mcp-server-kubernetes metadata with the package version",
+  "tagline": "Updated serverConfig.version to match package.json and made the release script keep the two in step.",
+  "problem": [
+    "The server metadata reported version 0.1.0 while the published package was at 3.9.0. serverConfig in src/config/server-config.ts had the version hardcoded as \"0.1.0\", and the OpenTelemetry tracer in src/middleware/telemetry-middleware.ts was created with the same hardcoded string. scripts/update-version.js, which bumps the version in other files at release time, did not touch server-config.ts."
+  ],
+  "change": [
+    "The pull request set serverConfig.version to \"3.9.0\" and added src/config/server-config.ts to the list of files that scripts/update-version.js rewrites, using a regex replace on the version field. The tracer is now created with serverConfig.name and serverConfig.version. A new test, tests/server-config.test.ts, reads package.json and asserts that serverConfig.version equals its version, and an expectation in tests/telemetry-config.test.ts was updated."
+  ],
+  "files": [
+    "src/config/server-config.ts",
+    "scripts/update-version.js",
+    "src/middleware/telemetry-middleware.ts",
+    "tests/server-config.test.ts",
+    "tests/telemetry-config.test.ts"
+  ],
+  "prs": [
+    {
+      "number": 320,
+      "title": "fix: sync server metadata version",
+      "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/320",
+      "merged_at": "2026-06-11"
+    }
+  ]
+}

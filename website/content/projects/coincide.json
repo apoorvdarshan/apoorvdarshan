@@ -1,0 +1,42 @@
+{
+  "slug": "coincide",
+  "name": "coincide",
+  "title": "Coincide",
+  "tagline": "An open-source spam filter for Apple Mail on macOS that asks a language model of your choice to judge each new message.",
+  "summary": [
+    "Coincide is a spam filter for Apple Mail on macOS. A Mail extension hands each new message to a language model, which decides whether it is spam or phishing, and Coincide moves it to Junk. It works with every account in Mail, because Mail itself does the moving. It is for Mail users who want to choose which model reads their mail.",
+    "The model can be Apple Intelligence on the Mac, a local model through Ollama, LM Studio or any OpenAI-compatible server, a hosted service with your own API key, or a command-line tool such as Claude Code, Codex or OpenCode. Coincide adds facts it checks in code, such as failed sender checks and links that lead elsewhere. The model has no tools, and email text is treated as data, never as instructions.",
+    "The project is at an early stage. The classifiers, app and extension build and are covered by unit tests, but the extension has not yet been run for long inside Mail. If the model fails, the message stays in the Inbox. Coincide has no server, account or analytics. It requires macOS 26 or later and is distributed as a signed, notarized app."
+  ],
+  "features": [
+    "Classifies mail as legitimate, cold pitch, spam, scam or phishing with a one-sentence reason",
+    "Apple Intelligence, local models, hosted APIs with your own key, or a signed-in command-line tool",
+    "Never Spam and Always Spam sender lists decided before any model call",
+    "Watch Only mode that flags messages instead of moving them",
+    "Optional fallback model when the first one fails or is slow",
+    "Activity page listing every decision, kept on the Mac",
+    "Sandboxed Mail extension; the app runs command-line tools on its behalf over a local connection",
+    "Install by DMG, Homebrew cask or npm, with in-app updates from GitHub releases"
+  ],
+  "stack": [
+    "Swift",
+    "SwiftUI",
+    "MailKit",
+    "Apple Intelligence",
+    "Swift Package Manager",
+    "XcodeGen"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/coincide"
+    },
+    {
+      "label": "Website",
+      "url": "https://coincide.dev"
+    }
+  ]
+}

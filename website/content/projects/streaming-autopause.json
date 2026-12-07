@@ -1,0 +1,37 @@
+{
+  "slug": "streaming-autopause",
+  "name": "streaming-autopause",
+  "title": "Streaming Auto Pause/Resume",
+  "tagline": "Chrome extension that pauses Netflix and Prime Video when you switch away and resumes when you come back.",
+  "summary": [
+    "Streaming Auto Pause/Resume is a Chrome extension for people who watch Netflix or Prime Video on a computer and often switch to something else. It pauses the video when the user moves to another app, another macOS desktop or Space, another tab, or locks the screen, and resumes playback on return. It only resumes a video that it paused itself, so a deliberate pause is left alone.",
+    "The extension is a Manifest V3 content script. A macOS Space swipe is caught through the window blur event, which is more reliable here than the page-visibility signal. The script picks the currently playing or largest video element, which avoids grabbing small autoplay previews on browse pages. The pause and resume logic works on any HTML5 video, so supporting another service means adding match patterns to the manifest.",
+    "It runs on netflix.com, primevideo.com and amazon.com/gp/video. Regional Amazon domains have to be added to the manifest by hand. A popup offers two toggles: a master switch, and one for auto-resume, which can be turned off to make the extension pause only. It is published on the Chrome Web Store and can also be loaded unpacked."
+  ],
+  "features": [
+    "Pauses on app switch, macOS Space change, tab switch or screen lock",
+    "Resumes on return, only for videos the extension paused",
+    "Works on Netflix and Prime Video",
+    "Popup with an Enabled toggle and an auto-resume toggle",
+    "Ignores small autoplay preview clips by picking the playing or largest video"
+  ],
+  "stack": [
+    "JavaScript",
+    "Chrome Extensions Manifest V3",
+    "HTML"
+  ],
+  "platforms": [
+    "Chrome"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/streaming-autopause"
+    },
+    {
+      "label": "Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl"
+    }
+  ],
+  "license": "MIT"
+}

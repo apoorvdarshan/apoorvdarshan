@@ -1,0 +1,27 @@
+{
+  "slug": "vermin-kwargs-chained-receivers",
+  "name": "vermin",
+  "repo": "netromdk/vermin",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Detecting keyword arguments on chained receivers in vermin",
+  "tagline": "Made vermin match keyword-argument rules when the method is called on the result of another call.",
+  "problem": [
+    "vermin under-reported the minimum Python version for a keyword argument used on a chained receiver. For Path.cwd().exists(follow_symlinks=True) it reported 3.4 instead of 3.12. The resolved function name included the intermediate cwd() segment, so the lookup used ('pathlib.Path.cwd.exists', 'follow_symlinks'), which does not match the rule key ('pathlib.Path.exists', 'follow_symlinks') in KWARGS_REQS. The direct form Path('.').exists(follow_symlinks=True) was already reported correctly. This was issue 327."
+  ],
+  "change": [
+    "The pull request extended SourceVisitor.visit_keyword in vermin/source_visitor.py. When the resolved name has more than two segments, it retries with the intermediate call segments collapsed, joining each receiver prefix with the final method name. A collapsed candidate is accepted only when the name and keyword pair is an entry in kwargs_reqs_rules, so unrelated chains do not match. Tests in tests/kwargs.py cover the chained forms of Path.exists, Path.is_file and Path.is_dir."
+  ],
+  "files": [
+    "vermin/source_visitor.py",
+    "tests/kwargs.py"
+  ],
+  "prs": [
+    {
+      "number": 344,
+      "title": "Fix kwarg detection for chained receivers (issue #327)",
+      "url": "https://github.com/netromdk/vermin/pull/344",
+      "merged_at": "2026-08-25"
+    }
+  ]
+}

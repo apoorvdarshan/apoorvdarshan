@@ -1,0 +1,29 @@
+{
+  "slug": "docstring-parser-rst-trailing-blocks",
+  "name": "docstring_parser",
+  "repo": "rr-/docstring_parser",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Stopping the last RST field from absorbing trailing text",
+  "tagline": "Ended a ReST field at a blank line followed by unindented text, and moved that text to the long description.",
+  "problem": [
+    "In docstring_parser's ReST parser, text after the field list was pulled into the last field. A docstring ending with :rtype: dict, a blank line and an Example block parsed with a return type_name of 'dict\\nExample:...' containing the whole example. This was issue 86. The fields were split with the regex (^:.*?)(?=^:|\\Z), so a field ended only at the next line starting with a colon or at the end of input."
+  ],
+  "change": [
+    "The pull request extended the lookahead in docstring_parser/rest.py so a field also ends at a blank line followed by an unindented line that is not another field. The pattern handles CRLF line endings. Indented continuation lines, and unindented continuation lines with no blank line before them, stay in the field body.",
+    "The text outside the fields is now collected and appended to long_description, including text that sits between two fields. test_returns_does_not_absorb_trailing_block asserts that type_name is 'dict' and that the Example block is the long description. Parametrized cases cover text between fields and CRLF input. CHANGELOG.md was updated."
+  ],
+  "files": [
+    "docstring_parser/rest.py",
+    "docstring_parser/tests/test_rest.py",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 113,
+      "title": "Fix RST field list absorbing trailing blocks into last field (#86)",
+      "url": "https://github.com/rr-/docstring_parser/pull/113",
+      "merged_at": "2026-10-27"
+    }
+  ]
+}

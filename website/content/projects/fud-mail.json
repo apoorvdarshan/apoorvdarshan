@@ -1,0 +1,39 @@
+{
+  "slug": "fud-mail",
+  "name": "fud-mail",
+  "title": "Fud Mail",
+  "tagline": "A local MCP server and Codex plugin for working with several Gmail accounts, with an explicit account on every tool call.",
+  "summary": [
+    "Fud Mail is a local MCP server and Codex plugin for managing multiple Gmail accounts from a coding agent. It works with Codex, Claude Code, OpenCode and other local stdio MCP clients. It is for people who use more than one mailbox and want the agent to state which account it is acting on each time.",
+    "Every tool call requires an account from a configured allowlist. The tools cover search, batch reading, threads, attachments, labels, archive, read and star state, Trash and restore, drafts, replies, forwarding, direct send and guarded permanent deletion. Each operator creates their own Google Cloud OAuth desktop client and authorizes each mailbox. Refresh tokens are stored in the macOS Keychain, never in the repository.",
+    "The server requests Google's full-mailbox scope, which Google classifies as restricted, so personal installations may show an unverified-app warning. Live Gmail authorization currently requires macOS, because credential storage depends on the Keychain. A smoke test starts the server with synthetic accounts and never connects to Gmail. Node.js 22 or newer is required."
+  ],
+  "features": [
+    "Multiple Gmail accounts behind one server, selected explicitly on every call",
+    "Search, batch reading, threads and attachment download",
+    "Labels, archive, read and star state, Trash and restore",
+    "Drafts, replies, forwarding and direct send through a separately named send tool",
+    "Permanent deletion tools marked destructive",
+    "OAuth refresh tokens kept in the macOS Keychain",
+    "Outgoing attachments require absolute paths and are capped at 25 MB",
+    "Shared account configuration across Codex, Claude Code and OpenCode"
+  ],
+  "stack": [
+    "JavaScript",
+    "Node.js",
+    "Model Context Protocol",
+    "Gmail API",
+    "OAuth 2.0",
+    "macOS Keychain"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/fud-mail"
+    }
+  ],
+  "license": "MIT"
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
 import { linkedinEducation } from './linkedinEducation'
+import contentIndex from './contentIndex.generated.json'
 import { SEO_BY_PATH, SOCIAL_IMAGE, canonicalUrl, structuredData } from './seo'
 
 const ROUTES = new Set(['/', '/experience', '/education', '/projects', '/open-source'])
@@ -224,13 +225,15 @@ function DownloadBadge({ item }) {
   )
 }
 
-function EntryList({ items, limit }) {
+function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
   const visible = typeof limit === 'number' ? items.slice(0, limit) : items
   return (
     <ul className="bullet-list entry-list">
       {visible.map((item) => (
         <li key={`${item.name}-${item.url}`}>
-          <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>
+          {pages[item[pageKey]]
+            ? <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
+            : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
           <StarBadge item={item} />
           <DownloadBadge item={item} />
           {item.status && <span className="item-status">({item.status})</span>}
@@ -241,12 +244,20 @@ function EntryList({ items, limit }) {
   )
 }
 
-function DetailList({ items }) {
+// Projects and contributions with a write-up link to it; the arrow keeps the
+// repository or pull request one click away. These are plain links: the
+// write-ups are static pages, not routes of this app.
+function DetailList({ items, pages = {}, pageKey = 'name' }) {
   return (
     <ul className="bullet-list detail-list">
       {items.map((item) => (
         <li key={`${item.name}-${item.url}`}>
-          <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>
+          {pages[item[pageKey]] ? (
+            <>
+              <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
+              <ExternalLink className="entry-out" href={item.url}><span aria-hidden="true">↗</span><span className="visually-hidden"> {displayName(item.name)} source</span></ExternalLink>
+            </>
+          ) : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
           <StarBadge item={item} />
           <DownloadBadge item={item} />
           {item.status && <span className="item-status">({item.status})</span>}
@@ -422,23 +433,23 @@ function HomePage({ navigate }) {
 
       <section>
         <h2>Mobile Apps</h2>
-        <EntryList items={profile.apps} />
+        <EntryList items={profile.apps} pages={contentIndex.projects} />
       </section>
 
       <section>
         <h2>Games</h2>
-        <EntryList items={profile.games} />
+        <EntryList items={profile.games} pages={contentIndex.projects} />
       </section>
 
       <section>
         <h2>Chrome extensions</h2>
-        <EntryList items={profile.extensions} />
+        <EntryList items={profile.extensions} pages={contentIndex.projects} />
       </section>
 
       {projectSectionGroups().map((projectSection) => (
         <section key={projectSection.name}>
           <h2>{projectSection.name}</h2>
-          <EntryList items={projectSection.items} limit={3} />
+          <EntryList items={projectSection.items} limit={3} pages={contentIndex.projects} />
           {projectSection.items.length > 3 && (
             <p className="after-list"><InternalLink to={`/projects#${sectionSlug(projectSection.name)}`} onNavigate={navigate}>View all {projectSection.items.length} →</InternalLink></p>
           )}
@@ -447,7 +458,7 @@ function HomePage({ navigate }) {
 
       <section>
         <h2>Open source</h2>
-        <EntryList items={profile.openSource} limit={8} />
+        <EntryList items={profile.openSource} limit={8} pages={contentIndex.openSource} pageKey="url" />
         <p className="after-list"><InternalLink to="/open-source" onNavigate={navigate}>View all {profile.openSource.length} contributions →</InternalLink></p>
       </section>
 
@@ -464,11 +475,11 @@ function HomePage({ navigate }) {
 function ProjectsPage() {
   return (
     <>
-      <PageHeading title="Projects">Every project listed in Apoorv’s GitHub profile README. Each title opens the project or its live site.</PageHeading>
+      <PageHeading title="Projects">Every project listed in Apoorv’s GitHub profile README. A title opens its write-up where there is one; the arrow opens the project itself.</PageHeading>
       {projectSectionGroups().map((projectSection) => (
         <section className="detail-section" id={sectionSlug(projectSection.name)} key={projectSection.name}>
           <h2>{projectSection.name}</h2>
-          <DetailList items={projectSection.items} />
+          <DetailList items={projectSection.items} pages={contentIndex.projects} />
         </section>
       ))}
     </>
@@ -500,9 +511,9 @@ function EducationPage() {
 function OpenSourcePage() {
   return (
     <>
-      <PageHeading title="Open source">All {profile.openSource.length} contributions from Apoorv’s GitHub profile README. Select any project to open the pull request or contribution history.</PageHeading>
+      <PageHeading title="Open source">All {profile.openSource.length} contributions from Apoorv’s GitHub profile README. A title opens its write-up where there is one; the arrow opens the pull request or contribution history.</PageHeading>
       <section className="detail-section">
-        <DetailList items={profile.openSource} />
+        <DetailList items={profile.openSource} pages={contentIndex.openSource} pageKey="url" />
       </section>
     </>
   )
@@ -592,6 +603,7 @@ function App() {
           <InternalLink className="header-name" to="/" onNavigate={navigate}>Apoorv Darshan</InternalLink>
           <div className="header-actions">
             {path !== '/' && <InternalLink className="home-link" to="/" onNavigate={navigate}>Home</InternalLink>}
+            <a className="home-link" href="/hire">Hire me</a>
             <a className="home-link" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
             <button className="toggle-switch" type="button" onClick={() => setDark(!dark)} aria-label={`Use ${dark ? 'light' : 'dark'} color mode`} aria-pressed={dark}>
               <span className="toggle-knob"></span>

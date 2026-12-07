@@ -1,0 +1,32 @@
+{
+  "slug": "payload-version-operations-404",
+  "name": "payload",
+  "repo": "payloadcms/payload",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Returning 404 from Payload version operations when versions are off",
+  "tagline": "Made findVersions and findVersionByID throw NotFound for collections and globals that do not have versions enabled.",
+  "problem": [
+    "GET /api/globals/<slug>/versions on a global without versions enabled returned HTTP 500 where a 4xx response was expected. Issue #18056 reports TypeError: Cannot read properties of undefined (reading 'id') with the Postgres adapter on Payload 3.88.0. The global findVersions operation had no guard on the versions setting, so it ran access checks and query validation and then called the database adapter, which has no versions table for that global."
+  ],
+  "change": [
+    "The pull request added hasVersionsEnabled to packages/payload/src/utilities/getVersionsConfig.ts and called it at the start of four operations: findVersions and findVersionByID, for both collections and globals. When versions are disabled they now throw NotFound, which the REST API returns as 404. The two findVersionByID operations return null when disableErrors is set.",
+    "The tests added a collection and a global with versions: false to the versions test config. They assert that payload.findVersions, payload.findVersionByID, payload.findGlobalVersions and payload.findGlobalVersionByID reject with NotFound, and that the matching REST routes respond with 404 for both the list and the by-ID request."
+  ],
+  "files": [
+    "packages/payload/src/utilities/getVersionsConfig.ts",
+    "packages/payload/src/collections/operations/findVersions.ts",
+    "packages/payload/src/collections/operations/findVersionByID.ts",
+    "packages/payload/src/globals/operations/findVersions.ts",
+    "packages/payload/src/globals/operations/findVersionByID.ts",
+    "test/versions/int.spec.ts"
+  ],
+  "prs": [
+    {
+      "number": 18057,
+      "title": "fix: return 404 for version operations when versions are disabled",
+      "url": "https://github.com/payloadcms/payload/pull/18057",
+      "merged_at": "2026-10-08"
+    }
+  ]
+}

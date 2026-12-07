@@ -1,0 +1,41 @@
+{
+  "slug": "omi-leaderboard",
+  "name": "omi-leaderboard",
+  "title": "Omi Leaderboard",
+  "tagline": "A community-built leaderboard of contributors to the BasedHardware/omi repository, with ranks, merged PRs and shareable profiles.",
+  "summary": [
+    "Omi Leaderboard ranks contributors to the open-source BasedHardware/omi repository. Visitors can explore merged pull requests, lines changed, commits and weekly rank movement, and enter a GitHub username to find and share their rank. It is an independent community project for Omi contributors, not an official Omi product.",
+    "Cloudflare Workers serves the site, with ranking snapshots stored in Cloudflare KV. A GitHub Actions workflow fetches public contribution data and publishes it twice an hour, on pushes and on manual runs, using an incremental cache so the full history is not fetched each time. An open page checks for new data every five minutes. Failed or invalid publishes keep the previous snapshot, and the deployment includes a fallback snapshot for KV outages.",
+    "Only public pull request metadata and contributor counts are published. The homepage defaults to the past 30 days, with other time ranges available. Commit counts are all-time only. Equal totals share a rank and bots are hidden by default. Lines changed is additions plus deletions and is not a measure of code quality."
+  ],
+  "features": [
+    "Rankings by merged pull requests, lines changed and commits",
+    "Weekly movement compared with the same window seven days earlier",
+    "Lookup by GitHub username with a shareable rank",
+    "Selectable time ranges, defaulting to the past 30 days",
+    "Data refreshed by a scheduled GitHub Actions workflow",
+    "Previous snapshot preserved when a publish fails",
+    "Local mode served by a Node server that can request an immediate sync"
+  ],
+  "stack": [
+    "JavaScript",
+    "Node.js",
+    "Cloudflare Workers",
+    "Cloudflare KV",
+    "GitHub Actions",
+    "GitHub API"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/omi-leaderboard"
+    },
+    {
+      "label": "Website",
+      "url": "https://omi-leaderboard.apoorvdarshan.com/"
+    }
+  ]
+}

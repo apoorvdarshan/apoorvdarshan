@@ -1,0 +1,52 @@
+{
+  "slug": "crossposter",
+  "name": "crossposter",
+  "title": "Crossposter",
+  "tagline": "A local, self-hosted dashboard for composing once and publishing or scheduling posts to eleven social channels.",
+  "summary": [
+    "Crossposter is a small local or self-hosted publishing dashboard for one person's own social accounts. You compose a post once, attach media, and publish now or schedule it for later. It supports X, LinkedIn, Bluesky, Mastodon, Instagram, YouTube, Dev.to, Pinterest, Hacker News, Nostr and Dribbble. It has no database, no queue service and no multi-user layer.",
+    "It mixes official APIs with unofficial local integrations. LinkedIn, Bluesky, Mastodon, Dev.to and Dribbble use their APIs. X and Instagram post through an isolated headless browser with a one-time login per account. YouTube and Pinterest use cookie or session based libraries, and Hacker News uses its normal submit form. Config, uploads, schedule and history are local files. A local HTTP API lets an external agent publish or schedule.",
+    "Scheduled posts publish only while the server process is running. Unofficial integrations can break when platforms change and may trigger login challenges or account restrictions, and users are responsible for each platform's terms. It installs through Homebrew or npm and can also run on Vercel, Render or a VPS."
+  ],
+  "features": [
+    "Composer with title, body, channel selection and media upload",
+    "Multiple account profiles per provider",
+    "Local scheduler with a month calendar and editable queue",
+    "Image and video conversion and compression before publishing",
+    "Per-platform preflight warnings and limits",
+    "Dribbble crop tool for valid shot sizes",
+    "Local HTTP API for agents and scripts",
+    "macOS auto-start service on localhost:2004"
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "Playwright",
+    "YouTube.js"
+  ],
+  "platforms": [
+    "macOS",
+    "Self-hosted Node server"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/crossposter"
+    },
+    {
+      "label": "Website",
+      "url": "https://crossposter.apoorvdarshan.com"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/@apoorvdarshan/crossposter"
+    },
+    {
+      "label": "Homebrew tap",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
+    }
+  ],
+  "license": "MIT"
+}

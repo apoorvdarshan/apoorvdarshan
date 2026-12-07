@@ -1,0 +1,29 @@
+{
+  "slug": "boa-textdecoder-ignorebom",
+  "name": "boa",
+  "repo": "boa-dev/boa",
+  "kind": "feature",
+  "language": "Rust",
+  "title": "Adding BOM stripping and ignoreBOM to Boa's TextDecoder",
+  "tagline": "Implemented default BOM stripping, the ignoreBOM constructor option and the ignoreBOM getter in Boa's TextDecoder.",
+  "problem": [
+    "Boa's TextDecoder did not strip a leading byte order mark when decoding UTF-8, UTF-16LE or UTF-16BE input. The constructor accepted a second options argument but did not read it: the parameter was named _options. The class had no ignoreBOM property. The pull request cites the WHATWG Encoding spec, under which the BOM is stripped by default. This was issue #4613."
+  ],
+  "change": [
+    "The pull request turned TextDecoder from an enum into a struct holding an Encoding and an ignore_bom flag, and added a TextDecoderOptions type that reads ignoreBOM from the constructor options. The decode functions in core/runtime/src/text/encodings.rs take a strip_bom argument and remove the bytes EF BB BF, FF FE or FE FF from the start of the input. A read-only ignoreBOM getter was added.",
+    "Tests in core/runtime/src/text/tests.rs cover three cases for each of the three encodings: the default, where the BOM is stripped, ignoreBOM: true, where the decoded string starts with U+FEFF, and ignoreBOM: false. Another test checks the value returned by the ignoreBOM getter."
+  ],
+  "files": [
+    "core/runtime/src/text/mod.rs",
+    "core/runtime/src/text/encodings.rs",
+    "core/runtime/src/text/tests.rs"
+  ],
+  "prs": [
+    {
+      "number": 4631,
+      "title": "Implement BOM stripping and `ignoreBOM` option in TextDecoder",
+      "url": "https://github.com/boa-dev/boa/pull/4631",
+      "merged_at": "2026-02-22"
+    }
+  ]
+}

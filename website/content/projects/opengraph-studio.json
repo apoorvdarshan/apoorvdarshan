@@ -1,0 +1,41 @@
+{
+  "slug": "opengraph-studio",
+  "name": "opengraph-studio",
+  "title": "OpenGraph Studio",
+  "tagline": "Single-page browser tool for cropping, compressing, previewing and exporting Open Graph share cards at 1200 x 630.",
+  "summary": [
+    "OpenGraph Studio is a single-page tool for designing, previewing and exporting Open Graph share cards. It is for anyone who sets link preview metadata on a site and wants to see the result before publishing. The user pastes a URL to load its existing tags and image, or drops in a JPG, PNG or WEBP, then crops the image and edits the title and description.",
+    "The whole app is one index.html file of vanilla HTML, CSS and JavaScript, with no framework and no build step. Image work uses the Canvas API. An auto-compress button binary-searches for the highest quality that fits under 200 KB. URL fetching goes through a Cloudflare Worker that validates the address, blocks localhost, link-local and internal metadata hosts, applies a 10 second timeout and caches responses at the edge for five minutes.",
+    "The page can also be opened directly from disk or hosted on any static host, in which case URL fetching falls back to public CORS proxies. A short roadmap is planned: safe-zone guides, saved presets and per-platform export sizes."
+  ],
+  "features": [
+    "Load metadata and the og:image from any URL, or drag, click or paste an image",
+    "Crop overlay locked to the 1200 x 630 aspect ratio",
+    "Quality slider, JPEG, PNG and WEBP output, and one-click compression under 200 KB",
+    "Live previews for X, Facebook, LinkedIn, WhatsApp, Slack and Discord with platform truncation",
+    "Per-platform character-limit hints on title and description",
+    "Generates up to 18 Open Graph and Twitter Card meta tags with one-click copy",
+    "Status bar with source dimensions, tag count and output file size"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Canvas API",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/opengraph-studio"
+    },
+    {
+      "label": "Website",
+      "url": "https://opengraph.apoorvdarshan.com/"
+    }
+  ],
+  "license": "MIT"
+}

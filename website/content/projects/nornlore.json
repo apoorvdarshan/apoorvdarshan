@@ -1,0 +1,42 @@
+{
+  "slug": "nornlore",
+  "name": "nornlore",
+  "title": "Nornlore",
+  "tagline": "Enter a birth date and read the people, events, music and films tied to that day as a magical newspaper.",
+  "summary": [
+    "Nornlore is a website where you enter a birth date and see the famous people, world events, music releases and films tied to that day in history. The results are laid out as a single dense newspaper page in a magical, wizarding style. It is a fun project for anyone curious about what shares their birthday. The historical facts are real; the theming, fictional ads and wizarding references are satire.",
+    "Facts live in one JSON file keyed by month and day, with each entry typed as person, event, music or movie. Wikipedia thumbnails and extracts are fetched at runtime through the Wikipedia REST API to fill out the articles. The page uses 1,747 animated GIFs as moving photographs for events and people. It is built with Next.js 15 and the Motion animation library.",
+    "Dates can be shared as links with a date query parameter. The historical facts are manually curated, and the repository documents the data schema for contributors who want to add entries. Entries can carry an optional Spotify track or YouTube video for an embedded player. The site also has Terms of Use and Privacy Policy pages."
+  ],
+  "features": [
+    "All facts for a date on one newspaper-style page",
+    "Headlines, drop caps, halftone photos, filler ads, weather and classifieds",
+    "1,747 animated GIFs used as moving photographs",
+    "Wikipedia extracts fetched at runtime",
+    "Themed loading screen with a printing press animation",
+    "Shareable date links",
+    "Mobile layout with horizontal-scroll photo strips",
+    "Optional Spotify and YouTube embeds per fact"
+  ],
+  "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Motion",
+    "Wikipedia REST API"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/nornlore"
+    },
+    {
+      "label": "Website",
+      "url": "https://nornlore.apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

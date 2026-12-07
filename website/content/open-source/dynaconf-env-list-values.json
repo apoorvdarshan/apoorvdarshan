@@ -1,0 +1,28 @@
+{
+  "slug": "dynaconf-env-list-values",
+  "name": "dynaconf",
+  "repo": "dynaconf/dynaconf",
+  "kind": "feature",
+  "language": "Python",
+  "title": "Accepting a list of environments in Dynaconf's env argument",
+  "tagline": "Made Dynaconf accept env=[\"test\", \"dev\"] by normalizing a list to the existing comma-separated environment form.",
+  "problem": [
+    "Dynaconf already loaded several environments when ENV_FOR_DYNACONF was a comma-separated string, but the same thing passed as a list to the constructor failed. Calling Dynaconf(environments=True, env=[\"test\", \"dev\"]) raised AttributeError: 'DataList' object has no attribute 'upper'. The linked issue asked for the list form to behave like ENV_FOR_DYNACONF=test,dev: load and merge test, then dev."
+  ],
+  "change": [
+    "The pull request extended normalize_kwargs() in dynaconf/utils/__init__.py. If ENV_FOR_DYNACONF, which is also where the env alias ends up, is a list of strings, it is joined with commas, so the loaders use their existing multi-environment handling. A list with non-string items, or a value that is neither a string nor a list, raises TypeError with the message \"'env' must be a string or a list of strings\".",
+    "Tests in tests/test_base.py cover both the env and ENV_FOR_DYNACONF keyword forms. They check that current_env is test,dev, that values from both environments are loaded, and that the later environment wins for a key defined in both. A second test passes [\"test\", 1] and 1 as env and expects the TypeError."
+  ],
+  "files": [
+    "dynaconf/utils/__init__.py",
+    "tests/test_base.py"
+  ],
+  "prs": [
+    {
+      "number": 1421,
+      "title": "Support list values for env (#1278)",
+      "url": "https://github.com/dynaconf/dynaconf/pull/1421",
+      "merged_at": "2026-07-29"
+    }
+  ]
+}

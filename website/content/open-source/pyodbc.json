@@ -1,0 +1,34 @@
+{
+  "slug": "pyodbc",
+  "name": "pyodbc",
+  "repo": "mkleehammer/pyodbc",
+  "kind": "fix",
+  "language": "C++",
+  "title": "Two reference-counting fixes in pyodbc",
+  "tagline": "Fixed reference leaks in pyodbc.dataSources() and pyodbc.drivers(), and a double DECREF on the drivers() error path.",
+  "problem": [
+    "pyodbc.dataSources() leaked two strings per data source on every call. mod_datasources() built each key and value with PyUnicode_FromString(), which returns a new reference, and inserted them with PyDict_SetItem(), which does not steal references. The key and val were never released. In the pull request's measurement with three DSNs, allocated blocks grew by 120001 over 20,000 calls. This was issue 1502.",
+    "pyodbc.drivers() had two bugs in mod_drivers(), reported in issue 1503. After PyList_Append(), which keeps its own reference, the code called name.Detach() on the Object wrapper, so the wrapper's reference was never released and one string leaked per driver per call. On the ODBC error path, a manual Py_DECREF(result) was followed by the Object destructor releasing the same list again."
+  ],
+  "change": [
+    "Pull request 1504 added Py_XDECREF(key) and Py_XDECREF(val) after the PyDict_SetItem() call in mod_datasources(). Py_XDECREF also covers the case where one of the allocations failed. With the fix, the same measurement showed block growth of 1 over 20,000 calls, and dataSources() returned the same dict.",
+    "Pull request 1505 removed the name.Detach() call so that the Object destructor releases the local reference, and removed the manual Py_DECREF(result) so the list is released once. The pull request measured block growth over 20,000 drivers() calls falling from 60001 to 1 with three drivers configured. Both changes are in src/pyodbcmodule.cpp."
+  ],
+  "files": [
+    "src/pyodbcmodule.cpp"
+  ],
+  "prs": [
+    {
+      "number": 1505,
+      "title": "Fix reference leak and double-DECREF in pyodbc.drivers() (#1503)",
+      "url": "https://github.com/mkleehammer/pyodbc/pull/1505",
+      "merged_at": "2026-11-05"
+    },
+    {
+      "number": 1504,
+      "title": "Fix reference leak in pyodbc.dataSources() (#1502)",
+      "url": "https://github.com/mkleehammer/pyodbc/pull/1504",
+      "merged_at": "2026-11-05"
+    }
+  ]
+}

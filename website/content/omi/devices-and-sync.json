@@ -1,0 +1,193 @@
+{
+  "slug": "devices-and-sync",
+  "title": "Omi device sync, Bluetooth and firmware contributions",
+  "tagline": "Fixes to how the Omi app talks to wearables: Bluetooth reconnects, offline recording sync, diagnostics and CV1 firmware.",
+  "overview": [
+    "Omi wearables record audio and send it to the phone over Bluetooth Low Energy. When the phone is out of reach, recordings stay on the device and the app's Offline Sync transfers them later through several storage protocols: the legacy SD card sync, the multi-file protocol in firmware 3.0.17 to 3.0.19, and the ring-buffer protocol in 3.0.20 and later. The app also supports Limitless and NotePin devices.",
+    "Apoorv's merged pull requests in this area fixed transfers that reported success after reading nothing from the device, sync passes that could not be cancelled or that deleted the wrong file, and Android sync that stopped when the screen turned off. Others covered native iOS and Android Bluetooth code: stale bonds after a firmware update, device discovery from advertisement names, and diagnostic timing and labels. Two changed the CV1 firmware itself, in the omi/firmware directory."
+  ],
+  "highlights": [
+    {
+      "number": 14293,
+      "title": "fix(firmware): persist CV1 pause/mute across Bluetooth disconnect",
+      "url": "https://github.com/BasedHardware/omi/pull/14293",
+      "merged_at": "2026-11-08",
+      "what": "Pausing a CV1 pendant did not survive a Bluetooth disconnect. The firmware now stores the mute state in NVS and exposes it on 19B10015, and the app restores that state on reconnect and verifies the write before committing local pause state."
+    },
+    {
+      "number": 22307,
+      "title": "fix(app): transfer multi-file device recordings to the phone",
+      "url": "https://github.com/BasedHardware/omi/pull/22307",
+      "merged_at": "2026-10-19",
+      "what": "On firmware 3.0.17 to 3.0.19, Transfer to Phone read nothing from the device and still showed the transfer as complete, because the recording was routed to the SD card sync. WalSyncs.syncWal now sends those recordings to StorageSyncImpl."
+    },
+    {
+      "number": 22405,
+      "title": "fix(app): keep pending device recordings when clearing synced ones",
+      "url": "https://github.com/BasedHardware/omi/pull/22405",
+      "merged_at": "2026-10-19",
+      "what": "On the multi-file storage protocol the firmware re-indexes its file list after every delete, but a transferred recording kept its old index in the app. Clearing synced recordings could then delete a pending one. syncAll now drops the transferred recording from the device list."
+    },
+    {
+      "number": 14296,
+      "title": "fix(app): keep Android recording sync alive while the screen is off",
+      "url": "https://github.com/BasedHardware/omi/pull/14296",
+      "merged_at": "2026-09-20",
+      "what": "Android recording file sync died when the screen turned off, because RecordingTransferCoordinator treated paused as a stop and nothing kept the transfer alive. The PR keeps an in-flight sync pass alive with a dataSync foreground service and a partial wake lock."
+    },
+    {
+      "number": 14291,
+      "title": "fix(app): correct Limitless flash timestamps for clock drift (#5734)",
+      "url": "https://github.com/BasedHardware/omi/pull/14291",
+      "merged_at": "2026-09-17",
+      "what": "Limitless pendant clock drift left stored flash pages misaligned with real-time segments, so the backend merge did not match them and conversations were duplicated. A LimitlessClockDrift helper now measures the offset on connect and corrects flash timestamps."
+    },
+    {
+      "number": 14158,
+      "title": "fix(app): detect stale iOS bond after CV1 DFU and stop reconnect loops",
+      "url": "https://github.com/BasedHardware/omi/pull/14158",
+      "merged_at": "2026-09-16",
+      "what": "After a CV1 firmware update, iOS could keep a stale bond and return pairing_lost while the app kept trying to reconnect. A native OmiBlePairingPolicy now classifies pairing loss, automatic reconnects stop, and the existing recovery dialog is shown."
+    }
+  ],
+  "prs": [
+    {
+      "number": 14293,
+      "title": "fix(firmware): persist CV1 pause/mute across Bluetooth disconnect",
+      "url": "https://github.com/BasedHardware/omi/pull/14293",
+      "merged_at": "2026-11-08"
+    },
+    {
+      "number": 13855,
+      "title": "fix(firmware): reserve explicit settings_storage in pm_static",
+      "url": "https://github.com/BasedHardware/omi/pull/13855",
+      "merged_at": "2026-11-08"
+    },
+    {
+      "number": 22790,
+      "title": "fix(app): show ring transfers as running in the recording page",
+      "url": "https://github.com/BasedHardware/omi/pull/22790",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22786,
+      "title": "fix(app): cancel the SD card timeout a later arm replaces",
+      "url": "https://github.com/BasedHardware/omi/pull/22786",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 22411,
+      "title": "fix(app): cancel only the iOS sync window's own drain when it expires",
+      "url": "https://github.com/BasedHardware/omi/pull/22411",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22364,
+      "title": "fix(app): stop reporting a failed ring transfer to phone as complete",
+      "url": "https://github.com/BasedHardware/omi/pull/22364",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22370,
+      "title": "fix(app): stop showing a failed Limitless transfer as complete",
+      "url": "https://github.com/BasedHardware/omi/pull/22370",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22417,
+      "title": "fix(app): keep a Limitless recording's id when the pendant is listed again",
+      "url": "https://github.com/BasedHardware/omi/pull/22417",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22307,
+      "title": "fix(app): transfer multi-file device recordings to the phone",
+      "url": "https://github.com/BasedHardware/omi/pull/22307",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22414,
+      "title": "fix(app): stop silently skipping SD card transfers after a reconnect",
+      "url": "https://github.com/BasedHardware/omi/pull/22414",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22405,
+      "title": "fix(app): keep pending device recordings when clearing synced ones",
+      "url": "https://github.com/BasedHardware/omi/pull/22405",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22361,
+      "title": "fix(app): end a multi-file device sync as soon as it is cancelled",
+      "url": "https://github.com/BasedHardware/omi/pull/22361",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 21586,
+      "title": "fix(onboarding): arm pairing help when bluetooth blocks discovery",
+      "url": "https://github.com/BasedHardware/omi/pull/21586",
+      "merged_at": "2026-10-15"
+    },
+    {
+      "number": 20373,
+      "title": "fix(android): correct Bluetooth diagnostic reason labels",
+      "url": "https://github.com/BasedHardware/omi/pull/20373",
+      "merged_at": "2026-10-04"
+    },
+    {
+      "number": 20370,
+      "title": "fix(app): keep recent device diagnostics within seven days",
+      "url": "https://github.com/BasedHardware/omi/pull/20370",
+      "merged_at": "2026-10-04"
+    },
+    {
+      "number": 20372,
+      "title": "fix(mobile): attribute BLE recovery latency to the original disconnect",
+      "url": "https://github.com/BasedHardware/omi/pull/20372",
+      "merged_at": "2026-10-03"
+    },
+    {
+      "number": 20419,
+      "title": "fix(app): make Offline Sync storage cards readable in light and dark mode",
+      "url": "https://github.com/BasedHardware/omi/pull/20419",
+      "merged_at": "2026-10-03"
+    },
+    {
+      "number": 18878,
+      "title": "fix(app): discover NotePin S from the advertisement name",
+      "url": "https://github.com/BasedHardware/omi/pull/18878",
+      "merged_at": "2026-09-27"
+    },
+    {
+      "number": 14296,
+      "title": "fix(app): keep Android recording sync alive while the screen is off",
+      "url": "https://github.com/BasedHardware/omi/pull/14296",
+      "merged_at": "2026-09-20"
+    },
+    {
+      "number": 14291,
+      "title": "fix(app): correct Limitless flash timestamps for clock drift (#5734)",
+      "url": "https://github.com/BasedHardware/omi/pull/14291",
+      "merged_at": "2026-09-17"
+    },
+    {
+      "number": 14158,
+      "title": "fix(app): detect stale iOS bond after CV1 DFU and stop reconnect loops",
+      "url": "https://github.com/BasedHardware/omi/pull/14158",
+      "merged_at": "2026-09-16"
+    },
+    {
+      "number": 13688,
+      "title": "fix(app): correct offline sync processing counter and percent display",
+      "url": "https://github.com/BasedHardware/omi/pull/13688",
+      "merged_at": "2026-09-14"
+    },
+    {
+      "number": 12893,
+      "title": "fix(app,backend): disconnect nags, WAL opus sync, speech-profile identity",
+      "url": "https://github.com/BasedHardware/omi/pull/12893",
+      "merged_at": "2026-09-09"
+    }
+  ]
+}

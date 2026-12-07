@@ -1,0 +1,73 @@
+{
+  "slug": "sqlfluff",
+  "name": "sqlfluff",
+  "repo": "sqlfluff/sqlfluff",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Seven parser and templater fixes in SQLFluff",
+  "tagline": "Seven merged pull requests: ClickHouse, Oracle and Snowflake grammar gaps, and Jinja macro file encoding.",
+  "problem": [
+    "ClickHouse statements that are valid in the database were reported as unparsable sections. LIMIT 1 BY a, b failed at \", b\" because the unbracketed BY clause took a single column. GROUP BY with WITH ROLLUP, WITH CUBE or WITH TOTALS failed. ORDER BY a WITH FILL INTERPOLATE (b AS b + 1) failed at INTERPOLATE.",
+    "In a ClickHouse UNION without parentheses, a member before the set operator could not carry its own ORDER BY, LIMIT or SETTINGS. Once it did, everything from UNION ALL onward was unparsable.",
+    "Oracle's FOR UPDATE grammar parsed only FOR UPDATE [OF ...], so a trailing NOWAIT, WAIT n or SKIP LOCKED was unparsable. Snowflake's CreateTaskSegment did not accept WITH TAG (...) on CREATE TASK.",
+    "Jinja macro files loaded through load_macros_from_path were opened with the platform default encoding. Where that differed from the configured SQLFluff encoding, non-ASCII macro files could raise UnicodeDecodeError and abort linting."
+  ],
+  "change": [
+    "In dialect_clickhouse.py, the LIMIT BY clause now uses Delimited(ColumnReferenceSegment). A ClickHouse GroupByClauseSegment places optional WITH ROLLUP or WITH CUBE and WITH TOTALS before the clause's Dedent. A ClickHouse OrderByClauseSegment accepts a trailing INTERPOLATE with an optional bracketed list, and INTERPOLATE was added to the dialect's keywords.",
+    "A ClickHouse UnorderedSetExpressionSegment matches optional ORDER BY, LIMIT and SETTINGS between a member and the following set operator. SetExpressionSegment is built from it, so clauses after the final member still bind to the whole set expression.",
+    "Oracle's ForUpdateGrammar gained an optional OneOf of NOWAIT, WAIT with a numeric literal, and SKIP LOCKED, and WAIT, SKIP and LOCKED became Oracle unreserved keywords. Snowflake's CreateTaskSegment now references the existing TagBracketedEqualsSegment as an optional clause after the task name.",
+    "In core/templaters/jinja.py, _extract_macros_from_path takes a config_encoding argument and resolves each macro file's encoding with get_encoding() before opening it. The configured encoding value, with autodetect as the default, is passed in and carried through recursive directory loading."
+  ],
+  "files": [
+    "src/sqlfluff/dialects/dialect_clickhouse.py",
+    "src/sqlfluff/dialects/dialect_clickhouse_keywords.py",
+    "src/sqlfluff/dialects/dialect_oracle.py",
+    "src/sqlfluff/dialects/dialect_oracle_keywords.py",
+    "src/sqlfluff/dialects/dialect_snowflake.py",
+    "src/sqlfluff/core/templaters/jinja.py"
+  ],
+  "prs": [
+    {
+      "number": 8103,
+      "title": "Read Jinja macro files with the configured encoding (#6633)",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8103",
+      "merged_at": "2026-07-11"
+    },
+    {
+      "number": 8101,
+      "title": "ClickHouse: parse GROUP BY WITH ROLLUP / CUBE / TOTALS (#8037)",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8101",
+      "merged_at": "2026-07-10"
+    },
+    {
+      "number": 8105,
+      "title": "ClickHouse: parse multi-column LIMIT n BY a, b (#8030)",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8105",
+      "merged_at": "2026-07-10"
+    },
+    {
+      "number": 8100,
+      "title": "ClickHouse: parse ORDER BY / LIMIT / SETTINGS on non-final union members (#8031)",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8100",
+      "merged_at": "2026-07-10"
+    },
+    {
+      "number": 8099,
+      "title": "Oracle: parse FOR UPDATE ... NOWAIT / WAIT n / SKIP LOCKED (#8097)",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8099",
+      "merged_at": "2026-07-09"
+    },
+    {
+      "number": 8065,
+      "title": "clickhouse: parse ORDER BY ... WITH FILL ... INTERPOLATE (#8029)",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8065",
+      "merged_at": "2026-07-09"
+    },
+    {
+      "number": 8061,
+      "title": "Support WITH TAG clause in Snowflake CREATE TASK",
+      "url": "https://github.com/sqlfluff/sqlfluff/pull/8061",
+      "merged_at": "2026-07-03"
+    }
+  ]
+}

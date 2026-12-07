@@ -1,0 +1,22 @@
+{
+  "slug": "open-source-mac-os-apps",
+  "name": "open-source-mac-os-apps",
+  "repo": "serhii-londar/open-source-mac-os-apps",
+  "kind": "listing",
+  "title": "TetherShot and Browser Cookie Bridge added to open-source-mac-os-apps",
+  "tagline": "Two pull requests added Apoorv's macOS utilities TetherShot and Browser Cookie Bridge to the list's applications.json.",
+  "prs": [
+    {
+      "number": 1257,
+      "title": "Add Browser Cookie Bridge",
+      "url": "https://github.com/serhii-londar/open-source-mac-os-apps/pull/1257",
+      "merged_at": "2026-10-18"
+    },
+    {
+      "number": 1244,
+      "title": "Add TetherShot",
+      "url": "https://github.com/serhii-londar/open-source-mac-os-apps/pull/1244",
+      "merged_at": "2026-10-17"
+    }
+  ]
+}

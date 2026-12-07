@@ -1,0 +1,38 @@
+{
+  "slug": "pygments",
+  "name": "pygments",
+  "repo": "pygments/pygments",
+  "kind": "fix",
+  "language": "Python",
+  "title": "A Mathematica lexer fix and a YAML alias in Pygments",
+  "tagline": "Two pull requests: the Mathematica lexer now recognizes \\[Name] escapes, and the YAML lexer accepts the alias yml.",
+  "problem": [
+    "Highlighting Mathematica code with a named-character escape such as \\[Nu] produced an Error token. Lexing (45*\\[Nu])/32 gave an Error for the backslash, followed by [, Nu and ] as separate tokens. The pull request notes this surfaced in Sphinx as a misc.highlighting_failure warning. MathematicaLexer had no rule for the \\[Name] syntax, so the leading backslash went unmatched.",
+    "The YAML lexer listed *.yml in its filenames but did not have yml in its aliases. Files ending in .yml were recognized, but asking for the lexer by that short name, for example with get_lexer_by_name(\"yml\") or a yml code fence in Markdown, failed with ClassNotFound."
+  ],
+  "change": [
+    "Pull request 3197 added a rule to the root state of MathematicaLexer in pygments/lexers/algebra.py. It matches a backslash, an opening bracket, a name made of letters and digits that starts with a letter, and a closing bracket, and emits the whole escape as one String.Escape token. A snippet test, tests/snippets/mathematica/test_named_character.txt, covers the reproducer from the issue.",
+    "Pull request 3179 added 'yml' to YamlLexer.aliases in pygments/lexers/data.py and regenerated the YamlLexer entry in pygments/lexers/_mapping.py. With the alias in place, get_lexer_by_name(\"yml\") resolves to the YAML lexer. Both pull requests added an entry to the CHANGES file under version 2.21.0."
+  ],
+  "files": [
+    "pygments/lexers/algebra.py",
+    "tests/snippets/mathematica/test_named_character.txt",
+    "pygments/lexers/data.py",
+    "pygments/lexers/_mapping.py",
+    "CHANGES"
+  ],
+  "prs": [
+    {
+      "number": 3197,
+      "title": "Mathematica: recognize \\[Name] named-character escapes",
+      "url": "https://github.com/pygments/pygments/pull/3197",
+      "merged_at": "2026-07-09"
+    },
+    {
+      "number": 3179,
+      "title": "Add 'yml' as an alias for the YAML lexer",
+      "url": "https://github.com/pygments/pygments/pull/3179",
+      "merged_at": "2026-07-05"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-nutrition-tracking",
+  "name": "awesome-nutrition-tracking",
+  "repo": "jrhizor/awesome-nutrition-tracking",
+  "kind": "listing",
+  "title": "Fud AI added to awesome-nutrition-tracking",
+  "tagline": "Added Fud AI, an MIT-licensed calorie, macro and workout tracker for iOS and Android, to the Open Source Tools section.",
+  "prs": [
+    {
+      "number": 56,
+      "title": "Add Fud AI to Open Source Tools",
+      "url": "https://github.com/jrhizor/awesome-nutrition-tracking/pull/56",
+      "merged_at": "2026-10-26"
+    }
+  ]
+}

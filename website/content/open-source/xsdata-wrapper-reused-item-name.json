@@ -1,0 +1,31 @@
+{
+  "slug": "xsdata-wrapper-reused-item-name",
+  "name": "xsdata",
+  "repo": "tefra/xsdata",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing xsdata wrapper binding when item element names repeat",
+  "tagline": "Scoped xsdata's wrapped-item lookup to the active wrapper so two wrapped lists with the same item name parse correctly.",
+  "problem": [
+    "Parsing failed when a dataclass had two wrapped collections whose items used the same element name. In the example from the linked issue, Foos and Bars both wrap items named Property, and parsing raised TypeError: Foo.__init__() missing 1 required positional argument: 'foo_id'.",
+    "A WrapperNode passed the wrapped item to its parent ElementNode using only the item qname. ElementNode.child and ElementNode.bind_object both resolved the field with meta.find_children(qname), which returns every field with that qname in declaration order and takes the first workable one. Items under Bars were routed to the foos field and built with the wrong class."
+  ],
+  "change": [
+    "The pull request passed the wrapper element qname into WrapperNode and on to the parent. ElementNode.child takes a new optional wrapper argument and skips vars whose wrapper_qname differs. ElementNode keeps a wrappers mapping from item qname to the wrapper qnames seen, in document order. bind_object calls a new pop_wrapper method and binds each item only to the field with the matching wrapper_qname.",
+    "The wrapper argument defaults to None, so elements that are not wrapped follow the previous path. WrapperTests.test_reused_item_name was added with the Foos and Bars example and asserts that foos holds the two Foo objects and bars holds the two Bar objects."
+  ],
+  "files": [
+    "xsdata/formats/dataclass/parsers/nodes/element.py",
+    "xsdata/formats/dataclass/parsers/nodes/wrapper.py",
+    "xsdata/formats/dataclass/parsers/bases.py",
+    "tests/formats/dataclass/parsers/nodes/test_wrapper.py"
+  ],
+  "prs": [
+    {
+      "number": 1224,
+      "title": "Fix wrapper binding when collection item element name is reused",
+      "url": "https://github.com/tefra/xsdata/pull/1224",
+      "merged_at": "2026-07-10"
+    }
+  ]
+}

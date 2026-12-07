@@ -1,0 +1,27 @@
+{
+  "slug": "mail-parser-getaddresses-strict-detection",
+  "name": "mail-parser",
+  "repo": "SpamScope/mail-parser",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing mail-parser address parsing on Python before 3.13",
+  "tagline": "Feature-detected the strict parameter of email.utils.getaddresses so get_addresses works on interpreters that lack it.",
+  "problem": [
+    "mailparser.utils.get_addresses always called email.utils.getaddresses([raw_header], strict=True). Per the pull request, the strict keyword exists in Python 3.13 and in later security patch releases of 3.9 to 3.12, such as 3.11.10. mail-parser declares requires-python >=3.9,<3.15, so on an earlier patch release the call raised TypeError: getaddresses() got an unexpected keyword argument 'strict'. The pull request links a downstream report, domainaware/parsedmarc #808, where valid messages were moved to an archived/invalid folder."
+  ],
+  "change": [
+    "The pull request added a helper, _getaddresses, in src/mailparser/utils.py. At import time, _GETADDRESSES_SUPPORTS_STRICT is set by checking whether strict is in inspect.signature(email.utils.getaddresses).parameters. The helper passes strict=True when it is supported and omits it otherwise, and get_addresses calls the helper. Two tests were added. One patches in a getaddresses without strict and expects ('Plain Name', 'plain@example.com'). The other checks the flag against the running interpreter."
+  ],
+  "files": [
+    "src/mailparser/utils.py",
+    "tests/test_utils.py"
+  ],
+  "prs": [
+    {
+      "number": 161,
+      "title": "fix: feature-detect getaddresses(strict=) so address parsing works on Python < 3.13",
+      "url": "https://github.com/SpamScope/mail-parser/pull/161",
+      "merged_at": "2026-07-29"
+    }
+  ]
+}

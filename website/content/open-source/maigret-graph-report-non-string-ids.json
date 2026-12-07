@@ -1,0 +1,27 @@
+{
+  "slug": "maigret-graph-report-non-string-ids",
+  "name": "maigret",
+  "repo": "soxoj/maigret",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing maigret graph reports for non-string identity values",
+  "tagline": "Made the graph report code in maigret/report.py accept extracted identity values that are not strings.",
+  "problem": [
+    "The graph report code in maigret/report.py assumed every extracted identity value was a string. add_node called value.startswith('http') on the value, and process_ids passed values straight to db.extract_ids_from_url. Issue 3044 covers the case where a value is a number, a boolean, a list or a mapping. A second bug sat in the field filter: it tested k in 'image', which is a substring check, so it matched any key that is a substring of the word image instead of only the key image."
+  ],
+  "change": [
+    "The pull request guarded the string-only operations with isinstance checks. add_node now calls startswith only when the value is a str, and both call sites of db.extract_ids_from_url in process_ids run only for strings. The filter was changed from k in 'image' to k == 'image', so only that field is skipped. Regression tests in tests/test_report.py cover numeric, boolean, list and mapping values."
+  ],
+  "files": [
+    "maigret/report.py",
+    "tests/test_report.py"
+  ],
+  "prs": [
+    {
+      "number": 3046,
+      "title": "Fix graph reports for non-string identity values",
+      "url": "https://github.com/soxoj/maigret/pull/3046",
+      "merged_at": "2026-08-31"
+    }
+  ]
+}

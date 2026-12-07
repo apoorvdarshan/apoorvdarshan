@@ -1,0 +1,46 @@
+{
+  "slug": "x-country-filter",
+  "name": "x-country-filter",
+  "title": "Country Filter for X",
+  "tagline": "Chrome extension that hides posts from countries or regions you pick in X's recommended Home feeds.",
+  "summary": [
+    "Country Filter for X is a Manifest V3 Chrome extension for people who want to remove posts from chosen countries or regions in the recommended Home feeds on x.com and X Pro. It works in For You and selected topic tabs. The Following tab, notifications, opened conversations, profiles and search results are left untouched. The catalog covers 249 countries and areas across 10 regions.",
+    "Detection combines several signals into a confidence score. The strongest is X's own \"Account based in\" value, fetched through the user's logged-in session. Fallbacks are the author's profile location, lists of known accounts, keywords in the post text and post language. A single keyword or language never hides a post, and competing countries are treated as ambiguous. Lookups are cached locally and nothing is sent to the developer.",
+    "The extension is published on the Chrome Web Store and can also be loaded unpacked. It has no build-time dependencies. Account lookup depends on X's private web API, so it is best-effort and may need updates when X changes operation IDs or page structure."
+  ],
+  "features": [
+    "Hides posts by country or region in For You and selected topic tabs",
+    "Searchable catalog of 249 countries and areas in 10 regions, based on UN M49 grouping",
+    "Uses X's \"Account based in\" metadata first, then conservative local signals",
+    "Your own posts, direct mentions, saved usernames and accounts you follow stay visible",
+    "Optional switch to hide accounts listed by Blocked for AI Reply, off by default",
+    "Report a suspected automated reply from the post menu",
+    "Works on x.com and X Pro in any display language",
+    "Uncertain posts remain visible by design"
+  ],
+  "stack": [
+    "JavaScript",
+    "Chrome Extension Manifest V3",
+    "HTML",
+    "CSS",
+    "Node.js tests"
+  ],
+  "platforms": [
+    "Chrome"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/x-country-filter"
+    },
+    {
+      "label": "Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa"
+    },
+    {
+      "label": "Product Hunt",
+      "url": "https://www.producthunt.com/products/country-filter-for-x-2"
+    }
+  ],
+  "license": "MIT"
+}

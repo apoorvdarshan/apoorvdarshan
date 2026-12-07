@@ -1,0 +1,29 @@
+{
+  "slug": "docformatter-blank-line-whitespace-crash",
+  "name": "docformatter",
+  "repo": "PyCQA/docformatter",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a docformatter crash on blank lines with trailing whitespace",
+  "tagline": "Fixed is_newline_continuation so whitespace-only lines are no longer treated as continuations of the previous line.",
+  "problem": [
+    "Running docformatter 1.7.8 on a file containing a blank line with trailing whitespace crashed with ValueError: start (4,4) precedes previous end (5,0). Such a line tokenizes to an NL token whose line attribute is the whole physical line, for example four spaces and a newline. is_newline_continuation in src/docformatter/classify.py excluded blank lines only when token.line was exactly \"\\n\" or \"\\r\\n\".",
+    "A padded blank line passed that guard, and its stripped text, an empty string, is contained in any string, so the line was classified as a continuation. _do_update_token_indices then moved the token's start row back to the previous token's end row, and tokenize.untokenize rejected the stream."
+  ],
+  "change": [
+    "The pull request replaced the comparison against the fixed set of blank strings with a check that token.line.strip() is non-empty. Any whitespace-only line is now treated as blank, and lines with real content are classified as before. A regression case, issue_355, was added to tests/formatter/test_do_format_code.py with its data in do_format_code.toml. The source there writes the trailing spaces with explicit escapes so editors cannot strip them."
+  ],
+  "files": [
+    "src/docformatter/classify.py",
+    "tests/formatter/test_do_format_code.py",
+    "tests/_data/string_files/do_format_code.toml"
+  ],
+  "prs": [
+    {
+      "number": 360,
+      "title": "fix: prevent ValueError crash on blank lines with trailing whitespace (#355)",
+      "url": "https://github.com/PyCQA/docformatter/pull/360",
+      "merged_at": "2026-07-14"
+    }
+  ]
+}

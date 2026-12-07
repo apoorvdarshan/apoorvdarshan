@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-sre-tools",
+  "name": "awesome-sre-tools",
+  "repo": "SquadcastHub/awesome-sre-tools",
+  "kind": "listing",
+  "title": "Verceltics added to awesome-sre-tools",
+  "tagline": "Added Verceltics, an open-source iPhone, iPad and Android app for deployments, DNS, uptime and analytics, to Continuous Monitoring.",
+  "prs": [
+    {
+      "number": 208,
+      "title": "Add Verceltics to Continuous Monitoring",
+      "url": "https://github.com/SquadcastHub/awesome-sre-tools/pull/208",
+      "merged_at": "2026-10-26"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "lark-lexer-callbacks-keyword-terminals",
+  "name": "lark",
+  "repo": "lark-parser/lark",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing dropped lexer_callbacks for keyword terminals in Lark",
+  "tagline": "Bound the loop variable in BasicLexer's CallChain condition so every user lexer callback fires, not only the last one.",
+  "problem": [
+    "lexer_callbacks entries were silently skipped for some terminals. When two or more terminals each absorbed a same-priority keyword literal, so each had an UnlessCallback, and each also had a lexer_callbacks entry, only the last user callback fired. In the example from issue #1618, with callbacks on terminals A and B, lexing \"abc 456\" recorded ['B'] where ['A', 'B'] was expected.",
+    "BasicLexer chains the existing callback with the user callback through CallChain, using the condition lambda t: t.type == type_. That lambda closed over the loop variable type_, so after the loop every condition compared against the last terminal's name and was never true for the other terminals."
+  ],
+  "change": [
+    "The pull request bound type_ per iteration with a default argument, lambda t, type_=type_: t.type == type_, in _build_scanner in lark/lexer.py. Each CallChain now checks its own terminal name. A new test, test_lexer_callbacks_with_keyword_terminals in tests/test_grammar.py, builds the grammar from the issue and asserts that both callbacks fire."
+  ],
+  "files": [
+    "lark/lexer.py",
+    "tests/test_grammar.py"
+  ],
+  "prs": [
+    {
+      "number": 1619,
+      "title": "Fix lexer_callbacks silently dropped for keyword terminals (#1618)",
+      "url": "https://github.com/lark-parser/lark/pull/1619",
+      "merged_at": "2026-07-19"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "doodle-beats",
+  "name": "doodle-beats",
+  "title": "Doodle Beats",
+  "tagline": "A hand-drawn, doodle-style web music player with 21 curated tracks.",
+  "summary": [
+    "Doodle Beats is a web music player with a whimsical, hand-drawn look. It plays 21 curated tracks and runs in the browser from a live demo or a local copy. Apoorv Darshan drew the doodles himself.",
+    "It is built with plain HTML, CSS and JavaScript. There is no build process and no dependencies: cloning the repository and opening index.html is enough to run it."
+  ],
+  "features": [
+    "Hand-drawn, doodle-style interface",
+    "21 curated tracks",
+    "No build step or dependencies",
+    "Runs by opening index.html in a browser",
+    "Hosted live demo"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/doodle-beats"
+    },
+    {
+      "label": "Website",
+      "url": "https://doodle-beats.apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "effect-atom-solid-idle-ttl",
+  "name": "Effect",
+  "repo": "Effect-TS/effect",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Forwarding the default idle TTL in @effect/atom-solid",
+  "tagline": "Made the Solid RegistryProvider pass defaultIdleTTL through unchanged instead of replacing an omitted value with 400 ms.",
+  "problem": [
+    "RegistryProvider in @effect/atom-solid replaced an omitted defaultIdleTTL with 400 ms. The line in packages/atom/solid/src/RegistryContext.ts read options.defaultIdleTTL ?? 400. The React binding did not do this, and the behaviour did not match the provider's own documentation, which described the option as forwarded. With the fallback in place, unused atom nodes were kept for 400 ms even when no TTL had been configured."
+  ],
+  "change": [
+    "The pull request changed the line to pass options.defaultIdleTTL as given, so undefined reaches the registry. Unused atom nodes can now be removed immediately unless a TTL is set explicitly, which matches the React binding. The change was one line of source plus a patch changeset for @effect/atom-solid, and it closed issue 7527."
+  ],
+  "files": [
+    "packages/atom/solid/src/RegistryContext.ts",
+    ".changeset/atom-solid-idle-ttl.md"
+  ],
+  "prs": [
+    {
+      "number": 7533,
+      "title": "fix(atom-solid): forward default idle TTL",
+      "url": "https://github.com/Effect-TS/effect/pull/7533",
+      "merged_at": "2026-09-06"
+    }
+  ]
+}

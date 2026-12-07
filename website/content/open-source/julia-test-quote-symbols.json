@@ -1,0 +1,27 @@
+{
+  "slug": "julia-test-quote-symbols",
+  "name": "julia",
+  "repo": "JuliaLang/julia",
+  "kind": "fix",
+  "language": "Julia",
+  "title": "Quoting Symbol values in Julia's @test failure output",
+  "tagline": "Made @test failure messages print Symbol values with their leading colon, such as :sym instead of sym.",
+  "problem": [
+    "A failing @test printed Symbol values without the colon. With x = 1 and y = :sym, the test @test x == y reported \"Evaluated: 1 == sym\". The expected output was \"Evaluated: 1 == :sym\". The evaluated values were placed into the printed expression as they were, so a Symbol was shown like a variable name and the message no longer matched the value that was compared."
+  ],
+  "change": [
+    "The pull request changed eval_test_comparison and eval_test_function in stdlib/Test/src/Test.jl to pass each evaluated argument through Base.quoted before building the expression that gets printed. Keyword argument values in eval_test_function are quoted the same way. eval_test_comparison now receives the original operators as a vector and writes them back into the comparison expression, in place of a second pre-quoted Expr. Tests in stdlib/Test/test/runtests.jl were added for a failing comparison with a Symbol and for a failing function call with a Symbol argument."
+  ],
+  "files": [
+    "stdlib/Test/src/Test.jl",
+    "stdlib/Test/test/runtests.jl"
+  ],
+  "prs": [
+    {
+      "number": 61054,
+      "title": "Test: quote Symbol values in @test failure pretty printing",
+      "url": "https://github.com/JuliaLang/julia/pull/61054",
+      "merged_at": "2026-02-25"
+    }
+  ]
+}

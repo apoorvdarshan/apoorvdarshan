@@ -1,0 +1,31 @@
+{
+  "slug": "tenacity-statistics-outer-decorator",
+  "name": "tenacity",
+  "repo": "jd/tenacity",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Keeping tenacity statistics visible through an outer decorator",
+  "tagline": "Reused one statistics dict per wrapper so func.statistics stays populated when @retry is wrapped by another decorator.",
+  "problem": [
+    "When a function decorated with @retry was wrapped by another decorator that uses functools.wraps, such as a timing decorator, func.statistics returned an empty dict after a call. functools.wraps copies the inner wrapper's __dict__ into the outer wrapper, including the reference to the statistics dict created at decoration time. On each call, wrapped_f.statistics was rebound to a new per-call dict, so the outer wrapper kept pointing at the original empty one. This was issue 519."
+  ],
+  "change": [
+    "The pull request stopped rebinding the attribute. On each call, wrapped_f in tenacity/__init__.py now takes its existing statistics dict, clears it, and points the per-call retry copy at it. The dict identity never changes, so it stays reachable through the outer wrapper's copied __dict__. The same change was made to async_wrapped in tenacity/asyncio/__init__.py.",
+    "A __wrapped__ attribute was declared on the _RetryDecorated protocol. test_statistics_visible_through_outer_decorator was added to tests/test_tenacity.py and tests/test_asyncio.py. Both tests assert that func.statistics is func.__wrapped__.statistics. According to the pull request, they failed on main with KeyError: 'attempt_number'. A reno release note was added under releasenotes/notes."
+  ],
+  "files": [
+    "tenacity/__init__.py",
+    "tenacity/asyncio/__init__.py",
+    "tests/test_tenacity.py",
+    "tests/test_asyncio.py",
+    "releasenotes/notes/fix-statistics-through-outer-decorator-b8a6d6b9a6a70833.yaml"
+  ],
+  "prs": [
+    {
+      "number": 653,
+      "title": "Keep statistics visible when @retry is further wrapped (fixes #519)",
+      "url": "https://github.com/jd/tenacity/pull/653",
+      "merged_at": "2026-07-11"
+    }
+  ]
+}

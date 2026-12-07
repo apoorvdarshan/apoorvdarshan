@@ -1,0 +1,28 @@
+{
+  "slug": "weasyprint-line-height-calc-crash",
+  "name": "WeasyPrint",
+  "repo": "Kozea/WeasyPrint",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a WeasyPrint crash on calc() line heights",
+  "tagline": "Made line_height() and strut() handle calc() values, which previously raised AttributeError during text layout.",
+  "problem": [
+    "Rendering text with a calc() line height crashed WeasyPrint. For a paragraph styled with line-height: calc(100% + 2px), line_height() in weasyprint/css/computed_values.py reached elif not value.unit and raised AttributeError: 'FunctionBlock' object has no attribute 'unit'. A calc() value is a FunctionBlock, which has no unit attribute. The sibling functions length() and vertical_align() already guarded with check_math(value), and line_height() did not. This was issue #2812."
+  ],
+  "change": [
+    "The pull request added a check_math(value) branch to line_height() that returns the calc() value unresolved. The other branches changed to match: a unitless value is returned as a plain number, and percentages and lengths as dimensions, in place of the old ('NUMBER', ...) and ('PIXELS', ...) tuples. strut() in weasyprint/text/line_break.py now resolves a calc() value with percentage() against the font size. A new test, test_math_functions_line_height, renders a paragraph with four different calc() line heights."
+  ],
+  "files": [
+    "weasyprint/css/computed_values.py",
+    "weasyprint/text/line_break.py",
+    "tests/css/test_math.py"
+  ],
+  "prs": [
+    {
+      "number": 2831,
+      "title": "Fix line_height() crash on calc() values",
+      "url": "https://github.com/Kozea/WeasyPrint/pull/2831",
+      "merged_at": "2026-07-11"
+    }
+  ]
+}

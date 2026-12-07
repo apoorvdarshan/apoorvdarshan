@@ -1,0 +1,31 @@
+{
+  "slug": "gunicorn-asgi-connection-count-leak",
+  "name": "gunicorn",
+  "repo": "benoitc/gunicorn",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing the ASGI connection count leak on server close in gunicorn",
+  "tagline": "Gave connection_lost() its own guard flag so nr_conns is decremented when the server closes a connection first.",
+  "problem": [
+    "In gunicorn's ASGI worker, nr_conns was only decremented in connection_lost(), behind an idempotence guard keyed on _closed. _close_transport() sets _closed before asyncio delivers the transport loss, so every close the server started returned at the guard and leaked one count. That covered Connection: close responses, keepalive timeouts and error aborts. Client-initiated closes stayed balanced because connection_lost() ran first.",
+    "ASGIWorker._shutdown() polls nr_conns against a deadline. A leaked count made every graceful stop run the full graceful_timeout and then warn about connections that were already gone. The early return also skipped the rest of the cleanup: the keepalive timer, reader.feed_eof() and the body receiver's signal_disconnect()."
+  ],
+  "change": [
+    "Apoorv's fix added a separate flag, _conn_lost_handled, to ASGIProtocol in gunicorn/asgi/protocol.py. connection_lost() now checks and sets that flag instead of _closed, so the decrement and the remaining cleanup run exactly once whichever side closes first. A test in tests/test_asgi_disconnect.py calls _close_transport() and then connection_lost(None) and asserts nr_conns drops from 1 to 0.",
+    "The work landed as an authored commit. Apoorv's original pull request was 3664. Pull request 3686 superseded it and carried his commit over unchanged. It added tests/test_asgi_nr_conns_shutdown.py, which covers connection accounting across server-initiated closes, and an entry in docs/content/2026-news.md describing the leak."
+  ],
+  "files": [
+    "gunicorn/asgi/protocol.py",
+    "tests/test_asgi_disconnect.py",
+    "tests/test_asgi_nr_conns_shutdown.py",
+    "docs/content/2026-news.md"
+  ],
+  "prs": [
+    {
+      "number": 3686,
+      "title": "fix: decrement nr_conns on server-initiated close in the ASGI worker (#3661)",
+      "url": "https://github.com/benoitc/gunicorn/pull/3686",
+      "merged_at": "2026-08-16"
+    }
+  ]
+}

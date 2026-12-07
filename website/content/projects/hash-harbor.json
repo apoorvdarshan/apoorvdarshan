@@ -1,0 +1,53 @@
+{
+  "slug": "hash-harbor",
+  "name": "hash-harbor",
+  "title": "Hash Harbor",
+  "tagline": "A local torrent streamer and downloader with a browser interface at a permanent localhost address.",
+  "summary": [
+    "Hash Harbor is a local torrent streamer and downloader. You paste a BitTorrent v1 magnet link or info hash, inspect every file, stream supported media, preview common formats or download only the files you need. The engine and files stay on your computer, and there is no hosted torrent backend. It is for people who want a torrent client that behaves like a bookmarked local web app.",
+    "A native process written in Go serves the browser interface on 127.0.0.1 and runs the BitTorrent engine. Because it is native, it can connect to ordinary peers, trackers and DHT, which a browser-only WebTorrent client cannot. An npm launcher downloads the matching checksum-verified binary, starts it and opens localhost:3210. The port is configurable and never silently changes.",
+    "Binaries are published for macOS, Linux and Windows on Intel and ARM. FFmpeg is optional and is used to convert formats such as MKV and AVI for browser playback. Hash Harbor is not a VPN or anonymity service, and torrent peers can see your public IP address."
+  ],
+  "features": [
+    "Native BitTorrent TCP, UDP, tracker and DHT connectivity",
+    "Stream supported audio and video while pieces download",
+    "Seeking, volume and fullscreen playback controls in the browser",
+    "Optional FFmpeg conversion for formats such as MKV and AVI",
+    "Image, text and PDF previews",
+    "Per-file downloads without fetching the whole torrent",
+    "Live peer, speed, progress and metadata status",
+    "macOS start-at-login service"
+  ],
+  "stack": [
+    "Go",
+    "Node.js",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "FFmpeg"
+  ],
+  "platforms": [
+    "macOS",
+    "Linux",
+    "Windows"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/hash-harbor"
+    },
+    {
+      "label": "Website",
+      "url": "https://hash-harbor.apoorvdarshan.com"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/hash-harbor"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/apoorvdarshan/hash-harbor/releases"
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "uopeople-journey",
+  "name": "uopeople-journey",
+  "title": "My UoPeople Journey",
+  "tagline": "A website documenting the costs, transfer credits and diplomas of Apoorv Darshan's University of the People degrees.",
+  "summary": [
+    "My UoPeople Journey is a website documenting Apoorv Darshan's University of the People education: verified expenses, scholarships, milestones, transferred credits, courses taken at UoPeople and both Computer Science diplomas. It is useful to prospective students who want to see one real record of what the pathway cost. Historical personal results are not guarantees for future applicants.",
+    "The site is static, built from a sanitized dataset in src/data.json. Confirmed spending is USD 581.89. The official transcript records 63 Coursera transfer credits, 27 Sophia transfer credits and 30 credits earned at UoPeople. Amounts show in US dollars by default and can be switched to any ECB reference currency, using live rates from Frankfurter with a saved snapshot as the offline fallback.",
+    "Full transcripts, email bodies, address, date of birth, student identifiers and payment identifiers are not included. The site is a personal project and is not affiliated with or endorsed by the university. It is served as static assets by Cloudflare Workers."
+  ],
+  "features": [
+    "Itemised confirmed spending across the university, Sophia, ProctorU and Coursera",
+    "Transfer table listing the UoPeople course each transfer was accepted as",
+    "Hero grid of all 40 three-credit courses, coloured by where each was earned",
+    "Currency switcher covering ECB reference currencies, remembered in the browser",
+    "Both Computer Science diplomas",
+    "Sources and notes with official policy links and limitations",
+    "Light and dark themes that follow the system setting"
+  ],
+  "stack": [
+    "React",
+    "Vite",
+    "JavaScript",
+    "Cloudflare Workers",
+    "Frankfurter API"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/uopeople-journey"
+    },
+    {
+      "label": "Website",
+      "url": "https://uopeople.apoorvdarshan.com"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "slug": "desktop-app",
+  "title": "Omi desktop app contributions",
+  "tagline": "Fixes to the Omi desktop apps for macOS and Windows: memories, tasks, vocabulary settings, chat tools and the updater.",
+  "overview": [
+    "Omi ships two desktop apps from the desktop directory of the repository: a macOS app and a Windows app that is also built for Linux. Both show conversations, memories and tasks, and run a chat with local tools such as a daily recap. The macOS app also serves a local agent API that the omi command-line tool calls. The Windows app is packaged with electron-builder and updates through an NSIS installer.",
+    "Apoorv's merged pull requests here fixed list state on macOS: deleted memories that stayed in search results, a category with no matches that showed every memory, and completed tasks that reappeared during a Tasks search. Others made failed local tool calls return an error, protected the Custom Vocabulary list when a load or save failed, kept Claude Code sessions across re-authentication, and corrected two daylight-saving date calculations on Windows."
+  ],
+  "highlights": [
+    {
+      "number": 22356,
+      "title": "fix(desktop): keep the vocabulary list when it failed to load",
+      "url": "https://github.com/BasedHardware/omi/pull/22356",
+      "merged_at": "2026-10-19",
+      "what": "Custom Vocabulary on macOS saves the whole list. When the settings load failed, adding a word saved the local copy plus the word and replaced the account's list. Adds and removes now go through TranscriptionVocabularyWriter, which reads the account's list first."
+    },
+    {
+      "number": 22262,
+      "title": "fix(desktop): stop completed and deleted tasks coming back in Tasks search",
+      "url": "https://github.com/BasedHardware/omi/pull/22262",
+      "merged_at": "2026-10-19",
+      "what": "Completing or deleting a task during a Tasks search on macOS made the row disappear and then return in its old state, because the list was rebuilt from a stale search snapshot. recomputeAllCaches now re-reads the active query when the store changes."
+    },
+    {
+      "number": 22331,
+      "title": "fix(windows): start the daily recap at local midnight after a DST change",
+      "url": "https://github.com/BasedHardware/omi/pull/22331",
+      "merged_at": "2026-10-19",
+      "what": "The Windows daily recap tool started its window at a multiple of 24 hours before today, so it read the wrong hours on the day after a daylight-saving change. It now steps back whole calendar days with startOfDayOffset."
+    },
+    {
+      "number": 13858,
+      "title": "fix(desktop-windows): guard packaged startup before auto-update handoff",
+      "url": "https://github.com/BasedHardware/omi/pull/13858",
+      "merged_at": "2026-10-01",
+      "what": "After Restart to update, the installed Windows build crashed on launch with Cannot find module 'ms'. The PR added a probe that runs the packaged Electron binary and resolves the Sentry dependency chain, wired it into CI and release, and deferred quitAndInstall."
+    },
+    {
+      "number": 13859,
+      "title": "fix(desktop): preserve Claude Code sessions across re-auth",
+      "url": "https://github.com/BasedHardware/omi/pull/13859",
+      "merged_at": "2026-09-15",
+      "what": "The macOS app cleared Claude Code and chat sessions after a reboot or re-login, because light session invalidation revoked the runtime owner. Light invalidation now clears credentials and moves to needsReauth while keeping the same owner, and sessions reload after sign-in."
+    },
+    {
+      "number": 13687,
+      "title": "fix(desktop): record served model ids for single-model chat providers",
+      "url": "https://github.com/BasedHardware/omi/pull/13687",
+      "merged_at": "2026-09-14",
+      "what": "Chat runs on Hermes, OpenClaw and local pi-mono stored the Claude QoS model id even though those adapters ignore it. The PR omits the hint for adapters that own model selection and records the model from model_used events."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22262,
+      "title": "fix(desktop): stop completed and deleted tasks coming back in Tasks search",
+      "url": "https://github.com/BasedHardware/omi/pull/22262",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22344,
+      "title": "fix(desktop): report a failed screen-history search as a tool error",
+      "url": "https://github.com/BasedHardware/omi/pull/22344",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22290,
+      "title": "fix(windows): keep yesterday's chats under Yesterday after a DST change",
+      "url": "https://github.com/BasedHardware/omi/pull/22290",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22384,
+      "title": "fix(desktop): report a failed local SQL query as a tool error",
+      "url": "https://github.com/BasedHardware/omi/pull/22384",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22356,
+      "title": "fix(desktop): keep the vocabulary list when it failed to load",
+      "url": "https://github.com/BasedHardware/omi/pull/22356",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22331,
+      "title": "fix(windows): start the daily recap at local midnight after a DST change",
+      "url": "https://github.com/BasedHardware/omi/pull/22331",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22403,
+      "title": "fix(desktop): put the vocabulary list back when saving it fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22403",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 21718,
+      "title": "fix(desktop): show no memories for a category with no matches",
+      "url": "https://github.com/BasedHardware/omi/pull/21718",
+      "merged_at": "2026-10-16"
+    },
+    {
+      "number": 21720,
+      "title": "fix(desktop): remove a deleted memory from search and category results",
+      "url": "https://github.com/BasedHardware/omi/pull/21720",
+      "merged_at": "2026-10-16"
+    },
+    {
+      "number": 13858,
+      "title": "fix(desktop-windows): guard packaged startup before auto-update handoff",
+      "url": "https://github.com/BasedHardware/omi/pull/13858",
+      "merged_at": "2026-10-01"
+    },
+    {
+      "number": 13859,
+      "title": "fix(desktop): preserve Claude Code sessions across re-auth",
+      "url": "https://github.com/BasedHardware/omi/pull/13859",
+      "merged_at": "2026-09-15"
+    },
+    {
+      "number": 13687,
+      "title": "fix(desktop): record served model ids for single-model chat providers",
+      "url": "https://github.com/BasedHardware/omi/pull/13687",
+      "merged_at": "2026-09-14"
+    },
+    {
+      "number": 13588,
+      "title": "fix(desktop): route automation sidebar targets through hub-view adapter",
+      "url": "https://github.com/BasedHardware/omi/pull/13588",
+      "merged_at": "2026-09-13"
+    },
+    {
+      "number": 13598,
+      "title": "fix(desktop): keep Claude Code export row on one line",
+      "url": "https://github.com/BasedHardware/omi/pull/13598",
+      "merged_at": "2026-09-12"
+    }
+  ]
+}

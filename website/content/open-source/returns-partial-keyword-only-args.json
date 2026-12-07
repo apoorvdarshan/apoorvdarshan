@@ -1,0 +1,29 @@
+{
+  "slug": "returns-partial-keyword-only-args",
+  "name": "returns",
+  "repo": "dry-python/returns",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing keyword-bound positionals in the returns partial mypy plugin",
+  "tagline": "Made the partial mypy plugin mark remaining parameters keyword-only after a positional parameter is bound by keyword.",
+  "problem": [
+    "The mypy plugin for returns.curry.partial inferred an unsound signature when a positional parameter was applied by keyword. For def foo(x: int, y: int), partial(foo, x=1) was revealed as \"def (y: int)\". mypy accepted bar(2), but at runtime it raised TypeError: foo() got multiple values for argument 'x'. partial is backed by functools.partial, so once x is bound by keyword the later parameters can only be passed by keyword."
+  ],
+  "change": [
+    "The pull request changed Functions.diff in returns/contrib/mypy/_typeops/transform_callable.py to take the applied arguments. It finds the first positional parameter that was applied by keyword and converts every remaining positional parameter after it to keyword-only, mapping ARG_POS to ARG_NAMED and ARG_OPT to ARG_NAMED_OPT. Parameters bound positionally are unaffected. The example now reveals \"def (*, y: int)\", and bar(2) is reported as too many positional arguments. Three cases were added to typesafety/test_curry/test_partial/test_partial.yml, including one where only the parameters after a keyword-bound middle parameter become keyword-only."
+  ],
+  "files": [
+    "returns/contrib/mypy/_typeops/transform_callable.py",
+    "returns/contrib/mypy/_features/partial.py",
+    "typesafety/test_curry/test_partial/test_partial.yml",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 2446,
+      "title": "Fix partial mypy plugin: make positionals keyword-only after a keyword-bound positional (#2191)",
+      "url": "https://github.com/dry-python/returns/pull/2446",
+      "merged_at": "2026-08-02"
+    }
+  ]
+}

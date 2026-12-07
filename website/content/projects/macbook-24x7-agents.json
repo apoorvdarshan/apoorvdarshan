@@ -1,0 +1,36 @@
+{
+  "slug": "macbook-24x7-agents",
+  "name": "macbook-24x7-agents",
+  "title": "MacBook 24x7 AI Agents",
+  "tagline": "Shell scripts that keep a MacBook running AI agents with the lid closed and the display off, and undo it again.",
+  "summary": [
+    "MacBook 24x7 AI Agents is a small set of shell scripts for people who run coding agents such as Claude Code or Codex on a MacBook around the clock. macOS always sleeps when the lid closes, which kills running agents, SSH sessions and background jobs, and System Settings has no option to change that. The installer changes this behaviour and an uninstaller reverts everything.",
+    "The installer uses pmset to turn off idle sleep and set disablesleep, which stops the lid from sleeping the system. With that set, macOS leaves the screen on inside the closed lid, so a watcher script polls the lid sensor through ioreg every 2 seconds and runs pmset displaysleepnow when the lid closes. A LaunchAgent keeps the watcher alive and starts it at login.",
+    "Two optional flags extend the watcher. One re-blanks external displays after keyboard or mouse input while the lid is closed. The other mutes output audio while closed and restores the previous mute state on opening. There are caveats: keep the Mac plugged in, give it airflow, and note that manual sleep stops working while the setting is active."
+  ],
+  "features": [
+    "One install script that asks for sudo once",
+    "Lid-closed operation through pmset disablesleep",
+    "Display turns off within about 2 seconds of closing the lid",
+    "Optional mode that keeps external displays off after keyboard or mouse input",
+    "Optional muting while the lid is closed, with the previous mute state restored on open",
+    "Uninstall script that returns macOS to its default behaviour",
+    "Tests that run the watcher against mocked macOS commands"
+  ],
+  "stack": [
+    "Shell",
+    "pmset",
+    "launchd",
+    "ioreg"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/macbook-24x7-agents"
+    }
+  ],
+  "license": "MIT"
+}

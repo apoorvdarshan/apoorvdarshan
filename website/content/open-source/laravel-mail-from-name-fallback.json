@@ -1,0 +1,26 @@
+{
+  "slug": "laravel-mail-from-name-fallback",
+  "name": "laravel",
+  "repo": "laravel/laravel",
+  "kind": "fix",
+  "language": "PHP",
+  "title": "Falling back to APP_NAME for the mail from name in Laravel",
+  "tagline": "Changed the default mail from name in config/mail.php from the literal 'Example' to the APP_NAME value.",
+  "problem": [
+    "In the Laravel application skeleton, config/mail.php read the sender name with env('MAIL_FROM_NAME', 'Example'). When MAIL_FROM_NAME was not set, the from name fell back to the generic string Example, which does not describe any application. The .env.example file already set MAIL_FROM_NAME to ${APP_NAME}, so the config default and the example environment file disagreed about what the sender name should be."
+  ],
+  "change": [
+    "The pull request changed one line in config/mail.php. The from name is now env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')), so an unset MAIL_FROM_NAME resolves to the application name, and to Laravel when APP_NAME is also unset. The pull request description notes that this follows the same pattern as pull request 6742, which added an APP_URL fallback in the filesystems config."
+  ],
+  "files": [
+    "config/mail.php"
+  ],
+  "prs": [
+    {
+      "number": 6755,
+      "title": "[12.x] Add `APP_NAME` fallback in mail config",
+      "url": "https://github.com/laravel/laravel/pull/6755",
+      "merged_at": "2026-02-18"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "xscore",
+  "name": "Xscore",
+  "title": "xscore",
+  "tagline": "CLI and web page that score an X account's recent tweets against the open-source X recommendation algorithm.",
+  "summary": [
+    "xscore analyses an X account against the open-source X recommendation algorithm published at xai-org/x-algorithm. One npx command fetches the account's last 50 tweets, scores them, and opens a results page in the browser. The page shows an overall score from 0 to 100, a breakdown by signal, a ranking of every tweet and notes on what helps or hurts reach.",
+    "The CLI is a Node.js script that fetches tweets with the bird package, using the cookies of a browser already logged in to x.com. Scoring runs locally and follows the weighted formula from the algorithm repository across its 19 engagement signals. Results are encoded in the URL of a Next.js page, which makes the link shareable without any data being stored on a server.",
+    "The scores are estimates with known limits. The probabilities are approximated from public tweet metrics instead of the real Phoenix model. The actual weights are not disclosed, so every weight is a plus or minus 1.0 placeholder. There is no per-viewer personalization, and negative signals such as blocks and mutes are estimated. The tool is independent and not affiliated with X."
+  ],
+  "features": [
+    "One command: npx -y @apoorvdarshan/xscore @username",
+    "Overall score from 0 to 100 based on 19 engagement signals",
+    "Signal breakdown for likes, reposts, clicks, dwell time and others",
+    "Per-tweet ranking by estimated probability of a favorite",
+    "Insights on what boosts and hurts reach",
+    "Shareable results link with the data encoded in the URL"
+  ],
+  "stack": [
+    "Node.js",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "Command line",
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/Xscore"
+    },
+    {
+      "label": "Website",
+      "url": "https://xscores.apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

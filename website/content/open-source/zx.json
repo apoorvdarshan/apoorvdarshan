@@ -1,0 +1,39 @@
+{
+  "slug": "zx",
+  "name": "zx",
+  "repo": "google/zx",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Two error handling changes in zx",
+  "tagline": "Two pull requests gave zx a clear error for a missing cwd directory and made a failed remote script fetch throw a Fail.",
+  "problem": [
+    "Passing a cwd that did not exist produced a confusing failure. The linked issue shows a Deno script calling $ with cwd set to /path/that/doesnt/exist and getting only 'Top-level await promise never resolved'. On other runs the user saw a generic 'No such file or directory' message that did not say the working directory was the missing path.",
+    "When the zx CLI was given a remote script URL and the fetch response was not ok, readScriptFromHttp in src/cli.ts printed \"Error: Can't get\" followed by the URL and then called process.exit(1). The process ended at that point, with no error propagated and no HTTP status in the output."
+  ],
+  "change": [
+    "Pull request 1407 added an fs.existsSync(cwd) check in ProcessPromise.run() in src/core.ts, before the child process is spawned. If the directory is missing, the promise is finalized with a ProcessOutput built from the error \"The working directory '<cwd>' does not exist.\" The existing test was rewritten to assert that message, and the limits in .size-limit.json were raised slightly.",
+    "Pull request 1408 replaced process.exit(1) in readScriptFromHttp with process.exitCode = 1 followed by throwing a Fail whose message is 'Failed to fetch remote script:', the URL and the response status. The CLI test for a 500 response now also asserts that message on stderr and an exit code of 1."
+  ],
+  "files": [
+    "src/core.ts",
+    "test/core.test.js",
+    ".size-limit.json",
+    "src/cli.ts",
+    "build/cli.cjs",
+    "test/cli.test.js"
+  ],
+  "prs": [
+    {
+      "number": 1408,
+      "title": "refactor(cli): improve error handling for remote script fetch",
+      "url": "https://github.com/google/zx/pull/1408",
+      "merged_at": "2026-02-22"
+    },
+    {
+      "number": 1407,
+      "title": "feat: provide clear error when cwd directory does not exist",
+      "url": "https://github.com/google/zx/pull/1407",
+      "merged_at": "2026-02-21"
+    }
+  ]
+}

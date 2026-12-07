@@ -1,0 +1,28 @@
+{
+  "slug": "click-repl-boolean-flag-completions",
+  "name": "click-repl",
+  "repo": "click-contrib/click-repl",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Stopping click-repl from completing values for boolean flags",
+  "tagline": "Made ClickCompleter return no value completions for options declared as flags, including --foo/--no-foo pairs.",
+  "problem": [
+    "After typing a flag declared with is_flag=True, click-repl offered true and false as completions, as if the flag took a value. A flag does not consume a value, so choosing one of them put the text into the positional argument slot and the command failed with an unexpected extra argument. ClickCompleter matched such flags against BoolParamType. Flags with a secondary option, such as --shout/--no-shout, behaved the same way. This was issue 116."
+  ],
+  "change": [
+    "The pull request added a check at the top of ClickCompleter._get_completion_from_params in click_repl/_completer.py: if the parameter's is_flag attribute is true, it returns no completions. Options declared with type=click.BOOL and no is_flag still complete true and false. Two tests were added, test_flag_option_offers_no_value and test_boolean_flag_with_secondary_opts_offers_no_value, along with a Changelog.rst entry."
+  ],
+  "files": [
+    "click_repl/_completer.py",
+    "tests/test_completion/test_common_tests/test_option_completion.py",
+    "Changelog.rst"
+  ],
+  "prs": [
+    {
+      "number": 136,
+      "title": "Do not offer value completions for boolean flags (fixes #116)",
+      "url": "https://github.com/click-contrib/click-repl/pull/136",
+      "merged_at": "2026-08-04"
+    }
+  ]
+}

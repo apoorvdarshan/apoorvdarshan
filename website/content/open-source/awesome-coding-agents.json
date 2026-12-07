@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-coding-agents",
+  "name": "awesome-coding-agents",
+  "repo": "kailiu42/awesome-coding-agents",
+  "kind": "listing",
+  "title": "Coincide added to awesome-coding-agents",
+  "tagline": "Added Coincide to the CLI Agent Helpers table in README.md.",
+  "prs": [
+    {
+      "number": 113,
+      "title": "Add Coincide to CLI Agent Helpers",
+      "url": "https://github.com/kailiu42/awesome-coding-agents/pull/113",
+      "merged_at": "2026-11-03"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "react-spectrum-setlocaltimezone-conversion",
+  "name": "react-spectrum",
+  "repo": "adobe/react-spectrum",
+  "kind": "fix",
+  "language": "TypeScript",
+  "title": "Fixing time zone conversion after setLocalTimeZone",
+  "tagline": "Skipped the native Date fast paths in @internationalized/date when the local time zone was overridden with setLocalTimeZone.",
+  "problem": [
+    "After calling setLocalTimeZone with a zone different from the browser's own, conversions in @internationalized/date returned wrong results. getTimeZoneOffset and toAbsolute in conversion.ts each have a fast path that uses the native Date object when the requested zone equals getLocalTimeZone(). Native Date always uses the browser's time zone, so once the local zone was overridden the fast path computed offsets for the wrong zone."
+  ],
+  "change": [
+    "The pull request added a localTimeZoneOverride flag in queries.ts. setLocalTimeZone sets it, resetLocalTimeZone clears it, and a new exported function isLocalTimeZoneOverridden returns it. Both fast paths in conversion.ts now also require that the flag is false, so an overridden zone falls back to the existing Intl.DateTimeFormat-based computation. Tests in conversion.test.js compare the result for Etc/GMT-10 before and after overriding the local zone, for both getTimeZoneOffset and toAbsolute, and check behaviour after resetLocalTimeZone. The diff also touched queries.test.js."
+  ],
+  "files": [
+    "packages/@internationalized/date/src/conversion.ts",
+    "packages/@internationalized/date/src/queries.ts",
+    "packages/@internationalized/date/src/index.ts",
+    "packages/@internationalized/date/tests/conversion.test.js",
+    "packages/@internationalized/date/tests/queries.test.js"
+  ],
+  "prs": [
+    {
+      "number": 9678,
+      "title": "fix: skip native Date fast path when local timezone is overridden via setLocalTimeZone",
+      "url": "https://github.com/adobe/react-spectrum/pull/9678",
+      "merged_at": "2026-02-20"
+    }
+  ]
+}

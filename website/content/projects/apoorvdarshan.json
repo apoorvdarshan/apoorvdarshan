@@ -1,0 +1,42 @@
+{
+  "slug": "apoorvdarshan",
+  "name": "apoorvdarshan",
+  "title": "apoorvdarshan",
+  "tagline": "The repository behind Apoorv Darshan's GitHub profile, personal website and resume, maintained together.",
+  "summary": [
+    "This repository holds three things that are kept in step: the GitHub profile README, the source of the personal website at apoorvdarshan.com, and the resume. It is the public record of Apoorv Darshan's apps, games, extensions, tools and open-source contributions, and the site you are reading is built from it.",
+    "The website is a React and Vite app served as static assets on Cloudflare Workers, deployed automatically after pushes to main. The profile README is the source for projects, open-source work, links and recognition, and a sync script turns it into the site's content at build time. Experience and education come from separate snapshots. The resume is written in LaTeX and its built PDF is published at the site's /resume address.",
+    "The repository also contains a small Cloudflare Worker that serves star-count badges, data files with download counts used by the profile, and a script that validates the profile. The software is MIT-licensed. Personal content such as the biography, resume, photos and icons is excluded from that license, as set out in the license scope file."
+  ],
+  "features": [
+    "GitHub profile README listing projects by category",
+    "Website with pages for the profile, experience, education, projects and open-source contributions",
+    "Light and dark themes with a saved preference",
+    "Live merged GitHub contribution graph",
+    "Site content synchronized from the profile README at build time",
+    "Resume in LaTeX with the built PDF served from the website",
+    "Automatic deployment to Cloudflare Workers after pushes to main"
+  ],
+  "stack": [
+    "React",
+    "Vite",
+    "CSS",
+    "Cloudflare Workers",
+    "Python",
+    "LaTeX"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/apoorvdarshan"
+    },
+    {
+      "label": "Website",
+      "url": "https://apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-ai-companion",
+  "name": "awesome-ai-companion",
+  "repo": "DasterProkio/awesome-ai-companion",
+  "kind": "listing",
+  "title": "Scowld added to awesome-ai-companion",
+  "tagline": "Added Apoorv's iOS companion app Scowld to the Companion Clients & Workspaces section in the English and Chinese READMEs.",
+  "prs": [
+    {
+      "number": 10,
+      "title": "Add Scowld companion client",
+      "url": "https://github.com/DasterProkio/awesome-ai-companion/pull/10",
+      "merged_at": "2026-08-12"
+    }
+  ]
+}

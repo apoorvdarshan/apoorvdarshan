@@ -1,0 +1,28 @@
+{
+  "slug": "sqlparse-row-format-keyword",
+  "name": "sqlparse",
+  "repo": "andialbrecht/sqlparse",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Recognizing ROW_FORMAT as a keyword in sqlparse",
+  "tagline": "Added ROW_FORMAT to sqlparse's keyword table so ALTER TABLE no longer merges it into the table name.",
+  "problem": [
+    "Parsing ALTER TABLE mytable ROW_FORMAT=Dynamic produced a single identifier token with the text \"mytable ROW_FORMAT\". ROW_FORMAT was tokenized as a Name, so the identifier grouper treated it as an alias of mytable. Table options such as ENGINE and AUTO_INCREMENT were already listed in KEYWORDS, which is why ALTER TABLE mytable ENGINE=InnoDB parsed with the table name as a standalone identifier. This was issue 773."
+  ],
+  "change": [
+    "The pull request added 'ROW_FORMAT': tokens.Keyword to KEYWORDS in sqlparse/keywords.py. The statement now parses into mytable, ROW_FORMAT, = and Dynamic as separate tokens. A regression test, test_alter_table_row_format_issue773, checks that the table name is an Identifier with no alias and that ROW_FORMAT is a Keyword. A CHANGELOG entry was added."
+  ],
+  "files": [
+    "sqlparse/keywords.py",
+    "tests/test_regressions.py",
+    "CHANGELOG"
+  ],
+  "prs": [
+    {
+      "number": 860,
+      "title": "Recognize ROW_FORMAT as a keyword (issue773)",
+      "url": "https://github.com/andialbrecht/sqlparse/pull/860",
+      "merged_at": "2026-07-25"
+    }
+  ]
+}

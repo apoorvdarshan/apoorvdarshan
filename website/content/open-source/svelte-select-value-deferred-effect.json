@@ -1,0 +1,32 @@
+{
+  "slug": "svelte-select-value-deferred-effect",
+  "name": "svelte",
+  "repo": "sveltejs/svelte",
+  "kind": "fix",
+  "language": "JavaScript",
+  "title": "Keeping select.__value current when Svelte defers the effect",
+  "tagline": "Updated select.__value in the change handler so a focused select inside an async boundary keeps the user's choice.",
+  "problem": [
+    "A focused select element inside an async boundary could snap to the wrong option after its options changed. When the user picked an option, the bind_select_value effect was deferred by the batch system, so select.__value kept the old value. If options were then added dynamically, for example through an each block, the MutationObserver set up in init_select read the stale __value and reselected the previous option."
+  ],
+  "change": [
+    "The pull request set select.__value to the new value inside the change handler of bind_select_value, right after calling set(value). The stored value is now current even when the effect that would normally update it has been deferred, so the MutationObserver restores the option the user actually picked.",
+    "Two runtime tests were added. async-select-dynamic-options-while-focused renders a select with each-block options inside a boundary, selects b while focused, adds an option and checks that the select still shows b. select-option-added covers adding an option after a change event outside an async boundary. A patch changeset was included."
+  ],
+  "files": [
+    "packages/svelte/src/internal/client/dom/elements/bindings/select.js",
+    "packages/svelte/tests/runtime-runes/samples/async-select-dynamic-options-while-focused/_config.js",
+    "packages/svelte/tests/runtime-runes/samples/async-select-dynamic-options-while-focused/main.svelte",
+    "packages/svelte/tests/runtime-runes/samples/select-option-added/_config.js",
+    "packages/svelte/tests/runtime-runes/samples/select-option-added/main.svelte",
+    ".changeset/fix-select-stale-value.md"
+  ],
+  "prs": [
+    {
+      "number": 17745,
+      "title": "fix: keep select.__value current when effect is deferred",
+      "url": "https://github.com/sveltejs/svelte/pull/17745",
+      "merged_at": "2026-03-13"
+    }
+  ]
+}

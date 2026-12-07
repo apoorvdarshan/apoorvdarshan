@@ -1,0 +1,31 @@
+{
+  "slug": "fsharp-seq-empty-serializer-rendering",
+  "name": "fsharp",
+  "repo": "dotnet/fsharp",
+  "kind": "fix",
+  "language": "F#",
+  "title": "Fixing Seq.empty rendering as \"EmptyEnumerable\" in serializers",
+  "tagline": "Changed Seq.empty to return System.Linq.Enumerable.Empty so serializers no longer treat it as an F# union.",
+  "problem": [
+    "Serializers rendered Seq.empty as the string \"EmptyEnumerable\" where an empty array was expected. Seq.empty was implemented with a custom discriminated union type, EmptyEnumerable<'T>. Serializers detected the value as an F# union and wrote \"EmptyEnumerable\" for it. This was issue #17864."
+  ],
+  "change": [
+    "The pull request changed Seq.empty in src/FSharp.Core/seq.fs to return System.Linq.Enumerable.Empty<'T>(), a standard .NET type. Seq.concat had an optimization that skipped inner sequences matching EmptyEnumerable<'T>. In src/FSharp.Core/seqcore.fs it now matches ICollection<'T> with Count = 0. The EmptyEnumerable<'T> type itself was kept for backward compatibility.",
+    "Two tests were added to SeqModule.fs. One asserts that FSharpType.IsUnion is false for the type of Seq.empty, the other checks Seq.concat with empty elements. The expected trimmed assembly sizes in tests/AheadOfTime/Trimming/check.ps1 were updated, and a release note was added for FSharp.Core 10.0.300."
+  ],
+  "files": [
+    "src/FSharp.Core/seq.fs",
+    "src/FSharp.Core/seqcore.fs",
+    "tests/FSharp.Core.UnitTests/FSharp.Core/Microsoft.FSharp.Collections/SeqModule.fs",
+    "tests/AheadOfTime/Trimming/check.ps1",
+    "docs/release-notes/.FSharp.Core/10.0.300.md"
+  ],
+  "prs": [
+    {
+      "number": 19317,
+      "title": "Fix Seq.empty rendering as \"EmptyEnumerable\" in serializers",
+      "url": "https://github.com/dotnet/fsharp/pull/19317",
+      "merged_at": "2026-03-04"
+    }
+  ]
+}

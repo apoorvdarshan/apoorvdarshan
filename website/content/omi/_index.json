@@ -1,0 +1,47 @@
+{
+  "total_merged": 135,
+  "first_merged": "2026-07-07",
+  "last_merged": "2026-11-22",
+  "areas": [
+    {
+      "slug": "mobile-app",
+      "title": "Omi mobile app contributions",
+      "count": 26
+    },
+    {
+      "slug": "devices-and-sync",
+      "title": "Omi device sync, Bluetooth and firmware contributions",
+      "count": 23
+    },
+    {
+      "slug": "desktop-app",
+      "title": "Omi desktop app contributions",
+      "count": 14
+    },
+    {
+      "slug": "web-app",
+      "title": "Omi web app contributions",
+      "count": 17
+    },
+    {
+      "slug": "backend-transcription",
+      "title": "Omi backend: transcription, speaker ID and fair use",
+      "count": 12
+    },
+    {
+      "slug": "backend-chat-and-mcp",
+      "title": "Omi backend: chat, calendar tools and MCP",
+      "count": 10
+    },
+    {
+      "slug": "backend-conversations-and-tasks",
+      "title": "Omi backend: conversations, memories and tasks",
+      "count": 16
+    },
+    {
+      "slug": "sdks-cli-and-tooling",
+      "title": "Omi SDKs, CLI, plugins and CI tooling contributions",
+      "count": 17
+    }
+  ]
+}

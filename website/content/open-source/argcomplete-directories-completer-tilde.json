@@ -1,0 +1,27 @@
+{
+  "slug": "argcomplete-directories-completer-tilde",
+  "name": "argcomplete",
+  "repo": "kislyuk/argcomplete",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Expanding ~ in argcomplete's DirectoriesCompleter",
+  "tagline": "Expanded the prefix with os.path.expanduser so DirectoriesCompleter returns completions for paths starting with ~.",
+  "problem": [
+    "DirectoriesCompleter, and its base class _FilteredFilesCompleter, returned no completions for a tilde-prefixed path. Pressing tab after ~/ showed nothing even when the home directory had subdirectories. In _FilteredFilesCompleter.__call__, os.path.dirname('~/') returns '~', and os.listdir('~') raises FileNotFoundError because no directory is literally named ~. The surrounding except Exception: return swallowed the error, so the completer returned an empty iterator. This was reported in issue 529."
+  ],
+  "change": [
+    "The pull request expanded the prefix with os.path.expanduser before splitting it. target_dir and incomplete_part in argcomplete/completers.py are now computed from expanded_prefix, so the directory listing runs against the real home directory. Prefixes without a tilde are unchanged. A new test, test_directory_completion_with_tilde, points HOME and USERPROFILE at a temporary directory and asserts that ~/, ~/ab and ~/abc/ complete correctly."
+  ],
+  "files": [
+    "argcomplete/completers.py",
+    "test/test.py"
+  ],
+  "prs": [
+    {
+      "number": 553,
+      "title": "Expand ~ in DirectoriesCompleter (fixes #529)",
+      "url": "https://github.com/kislyuk/argcomplete/pull/553",
+      "merged_at": "2026-07-20"
+    }
+  ]
+}

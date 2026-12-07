@@ -1,0 +1,22 @@
+{
+  "slug": "open-source-android-apps",
+  "name": "open-source-android-apps",
+  "repo": "pcqpcq/open-source-android-apps",
+  "kind": "listing",
+  "title": "Fud AI and Verceltics added to open-source-android-apps",
+  "tagline": "Two pull requests added Fud AI to the Health & Fitness category and Verceltics to the Tools category.",
+  "prs": [
+    {
+      "number": 507,
+      "title": "Add Verceltics to Tools",
+      "url": "https://github.com/pcqpcq/open-source-android-apps/pull/507",
+      "merged_at": "2026-10-15"
+    },
+    {
+      "number": 522,
+      "title": "Add Fud AI to Health & Fitness",
+      "url": "https://github.com/pcqpcq/open-source-android-apps/pull/522",
+      "merged_at": "2026-10-26"
+    }
+  ]
+}

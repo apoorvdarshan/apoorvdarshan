@@ -1,0 +1,28 @@
+{
+  "slug": "moin-markdown-emphasis-in-html-tags",
+  "name": "moin",
+  "repo": "moinwiki/moin",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing a moin markdown crash on emphasis inside HTML tags",
+  "tagline": "Reassembled HTML tags that the markdown inline processor had split, which stopped an IndexError in the markdown converter.",
+  "problem": [
+    "Rendering the markdown line * <del>Deleted list item with _emphasized text_</del> raised IndexError: pop from empty list inside convert_embedded_markup in src/moin/converters/markdown_in.py. When markdown converts inline syntax such as _emphasis_ inside a raw HTML tag, the tag is split: the opening <del> and the closing </del> end up in separate strings with the converted emphasis element between them. This was issue 1838."
+  ],
+  "change": [
+    "The pull request added a _reassemble_split_html_tags method that runs before convert_embedded_markup. It looks for a string containing an opening tag with no matching close, scans the following siblings for the closing tag, and wraps the text and elements in between in one DOM element built by a new _create_element_for_tag helper. It recurses for nested cases.",
+    "Four test cases were added to src/moin/converters/_tests/test_markdown_in.py: emphasis inside del in a list item, emphasis inside ins, strong inside kbd, and a plain <del>deleted</del> as a regression check for a tag that is not split. The new method only rewrites a node's children when it found a split tag."
+  ],
+  "files": [
+    "src/moin/converters/markdown_in.py",
+    "src/moin/converters/_tests/test_markdown_in.py"
+  ],
+  "prs": [
+    {
+      "number": 2166,
+      "title": "Fix markdown parser crash on emphasized text inside HTML tags",
+      "url": "https://github.com/moinwiki/moin/pull/2166",
+      "merged_at": "2026-02-23"
+    }
+  ]
+}

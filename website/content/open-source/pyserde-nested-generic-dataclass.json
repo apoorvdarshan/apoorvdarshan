@@ -1,0 +1,27 @@
+{
+  "slug": "pyserde-nested-generic-dataclass",
+  "name": "pyserde",
+  "repo": "yukinarit/pyserde",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing nested generic dataclass deserialization in pyserde",
+  "tagline": "Made get_generic_arg fall back to the class's own type vars so Foo[Bar[int]] deserializes its inner dataclass.",
+  "problem": [
+    "Deserializing into a subscripted generic whose type argument is itself a generic dataclass left the inner value as a dict. from_json(Foo[Bar[int]], '{\"inner\":{\"inner\":10}}') returned Foo(inner={'inner': 10}) instead of Foo(inner=Bar(inner=10)). For a field typed as a bare TypeVar, the generated deserializer resolves the type through get_generic_arg, which returned typing.Any whenever variable_type_args was None. At the top-level entry point that argument is never passed."
+  ],
+  "change": [
+    "The pull request split the guard in get_generic_arg in serde/compat.py. It still returns typing.Any when the type is not generic or maybe_generic_type_vars is None. When only variable_type_args is None, it now falls back to maybe_generic_type_vars, the identity mapping. Callers that supply a remapping, such as nested dataclass fields, behave as before. A doctest line was added for the None case. A new test, test_generic_with_generic_dataclass_arg in tests/test_basics.py, covers Foo[int], Foo[Bar[int]] and Foo[Bar[Bar[int]]]."
+  ],
+  "files": [
+    "serde/compat.py",
+    "tests/test_basics.py"
+  ],
+  "prs": [
+    {
+      "number": 775,
+      "title": "Fix nested generic dataclass deserialization (#464)",
+      "url": "https://github.com/yukinarit/pyserde/pull/775",
+      "merged_at": "2026-07-29"
+    }
+  ]
+}

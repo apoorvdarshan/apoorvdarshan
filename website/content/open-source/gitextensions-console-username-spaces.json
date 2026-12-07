@@ -1,0 +1,30 @@
+{
+  "slug": "gitextensions-console-username-spaces",
+  "name": "gitextensions",
+  "repo": "gitextensions/gitextensions",
+  "kind": "fix",
+  "language": "C#",
+  "title": "Fixing console launch for Windows usernames with spaces",
+  "tagline": "Added null and empty guards to PathUtil.TryFindShellPath and tests for quoting shell paths that contain spaces.",
+  "problem": [
+    "Issue 11259 reported that the Git Extensions console could not be launched when the Windows username contained a space, with the example \"Acker Liu\". The console showed a message that 'C:\\Users\\Acker' is not recognized as an internal or external command. In PathUtil.TryFindShellPath, the ProgramW6432 environment variable and AppSettings.LinuxToolsDir were passed straight to Path.Combine. According to the pull request, a null or empty value there could make Path.Combine throw or produce an invalid path."
+  ],
+  "change": [
+    "The pull request changed TryFindShellPath in src/app/GitCommands/PathUtil.cs to check each base directory with string.IsNullOrEmpty before calling Path.Combine: ProgramW6432, the ProgramFilesX86 folder and AppSettings.LinuxToolsDir. A candidate is skipped when its base is missing, and the search continues with the next one.",
+    "It added a test that TryFindShellPath returns false without throwing for a shell that does not exist, tests for Quote and QuoteNE with paths containing spaces, and a new ShellTests fixture. That fixture checks that the cd command and executable command line patterns used by the cmd, PowerShell and bash shells produce quoted output for such paths."
+  ],
+  "files": [
+    "src/app/GitCommands/PathUtil.cs",
+    "tests/app/UnitTests/GitCommands.Tests/Helpers/PathUtilTest.cs",
+    "tests/app/UnitTests/GitUI.Tests/Shells/ShellTests.cs",
+    "contributors.txt"
+  ],
+  "prs": [
+    {
+      "number": 12841,
+      "title": "Fix: Console launch fails when Windows username contains spaces",
+      "url": "https://github.com/gitextensions/gitextensions/pull/12841",
+      "merged_at": "2026-02-18"
+    }
+  ]
+}

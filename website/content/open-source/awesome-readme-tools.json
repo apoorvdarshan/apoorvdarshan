@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-readme-tools",
+  "name": "awesome-readme-tools",
+  "repo": "dhyeythumar/awesome-readme-tools",
+  "kind": "listing",
+  "title": "GitHub Readme Contribution Merger added to awesome-readme-tools",
+  "tagline": "Added Apoorv's GitHub Readme Contribution Merger to the Statistical Tools (Widgets) section of the README.",
+  "prs": [
+    {
+      "number": 36,
+      "title": "Add GitHub Readme Contribution Merger",
+      "url": "https://github.com/dhyeythumar/awesome-readme-tools/pull/36",
+      "merged_at": "2026-11-30"
+    }
+  ]
+}

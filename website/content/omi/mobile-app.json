@@ -1,0 +1,211 @@
+{
+  "slug": "mobile-app",
+  "title": "Omi mobile app contributions",
+  "tagline": "Fixes to the Flutter app: conversations, memories, tasks, custom vocabulary, webhooks, notifications and settings.",
+  "overview": [
+    "The Omi mobile app is a Flutter app for iOS and Android, kept in the app directory of the repository. It lists the conversations a wearable captures, shows memories and tasks, hosts chat, and holds settings such as Custom Vocabulary and the Developer Settings webhooks. Most of the app's state lives in providers that call the backend over HTTP and update the screen before the server answers.",
+    "Apoorv's merged pull requests here mostly fixed cases where the app showed a result the server never confirmed: a deleted conversation that stayed hidden after a failed delete, a webhook switch that kept its new position, a review reply reported as sent. Others fixed the Memories search and category filter, chat-answer notifications and their deep link, appearance preferences across upgrades, onboarding layout, and logging of API key secrets. Most of the fixes came with unit or widget tests."
+  ],
+  "highlights": [
+    {
+      "number": 22309,
+      "title": "fix(app): keep the vocabulary list when it failed to load",
+      "url": "https://github.com/BasedHardware/omi/pull/22309",
+      "merged_at": "2026-10-19",
+      "what": "Custom Vocabulary saves the whole list. When the startup read failed, adding a word sent the cached copy plus the word and replaced the account's list. UserProvider now tracks whether the list came from the server and reads it before an add or remove."
+    },
+    {
+      "number": 22289,
+      "title": "fix(app): keep the webhook URLs when reading them fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22289",
+      "merged_at": "2026-10-19",
+      "what": "getUserWebhookUrl returned an empty string when a request failed, the same value as no webhook set, so a later Save could post an empty URL and turn a webhook off. It now returns null on a failed read and the field keeps its cached URL."
+    },
+    {
+      "number": 21088,
+      "title": "fix(app): never log app API key secrets or call tokens",
+      "url": "https://github.com/BasedHardware/omi/pull/21088",
+      "merged_at": "2026-10-19",
+      "what": "createApiKeyServer logged the full response of the key creation request, which is the new app API key secret. Three other helpers logged credential-bearing bodies the same way. All four now log only the HTTP status."
+    },
+    {
+      "number": 20355,
+      "title": "fix(mobile): preserve appearance preferences across upgrades",
+      "url": "https://github.com/BasedHardware/omi/pull/20355",
+      "merged_at": "2026-10-04",
+      "what": "Existing installations without a saved appearance choice switched to fixed Light after updating from the former System default. The PR initialized that missing choice to System for existing installations and persisted Light for fresh ones."
+    },
+    {
+      "number": 13173,
+      "title": "fix(app,backend): BigText chat-answer notifications + chat deep-link",
+      "url": "https://github.com/BasedHardware/omi/pull/13173",
+      "merged_at": "2026-09-11",
+      "what": "Chat-answer notifications were truncated in the Android notification shade, and tapping one opened the app without going to the chat. The PR delivered chat answers as client-displayed FCM so Flutter renders BigText locally with a navigate_to payload."
+    },
+    {
+      "number": 12936,
+      "title": "fix(app): warn and retry when conversation processing stalls",
+      "url": "https://github.com/BasedHardware/omi/pull/12936",
+      "merged_at": "2026-09-09",
+      "what": "The homepage processing card gave no feedback when summarization ran long. After 2 minutes it now shows a timeout warning and a Retry button that calls the existing reprocess endpoint. Local placeholder rows never time out."
+    }
+  ],
+  "prs": [
+    {
+      "number": 22792,
+      "title": "fix(app): treat an unsaved Memories filter as All",
+      "url": "https://github.com/BasedHardware/omi/pull/22792",
+      "merged_at": "2026-10-22"
+    },
+    {
+      "number": 21088,
+      "title": "fix(app): never log app API key secrets or call tokens",
+      "url": "https://github.com/BasedHardware/omi/pull/21088",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22399,
+      "title": "fix(app): don't drop vocabulary word removals or fail them silently",
+      "url": "https://github.com/BasedHardware/omi/pull/22399",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22255,
+      "title": "fix(app): update an app's rating when you review it",
+      "url": "https://github.com/BasedHardware/omi/pull/22255",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22286,
+      "title": "fix(app): open the chat when an iOS chat-answer push is tapped",
+      "url": "https://github.com/BasedHardware/omi/pull/22286",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22407,
+      "title": "fix(app): don't let the saved category filter hide memory search results",
+      "url": "https://github.com/BasedHardware/omi/pull/22407",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22311,
+      "title": "fix(app): keep pendant voice questions out of app and Mentor threads",
+      "url": "https://github.com/BasedHardware/omi/pull/22311",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22289,
+      "title": "fix(app): keep the webhook URLs when reading them fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22289",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22367,
+      "title": "fix(app): list the tapped memory when search opens Memories",
+      "url": "https://github.com/BasedHardware/omi/pull/22367",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22309,
+      "title": "fix(app): keep the vocabulary list when it failed to load",
+      "url": "https://github.com/BasedHardware/omi/pull/22309",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22354,
+      "title": "fix(app): keep typed vocabulary words when saving them fails",
+      "url": "https://github.com/BasedHardware/omi/pull/22354",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22315,
+      "title": "fix(app): show the active memories search when the page reopens",
+      "url": "https://github.com/BasedHardware/omi/pull/22315",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22338,
+      "title": "fix(app): put a webhook switch back when the server does not confirm it",
+      "url": "https://github.com/BasedHardware/omi/pull/22338",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 22409,
+      "title": "fix(app): stop a load or save that outlives Developer Settings from throwing",
+      "url": "https://github.com/BasedHardware/omi/pull/22409",
+      "merged_at": "2026-10-19"
+    },
+    {
+      "number": 21590,
+      "title": "fix(app): report rejected task completion saves instead of ignoring them",
+      "url": "https://github.com/BasedHardware/omi/pull/21590",
+      "merged_at": "2026-10-15"
+    },
+    {
+      "number": 21605,
+      "title": "fix(app): restore a conversation row when its server delete fails",
+      "url": "https://github.com/BasedHardware/omi/pull/21605",
+      "merged_at": "2026-10-15"
+    },
+    {
+      "number": 21089,
+      "title": "fix(app): report a failed review reply instead of showing success",
+      "url": "https://github.com/BasedHardware/omi/pull/21089",
+      "merged_at": "2026-10-14"
+    },
+    {
+      "number": 20355,
+      "title": "fix(mobile): preserve appearance preferences across upgrades",
+      "url": "https://github.com/BasedHardware/omi/pull/20355",
+      "merged_at": "2026-10-04"
+    },
+    {
+      "number": 20384,
+      "title": "fix(app): prevent handled HTTP failures from escaping cleanup",
+      "url": "https://github.com/BasedHardware/omi/pull/20384",
+      "merged_at": "2026-10-03"
+    },
+    {
+      "number": 20388,
+      "title": "fix(app): keep voice introduction below onboarding navigation",
+      "url": "https://github.com/BasedHardware/omi/pull/20388",
+      "merged_at": "2026-10-03"
+    },
+    {
+      "number": 18880,
+      "title": "fix(app): show the app's real install count",
+      "url": "https://github.com/BasedHardware/omi/pull/18880",
+      "merged_at": "2026-09-26"
+    },
+    {
+      "number": 13856,
+      "title": "fix: reject zero-byte data export downloads (#4678)",
+      "url": "https://github.com/BasedHardware/omi/pull/13856",
+      "merged_at": "2026-09-15"
+    },
+    {
+      "number": 13173,
+      "title": "fix(app,backend): BigText chat-answer notifications + chat deep-link",
+      "url": "https://github.com/BasedHardware/omi/pull/13173",
+      "merged_at": "2026-09-11"
+    },
+    {
+      "number": 13059,
+      "title": "Fix external integration URL updates not reflecting without app restart",
+      "url": "https://github.com/BasedHardware/omi/pull/13059",
+      "merged_at": "2026-09-09"
+    },
+    {
+      "number": 12936,
+      "title": "fix(app): warn and retry when conversation processing stalls",
+      "url": "https://github.com/BasedHardware/omi/pull/12936",
+      "merged_at": "2026-09-09"
+    },
+    {
+      "number": 12933,
+      "title": "fix(app): breathing room above conversation markdown headers",
+      "url": "https://github.com/BasedHardware/omi/pull/12933",
+      "merged_at": "2026-09-08"
+    }
+  ]
+}

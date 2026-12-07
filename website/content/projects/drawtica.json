@@ -1,0 +1,38 @@
+{
+  "slug": "drawtica",
+  "name": "drawtica",
+  "title": "Drawtica",
+  "tagline": "Browser drawing tool controlled by hand gestures through the webcam, built with MediaPipe Hands.",
+  "summary": [
+    "Drawtica is a browser-based drawing tool controlled entirely by hand gestures. It needs a webcam and no mouse, pen or touchscreen. Pointing with the index finger draws, and closing the hand into a fist erases. The strokes appear as digital ink on a black canvas, and the finished drawing can be saved as an image.",
+    "It is built with HTML, CSS and JavaScript, and uses Google MediaPipe Hands to track the hand in the webcam feed. The page shows two panels side by side: the camera view and the canvas output. A gesture guide can be toggled on and off, and the layout is responsive. The interface uses a neon style with an animated background."
+  ],
+  "features": [
+    "Draw with the index finger",
+    "Erase with a closed fist",
+    "Dual-panel view of camera and canvas",
+    "Save the drawing as an image",
+    "Toggleable gesture guide",
+    "Responsive layout"
+  ],
+  "stack": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "MediaPipe Hands"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/drawtica"
+    },
+    {
+      "label": "Website",
+      "url": "https://drawtica.apoorvdarshan.com"
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "fastavro-bytes-fixed-defaults",
+  "name": "fastavro",
+  "repo": "fastavro/fastavro",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Returning bytes for bytes and fixed field defaults in fastavro",
+  "tagline": "Converted bytes and fixed defaults to bytes when schema resolution fills in a field missing from the writer schema.",
+  "problem": [
+    "When a reader schema had a bytes or fixed field with a default and the writer schema lacked that field, fastavro filled the field with the default as a str. read_record assigned field['default'] directly. The Avro specification says the JSON default for bytes and fixed is a string in which each character represents one byte, so the value should be bytes. Issue 869 reported the mismatch with the reference Apache avro library."
+  ],
+  "change": [
+    "The pull request added a recursive helper, _read_default_value, which converts a JSON default according to the reader field's schema. String defaults for bytes and fixed are encoded with iso-8859-1. Defaults inside array, map, union and record types, and behind named-type references, are converted recursively. Other types are returned unchanged. read_record now routes default values through the helper.",
+    "The same change was applied to both readers: fastavro/_read_py.py and the Cython fastavro/_read.pyx. Two tests were added to tests/test_schema_evolution.py: test_evolution_bytes_and_fixed_defaults_are_bytes for the scenario in the issue, and test_evolution_nested_bytes_defaults_are_bytes for defaults nested in union, array, map and record types and a named fixed reference."
+  ],
+  "files": [
+    "fastavro/_read.pyx",
+    "fastavro/_read_py.py",
+    "tests/test_schema_evolution.py"
+  ],
+  "prs": [
+    {
+      "number": 888,
+      "title": "Convert bytes/fixed field defaults to bytes during schema resolution",
+      "url": "https://github.com/fastavro/fastavro/pull/888",
+      "merged_at": "2026-11-18"
+    }
+  ]
+}
