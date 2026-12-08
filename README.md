@@ -6,9 +6,9 @@
 
 ## Mobile Apps
 <ul>
-  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 18K+" src="https://apoorvdarshan.com/badges/downloads/v1/18K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
+  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 19K+" src="https://apoorvdarshan.com/badges/downloads/v1/19K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
   <li>📈 <strong><a href="https://github.com/apoorvdarshan/verceltics">verceltics</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&amp;v=3"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Open-source iOS hub for hosting, domains, analytics, and uptime</li>
-  <li>🤖 <strong><a href="https://github.com/apoorvdarshan/scowld">scowld</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&amp;v=3"> <img alt="Downloads: 800+" src="https://apoorvdarshan.com/badges/downloads/v1/800%2B.svg"> - iOS AI companion with a live VRM avatar that sees you</li>
+  <li>🤖 <strong><a href="https://github.com/apoorvdarshan/scowld">scowld</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&amp;v=3"> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> - iOS AI companion with a live VRM avatar that sees you</li>
   <li>🚫 <strong><a href="https://github.com/apoorvdarshan/quit-all">quit-all</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - iOS app to quit smoking, alcohol, social media, and more</li>
   <li>📚 <strong><a href="https://github.com/apoorvdarshan/pcm-notes">pcm-notes</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - Offline PCM notes for JEE Main/Advanced &amp; NEET (iPhone/iPad)</li>
 </ul>
@@ -16,7 +16,7 @@
 ## Games
 <ul>
   <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 3" src="https://apoorvdarshan.com/badges/downloads/v1/3.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
-  <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 90+" src="https://apoorvdarshan.com/badges/downloads/v1/90%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
+  <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
 </ul>
 
 ## Chrome Extensions
@@ -42,10 +42,10 @@
 
 ## Apps & Utilities
 <ul>
-<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
+<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
 <li>🦊 <strong><a href="https://github.com/apoorvdarshan/job-calendar">job-calendar</a></strong> - Local calendar of job applications, founder messages and follow-ups</li>
 <li>🗓️ <strong><a href="https://github.com/apoorvdarshan/marketing-calendar">marketing-calendar</a></strong> - Local calendar of scheduled marketing posts with previews and status</li>
-<li>🚀 <strong><a href="https://github.com/apoorvdarshan/store-release">store-release</a></strong> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Ship iOS and Android apps to the stores with GitHub Actions</li>
+<li>🚀 <strong><a href="https://github.com/apoorvdarshan/store-release">store-release</a></strong> <img alt="Downloads: 2K+" src="https://apoorvdarshan.com/badges/downloads/v1/2K%2B.svg"> - Ship iOS and Android apps to the stores with GitHub Actions</li>
 <li>💾 <strong><a href="https://github.com/apoorvdarshan/github-backup">github-backup</a></strong> - Daily GitHub backups to private GitLab with integrity checks</li>
 <li>📊 <strong><a href="https://github.com/apoorvdarshan/lithosai-bar">lithosai-bar</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - LithosAI balance, daily usage, and model spend in the macOS menu bar</li>
 <li>🪱 <strong><a href="https://github.com/apoorvdarshan/DesktopWorm">DesktopWorm</a></strong> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/4.svg"> - macOS C. elegans simulation using the OpenWorm c302 connectome</li>
