@@ -85,17 +85,27 @@ export function verifiedPRs(pulls) {
   }
   return [...unique.values()].sort((a, b) => a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()) || a.number - b.number)
 }
-export function updateReadme(readme, pulls, stars, previous = null) {
-  const rows = entries(readme)
+// GitHub keeps a renamed or transferred repository's PRs, but reports them under
+// the new name. `renames` maps a lowercase former name to the current
+// nameWithOwner, as resolved by GitHub, so saved history and listings follow it.
+export const currentName = (repo, renames = {}) => renames[repo.toLowerCase()] ?? repo
+export function updateReadme(readme, pulls, stars, previous = null, renames = {}) {
+  const changes = []
+  const warnings = []
+  const rows = entries(readme).map(row => {
+    const repo = currentName(row.repo, renames)
+    if (repo === row.repo) return row
+    changes.push(`Renamed ${row.repo} to ${repo}`)
+    return { repo, html: row.html.replace(`<strong><a href="https://github.com/${row.repo}`, () => `<strong><a href="https://github.com/${repo}`) }
+  })
+  assert.equal(new Set(rows.map(r => r.repo.toLowerCase())).size, rows.length, 'Duplicate repository entry after rename')
   const verified = verifiedPRs(pulls)
   if (previous) {
     assert.equal(previous.author, AUTHOR)
     const ids = new Set(verified.map(p => `${p.repo.toLowerCase()}#${p.number}`))
-    for (const p of previous.pullRequests) assert(ids.has(`${p.repo.toLowerCase()}#${p.number}`), `Previously verified PR missing: ${p.repo}#${p.number}; refusing partial API data`)
+    for (const p of previous.pullRequests) assert(ids.has(`${currentName(p.repo, renames).toLowerCase()}#${p.number}`), `Previously verified PR missing: ${p.repo}#${p.number}; refusing partial API data`)
   }
   const groups = Map.groupBy(verified, p => p.repo.toLowerCase())
-  const changes = []
-  const warnings = []
   const byRepo = new Map(rows.map(r => [r.repo.toLowerCase(), r]))
   for (const [key, prs] of groups) {
     let row = byRepo.get(key)
@@ -111,7 +121,7 @@ export function updateReadme(readme, pulls, stars, previous = null) {
       // Hand-maintained entries may include authored commits or historical credit.
       // Do not silently reduce or reinterpret them as verified authored PRs.
       warnings.push(`${row.repo}: preserved editorial count ${count[1]}; ${prs.length} authored merges verified`)
-    } else if (isNew || prs.length > 1 || (previous && !previous.pullRequests.some(p => p.repo.toLowerCase() === key))) {
+    } else if (isNew || prs.length > 1 || (previous && !previous.pullRequests.some(p => currentName(p.repo, renames).toLowerCase() === key))) {
       const old = row.html
       const href = prs.length > 1 ? `https://github.com/${row.repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${AUTHOR}`)}` : prs[0].url
       row.html = row.html.replace(/(<strong><a href=")[^"]+(">)/, `$1${href}$2`)
@@ -150,7 +160,7 @@ export function formatStars(n) {
   return n >= 10000 ? `${Math.round(n/1000)}k` : n >= 1000 ? `${Number((n/1000).toFixed(1))}k` : String(n)
 }
 export const texEscape = (s) => s.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c]))
-export function updateResume(source, rows, stars) {
+export function updateResume(source, rows, stars, renames = {}) {
   const heading = '\\section{Open Source Contributions}'
   assert.equal(source.split(heading).length, 2, 'Resume OSS heading must be unique')
   const listStart = source.indexOf('\\resumeSubHeadingListStart', source.indexOf(heading))
@@ -160,7 +170,8 @@ export function updateResume(source, rows, stars) {
   assert(source.includes(heading) && end > start, 'Resume OSS structure missing')
   const lineRepo = line => line.replace(/\\([_%#&])/g, '$1').match(/\\href\{https:\/\/github\.com\/([\w.-]+\/[\w.-]+)/)?.[1].toLowerCase()
   const existing = source.slice(start,end).split('\n').filter(l => l.includes('\\resumeProjectHeading'))
-  const oldLines = new Map(existing.map(l => [lineRepo(l),l.trim()]))
+  // A contribution saved under a former repository name keeps its line; its link follows the README.
+  const oldLines = new Map(existing.map(l => [lineRepo(l) && currentName(lineRepo(l), renames).toLowerCase(),l.trim()]))
   assert.equal(oldLines.size, existing.length, 'Duplicate resume contribution')
   for (const key of oldLines.keys()) assert(rows.some(r => r.repo.toLowerCase() === key), `Resume-only contribution ${key}; refusing removal`)
   const updateStar = (line, n, minimum = 1) => {

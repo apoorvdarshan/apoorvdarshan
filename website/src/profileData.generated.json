@@ -21,7 +21,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
       "downloads": "18K+",
       "metric": "downloads",
-      "starCount": "580"
+      "starCount": "591"
     },
     {
       "name": "verceltics",
@@ -43,7 +43,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=3",
       "downloads": "800+",
       "metric": "downloads",
-      "starCount": "38"
+      "starCount": "39"
     },
     {
       "name": "quit-all",
@@ -294,7 +294,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=3",
       "downloads": "5K+",
       "metric": "downloads",
-      "starCount": "25"
+      "starCount": "29"
     },
     {
       "name": "glow-agent",
@@ -1127,7 +1127,7 @@
       "status": "",
       "marker": "🔶",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=3",
-      "starCount": "202k"
+      "starCount": "201k"
     },
     {
       "name": "flutter",
@@ -1145,7 +1145,7 @@
       "status": "",
       "marker": "🧠",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=langgenius/dify&v=3",
-      "starCount": "162k"
+      "starCount": "163k"
     },
     {
       "name": "kubernetes",
@@ -1499,21 +1499,21 @@
       "starCount": "7.5k"
     },
     {
-      "name": "isort",
-      "url": "https://github.com/PyCQA/isort/pull/2574",
-      "description": "fix: honor # isort: skip when a __future__ import is present",
-      "status": "",
-      "marker": "🔤",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/isort&v=3",
-      "starCount": "7k"
-    },
-    {
       "name": "curl_cffi",
       "url": "https://github.com/lexiforest/curl_cffi/pull/796",
       "description": "Use stdlib JSON when Response.json() receives kwargs",
       "status": "",
       "marker": "🌀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=3",
+      "starCount": "7k"
+    },
+    {
+      "name": "isort",
+      "url": "https://github.com/PyCQA/isort/pull/2574",
+      "description": "fix: honor # isort: skip when a __future__ import is present",
+      "status": "",
+      "marker": "🔤",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/isort&v=3",
       "starCount": "7k"
     },
     {
@@ -1550,7 +1550,7 @@
       "status": "",
       "marker": "🔮",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zenml-io/zenml&v=3",
-      "starCount": "5.6k"
+      "starCount": "5.7k"
     },
     {
       "name": "tortoise-orm",
@@ -1571,21 +1571,21 @@
       "starCount": "5.2k"
     },
     {
+      "name": "awesome-opensource-ai",
+      "url": "https://github.com/tonyzedginidze/awesome-opensource-ai/pull/664",
+      "description": "docs: add Scowld mobile AI companion",
+      "status": "",
+      "marker": "🤖",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&v=3",
+      "starCount": "5.1k"
+    },
+    {
       "name": "akka.net",
       "url": "https://github.com/akkadotnet/akka.net/pull/8048",
       "description": "fix: downgrade RemoveChild log from Warning to Debug",
       "status": "",
       "marker": "⚡",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=akkadotnet/akka.net&v=3",
-      "starCount": "5.1k"
-    },
-    {
-      "name": "awesome-opensource-ai",
-      "url": "https://github.com/alvinreal/awesome-opensource-ai/pull/664",
-      "description": "docs: add Scowld mobile AI companion",
-      "status": "",
-      "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=alvinreal/awesome-opensource-ai&v=3",
       "starCount": "5.1k"
     },
     {
@@ -1856,7 +1856,7 @@
       "status": "",
       "marker": "🧹",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=3",
-      "starCount": "968"
+      "starCount": "970"
     },
     {
       "name": "ccextractor",
@@ -1865,7 +1865,7 @@
       "status": "",
       "marker": "📺",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=3",
-      "starCount": "920"
+      "starCount": "922"
     },
     {
       "name": "decorator",
@@ -1874,7 +1874,7 @@
       "status": "",
       "marker": "🎀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=micheles/decorator&v=3",
-      "starCount": "904"
+      "starCount": "905"
     },
     {
       "name": "pyserde",
@@ -1919,7 +1919,7 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=3",
-      "starCount": "689"
+      "starCount": "690"
     },
     {
       "name": "python-barcode",
@@ -1958,6 +1958,15 @@
       "starCount": "589"
     },
     {
+      "name": "awesome-openrouter",
+      "url": "https://github.com/OpenRouterTeam/awesome-openrouter/pull/103",
+      "description": "add Fud AI to the OpenRouter app directory",
+      "status": "",
+      "marker": "🔀",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=3",
+      "starCount": "570"
+    },
+    {
       "name": "IMAPClient",
       "url": "https://github.com/mjs/imapclient/pull/644",
       "description": "fix: reset IMAP state to AUTH after unselect_folder()",
@@ -1965,15 +1974,6 @@
       "marker": "📬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mjs/imapclient&v=3",
       "starCount": "568"
-    },
-    {
-      "name": "awesome-openrouter",
-      "url": "https://github.com/OpenRouterTeam/awesome-openrouter/pull/103",
-      "description": "add Fud AI to the OpenRouter app directory",
-      "status": "",
-      "marker": "🔀",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=3",
-      "starCount": "565"
     },
     {
       "name": "giselle",
@@ -1991,7 +1991,7 @@
       "status": "",
       "marker": "🏦",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=3",
-      "starCount": "556"
+      "starCount": "557"
     },
     {
       "name": "vermin",
@@ -2000,7 +2000,7 @@
       "status": "",
       "marker": "🐍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=netromdk/vermin&v=3",
-      "starCount": "540"
+      "starCount": "541"
     },
     {
       "name": "fork-commit-merge",
@@ -2009,7 +2009,7 @@
       "status": "",
       "marker": "🍴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=3",
-      "starCount": "525"
+      "starCount": "526"
     },
     {
       "name": "poetry-core",
@@ -2063,7 +2063,7 @@
       "status": "",
       "marker": "🧪",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=3",
-      "starCount": "368"
+      "starCount": "369"
     },
     {
       "name": "radis",
@@ -2144,7 +2144,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=3",
-      "starCount": "80"
+      "starCount": "82"
     },
     {
       "name": "awesome-ai-companions",
@@ -2156,6 +2156,15 @@
       "starCount": "64"
     },
     {
+      "name": "awesome-mac",
+      "url": "https://github.com/abordage/awesome-mac/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
+      "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
+      "status": "",
+      "marker": "🍎",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=3",
+      "starCount": "48"
+    },
+    {
       "name": "markdown-reader",
       "url": "https://github.com/petertzy/markdown-reader/pull/84",
       "description": "fix: NameError in choose_bg_color when color picker is cancelled",
@@ -2165,22 +2174,13 @@
       "starCount": "48"
     },
     {
-      "name": "awesome-mac",
-      "url": "https://github.com/abordage/awesome-mac/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
-      "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
-      "status": "",
-      "marker": "🍎",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=3",
-      "starCount": "47"
-    },
-    {
       "name": "elemo",
       "url": "https://github.com/opcotech/elemo/pull/394",
       "description": "feat: add project endpoints to the OpenAPI spec",
       "status": "",
       "marker": "📋",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=opcotech/elemo&v=3",
-      "starCount": "39"
+      "starCount": "40"
     },
     {
       "name": "awesome-coding-agents",

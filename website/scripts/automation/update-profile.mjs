@@ -34,7 +34,7 @@ do {
 } while(after)
 assert.equal(pulls.length,total,'Incomplete PR pagination')
 const rows=entries(readme)
-const repos=new Set([...rows.map(r=>r.repo.toLowerCase()), ...verifiedPRs(pulls).map(p=>p.repo.toLowerCase())])
+const repos=new Set([...rows.map(r=>r.repo.toLowerCase()), ...verifiedPRs(pulls).map(p=>p.repo.toLowerCase()), ...(previous?.pullRequests??[]).map(p=>p.repo.toLowerCase())])
 for(const m of readme.split('### Open Source Contributions')[0].matchAll(/<strong><a href="https:\/\/github\.com\/([\w.-]+\/[\w.-]+)"/g))repos.add(m[1].toLowerCase())
 let source
 if(resumePath) {
@@ -42,20 +42,29 @@ if(resumePath) {
   for(const m of source.replace(/\\([_%#&])/g, '$1').matchAll(/\\resumeProjectHeading\{\\textbf\{\\href\{https:\/\/github\.com\/([\w.-]+\/[\w.-]+)/g))repos.add(m[1].toLowerCase())
 }
 const stars={}
+// GitHub resolves a renamed or transferred repository's former name to the
+// repository itself. Record the move so saved PRs and listings follow it.
+const renames={}
 const list=[...repos].sort()
 for(let i=0;i<list.length;i+=40) {
   const batch=list.slice(i,i+40)
-  const fields=batch.map((repo,j)=>{const [owner,name]=repo.split('/');return `r${j}:repository(owner:${JSON.stringify(owner)},name:${JSON.stringify(name)}){stargazerCount isPrivate}`}).join(' ')
+  const fields=batch.map((repo,j)=>{const [owner,name]=repo.split('/');return `r${j}:repository(owner:${JSON.stringify(owner)},name:${JSON.stringify(name)}){nameWithOwner stargazerCount isPrivate}`}).join(' ')
   const data=await graphql(`query{${fields}}`)
-  batch.forEach((repo,j)=>{assert(data[`r${j}`] && !data[`r${j}`].isPrivate,`Public repo unavailable: ${repo}`);stars[repo]=data[`r${j}`].stargazerCount})
+  batch.forEach((repo,j)=>{
+    const node=data[`r${j}`]
+    assert(node && !node.isPrivate,`Public repo unavailable: ${repo}`)
+    assert(/^[\w.-]+\/[\w.-]+$/.test(node.nameWithOwner),`Invalid current name for ${repo}`)
+    stars[repo]=node.stargazerCount
+    if(node.nameWithOwner.toLowerCase()!==repo){renames[repo]=node.nameWithOwner;stars[node.nameWithOwner.toLowerCase()]=node.stargazerCount}
+  })
 }
-const result=updateReadme(readme,pulls,stars,previous)
-const resume=source && updateResume(source,result.rows,stars)
+const result=updateReadme(readme,pulls,stars,previous,renames)
+const resume=source && updateResume(source,result.rows,stars,renames)
 // All API fetches, validation and rendering finish before touching any output.
 await mkdir(dirname(statePath),{recursive:true})
 await writeFile(readmePath,result.readme)
 await writeFile(statePath,JSON.stringify(result.state,null,2)+'\n')
 if(resumePath && resume!==source)await writeFile(resumePath,resume)
-const summary=`## Automatic profile refresh\n\n- Account: ${AUTHOR}\n- Verified public external merged PRs: ${result.state.pullRequests.length}\n- Contribution repositories listed: ${result.rows.length}\n- Repository stars checked: ${list.length}\n- README changed: ${readme!==result.readme}\n- Resume source changed: ${Boolean(source && resume!==source)}\n${result.changes.map(s=>`- ${s}`).join('\n')}\n${result.warnings.length?'\nPreserved historical editorial counts:\n'+result.warnings.map(s=>`- ${s}`).join('\n'):''}\n`
+const summary=`## Automatic profile refresh\n\n- Account: ${AUTHOR}\n- Verified public external merged PRs: ${result.state.pullRequests.length}\n- Contribution repositories listed: ${result.rows.length}\n- Repository stars checked: ${list.length}\n${Object.entries(renames).map(([from,to])=>`- Renamed repository followed: ${from} → ${to}\n`).join('')}- README changed: ${readme!==result.readme}\n- Resume source changed: ${Boolean(source && resume!==source)}\n${result.changes.map(s=>`- ${s}`).join('\n')}\n${result.warnings.length?'\nPreserved historical editorial counts:\n'+result.warnings.map(s=>`- ${s}`).join('\n'):''}\n`
 console.log(summary)
 if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,summary)

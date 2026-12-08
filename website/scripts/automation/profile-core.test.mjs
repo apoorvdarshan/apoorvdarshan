@@ -87,6 +87,34 @@ test('resume recognizes escaped repository names and preserves their prose',()=>
   assert(tex.includes('20k stars'))
   assert.equal(updateResume(tex,r.rows,stars),tex)
 })
+test('a renamed or transferred repository keeps its verified history and follows the new name',()=>{
+  const stars={'apoorvdarshan/app':0,'old-owner/list':500,'new-owner/list':500,'org/other':3}
+  const before=updateReadme(readme([['old-owner/list','Add my app'],['org/other']]),[pr('old-owner/list',1),pr('org/other',1)],stars)
+  // GitHub now reports the same merged PR under the repository's new name.
+  const pulls=[pr('new-owner/list',1),pr('org/other',1)]
+  const renames={'old-owner/list':'new-owner/list'}
+  assert.throws(()=>updateReadme(before.readme,pulls,stars,before.state),/Previously verified PR missing: old-owner\/list#1/)
+  const moved=updateReadme(before.readme,pulls,stars,before.state,renames)
+  assert(moved.readme.includes('<a href="https://github.com/new-owner/list/pull/1">list</a>'))
+  assert(moved.readme.includes('repo=new-owner/list'))
+  assert(!moved.readme.includes('old-owner'))
+  assert(moved.readme.includes('Add my app'))
+  assert.deepEqual(moved.state.pullRequests.map(p=>p.repo),['new-owner/list','org/other'])
+  assert(moved.changes.includes('Renamed old-owner/list to new-owner/list'))
+  assert.equal(updateReadme(moved.readme,pulls,stars,moved.state).readme,moved.readme)
+  const source=String.raw`\section{Open Source Contributions}
+\resumeSubHeadingListStart
+\resumeProjectHeading{\textbf{\href{https://github.com/old-owner/list/pull/1}{list}} \textnormal{ -- keep this wording}}{}
+\resumeProjectHeading{\textbf{\href{https://github.com/org/other/pull/1}{other}} \textnormal{ -- other wording}}{}
+\resumeSubHeadingListEnd`
+  assert.throws(()=>updateResume(source,moved.rows,stars),/Resume-only contribution old-owner\/list/)
+  const tex=updateResume(source,moved.rows,stars,renames)
+  assert(tex.includes(String.raw`\href{https://github.com/new-owner/list/pull/1}{list}`))
+  assert(tex.includes('keep this wording'))
+  assert(!tex.includes('old-owner'))
+  assert.equal(updateResume(tex,moved.rows,stars),tex)
+  assert.throws(()=>updateReadme(readme([['old-owner/list'],['new-owner/list']]),pulls,stars,null,renames),/Duplicate repository entry after rename/)
+})
 test('recent summaries use merge time, up to three distinct titles, and the full count',()=>{
   const pulls=[
     pr('org/r',10,{title:'feat: Offline mode',mergedAt:'2026-10-10T03:00:00Z'}),
