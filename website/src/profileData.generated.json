@@ -88,24 +88,13 @@
       "metric": "downloads"
     }
   ],
-  "films": [
-    {
-      "name": "blink",
-      "url": "https://github.com/apoorvdarshan/blink",
-      "description": "Short film made entirely in code by Claude Opus 5.5",
-      "status": "",
-      "marker": "🎬",
-      "starBadgeUrl": ""
-    },
-    {
-      "name": "compilm",
-      "url": "https://github.com/apoorvdarshan/compilm",
-      "description": "Website and film list for Compilm, my code-made film studio",
-      "status": "",
-      "marker": "🌐",
-      "starBadgeUrl": ""
-    }
-  ],
+  "featured": {
+    "name": "Compilm",
+    "url": "https://github.com/apoorvdarshan/compilm",
+    "description": "My film studio: short films made entirely in code",
+    "image": "/featured/compilm-featured.jpg",
+    "imageAlt": "Compilm: short films made entirely in code"
+  },
   "extensions": [
     {
       "name": "x-country-filter",

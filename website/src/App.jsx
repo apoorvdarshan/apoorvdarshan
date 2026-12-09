@@ -431,6 +431,15 @@ function HomePage({ navigate }) {
 
       <EducationSection navigate={navigate} />
 
+      {profile.featured && (
+        <section className="featured">
+          <a className="featured-image" href={profile.featured.url}>
+            <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" />
+          </a>
+          <p className="featured-line">🎬 <strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> – {profile.featured.description}</p>
+        </section>
+      )}
+
       <section>
         <h2>Mobile Apps</h2>
         <EntryList items={profile.apps} pages={contentIndex.projects} />
@@ -441,12 +450,6 @@ function HomePage({ navigate }) {
         <EntryList items={profile.games} pages={contentIndex.projects} />
       </section>
 
-      {profile.films?.length > 0 && (
-        <section>
-          <h2>Compilm Films</h2>
-          <EntryList items={profile.films} pages={contentIndex.projects} />
-        </section>
-      )}
 
       <section>
         <h2>Chrome extensions</h2>

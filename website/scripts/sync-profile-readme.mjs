@@ -182,7 +182,7 @@ function badgeTiles(value) {
 }
 
 async function attachStarCounts(data, previousStarCounts = new Map(), verifiedStars) {
-  const queue = ['apps', 'games', 'films', 'extensions', 'projects', 'openSource']
+  const queue = ['apps', 'games', 'extensions', 'projects', 'openSource']
     .flatMap((key) => data[key])
     .filter((item) => item.starBadgeUrl)
 
@@ -214,6 +214,22 @@ async function attachStarCounts(data, previousStarCounts = new Map(), verifiedSt
   await Promise.all(workers)
 }
 
+/** The featured project shown above Mobile Apps, between <!-- featured:start --> and <!-- featured:end -->. */
+function featuredEntry(readme) {
+  const block = readme.split('<!-- featured:start -->')[1]?.split('<!-- featured:end -->')[0]
+  if (!block) return null
+  const link = block.match(/<strong><a href="([^"]+)">([^<]+)<\/a><\/strong>\s*-\s*([^<]+)</)
+  const image = block.match(/<img src="([^"]+)" alt="([^"]*)"/)
+  if (!link) return null
+  return {
+    name: plainText(link[2]),
+    url: link[1],
+    description: plainText(link[3]).trim(),
+    image: image ? `/featured/${image[1].split('/').pop()}` : '',
+    imageAlt: image ? plainText(image[2]) : '',
+  }
+}
+
 export function parseReadme(readme) {
   const beforeApps = section(readme, '# Hi,', '## Mobile Apps')
   const technologyMatches = [...beforeApps.matchAll(/!\[([^\]]+)\]\(https:\/\/img\.shields\.io\/badge/g)]
@@ -240,8 +256,8 @@ export function parseReadme(readme) {
     },
     technologies,
     apps: htmlEntries(readme, '## Mobile Apps', '## Games'),
-    games: htmlEntries(readme, '## Games', '## Compilm Films'),
-    films: htmlEntries(readme, '## Compilm Films', '## Chrome Extensions'),
+    games: htmlEntries(readme, '## Games', '## Chrome Extensions'),
+    featured: featuredEntry(readme),
     extensions: htmlEntries(readme, '## Chrome Extensions', '## AI & Agents'),
     projects: projectSections(readme).flatMap((section) => section.items),
     projectSections: projectSections(readme),
@@ -272,7 +288,7 @@ async function main() {
   try {
     const previous = JSON.parse(await readFile(OUTPUT_URL, 'utf8'))
     previousStarCounts = new Map(
-      ['apps', 'games', 'films', 'extensions', 'projects', 'openSource']
+      ['apps', 'games', 'extensions', 'projects', 'openSource']
         .flatMap((key) => previous[key] ?? [])
         .filter((item) => item.starBadgeUrl && item.starCount)
         .map((item) => [item.starBadgeUrl, item.starCount]),
@@ -291,7 +307,7 @@ async function main() {
   }
   await attachStarCounts(data, previousStarCounts, verifiedStars)
   await writeFile(fileURLToPath(OUTPUT_URL), `${JSON.stringify(data, null, 2)}\n`)
-  console.log(`Synced GitHub README: ${data.apps.length} apps, ${data.games.length} games, ${data.films.length} films, ${data.extensions.length} extensions, ${data.projects.length} projects, ${data.openSource.length} open-source contributions.`)
+  console.log(`Synced GitHub README: ${data.apps.length} apps, ${data.games.length} games, ${data.featured ? 'featured ' + data.featured.name + ', ' : ''}${data.extensions.length} extensions, ${data.projects.length} projects, ${data.openSource.length} open-source contributions.`)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main()

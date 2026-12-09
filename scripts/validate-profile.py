@@ -8,13 +8,15 @@ s=Path('README.md').read_text()
 # Sections documented in AGENTS.md that must appear exactly once. Matched at
 # '##' or '###' so a heading level change does not break the check.
 for section in [
-    'Mobile Apps', 'Games', 'Compilm Films', 'Chrome Extensions', 'AI & Agents',
+    'Mobile Apps', 'Games', 'Chrome Extensions', 'AI & Agents',
     'Apps & Utilities', 'Web Apps & Tools', 'Creative, 3D & Vision',
     'Experiments & Fun', 'Open Source Contributions', 'What I Use', 'Connect',
 ]:
     pattern = r'^#{2,3} ' + re.escape(section) + r'\s*$'
     assert len(re.findall(pattern, s, re.M)) == 1, f'Invalid profile section: {section}'
-assert s.index('## Mobile Apps') < s.index('## Games') < s.index('## Compilm Films') < s.index('## Chrome Extensions'), 'Invalid project section order'
+assert s.index('## Mobile Apps') < s.index('## Games') < s.index('## Chrome Extensions'), 'Invalid project section order'
+if '<!-- featured:start -->' in s:
+    assert s.index('<!-- featured:end -->') < s.index('## Mobile Apps'), 'The featured block must come before Mobile Apps'
 profile = json.loads(Path('website/src/profileData.generated.json').read_text())
 for p in [*Path('profile-automation').glob('*.json'), *Path('resume').glob('*.json')]:
     json.loads(p.read_text())

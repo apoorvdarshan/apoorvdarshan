@@ -223,3 +223,8 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .page-enter { animation: none; }
 }
+
+.featured { text-align: center; }
+.featured-image { display: block; border-radius: 10px; overflow: hidden; }
+.featured-image img { display: block; width: 100%; height: auto; }
+.featured-line { margin-top: 0.6em; }

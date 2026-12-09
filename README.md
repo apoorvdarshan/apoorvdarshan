@@ -4,6 +4,13 @@
 
 > I build things people actually use: apps, tools, and open-source fixes.
 
+<!-- featured:start -->
+<p align="center">
+  <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
+</p>
+<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> - My film studio: short films made entirely in code</p>
+<!-- featured:end -->
+
 ## Mobile Apps
 <ul>
   <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 19K+" src="https://apoorvdarshan.com/badges/downloads/v1/19K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
@@ -17,12 +24,6 @@
 <ul>
   <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 3" src="https://apoorvdarshan.com/badges/downloads/v1/3.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
   <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
-</ul>
-
-## Compilm Films
-<ul>
-  <li>🎬 <strong><a href="https://github.com/apoorvdarshan/blink">blink</a></strong> - Short film made entirely in code by Claude Opus 5.5</li>
-  <li>🌐 <strong><a href="https://github.com/apoorvdarshan/compilm">compilm</a></strong> - Website and film list for Compilm, my code-made film studio</li>
 </ul>
 
 ## Chrome Extensions

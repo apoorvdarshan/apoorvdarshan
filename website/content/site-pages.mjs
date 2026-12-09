@@ -19,7 +19,6 @@ export const CONTACT = {
 export const CATEGORIES = [
   { section: 'Mobile Apps', slug: 'mobile-apps', title: 'Mobile apps', intro: 'iOS and Android apps Apoorv Darshan has built and shipped to the App Store and Google Play, most of them open source.' },
   { section: 'Games', slug: 'games', title: 'Games', intro: 'Games designed and built by Apoorv Darshan, from a pixel-art deep-sea dive to a first-person horror game on a night bus.' },
-  { section: 'Compilm Films', slug: 'compilm-films', title: 'Compilm films', intro: 'Short films from Compilm, a studio where every film is made entirely in code and open source.' },
   { section: 'Chrome Extensions', slug: 'chrome-extensions', title: 'Chrome extensions', intro: 'Browser extensions by Apoorv Darshan for X, YouTube, Netflix and Prime Video.' },
   { section: 'AI & Agents', slug: 'ai-agents', title: 'AI and agent tooling', intro: 'MCP servers, plugins and automation Apoorv Darshan has built for coding agents such as Claude Code, Codex and OpenCode.' },
   { section: 'Apps & Utilities', slug: 'apps-utilities', title: 'Apps and utilities', intro: 'Native Mac apps, release tooling and small utilities by Apoorv Darshan.' },
