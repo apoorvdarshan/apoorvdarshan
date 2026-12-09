@@ -83,7 +83,8 @@
 
 ## Creative, 3D & Vision
 <ul>
-<li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Uses text lines in Herculaneum scroll X-rays to guide virtual unrolling</li>
+<li>🎬 <strong><a href="https://github.com/apoorvdarshan/blink">blink</a></strong> - Short film made entirely in code by Claude Opus 5.5</li>
+<li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>
 <li>🪐 <strong><a href="https://github.com/apoorvdarshan/helios-01">helios-01</a></strong> - Editable animated solar-system orrery in Blender</li>
