@@ -1,0 +1,48 @@
+{
+  "slug": "inkwind",
+  "name": "inkwind",
+  "title": "inkwind",
+  "tagline": "Finds the lines of writing inside Herculaneum Scroll 1 and turns them into guide points for unrolling it by computer.",
+  "summary": [
+    "Herculaneum Scroll 1 (PHerc. Paris. 4) was burnt by Vesuvius in 79 AD and cannot be opened. The Vesuvius Challenge reads it from X-ray CT scans by unrolling it virtually, one layer of papyrus at a time. The layers are crushed together, so the unrolling can slip onto the wrong one.",
+    "inkwind builds on a simple fact: a line of writing stays on one layer. It traces the lines of text in the Challenge's ink renders of both published unrollings, places them on the 2.4 µm meshes, and exports them as same-winding point collections that the Challenge's object store imports as they are. On the 1 July 2026 unrolling that is 2,252 lines and 82.7 m of writing, giving 51,564 points.",
+    "Every turn count the lines imply is checked against the CT with lasagna, a model that reads only the X-ray. It agrees with 92.6% of 3,926 human-labelled pairs, and with 76 to 82% of inkwind's pairs, against 80 to 83% for the unrolling's own claims at the same places. The guide points have not yet been run inside a spiral fit, and inkwind reads no letters: it is a tool for the unrolling step."
+  ],
+  "features": [
+    "Traces the lines of writing in the ink renders of both published unrollings of Scroll 1",
+    "Exports one same-winding point collection per line, with its coordinate frame and a stable uuid",
+    "Checks every full-turn pair against the X-ray with lasagna's layer phase",
+    "Compares the two unrollings and lists 1,070 places where they put the writing on different sheets",
+    "Finds pinches where two windings come within 30 µm of each other",
+    "Found invalid stripes in one published mesh, reported them (villa issue #2923) and bridges them",
+    "Public results site with a lightbox, the X-ray check and a how-to page"
+  ],
+  "stack": [
+    "Python",
+    "NumPy",
+    "SciPy",
+    "scikit-image",
+    "OpenCV",
+    "Cloudflare Workers"
+  ],
+  "license": "MIT",
+  "updated": "2026-12-09",
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://inkwind.apoorvdarshan.com/"
+    },
+    {
+      "label": "How to use the guide points",
+      "url": "https://inkwind.apoorvdarshan.com/use/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/inkwind"
+    },
+    {
+      "label": "Report",
+      "url": "https://github.com/apoorvdarshan/inkwind/blob/main/REPORT.md"
+    }
+  ]
+}
