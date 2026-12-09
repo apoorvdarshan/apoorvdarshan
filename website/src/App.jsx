@@ -441,6 +441,13 @@ function HomePage({ navigate }) {
         <EntryList items={profile.games} pages={contentIndex.projects} />
       </section>
 
+      {profile.films?.length > 0 && (
+        <section>
+          <h2>Compilm Films</h2>
+          <EntryList items={profile.films} pages={contentIndex.projects} />
+        </section>
+      )}
+
       <section>
         <h2>Chrome extensions</h2>
         <EntryList items={profile.extensions} pages={contentIndex.projects} />

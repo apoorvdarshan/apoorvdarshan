@@ -19,6 +19,11 @@
   <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
 </ul>
 
+## Compilm Films
+<ul>
+  <li>🎬 <strong><a href="https://github.com/apoorvdarshan/blink">blink</a></strong> - Short film made entirely in code by Claude Opus 5.5</li>
+</ul>
+
 ## Chrome Extensions
 <ul>
   <li>🗺️ <strong><a href="https://github.com/apoorvdarshan/x-country-filter">x-country-filter</a></strong> <img alt="Users: 100+" src="https://apoorvdarshan.com/badges/users/v1/100%2B.svg"> - Hide X (Twitter) posts from selected countries</li>
@@ -83,7 +88,6 @@
 
 ## Creative, 3D & Vision
 <ul>
-<li>🎬 <strong><a href="https://github.com/apoorvdarshan/blink">blink</a></strong> - Short film made entirely in code by Claude Opus 5.5</li>
 <li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>

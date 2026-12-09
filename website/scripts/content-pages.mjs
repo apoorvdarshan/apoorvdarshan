@@ -106,7 +106,7 @@ function ownStars(item) {
 /** Every README project, flattened, with the hub it belongs to. */
 function profileProjects(profile) {
   const groups = [
-    ['Mobile Apps', profile.apps], ['Games', profile.games], ['Chrome Extensions', profile.extensions],
+    ['Mobile Apps', profile.apps], ['Games', profile.games], ['Compilm Films', profile.films], ['Chrome Extensions', profile.extensions],
     ...(profile.projectSections ?? []).map((group) => [group.name, group.items]),
   ]
   const projects = []

@@ -88,6 +88,16 @@
       "metric": "downloads"
     }
   ],
+  "films": [
+    {
+      "name": "blink",
+      "url": "https://github.com/apoorvdarshan/blink",
+      "description": "Short film made entirely in code by Claude Opus 5.5",
+      "status": "",
+      "marker": "🎬",
+      "starBadgeUrl": ""
+    }
+  ],
   "extensions": [
     {
       "name": "x-country-filter",
@@ -422,14 +432,6 @@
       "description": "Harry Potter-themed To-Do app",
       "status": "",
       "marker": "🧙",
-      "starBadgeUrl": ""
-    },
-    {
-      "name": "blink",
-      "url": "https://github.com/apoorvdarshan/blink",
-      "description": "Short film made entirely in code by Claude Opus 5.5",
-      "status": "",
-      "marker": "🎬",
       "starBadgeUrl": ""
     },
     {
@@ -938,14 +940,6 @@
     {
       "name": "Creative, 3D & Vision",
       "items": [
-        {
-          "name": "blink",
-          "url": "https://github.com/apoorvdarshan/blink",
-          "description": "Short film made entirely in code by Claude Opus 5.5",
-          "status": "",
-          "marker": "🎬",
-          "starBadgeUrl": ""
-        },
         {
           "name": "inkwind",
           "url": "https://github.com/apoorvdarshan/inkwind",
