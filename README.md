@@ -21,6 +21,7 @@
 
 ## Compilm Films
 <ul>
+  <li>🌐 <strong><a href="https://github.com/apoorvdarshan/compilm">compilm</a></strong> - Website and film list for Compilm, my code-made film studio</li>
   <li>🎬 <strong><a href="https://github.com/apoorvdarshan/blink">blink</a></strong> - Short film made entirely in code by Claude Opus 5.5</li>
 </ul>
 

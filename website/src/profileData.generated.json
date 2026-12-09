@@ -90,6 +90,14 @@
   ],
   "films": [
     {
+      "name": "compilm",
+      "url": "https://github.com/apoorvdarshan/compilm",
+      "description": "Website and film list for Compilm, my code-made film studio",
+      "status": "",
+      "marker": "🌐",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "blink",
       "url": "https://github.com/apoorvdarshan/blink",
       "description": "Short film made entirely in code by Claude Opus 5.5",

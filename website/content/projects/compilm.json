@@ -1,0 +1,35 @@
+{
+  "slug": "compilm",
+  "name": "compilm",
+  "title": "Compilm",
+  "tagline": "The website and film list for Compilm, a studio that makes short films entirely in code.",
+  "summary": [
+    "Compilm is a film studio where every film is made entirely in code and released as open source. This repository holds its website, compilm.apoorvdarshan.com, and its README lists every film with a link to its code.",
+    "The site is plain HTML and CSS served as static assets by a Cloudflare Worker, in pure black and white with JetBrains Mono, like the logo. It shows the films, explains how they are made, takes commission requests by email and links to Ko-fi for support. Short links such as /youtube, /github and /instagram are redirects, so links in social bios never need to change."
+  ],
+  "features": [
+    "Film list, starting with blink",
+    "Commission page for launch films",
+    "Short links for YouTube, GitHub, Instagram, X and Ko-fi",
+    "Plain HTML and CSS with no build step",
+    "Served by a Cloudflare Worker with static assets"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "Cloudflare Workers"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/compilm"
+    },
+    {
+      "label": "Website",
+      "url": "https://compilm.apoorvdarshan.com"
+    }
+  ]
+}
