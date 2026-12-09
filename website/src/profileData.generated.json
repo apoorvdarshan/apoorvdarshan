@@ -425,6 +425,14 @@
       "starBadgeUrl": ""
     },
     {
+      "name": "inkwind",
+      "url": "https://github.com/apoorvdarshan/inkwind",
+      "description": "Uses text lines in Herculaneum scroll X-rays to guide virtual unrolling",
+      "status": "",
+      "marker": "📜",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "tesla-roadster-flying-car",
       "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car",
       "description": "Blender flying-car demo, fully scripted",
@@ -922,6 +930,14 @@
     {
       "name": "Creative, 3D & Vision",
       "items": [
+        {
+          "name": "inkwind",
+          "url": "https://github.com/apoorvdarshan/inkwind",
+          "description": "Uses text lines in Herculaneum scroll X-rays to guide virtual unrolling",
+          "status": "",
+          "marker": "📜",
+          "starBadgeUrl": ""
+        },
         {
           "name": "tesla-roadster-flying-car",
           "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car",
