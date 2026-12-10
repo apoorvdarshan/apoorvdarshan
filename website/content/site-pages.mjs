@@ -203,3 +203,29 @@ export const CONTACT_PAGE = {
     'Tell me what you are building, what you need done, and roughly when. If it is a fit I will reply with questions or a proposal. I work remotely from India (UTC+5:30) and can overlap with European and US mornings.',
   ],
 }
+
+// Covers this website and the personal Google OAuth app ("YouTube API
+// Personal") that Google's consent screen links here. Each product app keeps
+// its own privacy policy on its own site.
+export const PRIVACY_PAGE = {
+  path: '/privacy',
+  title: 'Privacy policy',
+  metaTitle: 'Privacy Policy — Apoorv Darshan',
+  description: 'Privacy policy for apoorvdarshan.com and for Apoorv Darshan’s personal YouTube API tool, which only manages videos on his own YouTube channels.',
+  lede: 'This policy covers apoorvdarshan.com and the personal YouTube tool Apoorv Darshan uses to publish his own videos.',
+  updated: '2026-12-10',
+  sections: [
+    ['This website', [
+      'apoorvdarshan.com sets no cookies and runs no analytics, advertising or tracking scripts. It has no accounts or forms, so it does not ask you for personal information.',
+      'The site is hosted on Cloudflare, which processes standard request data such as IP addresses to deliver and protect the site.',
+    ]],
+    ['YouTube API Personal', [
+      'YouTube API Personal is a private tool that only Apoorv Darshan uses. It signs in to his own YouTube channels through Google OAuth and uses the YouTube Data API to upload videos, set thumbnails, captions and publish times, and read his own channels’ videos and analytics.',
+      'It does not access anyone else’s Google or YouTube account. Its sign-in tokens are kept in Apoorv’s own password manager and are not shared, sold or used for advertising.',
+      'By using YouTube API Services, the tool is bound by the YouTube Terms of Service (https://www.youtube.com/t/terms). Google’s handling of data is described in the Google Privacy Policy (https://policies.google.com/privacy). Access can be revoked at any time at https://myaccount.google.com/connections.',
+    ]],
+    ['Apoorv’s apps', [
+      'Each of Apoorv’s apps, such as Fud AI, has its own privacy policy on its own website. This page does not cover them.',
+    ]],
+  ],
+}

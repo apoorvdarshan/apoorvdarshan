@@ -14,7 +14,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
 import {
-  ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES,
+  ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES, PRIVACY_PAGE,
 } from '../content/site-pages.mjs'
 
 const ROOT = new URL('../', import.meta.url)
@@ -572,6 +572,23 @@ function buildSitePages(content, pages) {
     ].join('\n'),
     lastmod: CONTENT_UPDATED,
     schema: [breadcrumbSchema(contactTrail), { '@type': 'ContactPage', url: `${SITE_URL}/contact`, name: CONTACT_PAGE.title, mainEntity: { '@id': PERSON_ID } }],
+  })
+
+  // Escape first, then turn the policy's bare https links into anchors.
+  const linkified = (text) => escapeHtml(text).replace(/https:\/\/[^\s)]*[^\s).,]/g, (url) => `<a href="${url}" target="_blank" rel="noreferrer">${url}</a>`)
+  const privacyTrail = [['/', 'Home'], ['/privacy', 'Privacy']]
+  pages.push({
+    path: PRIVACY_PAGE.path,
+    title: PRIVACY_PAGE.metaTitle,
+    description: PRIVACY_PAGE.description,
+    html: [
+      crumbs(privacyTrail),
+      heading(PRIVACY_PAGE.title, PRIVACY_PAGE.lede),
+      ...PRIVACY_PAGE.sections.map(([name, items]) => section(name, `<div class="prose">\n${items.map((text) => `<p>${linkified(text)}</p>`).join('\n')}\n</div>`)),
+      section('Contact', `<p>Questions about this policy: ${link(`mailto:${CONTACT.email}`, CONTACT.email)}.</p>\n<p>Last updated ${escapeHtml(PRIVACY_PAGE.updated)}.</p>`),
+    ].join('\n'),
+    lastmod: PRIVACY_PAGE.updated,
+    schema: [breadcrumbSchema(privacyTrail), { '@type': 'WebPage', url: `${SITE_URL}/privacy`, name: PRIVACY_PAGE.metaTitle }],
   })
 }
 
