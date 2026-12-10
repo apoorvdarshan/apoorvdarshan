@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "checked_on": "2026-12-08",
+  "checked_on": "2026-12-10",
   "config_sha256": "106e79342b6a47bc27d6822538bd27b9ea951ad2d7794048b9e826f4ff3407ff",
   "metric": "sum of Daily User Installs in complete overview report history",
   "apps": {
     "com.apoorvdarshan.calorietracker": {
       "history_start": "2026-04-25",
-      "as_of": "2026-12-03",
-      "days": 223,
-      "user_installs": 5598,
-      "install_events": 6202,
+      "as_of": "2026-12-05",
+      "days": 225,
+      "user_installs": 5670,
+      "install_events": 6283,
       "reports": [
         {
           "object": "stats/installs/installs_com.apoorvdarshan.calorietracker_202604_overview.csv",
@@ -61,13 +61,13 @@
         },
         {
           "object": "stats/installs/installs_com.apoorvdarshan.calorietracker_202612_overview.csv",
-          "generation": "1796643628685682",
-          "md5": "CE7H0NKestM/OzD7H8WAQA==",
-          "rows": 3
+          "generation": "1796818774644026",
+          "md5": "xmA/8ZVPLgbbnZ5xrnhtlw==",
+          "rows": 5
         }
       ],
       "name": "fud-ai",
-      "first_time": 5598,
+      "first_time": 5670,
       "metric_validation": "Daily User Installs summed from the first report matches Play Console Statistics > New user acquisitions > Cumulative: 2579 through 2026-10-07, checked 2026-10-11."
     }
   },
