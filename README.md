@@ -36,6 +36,7 @@
 
 ## AI & Agents
 <ul>
+<li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
 <li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Done and error status for Rex notifications and clean tab titles for OpenCode in Rex</li>
 <li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
 <li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>

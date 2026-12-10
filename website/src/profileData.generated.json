@@ -135,6 +135,14 @@
   ],
   "projects": [
     {
+      "name": "opencode-fallback-chains",
+      "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+      "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
+      "status": "",
+      "marker": "🪂",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "opencode-rex",
       "url": "https://github.com/apoorvdarshan/opencode-rex",
       "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
@@ -630,6 +638,14 @@
     {
       "name": "AI & Agents",
       "items": [
+        {
+          "name": "opencode-fallback-chains",
+          "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+          "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
+          "status": "",
+          "marker": "🪂",
+          "starBadgeUrl": ""
+        },
         {
           "name": "opencode-rex",
           "url": "https://github.com/apoorvdarshan/opencode-rex",
