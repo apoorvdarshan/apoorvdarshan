@@ -21,7 +21,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
       "downloads": "19K+",
       "metric": "downloads",
-      "starCount": "592"
+      "starCount": "593"
     },
     {
       "name": "verceltics",
@@ -43,7 +43,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=3",
       "downloads": "900+",
       "metric": "downloads",
-      "starCount": "41"
+      "starCount": "42"
     },
     {
       "name": "quit-all",
@@ -223,9 +223,10 @@
       "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
       "status": "",
       "marker": "✉️",
-      "starBadgeUrl": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=3",
       "downloads": "1K+",
-      "metric": "downloads"
+      "metric": "downloads",
+      "starCount": "5"
     },
     {
       "name": "job-calendar",
@@ -731,7 +732,7 @@
           "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
           "status": "",
           "marker": "✉️",
-          "starBadgeUrl": "",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=3",
           "downloads": "1K+",
           "metric": "downloads"
         },
@@ -1344,6 +1345,15 @@
       "starCount": "22k"
     },
     {
+      "name": "roslyn",
+      "url": "https://github.com/dotnet/roslyn/pull/82424",
+      "description": "Fix CS8618 suggesting 'required' on events",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/roslyn&v=3",
+      "starCount": "21k"
+    },
+    {
       "name": "luigi",
       "url": "https://github.com/spotify/luigi/pull/3410",
       "description": "Replace deprecated utcfromtimestamp() calls (by Spotify)",
@@ -1560,21 +1570,21 @@
       "starCount": "7k"
     },
     {
-      "name": "lark",
-      "url": "https://github.com/lark-parser/lark/pull/1619",
-      "description": "fix: preserve lexer callbacks for keyword terminals",
-      "status": "",
-      "marker": "🐦",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lark-parser/lark&v=3",
-      "starCount": "6k"
-    },
-    {
       "name": "up-for-grabs.net",
       "url": "https://github.com/up-for-grabs/up-for-grabs.net/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "8 merged PRs: Add Verceltics project; Add Fud AI project; Add Nornlore project",
       "status": "",
       "marker": "🆙",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=3",
+      "starCount": "6.1k"
+    },
+    {
+      "name": "lark",
+      "url": "https://github.com/lark-parser/lark/pull/1619",
+      "description": "fix: preserve lexer callbacks for keyword terminals",
+      "status": "",
+      "marker": "🐦",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lark-parser/lark&v=3",
       "starCount": "6k"
     },
     {
@@ -1647,7 +1657,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
-      "starCount": "4.8k"
+      "starCount": "4.9k"
     },
     {
       "name": "returns",
@@ -2007,7 +2017,7 @@
       "status": "",
       "marker": "🔀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=3",
-      "starCount": "571"
+      "starCount": "572"
     },
     {
       "name": "IMAPClient",
@@ -2025,7 +2035,7 @@
       "status": "",
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&v=3",
-      "starCount": "562"
+      "starCount": "563"
     },
     {
       "name": "BancosBrasileiros",
@@ -2052,7 +2062,7 @@
       "status": "",
       "marker": "🍴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=3",
-      "starCount": "526"
+      "starCount": "528"
     },
     {
       "name": "poetry-core",
@@ -2070,7 +2080,7 @@
       "status": "",
       "marker": "✉️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=3",
-      "starCount": "460"
+      "starCount": "461"
     },
     {
       "name": "xsdata",
@@ -2196,7 +2206,7 @@
       "status": "",
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=3",
-      "starCount": "65"
+      "starCount": "66"
     },
     {
       "name": "awesome-mac",
