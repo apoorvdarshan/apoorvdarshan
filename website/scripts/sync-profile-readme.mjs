@@ -17,7 +17,7 @@ const COLOR_LOGOS = {
 }
 // App icons and pictures with no one-colour mark: greyscale at rest, full colour on hover.
 const APP_ICONS = {
-  Rex: 'rex.png', OpenCode: 'opencode.png', Browse: 'browse.png', TryCua: 'trycua.png', CodexBar: 'codexbar.png',
+  'Hermes Agent': 'hermes-agent.png', Browse: 'browse.png', CodexBar: 'codexbar.png',
   'Wispr Flow': 'wisprflow.png', TrustMRR: 'trustmrr.png', 'ViewSonic VX2779-HD-PRO': 'viewsonic.png', Profile: 'profile.jpg',
 }
 
