@@ -342,6 +342,7 @@ PDF resume — view or download.
 
 ### Recognition
 
+- Qualified for Mensa India - 99th percentile on the supervised admission test (IQ 156, Cattell)
 - Dean's List on the University of the People (CGPA 3.50–3.84, B.S. CS, Term 4)
 - Graduation Recognition Letter from University of the People President Shai Reshef (B.S. CS, Jul 2026)
 - President's List on the University of the People (CGPA 3.85–4.00, B.S. CS, Term 3)
