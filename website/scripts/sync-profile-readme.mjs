@@ -18,7 +18,7 @@ const COLOR_LOGOS = {
 // App icons and pictures with no one-colour mark: greyscale at rest, full colour on hover.
 const APP_ICONS = {
   'OpenCode Rune': 'opencode-rune.png', Browse: 'browse.png', TryCua: 'trycua.png', CodexBar: 'codexbar.png',
-  'Wispr Flow': 'wisprflow.png', TrustMRR: 'trustmrr.png', 'ViewSonic VX2779-HD-PRO': 'viewsonic.png', Profile: 'profile.jpg',
+  Hex: 'hex.png', TrustMRR: 'trustmrr.png', 'ViewSonic VX2779-HD-PRO': 'viewsonic.png', Profile: 'profile.jpg',
 }
 
 // Website-only icon for a README badge: a one-colour path (drawn in the text
