@@ -53,7 +53,7 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 ## Hire and services pages
 
 - `content/site-pages.mjs` holds the hire pages (`HIRE_PAGES`), the fixed-price packages (`SERVICES`, shown at `/services`) and the contact links. Bump `SITE_PAGES_UPDATED` when any of them changes; it is their `lastmod` in the sitemap.
-- The packages are also sold on Contra (https://contra.com/apoorvxi/services) and, for the three films, on compilm.com. Keep titles, prices, delivery times and what is included the same everywhere: change one, change all.
+- The packages are also sold on Contra (https://contra.com/apoorvxi/services), in Upwork's Project Catalog and, for the three films, on compilm.com. Keep prices, delivery times and what is included the same everywhere: change one, change all.
 - Every claim on a hire page must be backed by a project in the profile README, and `proof` needs at least three projects that have a page. `packages` holds `SERVICES` ids.
 
 ## IndexNow

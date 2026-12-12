@@ -311,9 +311,9 @@ export const HIRE_PAGES = [
   },
 ]
 
-// Fixed-price packages. The same packages are sold on Contra and, for the three
-// films, on compilm.com: when a price, delivery time or scope changes in one
-// place, change it in all of them.
+// Fixed-price packages. The same packages are sold on Contra, in Upwork's
+// Project Catalog and, for the three films, on compilm.com: when a price,
+// delivery time or scope changes in one place, change it in all of them.
 export const SERVICES_PAGE = {
   path: '/services',
   title: 'Services and prices',
@@ -322,7 +322,7 @@ export const SERVICES_PAGE = {
   lede: 'Eight packages with a fixed scope, price and delivery time. Each one is something I already do for my own products.',
   paragraphs: [
     'Every price below covers the scope listed under it. If your project is bigger, or sits between two packages, write to me first and I will give you a fixed price before any work starts.',
-    'The app, extension and website packages are booked on Contra. The three film packages are made by Compilm, my film studio, and can be booked on compilm.com or on Contra at the same price.',
+    'Every package can be booked on Contra or on Upwork at the same price. The three film packages are made by Compilm, my film studio, and can also be booked on compilm.com.',
   ],
 }
 
@@ -342,7 +342,7 @@ export const SERVICES = [
       'The store listing set up and the app submitted for review',
       'The source code in your repository from the first day',
     ],
-    book: [['Book on Contra', 'https://contra.com/s/OlMkmLLm-your-i-os-or-android-app-from-the-first-screen-to-the-store']],
+    book: [['Book on Contra', 'https://contra.com/s/OlMkmLLm-your-i-os-or-android-app-from-the-first-screen-to-the-store'], ['Book on Upwork', 'https://www.upwork.com/services/product/development-it-a-native-ios-or-android-app-built-and-shipped-to-the-store-2131720710095669048']],
     hire: ['ios-developer', 'android-developer'],
   },
   {
@@ -359,7 +359,7 @@ export const SERVICES = [
       'Tests for the new code',
       'A pull request to your repository, with a short note on how the feature works',
     ],
-    book: [['Book on Contra', 'https://contra.com/s/eAkXmOqB-an-ai-feature-for-your-i-os-or-android-app']],
+    book: [['Book on Contra', 'https://contra.com/s/eAkXmOqB-an-ai-feature-for-your-i-os-or-android-app'], ['Book on Upwork', 'https://www.upwork.com/services/product/development-it-an-ai-feature-built-into-your-ios-or-android-app-2131722288474332091']],
     hire: ['ai-app-developer'],
   },
   {
@@ -377,7 +377,7 @@ export const SERVICES = [
       'A switch for each store step, so you choose what a release does',
       'A short guide to releasing a new version',
     ],
-    book: [['Book on Contra', 'https://contra.com/s/2grX6U76-automated-app-store-and-google-play-releases-from-a-git-tag']],
+    book: [['Book on Contra', 'https://contra.com/s/2grX6U76-automated-app-store-and-google-play-releases-from-a-git-tag'], ['Book on Upwork', 'https://www.upwork.com/services/product/development-it-automated-app-store-and-google-play-releases-from-a-git-tag-2131724254906653627']],
     hire: ['mobile-release-engineer'],
   },
   {
@@ -394,7 +394,7 @@ export const SERVICES = [
       'The listing text, and screenshots in the sizes the store asks for',
       'The source code in your repository',
     ],
-    book: [['Book on Contra', 'https://contra.com/s/mB2BrNkU-a-chrome-extension-built-and-ready-for-the-chrome-web-store']],
+    book: [['Book on Contra', 'https://contra.com/s/mB2BrNkU-a-chrome-extension-built-and-ready-for-the-chrome-web-store'], ['Book on Upwork', 'https://www.upwork.com/services/product/development-it-a-chrome-extension-built-and-ready-for-the-chrome-web-store-2131717442502166328']],
     hire: ['chrome-extension-developer'],
   },
   {
@@ -412,7 +412,7 @@ export const SERVICES = [
       'IndexNow set up, so Bing and other search engines hear about new pages',
       'A check that every page is live and in the sitemap, and a short note on how to add more',
     ],
-    book: [['Book on Contra', 'https://contra.com/s/3YLeeLN7-seo-pages-for-your-apps-website-built-and-submitted-to-google']],
+    book: [['Book on Contra', 'https://contra.com/s/3YLeeLN7-seo-pages-for-your-apps-website-built-and-submitted-to-google'], ['Book on Upwork', 'https://www.upwork.com/services/product/marketing-10-seo-pages-built-into-your-app-s-website-and-submitted-to-google-2131731478320912361']],
     hire: ['seo-developer'],
   },
   {
@@ -429,7 +429,7 @@ export const SERVICES = [
       'Two rounds of changes',
       'The code that made it',
     ],
-    book: [['Book on compilm.com', 'https://compilm.com/work/launch-film/'], ['Book on Contra', 'https://contra.com/s/mr2MFqAF-launch-film-a-60-to-90-second-short-made-in-code']],
+    book: [['Book on compilm.com', 'https://compilm.com/work/launch-film/'], ['Book on Contra', 'https://contra.com/s/mr2MFqAF-launch-film-a-60-to-90-second-short-made-in-code'], ['Book on Upwork', 'https://www.upwork.com/services/product/video-audio-a-60-to-90-second-launch-film-made-entirely-in-code-2131726004904500155']],
     hire: ['launch-video-maker'],
   },
   {
@@ -446,7 +446,7 @@ export const SERVICES = [
       'One round of changes',
       'The code that made it',
     ],
-    book: [['Book on compilm.com', 'https://compilm.com/work/teaser/'], ['Book on Contra', 'https://contra.com/s/ORMMUPcb-teaser-a-15-to-30-second-launch-film-made-in-code']],
+    book: [['Book on compilm.com', 'https://compilm.com/work/teaser/'], ['Book on Contra', 'https://contra.com/s/ORMMUPcb-teaser-a-15-to-30-second-launch-film-made-in-code'], ['Book on Upwork', 'https://www.upwork.com/services/product/video-audio-a-15-to-30-second-teaser-film-for-your-product-launch-2131727652003486651']],
     hire: ['launch-video-maker'],
   },
   {
@@ -462,7 +462,7 @@ export const SERVICES = [
       'A horizontal version and a vertical version',
       'The code that made it',
     ],
-    book: [['Book on compilm.com', 'https://compilm.com/work/title-sting/'], ['Book on Contra', 'https://contra.com/s/Qc7AOPgX-title-sting-your-products-name-typed-by-the-cursor']],
+    book: [['Book on compilm.com', 'https://compilm.com/work/title-sting/'], ['Book on Contra', 'https://contra.com/s/Qc7AOPgX-title-sting-your-products-name-typed-by-the-cursor'], ['Book on Upwork', 'https://www.upwork.com/services/product/video-audio-a-5-to-10-second-title-sting-with-your-product-s-name-2131729618218732649']],
     hire: ['launch-video-maker'],
   },
 ]
