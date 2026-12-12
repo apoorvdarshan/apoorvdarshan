@@ -174,6 +174,7 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 .content-page .content-heading { margin-top: 1.4em; margin-bottom: 2em; }
 .content-page .content-heading h1 { max-width: none; font-size: 2.3em; line-height: 1.08; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .content-page .prose p:last-child { margin-bottom: 0; }
+.content-page section[id] { scroll-margin-top: 90px; }
 .content-page code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78em; overflow-wrap: anywhere; }
 .plain-list li { overflow-wrap: anywhere; }
 .compact-list { gap: .45em; font-size: .9em; }

@@ -222,12 +222,18 @@ jobs:
             fi
           }
           commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json
+      - name: Save the live sitemap for IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs --snapshot
       - name: Publish verified build to Cloudflare
         # Always deploy a valid build, including a retry after a previous deployment failure.
         run: npx --no-install wrangler deploy
         env:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+      - name: Tell IndexNow which pages are new or re-dated
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
       - name: Report incomplete download refresh
         # Publish valid updates first, then expose failures instead of a green fallback run.
         if: ${{ !cancelled() && (steps.play-auth.outcome == 'failure' || steps.android-downloads.outcome == 'failure' || steps.ios-downloads.outcome == 'failure' || steps.npm-downloads.outcome == 'failure' || steps.pypi-downloads.outcome == 'failure' || steps.itch-downloads.outcome == 'failure' || steps.distribution-counts.outcome == 'failure') }}

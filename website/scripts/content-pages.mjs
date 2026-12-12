@@ -1,5 +1,5 @@
 // Builds the static content pages (projects, open-source write-ups, Omi areas,
-// hire, about, contact and hubs) and the sitemap.
+// hire, services, about, contact and hubs) and the sitemap.
 //
 //   node scripts/content-pages.mjs --index   writes src/contentIndex.generated.json
 //                                            (run before `vite build`)
@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
 import {
   ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES, PRIVACY_PAGE,
+  SERVICES, SERVICES_PAGE, SITE_PAGES_UPDATED,
 } from '../content/site-pages.mjs'
 
 const ROOT = new URL('../', import.meta.url)
@@ -67,6 +68,14 @@ function clip(text, max) {
 
 // iOS and macOS keep their lower-case first letter at the start of a label.
 const sentenceCase = (text) => (/^(iOS|macOS)\b/.test(text) ? text : `${text.charAt(0).toUpperCase()}${text.slice(1)}`)
+// "an SEO developer", "an MCP server developer": a spelled-out acronym takes
+// its article from the sound of its first letter.
+export function article(title) {
+  const first = String(title ?? '').trim().split(/\s+/)[0]
+  if (/^[A-Z]{2,}$/.test(first)) return /^[AEFHILMNORSX]/.test(first) ? 'an' : 'a'
+  return /^[aeiou]/i.test(first) ? 'an' : 'a'
+}
+export const priceLabel = (service) => `${service.from ? 'from ' : ''}$${Number(service.price).toLocaleString('en-US')}`
 const paragraphs = (items) => strings(items).map((text) => `<p>${escapeHtml(text)}</p>`).join('\n')
 const list = (items, className = 'bullet-list plain-list') => (items.length ? `<ul class="${className}">\n${items.map((item) => `<li>${item}</li>`).join('\n')}\n</ul>` : '')
 const link = (href, text) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`
@@ -210,7 +219,8 @@ function contactBlock() {
   return section('Get in touch', `<ul class="bullet-list plain-list">
 <li>Email ${link(`mailto:${CONTACT.email}`, CONTACT.email)}</li>
 <li>${external(CONTACT.booking, 'Book a call')}</li>
-<li>${external(CONTACT.upwork, 'Hire me on Upwork')}</li>
+<li>Hire me on ${external(CONTACT.upwork, 'Upwork')} or ${external(CONTACT.contra, 'Contra')}</li>
+<li>${link('/services', 'Fixed-price packages')}</li>
 <li>${link('/contact', 'More ways to reach me')}</li>
 </ul>`)
 }
@@ -224,6 +234,10 @@ function breadcrumbSchema(trail) {
 
 function projectLine(page) {
   return `${link(page.path, page.title)} <span class="entry-summary">— ${escapeHtml(page.tagline)}</span>`
+}
+
+function packageLine(service) {
+  return `${link(`/services#${service.id}`, service.short)} <span class="entry-summary">— ${escapeHtml(priceLabel(service))}, ${escapeHtml(service.delivery)}</span>`
 }
 
 function buildProjectPages(content, pages) {
@@ -263,7 +277,7 @@ function buildProjectPages(content, pages) {
       section('Details', list(facts)),
       section('Links', list(links.map((entry) => external(entry.url, entry.label)))),
       related.length ? section(`More ${item.category ? item.category.title.toLowerCase() : 'projects'}`, list(related.map(projectLine))) : '',
-      hires.length ? section('Need something like this built?', `<p>Apoorv takes contract and long-term work.</p>\n${list(hires.map((hire) => link(`/hire/${hire.slug}`, `Hire Apoorv as ${/^[aeiou]/i.test(hire.title) ? 'an' : 'a'} ${hire.title}`)))}`) : '',
+      hires.length ? section('Need something like this built?', `<p>Apoorv takes contract and long-term work.</p>\n${list(hires.map((hire) => link(`/hire/${hire.slug}`, `Hire Apoorv as ${article(hire.title)} ${hire.title}`)))}`) : '',
     ].filter(Boolean).join('\n')
 
     const game = item.section === 'Games'
@@ -452,9 +466,10 @@ function buildSitePages(content, pages) {
       heading(HIRE_HUB.title, HIRE_HUB.lede),
       `<section class="prose">\n${paragraphs(HIRE_HUB.paragraphs)}\n</section>`,
       section('What I do', list(hireLinks)),
+      section('Fixed-price packages', `<p>Work with a set scope, price and delivery time. ${link('/services', 'See what each package includes')}.</p>\n${list(SERVICES.map(packageLine))}`),
       contactBlock(),
     ].join('\n'),
-    lastmod: CONTENT_UPDATED,
+    lastmod: SITE_PAGES_UPDATED,
     schema: [breadcrumbSchema(hireTrail), { '@type': 'ProfessionalService', name: 'Apoorv Darshan — software development', url: `${SITE_URL}/hire`, provider: { '@id': PERSON_ID }, areaServed: 'Worldwide', email: `mailto:${CONTACT.email}` }],
   })
 
@@ -462,23 +477,71 @@ function buildSitePages(content, pages) {
     const path = `/hire/${hire.slug}`
     const trail = [...hireTrail, [path, sentenceCase(hire.title)]]
     const proof = hire.proof.map((name) => byName.get(name)).filter(Boolean)
+    const packages = strings(hire.packages).map((id) => SERVICES.find((service) => service.id === id)).filter(Boolean)
     pages.push({
       path,
       title: hire.metaTitle,
       description: hire.description,
       html: [
         crumbs(trail),
-        heading(`Hire ${/^[aeiou]/i.test(hire.title) ? 'an' : 'a'} ${hire.title}`, hire.lede),
+        heading(`Hire ${article(hire.title)} ${hire.title}`, hire.lede),
         `<section class="prose">\n${paragraphs(hire.paragraphs)}\n</section>`,
         section('What I can do for you', list(strings(hire.services, 10).map(escapeHtml))),
         proof.length ? section('Work you can check', list(proof.map(projectLine))) : '',
+        packages.length ? section('Fixed-price packages', list(packages.map(packageLine))) : '',
         contactBlock(),
         section('Other services', list(HIRE_PAGES.filter((other) => other !== hire).map((other) => link(`/hire/${other.slug}`, sentenceCase(other.title))), 'bullet-list plain-list inline-list')),
       ].filter(Boolean).join('\n'),
-      lastmod: CONTENT_UPDATED,
+      lastmod: SITE_PAGES_UPDATED,
       schema: [breadcrumbSchema(trail), { '@type': 'Service', name: hire.title, serviceType: hire.title, description: hire.description, url: `${SITE_URL}${path}`, provider: { '@id': PERSON_ID }, areaServed: 'Worldwide' }],
     })
   }
+
+  const servicesTrail = [['/', 'Home'], ['/hire', 'Hire'], [SERVICES_PAGE.path, 'Services']]
+  const serviceSections = SERVICES.map((service) => {
+    const more = strings(service.hire).map((slug) => HIRE_PAGES.find((hire) => hire.slug === slug)).filter(Boolean)
+    const links = [
+      ...service.book.map(([label, url]) => external(url, label)),
+      ...more.map((hire) => link(`/hire/${hire.slug}`, `More about my work as ${article(hire.title)} ${hire.title}`)),
+    ]
+    return `<section id="${escapeHtml(service.id)}">
+<h2>${escapeHtml(service.title)}</h2>
+<p><strong>${escapeHtml(sentenceCase(priceLabel(service)))}</strong> <span class="item-status">· delivery in ${escapeHtml(service.delivery)}</span></p>
+<p>${escapeHtml(service.summary)}</p>
+${list(strings(service.includes).map(escapeHtml), 'bullet-list plain-list compact-list')}
+<p class="after-list">${links.join(' · ')}</p>
+</section>`
+  })
+  pages.push({
+    path: SERVICES_PAGE.path,
+    title: SERVICES_PAGE.metaTitle,
+    description: SERVICES_PAGE.description,
+    html: [
+      crumbs(servicesTrail),
+      heading(SERVICES_PAGE.title, SERVICES_PAGE.lede),
+      `<section class="prose">\n${paragraphs(SERVICES_PAGE.paragraphs)}\n</section>`,
+      section('Packages', list(SERVICES.map(packageLine))),
+      ...serviceSections,
+      contactBlock(),
+    ].join('\n'),
+    lastmod: SITE_PAGES_UPDATED,
+    schema: [
+      breadcrumbSchema(servicesTrail),
+      {
+        '@type': 'OfferCatalog',
+        name: 'Fixed-price services by Apoorv Darshan',
+        url: `${SITE_URL}${SERVICES_PAGE.path}`,
+        itemListElement: SERVICES.map((service) => ({
+          '@type': 'Offer',
+          name: service.title,
+          url: `${SITE_URL}${SERVICES_PAGE.path}#${service.id}`,
+          priceCurrency: 'USD',
+          ...(service.from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: service.price, priceCurrency: 'USD' } } : { price: service.price }),
+          itemOffered: { '@type': 'Service', name: service.title, description: service.summary, provider: { '@id': PERSON_ID } },
+        })),
+      },
+    ],
+  })
 
   const aboutTrail = [['/', 'Home'], ['/about', 'About']]
   pages.push({
@@ -492,10 +555,10 @@ function buildSitePages(content, pages) {
       section('Explore', list([
         link('/projects', 'Projects'), link('/open-source', 'Open-source contributions'), link('/experience', 'Experience'),
         link('/education', 'Education'), link('/recognition', 'Recognition'), link('/uses', 'What Apoorv uses'),
-        link('/reading', 'Reading'), link('/hire', 'Hire Apoorv'), link('/contact', 'Contact'),
+        link('/reading', 'Reading'), link('/hire', 'Hire Apoorv'), link('/services', 'Services and prices'), link('/contact', 'Contact'),
       ], 'bullet-list plain-list inline-list')),
     ].join('\n'),
-    lastmod: CONTENT_UPDATED,
+    lastmod: SITE_PAGES_UPDATED,
     schema: [breadcrumbSchema(aboutTrail), { '@type': 'AboutPage', url: `${SITE_URL}/about`, name: ABOUT_PAGE.title, mainEntity: { '@id': PERSON_ID } }],
   })
 
@@ -567,10 +630,11 @@ function buildSitePages(content, pages) {
         `GitHub: ${external(CONTACT.github, 'github.com/apoorvdarshan')}`,
         `LinkedIn: ${external(CONTACT.linkedin, 'linkedin.com/in/apoorvdarshan')}`,
         `Upwork: ${external(CONTACT.upwork, 'upwork.com/freelancers/apoorvdarshan')}`,
+        `Contra: ${external(CONTACT.contra, 'contra.com/apoorvxi')}`,
       ])),
-      section('Looking to hire?', `<p>${link('/hire', 'See what I build and the work behind it')}.</p>`),
+      section('Looking to hire?', `<p>${link('/hire', 'See what I build and the work behind it')}, or ${link('/services', 'pick a fixed-price package')}.</p>`),
     ].join('\n'),
-    lastmod: CONTENT_UPDATED,
+    lastmod: SITE_PAGES_UPDATED,
     schema: [breadcrumbSchema(contactTrail), { '@type': 'ContactPage', url: `${SITE_URL}/contact`, name: CONTACT_PAGE.title, mainEntity: { '@id': PERSON_ID } }],
   })
 
@@ -699,7 +763,7 @@ export function renderPage(template, page) {
 ${page.html}
 </article></main>
 <footer class="site-footer"><div class="container">
-<a href="/">Home</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/about">About</a><a href="/contact">Contact</a>
+<a href="/">Home</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
 </div></footer>
 </div></div>
 <script>${THEME_SCRIPT}</script>`

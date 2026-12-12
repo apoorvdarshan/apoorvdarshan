@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildPages, contentIndex, renderPage, sitemapXml, slugify } from '../content-pages.mjs'
-import { HIRE_PAGES } from '../../content/site-pages.mjs'
+import { article, buildPages, contentIndex, priceLabel, renderPage, sitemapXml, slugify } from '../content-pages.mjs'
+import { HIRE_PAGES, SERVICES } from '../../content/site-pages.mjs'
 
 const TEMPLATE = `<!doctype html><html><head>
 <meta name="description" content="x" />
@@ -55,6 +55,42 @@ test('hire pages only cite projects that have a page', () => {
   }
 })
 
+test('services have a price, a place to book and matching hire pages', () => {
+  const ids = new Set()
+  const hireSlugs = new Set(HIRE_PAGES.map((hire) => hire.slug))
+  for (const service of SERVICES) {
+    assert.match(service.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, service.id)
+    assert.ok(!ids.has(service.id), `duplicate service ${service.id}`)
+    ids.add(service.id)
+    assert.ok(Number.isInteger(service.price) && service.price > 0, `${service.id} price`)
+    assert.ok(service.delivery && service.summary && service.short && service.title, `${service.id} text`)
+    assert.ok(service.includes.length >= 3, `${service.id} lists what is included`)
+    assert.ok(service.book.length >= 1 && service.book.every(([label, url]) => label && /^https:\/\//.test(url)), `${service.id} booking links`)
+    for (const slug of service.hire) assert.ok(hireSlugs.has(slug), `${service.id} names missing hire page ${slug}`)
+  }
+  for (const hire of HIRE_PAGES) for (const id of hire.packages ?? []) assert.ok(ids.has(id), `${hire.slug} names missing package ${id}`)
+})
+
+test('the services page shows every package with its price', () => {
+  const page = built.pages.find((entry) => entry.path === '/services')
+  assert.ok(page, 'no /services page')
+  for (const service of SERVICES) {
+    assert.ok(page.html.includes(`<section id="${service.id}">`), `${service.id} has no section`)
+    assert.ok(page.html.includes(priceLabel(service).replace(/^from /, '')), `${service.id} price is not shown`)
+  }
+  const catalog = page.schema.find((entry) => entry['@type'] === 'OfferCatalog')
+  assert.equal(catalog.itemListElement.length, SERVICES.length)
+})
+
+test('articles follow the sound of the first word', () => {
+  assert.equal(article('SEO developer'), 'an')
+  assert.equal(article('MCP server developer'), 'an')
+  assert.equal(article('iOS developer'), 'an')
+  assert.equal(article('AI app developer'), 'an')
+  assert.equal(article('web developer'), 'a')
+  assert.equal(article('macOS app developer'), 'a')
+  assert.equal(article('SwiftUI developer'), 'a')
+})
 test('rendered pages carry their own head and no app bundle', () => {
   const page = built.pages[0]
   const html = renderPage(TEMPLATE, page)

@@ -49,3 +49,14 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 - Chrome user badges use `/badges/users/v1/<encoded-label>.svg` on apoorvdarshan.com, with a `users` label; never restore Shields URLs. The Worker serves these independently, just like download tiles. New count URLs avoid reusing a previously broken image URL.
 
 - Own projects (`apoorvdarshan/*`) show stars only at **5 or more** across README, site and resume. Keep exact counts in the audit snapshot even when hidden. External OSS contribution star display and descending sorting stay unchanged. The updater must preserve this threshold on every refresh.
+
+## Hire and services pages
+
+- `content/site-pages.mjs` holds the hire pages (`HIRE_PAGES`), the fixed-price packages (`SERVICES`, shown at `/services`) and the contact links. Bump `SITE_PAGES_UPDATED` when any of them changes; it is their `lastmod` in the sitemap.
+- The packages are also sold on Contra (https://contra.com/apoorvxi/services) and, for the three films, on compilm.com. Keep titles, prices, delivery times and what is included the same everywhere: change one, change all.
+- Every claim on a hire page must be backed by a project in the profile README, and `proof` needs at least three projects that have a page. `packages` holds `SERVICES` ids.
+
+## IndexNow
+
+- `scripts/indexnow.mjs` tells IndexNow search engines (Bing and others, not Google) which sitemap URLs are new or have a new `lastmod`. It saves the live sitemap before a deploy (`--snapshot`) and submits the difference after it. `npm run deploy` and both deploying workflows do this; `--all` submits every URL and `--dry-run` only prints. A failure never fails a deploy.
+- The key is public by design: `INDEXNOW_KEY` in the script and `public/<key>.txt` must match.

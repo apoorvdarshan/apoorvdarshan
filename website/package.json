@@ -11,7 +11,7 @@
     "build": "vite build && node scripts/content-pages.mjs && node scripts/generate-route-pages.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "lint": "eslint .",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && node scripts/indexnow.mjs --snapshot && wrangler deploy && node scripts/indexnow.mjs",
     "content-index": "node scripts/content-pages.mjs --index"
   },
   "dependencies": {
