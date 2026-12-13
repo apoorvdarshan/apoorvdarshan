@@ -104,6 +104,7 @@
 
 ## Experiments & Fun
 <ul>
+  <li>🦀 <strong><a href="https://github.com/apoorvdarshan/dax-in-rust">dax-in-rust</a></strong> - Dax's watercolour pfp painted in pure Rust, no crates</li>
   <li>💸 <strong><a href="https://github.com/apoorvdarshan/how-rich-are-you">how-rich-are-you</a></strong> - 90s-style income rankings with meme GIF reactions</li>
   <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong> - Head-to-head voting on Forbes billionaires</li>
   <li>🧾 <strong><a href="https://github.com/apoorvdarshan/daxerly">daxerly</a></strong> - Proof of work as a priced receipt</li>
@@ -113,12 +114,12 @@
   <li>🏫 <strong><a href="https://github.com/apoorvdarshan/dtu-clone">dtu-clone</a></strong> - DTU website with cyberpunk UI</li>
   <li>🐂 <strong><a href="https://github.com/apoorvdarshan/redbull">redbull</a></strong> - Red Bull landing page reimagined</li>
   <li>🐉 <strong><a href="https://github.com/apoorvdarshan/simon-says">simon-says</a></strong> - Fantasy-themed Simon Says memory game</li>
-  <li>🌓 <strong><a href="https://github.com/apoorvdarshan/toggle-button">toggle-button</a></strong> - Star Wars themed dark/light mode toggle</li>
 
   <li>
     <details>
       <summary>Show More</summary>
       <div>
+      <div>&bull; 🌓 <strong><a href="https://github.com/apoorvdarshan/toggle-button">toggle-button</a></strong> - Star Wars themed dark/light mode toggle</div>
       <div>&bull; 🚗 <strong><a href="https://github.com/apoorvdarshan/bmw">bmw</a></strong> - BMW landing page clone</div>
       <div>&bull; 🐉 <strong><a href="https://github.com/apoorvdarshan/monster-energy">monster-energy</a></strong> - Monster Energy landing page</div>
       <div>&bull; 🐕 <strong><a href="https://github.com/apoorvdarshan/random-dog-images">random-dog-images</a></strong> - Random dog images powered by Dog CEO API</div>

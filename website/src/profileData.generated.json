@@ -514,6 +514,14 @@
       "starCount": "6"
     },
     {
+      "name": "dax-in-rust",
+      "url": "https://github.com/apoorvdarshan/dax-in-rust",
+      "description": "Dax's watercolour pfp painted in pure Rust, no crates",
+      "status": "",
+      "marker": "🦀",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "how-rich-are-you",
       "url": "https://github.com/apoorvdarshan/how-rich-are-you",
       "description": "90s-style income rankings with meme GIF reactions",
@@ -1031,6 +1039,14 @@
     {
       "name": "Experiments & Fun",
       "items": [
+        {
+          "name": "dax-in-rust",
+          "url": "https://github.com/apoorvdarshan/dax-in-rust",
+          "description": "Dax's watercolour pfp painted in pure Rust, no crates",
+          "status": "",
+          "marker": "🦀",
+          "starBadgeUrl": ""
+        },
         {
           "name": "how-rich-are-you",
           "url": "https://github.com/apoorvdarshan/how-rich-are-you",
