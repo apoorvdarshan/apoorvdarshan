@@ -21,7 +21,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
       "downloads": "19K+",
       "metric": "downloads",
-      "starCount": "594"
+      "starCount": "595"
     },
     {
       "name": "verceltics",
@@ -88,13 +88,7 @@
       "metric": "downloads"
     }
   ],
-  "featured": {
-    "name": "Compilm",
-    "url": "https://github.com/apoorvdarshan/compilm",
-    "description": "My film studio: short films made entirely in code",
-    "image": "/featured/compilm-featured.jpg",
-    "imageAlt": "Compilm: short films made entirely in code"
-  },
+  "featured": null,
   "extensions": [
     {
       "name": "x-country-filter",
@@ -1667,6 +1661,15 @@
       "starCount": "5.1k"
     },
     {
+      "name": "agent-client-protocol",
+      "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
+      "description": "add Coincide to Desktop and Web",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
+      "starCount": "4.9k"
+    },
+    {
       "name": "geopy",
       "url": "https://github.com/geopy/geopy/pull/610",
       "description": "fix: guard Point.from_string against ReDoS on very long inputs",
@@ -1676,13 +1679,13 @@
       "starCount": "4.9k"
     },
     {
-      "name": "agent-client-protocol",
-      "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
-      "description": "add Coincide to Desktop and Web",
+      "name": "kotest",
+      "url": "https://github.com/kotest/kotest/pull/6345",
+      "description": "Skip the kotest task when customGradleTask is not set",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
-      "starCount": "4.9k"
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kotest/kotest&v=3",
+      "starCount": "4.8k"
     },
     {
       "name": "returns",
@@ -1928,6 +1931,15 @@
       "starCount": "1.1k"
     },
     {
+      "name": "mistletoe",
+      "url": "https://github.com/miyuchina/mistletoe/pull/284",
+      "description": "Fix Heading.content leaking the last heading's text (#212)",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=miyuchina/mistletoe&v=3",
+      "starCount": "1.1k"
+    },
+    {
       "name": "djLint",
       "url": "https://github.com/djlint/djLint/pull/2206",
       "description": "fix: keep template variable in HTML attribute name on one line",
@@ -1943,7 +1955,7 @@
       "status": "",
       "marker": "📺",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=3",
-      "starCount": "923"
+      "starCount": "924"
     },
     {
       "name": "decorator",
@@ -2033,7 +2045,7 @@
       "status": "",
       "marker": "📧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=3",
-      "starCount": "591"
+      "starCount": "592"
     },
     {
       "name": "awesome-openrouter",
@@ -2087,7 +2099,7 @@
       "status": "",
       "marker": "🍴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=3",
-      "starCount": "529"
+      "starCount": "530"
     },
     {
       "name": "poetry-core",
@@ -2114,7 +2126,7 @@
       "status": "",
       "marker": "🧬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tefra/xsdata&v=3",
-      "starCount": "457"
+      "starCount": "458"
     },
     {
       "name": "WebOb",
@@ -2213,7 +2225,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jrhizor/awesome-nutrition-tracking&v=3",
-      "starCount": "156"
+      "starCount": "157"
     },
     {
       "name": "awesome-ai-dev-tools",
@@ -2267,7 +2279,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kailiu42/awesome-coding-agents&v=3",
-      "starCount": "14"
+      "starCount": "15"
     }
   ],
   "activityImage": "https://github-contribution-merger.apoorvdarshan.com/api/merge?users=apoorvdarshan&mode=sum&colors=39d353%2C58a6ff&v=20260824",
