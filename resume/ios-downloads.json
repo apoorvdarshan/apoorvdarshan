@@ -1,23 +1,23 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-12-10",
-  "checked_on": "2026-12-12",
+  "target_as_of": "2026-12-11",
+  "checked_on": "2026-12-13",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
-      "as_of": "2026-12-09",
-      "first_time": 11793,
-      "redownload": 609,
-      "ios_total_downloads": 12402,
-      "other_platform_downloads": 5734,
-      "display_total": 17527,
+      "as_of": "2026-12-10",
+      "first_time": 11834,
+      "redownload": 611,
+      "ios_total_downloads": 12445,
+      "other_platform_downloads": 5789,
+      "display_total": 17623,
       "badge": "17K+",
-      "android_as_of": "2026-12-07",
+      "android_as_of": "2026-12-08",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
       "name": "verceltics",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "first_time": 1563,
       "redownload": 61,
       "ios_total_downloads": 1624,
@@ -27,17 +27,17 @@
     },
     "6760672848": {
       "name": "scowld",
-      "as_of": "2026-12-09",
-      "first_time": 930,
+      "as_of": "2026-12-10",
+      "first_time": 938,
       "redownload": 68,
-      "ios_total_downloads": 998,
+      "ios_total_downloads": 1006,
       "other_platform_downloads": 0,
-      "display_total": 930,
+      "display_total": 938,
       "badge": "900+"
     },
     "6760978934": {
       "name": "quit-all",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-10",
       "first_time": 163,
       "redownload": 5,
       "ios_total_downloads": 168,
@@ -47,12 +47,12 @@
     },
     "6792598227": {
       "name": "pcm-notes",
-      "as_of": "2026-12-09",
-      "first_time": 130,
+      "as_of": "2026-12-10",
+      "first_time": 131,
       "redownload": 9,
-      "ios_total_downloads": 139,
+      "ios_total_downloads": 140,
       "other_platform_downloads": 0,
-      "display_total": 130,
+      "display_total": 131,
       "badge": "100+"
     },
     "6783505799": {
@@ -66,6 +66,6 @@
       "badge": "100+"
     }
   },
-  "as_of": "2026-12-07",
-  "latest_as_of": "2026-12-09"
+  "as_of": "2026-12-09",
+  "latest_as_of": "2026-12-10"
 }
