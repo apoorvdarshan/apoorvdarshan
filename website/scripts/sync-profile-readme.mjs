@@ -184,6 +184,7 @@ function badgeTiles(value) {
 async function attachStarCounts(data, previousStarCounts = new Map(), verifiedStars) {
   const queue = ['apps', 'games', 'extensions', 'projects', 'openSource']
     .flatMap((key) => data[key])
+    .concat(data.featured ? [data.featured] : [])
     .filter((item) => item.starBadgeUrl)
 
   const workers = Array.from({ length: Math.min(8, queue.length) }, async () => {
@@ -228,6 +229,7 @@ function featuredEntry(readme) {
     description: plainText(link[3]).trim(),
     image: image ? `/featured/${image[1].split('/').pop()}` : '',
     imageAlt: image ? plainText(image[2]) : '',
+    starBadgeUrl: decode(block.match(/<img alt="Stars" src="([^"]+)"/)?.[1] ?? ''),
   }
 }
 
