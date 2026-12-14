@@ -91,6 +91,7 @@
 
 ## Creative, 3D & Vision
 <ul>
+<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> - Three.js dark mode toggle with a real-time solar eclipse</li>
 <li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>

@@ -435,6 +435,14 @@
       "starBadgeUrl": ""
     },
     {
+      "name": "eclipse-toggle",
+      "url": "https://github.com/apoorvdarshan/eclipse-toggle",
+      "description": "Three.js dark mode toggle with a real-time solar eclipse",
+      "status": "",
+      "marker": "🌘",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "inkwind",
       "url": "https://github.com/apoorvdarshan/inkwind",
       "description": "Herculaneum scroll text lines as unrolling guides",
@@ -956,6 +964,14 @@
     {
       "name": "Creative, 3D & Vision",
       "items": [
+        {
+          "name": "eclipse-toggle",
+          "url": "https://github.com/apoorvdarshan/eclipse-toggle",
+          "description": "Three.js dark mode toggle with a real-time solar eclipse",
+          "status": "",
+          "marker": "🌘",
+          "starBadgeUrl": ""
+        },
         {
           "name": "inkwind",
           "url": "https://github.com/apoorvdarshan/inkwind",
