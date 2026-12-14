@@ -2,13 +2,13 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2358,
+      "count": 2377,
       "assets": [
         {
           "id": 845190141,
           "name": "fudai-v9.2.0.apk",
           "tag": "android-v9.2.0",
-          "downloads": 162,
+          "downloads": 180,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.2.0/fudai-v9.2.0.apk"
         },
         {
@@ -43,7 +43,7 @@
           "id": 717564572,
           "name": "fudai-v8.1.1.apk",
           "tag": "android-v8.1.1",
-          "downloads": 166,
+          "downloads": 167,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v8.1.1/fudai-v8.1.1.apk"
         },
         {
@@ -259,13 +259,13 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/fud-ai/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "1a8f5da41d26b7b0aa4d62ebd10af85f0fc090e2e8d88d8173eda4c4245109a1",
-      "display_total": 19981,
-      "badge": "19K+",
+      "display_total": 20118,
+      "badge": "20K+",
       "breakdown": {
-        "github_release_downloads": 2358,
-        "store_first_time_downloads": 17623
+        "github_release_downloads": 2377,
+        "store_first_time_downloads": 17741
       }
     },
     "releases:apoorvdarshan/lithosai-bar": {
@@ -281,7 +281,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/lithosai-bar/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "cee05da977f2d8a121aba20364494bef10299302aaf794aca3d65d7dd1a99893",
       "display_total": 5,
       "badge": "5",
@@ -302,7 +302,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/DesktopWorm/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "3bd2b395ca5401ae3cfa9b497e267d8fbfc0d0a1f2584b09cb27db00b459fd2b",
       "display_total": 5,
       "badge": "5",
@@ -311,13 +311,13 @@
       }
     },
     "releases:apoorvdarshan/browser-cookie-bridge": {
-      "count": 371,
+      "count": 375,
       "assets": [
         {
           "id": 567067483,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.10",
-          "downloads": 120,
+          "downloads": 122,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
@@ -394,7 +394,7 @@
           "id": 553443717,
           "name": "browser-cookie-bridge-1.5.3.tgz",
           "tag": "v1.5.3",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.3/browser-cookie-bridge-1.5.3.tgz"
         },
         {
@@ -506,7 +506,7 @@
           "id": 513450474,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.6",
-          "downloads": 78,
+          "downloads": 79,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.6/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
@@ -715,19 +715,19 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "583a568a4afb53bb6a9b566f14c0736f8075ecd47ba94ea1ea5dee21c6b9c7ed",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/browser-cookie-bridge",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 4341,
+      "display_total": 4404,
       "badge": "4K+",
       "breakdown": {
-        "github_release_downloads": 371,
-        "npm_downloads": 3970
+        "github_release_downloads": 375,
+        "npm_downloads": 4029
       }
     },
     "releases:apoorvdarshan/hash-harbor": {
@@ -946,14 +946,14 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/hash-harbor/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "d43a99f8690a375d31d7d9dc5ba11587b3e1a17f31f03ad7721ec1a4d1821d59",
-      "npm_as_of": "2026-12-11",
-      "display_total": 949,
+      "npm_as_of": "2026-12-13",
+      "display_total": 955,
       "badge": "900+",
       "breakdown": {
         "github_release_downloads": 47,
-        "npm_downloads": 902
+        "npm_downloads": 908
       }
     },
     "releases:apoorvdarshan/TetherShot": {
@@ -1081,32 +1081,32 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/TetherShot/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "73602770a1effa88601d597595f91e966db53bd78de8870350a059a10c6c53eb",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/tethershot",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 5566,
+      "display_total": 5597,
       "badge": "5K+",
       "breakdown": {
         "github_release_downloads": 310,
-        "npm_downloads": 5256
+        "npm_downloads": 5287
       }
     },
     "extensions:apoorvdarshan/x-country-filter": {
-      "count": 124,
+      "count": 123,
       "lower_bound": false,
       "metric": "Chrome Web Store users",
       "url": "https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa?hl=en",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "cc0dfed07c7cae93a165c9eba947046e309e7277bf2f4d0b5800bb63c3acc790",
-      "display_total": 124,
+      "display_total": 123,
       "badge": "100+",
       "breakdown": {
-        "chrome_users": 124
+        "chrome_users": 123
       }
     },
     "extensions:apoorvdarshan/streaming-autopause": {
@@ -1114,7 +1114,7 @@
       "lower_bound": false,
       "metric": "Chrome Web Store users",
       "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl?hl=en",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "bd41a61372303f03bf4d6c157b53904f7cc861b27a0c095a0a28fe638d69560c",
       "display_total": 10,
       "badge": "10+",
@@ -1142,43 +1142,43 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/dot-bridge/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "457ede04d8ecd94655cdd978d62637005bf66bb18bd14ea02b93ea4c3538ea47",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/dot-bridge",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 468,
+      "display_total": 474,
       "badge": "400+",
       "breakdown": {
         "github_release_downloads": 14,
-        "npm_downloads": 454
+        "npm_downloads": 460
       }
     },
     "releases:apoorvdarshan/coincide": {
-      "count": 80,
+      "count": 101,
       "assets": [
         {
           "id": 868670495,
           "name": "Coincide-0.1.6.dmg",
           "tag": "v0.1.6",
-          "downloads": 11,
+          "downloads": 22,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.6/Coincide-0.1.6.dmg"
         },
         {
           "id": 868670498,
           "name": "Coincide.dmg",
           "tag": "v0.1.6",
-          "downloads": 6,
+          "downloads": 11,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.6/Coincide.dmg"
         },
         {
           "id": 845078109,
           "name": "Coincide-0.1.5.dmg",
           "tag": "v0.1.5",
-          "downloads": 8,
+          "downloads": 12,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.5/Coincide-0.1.5.dmg"
         },
         {
@@ -1248,7 +1248,7 @@
           "id": 835226731,
           "name": "Coincide-0.1.0.dmg",
           "tag": "v0.1.0",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.0/Coincide-0.1.0.dmg"
         },
         {
@@ -1261,19 +1261,19 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/coincide/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "config_sha256": "a09b8317c572f1cf9464318ce058a04be6dfbc53cd86cb00b16a17af60cc283c",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/coincide",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 1221,
+      "display_total": 1497,
       "badge": "1K+",
       "breakdown": {
-        "github_release_downloads": 80,
-        "npm_downloads": 1141
+        "github_release_downloads": 101,
+        "npm_downloads": 1396
       }
     }
   },
