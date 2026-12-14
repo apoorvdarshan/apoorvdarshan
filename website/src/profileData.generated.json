@@ -88,7 +88,13 @@
       "metric": "downloads"
     }
   ],
-  "featured": null,
+  "featured": {
+    "name": "Compilm",
+    "url": "https://github.com/apoorvdarshan/compilm",
+    "description": "My film studio: short films made entirely in code",
+    "image": "/featured/compilm-featured.jpg",
+    "imageAlt": "Compilm: short films made entirely in code"
+  },
   "extensions": [
     {
       "name": "x-country-filter",
