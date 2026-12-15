@@ -23,6 +23,18 @@ export const SITES = {
   'opengraph-studio': { start: 0, origins: ['https://opengraph.apoorvdarshan.com'] },
   'uopeople-journey': { start: 0, origins: ['https://uopeople.apoorvdarshan.com'] },
   'daxerly': { start: 0, origins: ['https://daxerly.apoorvdarshan.com'] },
+  'fud-ai': { start: 0, origins: ['https://www.fud-ai.app', 'https://fud-ai.app'] },
+  'verceltics': { start: 0, origins: ['https://verceltics.com', 'https://www.verceltics.com'] },
+  'scowld': { start: 0, origins: ['https://scowld.xyz', 'https://www.scowld.xyz'] },
+  'quit-all': { start: 0, origins: ['https://quit-all.com', 'https://www.quit-all.com'] },
+  'coincide': { start: 0, origins: ['https://coincide.dev', 'https://www.coincide.dev'] },
+  'compilm': { start: 0, origins: ['https://compilm.com'] },
+  'pcm-notes': { start: 0, origins: ['https://pcm-notes.apoorvdarshan.com'] },
+  'browser-cookie-bridge': { start: 0, origins: ['https://cookiebridge.apoorvdarshan.com'] },
+  'tethershot': { start: 0, origins: ['https://tethershot.apoorvdarshan.com'] },
+  'abysm': { start: 0, origins: ['https://abysm.apoorvdarshan.com'] },
+  'last-bus-to-bellwick': { start: 0, origins: ['https://last-bus-to-bellwick.apoorvdarshan.com', 'https://bellwick.apoorvdarshan.com'] },
+  'glow-agent': { start: 0, origins: ['https://glow.apoorvdarshan.com'] },
 }
 
 export const WINDOW_MS = 6 * 60 * 60 * 1000
