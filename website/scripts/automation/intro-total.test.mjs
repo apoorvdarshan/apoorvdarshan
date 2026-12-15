@@ -38,3 +38,10 @@ test('a project visitor tile reaches the site, and the intro shows no visitor to
   assert.ok(!page.intro.tagline.includes('6K'))
   assert.deepEqual([page.apps[0].visitors, page.apps[0].description, page.apps[0].downloads], ['6K+', 'Head-to-head voting', undefined])
 })
+
+test('an app project\'s site-visits tile reaches the site as site visits, not visitors', () => {
+  const entry = '<ul>\n  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Downloads: 20K+" src="https://apoorvdarshan.com/badges/downloads/v1/20K%2B.svg"> <img alt="Site visits: 4K+" src="https://apoorvdarshan.com/badges/site-visits/v1/4K%2B.svg"> - Calorie tracker</li>\n</ul>'
+  const page = parseReadme(readme('').replace('<ul>\n</ul>', entry))
+  assert.deepEqual([page.apps[0].siteVisits, page.apps[0].visitors, page.apps[0].downloads, page.apps[0].description],
+    ['4K+', undefined, '20K+', 'Calorie tracker'])
+})

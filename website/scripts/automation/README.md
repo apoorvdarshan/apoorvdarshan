@@ -287,7 +287,11 @@ once every six hours per IP address and browser (kept only as a salted hash).
 
 A project's green **Visitors** tile (`/badges/visitors/v2/<label>.svg`), its
 count on the site and its résumé heading count appear once it reaches 50 visitors
-and go away below that. No visitor total is shown in the README header, the
+and go away below that. An app project, whose README entry has a download tile,
+shows the same count as **Site visits** (`/badges/site-visits/v1/<label>.svg`,
+`N site visits` on the site and résumé) so it is never read as app users; the
+kind follows the entry, so a project that gains or loses a download tile switches
+on the next run. No visitor total is shown in the README header, the
 site intro or the résumé: Apoorv removed it because, beside the site's own
 footer count, it read as that site's count. The audit snapshot, which keeps the
 sum, is

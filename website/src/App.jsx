@@ -270,12 +270,15 @@ function DownloadBadge({ item }) {
   )
 }
 
-// A project's visitor count from its README tile (shown from 50 visitors; see visitor_counts.py).
+// A project's website count from its README tile (shown from 50; see visitor_counts.py): site visits for an app
+// project, so it is never read as app users, and visitors for everything else.
 function VisitorBadge({ item }) {
-  if (!item.visitors) return null
+  const count = item.siteVisits || item.visitors
+  if (!count) return null
+  const unit = item.siteVisits ? 'site visits' : 'visitors'
   return (
-    <span className="download-count" aria-label={`${displayName(item.name)} has ${item.visitors} website visitors`}>
-      <span aria-hidden="true">{item.visitors} visitors</span>
+    <span className="download-count" aria-label={`${displayName(item.name)} has ${count} website ${item.siteVisits ? 'visits' : 'visitors'}`}>
+      <span aria-hidden="true">{count} {unit}</span>
     </span>
   )
 }

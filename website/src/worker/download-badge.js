@@ -1,8 +1,10 @@
 const KINDS = {
   downloads: { title: 'Downloads', left: '↓', leftWidth: 15 },
   users: { title: 'Users', left: 'users', leftWidth: 39 },
-  // Visitor tiles are green; every other tile is maroon.
+  // Visitor tiles are green; every other tile is maroon. App projects (those with a download tile) count their
+  // website as site visits, so the number is never read as app users.
   visitors: { title: 'Visitors', left: 'visitors', leftWidth: 54, leftTextWidth: 44, color: '#0D7C37' },
+  'site-visits': { title: 'Site visits', left: 'site visits', leftWidth: 68, leftTextWidth: 58, color: '#0D7C37' },
   // The README header total names its metric; textLength keeps the words inside the box in any font.
   'total-downloads': { title: 'Total downloads', left: 'total downloads', leftWidth: 97, leftTextWidth: 87 },
   'total-followers': { title: 'Total followers', left: 'total followers', leftWidth: 97, leftTextWidth: 87 },
@@ -18,7 +20,7 @@ export function downloadBadge(request, pathname) {
 
   let match
   try {
-    match = decodeURIComponent(pathname).match(/^\/badges\/(downloads|users|visitors|total-downloads|total-followers|total-stars)\/v[12]\/(\d{1,6}[KM]?\+?)\.svg$/)
+    match = decodeURIComponent(pathname).match(/^\/badges\/(downloads|users|visitors|site-visits|total-downloads|total-followers|total-stars)\/v[12]\/(\d{1,6}[KM]?\+?)\.svg$/)
   } catch { /* Malformed paths return 404 instead of the SPA. */ }
   if (!match) return new Response('Badge not found', { status: 404 })
 

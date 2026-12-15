@@ -125,3 +125,24 @@ test('visitor tiles render green, labelled, cacheable badges at v1 and v2', asyn
     assert.equal(response.status, 404)
   }
 })
+
+test('app projects get green site-visits tiles beside the still-working visitors route', async () => {
+  for (const label of ['0', '50+', '4K+']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/site-visits/v1/${encodeURIComponent(label)}.svg`), noAssets)
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('Content-Type'), /^image\/svg\+xml/)
+    assert.match(response.headers.get('Cache-Control'), /immutable/)
+    const svg = await response.text()
+    assert.ok(svg.includes(`<title>Site visits: ${label}</title>`))
+    assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">site visits</text>'))
+    assert.ok(svg.includes('fill="#0D7C37"'))
+    assert.ok(!svg.includes('#8B1A1A'))
+  }
+  const visitors = await worker.fetch(new Request(`${origin}/badges/visitors/v2/50%2B.svg`), noAssets)
+  assert.equal(visitors.status, 200)
+  assert.ok((await visitors.text()).includes('<title>Visitors: 50+</title>'))
+  for (const value of ['v1/bad', 'v1/%3Cb%3E', 'v1/1234567890', 'v3/50%2B']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/site-visits/${value}.svg`), noAssets)
+    assert.equal(response.status, 404)
+  }
+})

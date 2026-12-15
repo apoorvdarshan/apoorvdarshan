@@ -3,8 +3,9 @@
 Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
 (visit-counter/ in this repository) for the sites without one of their own, and the counters built into
 eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
-A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors. No
-visitor total is shown anywhere (Apoorv's choice); the snapshot keeps the sum for the audit. A counter that
+A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors: as site
+visits for an app project (its README entry has a download tile), so it is never read as app users, and as visitors
+for everything else. No visitor total is shown anywhere (Apoorv's choice); the snapshot keeps the sum for the audit. A counter that
 cannot be read, or that reads lower than before (a reset), keeps its last count, so a failure never shows a
 lower number.
 """
@@ -27,8 +28,11 @@ HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorv
 ID = re.compile(r'[a-z0-9-]{1,64}')
 # A project's README link: its repository, or for a closed-source project its own website on apoorvdarshan.com.
 LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/)')
-TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v[0-9]+/[^"]*\.svg">')
-RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ visitors\}\}')
+TILE = re.compile(r' <img alt="(?:Visitors|Site visits): [^"]*" '
+                  r'src="https://apoorvdarshan\.com/badges/(?:visitors|site-visits)/v[0-9]+/[^"]*\.svg">')
+RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ (?:visitors|site visits)\}\}')
+# An app project's README entry has a download tile.
+DOWNLOADS = re.compile(r'<img alt="Downloads: [^"]*"')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the "
         'shared counter at visits.apoorvdarshan.com or the counter built into the site. Each counter started from '
         'the visits its site had before it (Cloudflare Web Analytics and Google Search data) and counts a browser '
@@ -128,25 +132,31 @@ def merge(sites, saved, counts, problems, today):
 
 
 def set_tile(readme, site, label):
-    """Add, refresh or (label None) remove one project's README visitor tile."""
+    """Add, refresh or (label None) remove one project's README visitor tile; return the README and the tile's unit.
+
+    An app project (its entry has a download tile) gets a Site visits tile and everything else a Visitors tile, so a
+    project that gains or loses a download tile switches kind on the next run.
+    """
     rows = readme.splitlines(keepends=True)
     matched = [i for i, line in enumerate(rows) if f'<strong><a href="{site["link"]}">' in line]
     check(len(matched) == 1, f'Expected one README entry for {site["name"]}')
     i = matched[0]
     line, found = TILE.subn('', rows[i])
     check(found <= 1, f'Duplicate visitor tile for {site["name"]}')
+    unit = 'site visits' if DOWNLOADS.search(line) else 'visitors'
     if label is not None:
         # The tile goes after the name and any star or download badge, before the description.
         head, strong, tail = line.partition('</strong>')
         check(strong and ' - ' in tail, f'Missing description boundary for {site["name"]}')
-        image = (f' <img alt="Visitors: {label}" src="https://apoorvdarshan.com/badges/visitors/v2/'
+        alt, path = ('Site visits', 'site-visits/v1') if unit == 'site visits' else ('Visitors', 'visitors/v2')
+        image = (f' <img alt="{alt}: {label}" src="https://apoorvdarshan.com/badges/{path}/'
                  f'{quote(label, safe="")}.svg">')
         line = head + strong + tail.replace(' - ', image + ' - ', 1)
     rows[i] = line
-    return ''.join(rows)
+    return ''.join(rows), unit
 
 
-def set_resume_count(resume, site, label):
+def set_resume_count(resume, site, label, unit='visitors'):
     """Add, refresh or (label None) remove the visitor count on the project's résumé heading, if it has one."""
     rows = resume.splitlines(keepends=True)
     matched = [i for i, line in enumerate(rows)
@@ -159,7 +169,7 @@ def set_resume_count(resume, site, label):
     check(found <= 1, f'Duplicate resume visitor count for {site["name"]}')
     if label is not None:
         check(r' \textnormal{' in line, f'Missing resume description boundary for {site["name"]}')
-        line = line.replace(r' \textnormal{', r' $|$ {\small \textcolor{Maroon}{' + label + r' visitors}} \textnormal{', 1)
+        line = line.replace(r' \textnormal{', r' $|$ {\small \textcolor{Maroon}{' + label + ' ' + unit + r'}} \textnormal{', 1)
     rows[i] = line
     return ''.join(rows)
 
@@ -200,8 +210,8 @@ def update(readme_path, resume_path, config, now, request=fetch):
     readme, resume = readme_path.read_text(), resume_path.read_text()
     for row in ordered:
         label = badge(row['visitors']) if row['shown'] else None
-        readme = set_tile(readme, sites[row['id']], label)
-        resume = set_resume_count(resume, sites[row['id']], label)
+        readme, unit = set_tile(readme, sites[row['id']], label)
+        resume = set_resume_count(resume, sites[row['id']], label, unit)
     # Every check passed; replace each managed file atomically, and only when it changed.
     outputs = {readme_path: readme, resume_path: resume, snapshot_path: json.dumps(result, indent=2) + '\n'}
     for path, content in outputs.items():

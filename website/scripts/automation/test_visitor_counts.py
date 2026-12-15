@@ -162,9 +162,9 @@ class VisitorCountsTest(unittest.TestCase):
                                                        config=config)
         self.assertEqual((problems, missing, stale), ([], [], []))
         self.assertIn('<em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/'
-                      '4.svg"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Night '
-                      'bus horror', self.readme.read_text())
-        self.assertIn(r'{$\downarrow$ 4}} $|$ {\small \textcolor{Maroon}{50+ visitors}} \textnormal{ (closed source)',
+                      '4.svg"> <img alt="Site visits: 50+" src="https://apoorvdarshan.com/badges/site-visits/v1/50%2B.svg"> - '
+                      'Night bus horror', self.readme.read_text())
+        self.assertIn(r'{$\downarrow$ 4}} $|$ {\small \textcolor{Maroon}{50+ site visits}} \textnormal{ (closed source)',
                       self.resume.read_text())
         # Only Apoorv's own sites can stand in for a repository link.
         for link in ('https://evil.example/', 'https://apoorvdarshan.com.evil.example/',
@@ -173,6 +173,30 @@ class VisitorCountsTest(unittest.TestCase):
             bad['sites'][-1]['link'] = link
             with self.assertRaises(ValueError):
                 self.update(counters(), config=bad)
+
+    def test_an_app_shows_site_visits_and_switches_kind_with_its_download_tile(self):
+        self.update(counters())
+        download = ' <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg">'
+        self.readme.write_text(self.readme.read_text().replace('billionaire-smash</a></strong>',
+                                                               'billionaire-smash</a></strong>' + download))
+        self.update(counters())
+        readme, resume = self.readme.read_text(), self.resume.read_text()
+        self.assertIn(download + ' <img alt="Site visits: 6K+" src="https://apoorvdarshan.com/badges/site-visits/v1/6K%2B.svg">'
+                      ' - Voting', readme)
+        self.assertNotIn('alt="Visitors: 6K+"', readme)
+        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ site visits}} \textnormal{ -- Voting}', resume)
+        self.assertNotIn('6K+ visitors', resume)
+        # A website without a download tile keeps its Visitors tile.
+        self.assertIn('<img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Toggle', readme)
+        # Losing the download tile switches it back.
+        self.readme.write_text(readme.replace(download, ''))
+        self.update(counters())
+        readme, resume = self.readme.read_text(), self.resume.read_text()
+        self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
+                      'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
+        self.assertNotIn('Site visits', readme)
+        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}} \textnormal{ -- Voting}', resume)
+        self.assertNotIn('site visits', resume)
 
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
