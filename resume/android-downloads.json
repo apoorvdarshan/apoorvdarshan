@@ -1,7 +1,7 @@
 {
   "version": 1,
   "checked_on": "2026-12-15",
-  "config_sha256": "106e79342b6a47bc27d6822538bd27b9ea951ad2d7794048b9e826f4ff3407ff",
+  "config_sha256": "d8579b92acf51e08fd853954fea9061ca31f89b00f5dd44958ed613a5612e0f8",
   "metric": "sum of Daily User Installs in complete overview report history",
   "apps": {
     "com.apoorvdarshan.calorietracker": {
@@ -69,6 +69,24 @@
       "name": "fud-ai",
       "first_time": 5867,
       "metric_validation": "Daily User Installs summed from the first report matches Play Console Statistics > New user acquisitions > Cumulative: 2579 through 2026-10-07, checked 2026-10-11."
+    },
+    "com.apoorvdarshan.lastbustobellwick": {
+      "history_start": "2026-12-10",
+      "as_of": "2026-12-10",
+      "days": 1,
+      "user_installs": 1,
+      "install_events": 1,
+      "reports": [
+        {
+          "object": "stats/installs/installs_com.apoorvdarshan.lastbustobellwick_202612_overview.csv",
+          "generation": "1797266986313272",
+          "md5": "AwhEemUiXL86FXq+fHqmLA==",
+          "rows": 1
+        }
+      ],
+      "name": "Last Bus to Bellwick",
+      "first_time": 1,
+      "metric_validation": "First Play overview report row is 2026-12-10, the first day with installs after production approval; Daily User Installs summed the same way as Fud AI. Checked 2026-12-15."
     }
   },
   "reporting_identity": "profile-reporting@fudai-play-publisher-2026.iam.gserviceaccount.com"
