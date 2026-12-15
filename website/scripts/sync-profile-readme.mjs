@@ -1,5 +1,5 @@
 import { htmlText, decodeEntities } from './html-text.mjs'
-import { readFile, writeFile } from 'node:fs/promises'
+import { access, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
 
@@ -56,6 +56,38 @@ function monoBadgeIcon(name, badgeUrl) {
     if (fills.length && fills.every((fill) => fill === '#fff' || fill === '#ffffff' || fill === 'white')) return { kind: 'mask', src: logo, ...brandColor(badgeHex) }
   }
   return { kind: 'image', src: logo }
+}
+
+// Small images beside list entries, built by scripts/fetch-icons.mjs. An entry links
+// one only when its file exists; the site shows the README emoji otherwise.
+const ICONS_URL = new URL('../public/icons/', import.meta.url)
+const iconExists = (group, key) => access(new URL(`${group}/${key}.webp`, ICONS_URL)).then(() => true, () => false)
+
+export function iconSlug(value) {
+  return String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+async function attachIcons(data) {
+  const projects = [
+    ...data.apps, ...data.games, ...data.extensions, ...data.projects,
+    ...(data.projectSections ?? []).flatMap((group) => group.items),
+    ...(data.featured ? [data.featured] : []),
+  ]
+  for (const item of projects) {
+    const repo = item.url?.match(/^https:\/\/github\.com\/apoorvdarshan\/([^/#?]+)/i)?.[1]
+    const key = repo ? repo.toLowerCase() : iconSlug(item.name)
+    if (await iconExists('projects', key)) item.logo = `/icons/projects/${key}.webp`
+  }
+  for (const item of data.openSource) {
+    const owner = item.url?.match(/^https:\/\/github\.com\/([^/]+)\//i)?.[1]
+    if (!owner) continue
+    // New contributors' avatars come straight from GitHub until fetch-icons.mjs saves them.
+    item.logo = await iconExists('oss', owner.toLowerCase()) ? `/icons/oss/${owner.toLowerCase()}.webp` : `https://github.com/${owner}.png?size=96`
+  }
+  for (const book of data.books) {
+    const key = iconSlug(book.name)
+    if (await iconExists('books', key)) book.cover = `/icons/books/${key}.webp`
+  }
 }
 
 const README_URL = 'https://raw.githubusercontent.com/apoorvdarshan/apoorvdarshan/main/README.md'
@@ -311,6 +343,7 @@ async function main() {
     throw new Error('Incomplete local README; refusing to overwrite profile snapshot')
   }
   await attachStarCounts(data, previousStarCounts, verifiedStars)
+  await attachIcons(data)
   await writeFile(fileURLToPath(OUTPUT_URL), `${JSON.stringify(data, null, 2)}\n`)
   console.log(`Synced GitHub README: ${data.apps.length} apps, ${data.games.length} games, ${data.featured ? 'featured ' + data.featured.name + ', ' : ''}${data.extensions.length} extensions, ${data.projects.length} projects, ${data.openSource.length} open-source contributions.`)
 }

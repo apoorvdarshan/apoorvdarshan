@@ -2,6 +2,7 @@ export const linkedinExperience = [
   {
     role: 'Founder & Director',
     company: 'Compilm',
+    logo: 'compilm',
     dates: 'Dec 2026 – Present',
     duration: '1 mo',
     summary: 'Film studio for short films made entirely in code.',
@@ -12,6 +13,7 @@ export const linkedinExperience = [
   {
     role: 'Member',
     company: 'Mensa International',
+    logo: 'mensa',
     dates: 'Dec 2026 – Present',
     duration: '1 mo',
     location: 'Delhi, India',
@@ -23,6 +25,7 @@ export const linkedinExperience = [
   {
     role: 'Founder & Indie Developer',
     company: 'Fud AI',
+    logo: 'fud-ai',
     dates: 'Feb 2026 – Present',
     duration: '11 mos',
     summary: 'Indie developer building my own products, led by Fud AI.',
@@ -33,6 +36,7 @@ export const linkedinExperience = [
   {
     role: 'Open Source Contributor',
     company: 'Omi',
+    logo: 'omi',
     dates: 'Jul 2026 – Dec 2026',
     duration: '6 mos',
     location: 'San Francisco, California, United States · Remote',
@@ -44,6 +48,7 @@ export const linkedinExperience = [
   {
     role: 'Full Stack Developer',
     company: 'XIRCLS',
+    logo: 'xircls',
     type: 'Internship',
     dates: 'Nov 2025 – Feb 2026',
     duration: '4 mos',
@@ -63,6 +68,7 @@ export const linkedinExperience = [
   {
     role: 'AI Trainer',
     company: 'Soul AI',
+    logo: 'soul-ai',
     type: 'Part-time',
     dates: 'Apr 2025',
     duration: '1 mo',
@@ -73,6 +79,7 @@ export const linkedinExperience = [
   {
     role: 'AI Trainer',
     company: 'Outlier',
+    logo: 'outlier',
     type: 'Freelance',
     dates: 'Feb 2025 – Mar 2025',
     duration: '2 mos',
@@ -90,6 +97,7 @@ export const linkedinExperience = [
   {
     role: 'Content Creator',
     company: 'YouTube',
+    logo: 'youtube',
     dates: 'Nov 2019 – Dec 2024',
     duration: '5 yrs 2 mos',
     summary: 'Grew a monetized channel to 21,500+ subscribers before its 2024 acquisition.',

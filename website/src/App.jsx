@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
 import { linkedinEducation } from './linkedinEducation'
@@ -79,6 +79,42 @@ function loadActivitySvgs() {
   return activitySvgPromise
 }
 
+// Network work that is not needed for the first paint (live star and download
+// counts, the activity graph) starts only when its element nears the viewport.
+const visibilityCallbacks = new WeakMap()
+let visibilityObserver
+
+function observeVisibility(element, callback) {
+  if (typeof IntersectionObserver === 'undefined') {
+    callback()
+    return () => {}
+  }
+  visibilityObserver ||= new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      visibilityObserver.unobserve(entry.target)
+      visibilityCallbacks.get(entry.target)?.()
+      visibilityCallbacks.delete(entry.target)
+    }
+  }, { rootMargin: '400px 0px' })
+  visibilityCallbacks.set(element, callback)
+  visibilityObserver.observe(element)
+  return () => {
+    visibilityObserver.unobserve(element)
+    visibilityCallbacks.delete(element)
+  }
+}
+
+function useNearViewport() {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (near || !ref.current) return undefined
+    return observeVisibility(ref.current, () => setNear(true))
+  }, [near])
+  return [ref, near]
+}
+
 function displayName(name) {
   if (NAME_OVERRIDES[name]) return NAME_OVERRIDES[name]
   return name
@@ -152,9 +188,10 @@ function BrandGrid({ items }) {
 function StarBadge({ item }) {
   const [liveCount, setLiveCount] = useState(null)
   const [liveUnavailable, setLiveUnavailable] = useState(false)
+  const [ref, near] = useNearViewport()
 
   useEffect(() => {
-    if (!item.starBadgeUrl) return undefined
+    if (!item.starBadgeUrl || !near) return undefined
 
     const controller = new AbortController()
     const liveCountUrl = new URL(item.starBadgeUrl)
@@ -175,17 +212,17 @@ function StarBadge({ item }) {
       })
 
     return () => controller.abort()
-  }, [item.starBadgeUrl])
+  }, [item.starBadgeUrl, near])
 
   if (!item.starBadgeUrl) return null
 
   const displayCount = liveUnavailable ? (item.starCount || '—') : (liveCount ?? item.starCount ?? '—')
 
   const ownProject = /^https:\/\/github\.com\/apoorvdarshan\//i.test(item.url || '')
-  if (ownProject && /^\d+$/.test(displayCount) && Number(displayCount) < 5) return null
+  if (ownProject && /^\d+$/.test(displayCount) && Number(displayCount) < 5) return <span ref={ref} />
 
   return (
-    <span className="star-count" aria-label={`${displayName(item.name)} has ${displayCount} GitHub stars`}>
+    <span ref={ref} className="star-count" aria-label={`${displayName(item.name)} has ${displayCount} GitHub stars`}>
       <span aria-hidden="true">★ {displayCount}</span>
     </span>
   )
@@ -194,11 +231,12 @@ function StarBadge({ item }) {
 
 function DownloadBadge({ item }) {
   const [liveCount, setLiveCount] = useState(null)
+  const [ref, near] = useNearViewport()
 
   // Live endpoint tiles (see liveDownloadsUrl in the README sync) refresh in place;
   // anything unexpected keeps the README's alt-text count.
   useEffect(() => {
-    if (!item.downloadsLiveUrl) return undefined
+    if (!item.downloadsLiveUrl || !near) return undefined
 
     const controller = new AbortController()
     fetch(item.downloadsLiveUrl, { signal: controller.signal })
@@ -213,31 +251,40 @@ function DownloadBadge({ item }) {
       .catch(() => {})
 
     return () => controller.abort()
-  }, [item.downloadsLiveUrl])
+  }, [item.downloadsLiveUrl, near])
 
   const downloads = liveCount ?? item.downloads
-  if (!downloads) return null
+  if (!downloads) return item.downloadsLiveUrl ? <span ref={ref} /> : null
 
   return (
-    <span className="download-count" aria-label={`${displayName(item.name)} has ${downloads} ${item.metric || 'downloads'}`}>
+    <span ref={ref} className="download-count" aria-label={`${displayName(item.name)} has ${downloads} ${item.metric || 'downloads'}`}>
       <span aria-hidden="true">↓ {downloads}{item.metric === 'users' ? ' users' : ''}</span>
     </span>
   )
 }
 
+// App icon, avatar or logo beside an entry; entries without one show their README emoji.
+function ItemIcon({ item }) {
+  if (item.logo) return <img className="item-icon" src={item.logo} alt="" width="24" height="24" loading="lazy" decoding="async" />
+  return <span className="item-icon item-icon-emoji" aria-hidden="true">{item.marker || displayName(item.name).charAt(0)}</span>
+}
+
 function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
   const visible = typeof limit === 'number' ? items.slice(0, limit) : items
   return (
-    <ul className="bullet-list entry-list">
+    <ul className="bullet-list entry-list icon-list">
       {visible.map((item) => (
         <li key={`${item.name}-${item.url}`}>
-          {pages[item[pageKey]]
-            ? <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
-            : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
-          <StarBadge item={item} />
-          <DownloadBadge item={item} />
-          {item.status && <span className="item-status">({item.status})</span>}
-          {item.description && <span className="entry-summary"> — {item.description}</span>}
+          <ItemIcon item={item} />
+          <span className="entry-body">
+            {pages[item[pageKey]]
+              ? <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
+              : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
+            <StarBadge item={item} />
+            <DownloadBadge item={item} />
+            {item.status && <span className="item-status">({item.status})</span>}
+            {item.description && <span className="entry-summary"> — {item.description}</span>}
+          </span>
         </li>
       ))}
     </ul>
@@ -249,9 +296,11 @@ function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
 // write-ups are static pages, not routes of this app.
 function DetailList({ items, pages = {}, pageKey = 'name' }) {
   return (
-    <ul className="bullet-list detail-list">
+    <ul className="bullet-list detail-list icon-list">
       {items.map((item) => (
         <li key={`${item.name}-${item.url}`}>
+          <ItemIcon item={item} />
+          <span className="entry-body">
           {pages[item[pageKey]] ? (
             <>
               <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
@@ -262,6 +311,7 @@ function DetailList({ items, pages = {}, pageKey = 'name' }) {
           <DownloadBadge item={item} />
           {item.status && <span className="item-status">({item.status})</span>}
           {item.description && <span className="entry-summary"> — {item.description}</span>}
+          </span>
         </li>
       ))}
     </ul>
@@ -289,16 +339,19 @@ function PageHeading({ title, children }) {
 
 function GitHubActivity() {
   const [graphs, setGraphs] = useState(null)
+  const [ref, near] = useNearViewport()
 
   useEffect(() => {
+    if (!near) return undefined
     let active = true
     loadActivitySvgs()
       .then((result) => { if (active) setGraphs(result) })
       .catch(() => { if (active) setGraphs({ light: activityUrl('light'), dark: activityUrl('dark') }) })
     return () => { active = false }
-  }, [])
+  }, [near])
 
   return (
+    <div ref={ref}>
     <ExternalLink className="activity-link" href={activityUrl('light')}>
       {graphs ? (
         <>
@@ -307,6 +360,7 @@ function GitHubActivity() {
         </>
       ) : <span className="activity-placeholder" aria-label="Loading Apoorv Darshan's GitHub contribution graph" role="img" />}
     </ExternalLink>
+    </div>
   )
 }
 
@@ -324,12 +378,17 @@ function ReadmeDetails() {
       {profile.books.length > 0 && (
         <section id="books">
           <h2>Reading</h2>
-          <ul className="bullet-list">
-            {profile.books.map(({ name, url, description, status }) => (
+          <ul className="bullet-list book-list">
+            {profile.books.map(({ name, url, description, status, cover }) => (
               <li key={url}>
-                <ExternalLink href={url}>{name}</ExternalLink>
-                {status && <span className="item-status">({status})</span>}
-                {description && <> — {description}</>}
+                {cover
+                  ? <img className="book-cover" src={cover} alt="" width="40" height="60" loading="lazy" decoding="async" />
+                  : <span className="book-cover book-cover-blank" aria-hidden="true" />}
+                <span className="entry-body">
+                  <ExternalLink href={url}>{name}</ExternalLink>
+                  {status && <span className="item-status">({status})</span>}
+                  {description && <> — {description}</>}
+                </span>
               </li>
             ))}
           </ul>
@@ -339,8 +398,8 @@ function ReadmeDetails() {
       <section>
         <h2>Resume</h2>
         <ul className="bullet-list resume-links">
-          <li><a href={RESUME_URL} target="_blank" rel="noreferrer">View</a></li>
-          <li><a href={RESUME_URL} download={RESUME_FILENAME}>Download</a></li>
+          <li><a className="resume-link" href={RESUME_URL} target="_blank" rel="noreferrer"><svg className="resume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" /></svg>View</a></li>
+          <li><a className="resume-link" href={RESUME_URL} download={RESUME_FILENAME}><svg className="resume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Download</a></li>
         </ul>
       </section>
 
@@ -369,15 +428,24 @@ function ReadmeDetails() {
   )
 }
 
+// Company or school logo; institutions without one get their initial.
+function OrgLogo({ logo, name }) {
+  if (logo) return <img className="org-logo" src={`/icons/orgs/${logo}.webp`} alt="" width="46" height="46" loading="lazy" decoding="async" />
+  return <span className="org-logo org-logo-letter" aria-hidden="true">{name.charAt(0)}</span>
+}
+
 function ExperienceList({ limit }) {
   const visible = typeof limit === 'number' ? linkedinExperience.slice(0, limit) : linkedinExperience
   return (
-    <ul className="bullet-list experience-list">
+    <ul className="bullet-list experience-list org-list">
       {visible.map((item) => (
         <li key={`${item.role}-${item.company}-${item.dates}`}>
-          <strong>{item.role}</strong> · {item.company}
-          <span className="item-status">({item.dates})</span>
-          <span className="entry-summary entry-summary-block">{item.summary}</span>
+          <OrgLogo logo={item.logo} name={item.company} />
+          <span className="entry-body">
+            <strong>{item.role}</strong> · {item.company}
+            <span className="item-status">({item.dates})</span>
+            <span className="entry-summary entry-summary-block">{item.summary}</span>
+          </span>
         </li>
       ))}
     </ul>
@@ -397,12 +465,15 @@ function ExperienceSection({ navigate }) {
 function EducationList({ limit }) {
   const visible = typeof limit === 'number' ? linkedinEducation.slice(0, limit) : linkedinEducation
   return (
-    <ul className="bullet-list education-list">
+    <ul className="bullet-list education-list org-list">
       {visible.map((item) => (
         <li key={`${item.institution}-${item.program}-${item.dates}`}>
-          <strong>{item.institution}</strong>
-          <span className="item-status">({item.dates})</span>
-          <span className="entry-summary entry-summary-block">{item.program}{item.grade && `; ${item.grade}`}{item.note && `; ${item.note}`}</span>
+          <OrgLogo logo={item.logo} name={item.institution} />
+          <span className="entry-body">
+            <strong>{item.institution}</strong>
+            <span className="item-status">({item.dates})</span>
+            <span className="entry-summary entry-summary-block">{item.program}{item.grade && `; ${item.grade}`}{item.note && `; ${item.note}`}</span>
+          </span>
         </li>
       ))}
     </ul>
@@ -437,7 +508,10 @@ function HomePage({ navigate }) {
       {profile.featured && (
         <section className="featured">
           <a className="featured-image" href={profile.featured.url}>
-            <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" />
+            <picture>
+              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.image.replace(/\.jpe?g$/i, '.webp')} type="image/webp" />}
+              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <p className="featured-line">🎬 <strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <StarBadge item={profile.featured} /> – {profile.featured.description}</p>
         </section>

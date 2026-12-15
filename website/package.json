@@ -28,6 +28,7 @@
     "eslint-plugin-react-refresh": "latest",
     "fast-check": "4.11.0",
     "globals": "latest",
+    "sharp": "0.35.5",
     "simple-icons": "16.40.0",
     "wrangler": "4.173.0"
   },

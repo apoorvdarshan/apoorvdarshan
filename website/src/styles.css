@@ -107,6 +107,24 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .entry-summary { color: var(--secondary); }
 .entry-summary-block { display: block; }
 .after-list { margin: .8em 0 0 1em; }
+
+/* Lists with an icon, logo or cover in place of the bullet */
+.icon-list li, .org-list li, .book-list li { display: flex; align-items: flex-start; gap: .55em; padding-left: 0; }
+.icon-list li::before, .org-list li::before, .book-list li::before { content: none; }
+.icon-list + .after-list { margin-left: 1.8em; }
+.org-list + .after-list { margin-left: 3.05em; }
+.entry-body { flex: 1; min-width: 0; }
+.item-icon { flex: none; display: block; width: 1.25em; height: 1.25em; margin-top: .175em; border-radius: 24%; object-fit: cover; }
+.item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin-top: .224em; font-size: .78em; line-height: 1; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.org-list li { gap: .75em; }
+.org-logo { flex: none; display: block; width: 2.3em; height: 2.3em; margin-top: .2em; border-radius: 22%; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
+.org-logo-letter { display: flex; align-items: center; justify-content: center; color: var(--secondary); font-weight: 700; line-height: 1; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.book-list li { align-items: center; gap: .7em; }
+.book-cover { flex: none; display: block; width: 2em; height: 3em; border-radius: 2px 4px 4px 2px; object-fit: cover; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.book-cover-blank { background: color-mix(in srgb, var(--text) 10%, transparent); box-shadow: none; }
+.resume-link { display: inline-flex; align-items: center; gap: .3em; }
+.resume-icon { width: .95em; height: .95em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.heading-icon { display: block; width: 2.8em; height: 2.8em; margin-bottom: .7em; border-radius: 22%; object-fit: cover; }
 .last-section { margin-bottom: 3em; }
 .last-section p { margin-bottom: 0; }
 
@@ -195,9 +213,8 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 
 /* Desktop: keep Apps/Games/Extensions/Projects/Open-source rows to one line */
 @media screen and (min-width: 992px) {
-  .entry-list li,
-  .detail-list li,
-  section .bullet-list.entry-list li {
+  .entry-list li .entry-body,
+  .detail-list li .entry-body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

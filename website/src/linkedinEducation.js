@@ -1,6 +1,7 @@
 export const linkedinEducation = [
   {
     institution: 'University of the People',
+    logo: 'uopeople',
     dates: 'Jun 2025 – Jun 2026',
     program: "Bachelor's degree, Computer Science",
     grade: '3.77/4.00',
@@ -8,6 +9,7 @@ export const linkedinEducation = [
   },
   {
     institution: 'University of the People',
+    logo: 'uopeople',
     dates: 'Jun 2025 – Apr 2026',
     program: "Associate's Degree, Computer Science",
     grade: '3.88/4.00',
@@ -15,12 +17,14 @@ export const linkedinEducation = [
   },
   {
     institution: 'Delhi Technological University (Formerly DCE)',
+    logo: 'dtu',
     dates: 'Aug 2023 – Aug 2025',
     program: "Bachelor's degree, Electrical Engineering",
     note: 'Dropout',
   },
   {
     institution: 'ALLEN Career Institute',
+    logo: 'allen',
     dates: 'Sep 2022 – Jan 2023',
     program: 'JEE Main & Advanced Coaching, Physics, Chemistry, Mathematics (PCM)',
   },
@@ -32,6 +36,7 @@ export const linkedinEducation = [
   },
   {
     institution: 'FIITJEE',
+    logo: 'fiitjee',
     dates: 'Apr 2019 – Mar 2022',
     program: 'Integrated Coaching — JEE Main & Advanced + Olympiads + NTSE, Physics, Chemistry, Mathematics, Biology, Mental Ability, Social Science',
   },

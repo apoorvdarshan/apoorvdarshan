@@ -10,6 +10,7 @@
 // The pages are plain HTML that reuse the built stylesheet. They do not load the
 // React bundle, so their content is in the document a crawler downloads.
 
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
@@ -211,8 +212,15 @@ function crumbs(trail) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([href, text], index) => (index === trail.length - 1 || !href ? `<span aria-current="page">${escapeHtml(text)}</span>` : link(href, text))).join('<span aria-hidden="true"> / </span>')}</nav>`
 }
 
-function heading(title, lede) {
-  return `<section class="page-heading content-heading">\n<h1>${escapeHtml(title)}</h1>\n${lede ? `<p>${escapeHtml(lede)}</p>` : ''}\n</section>`
+function heading(title, lede, icon) {
+  const image = icon ? `<img class="heading-icon" src="${escapeHtml(icon)}" alt="" width="56" height="56" decoding="async">\n` : ''
+  return `<section class="page-heading content-heading">\n${image}<h1>${escapeHtml(title)}</h1>\n${lede ? `<p>${escapeHtml(lede)}</p>` : ''}\n</section>`
+}
+
+// Avatar of a contribution's repository owner, when scripts/fetch-icons.mjs saved one.
+function ownerIcon(repo) {
+  const owner = String(repo ?? '').split('/')[0].toLowerCase()
+  return owner && existsSync(new URL(`public/icons/oss/${owner}.webp`, ROOT)) ? `/icons/oss/${owner}.webp` : ''
 }
 
 function contactBlock() {
@@ -271,7 +279,7 @@ function buildProjectPages(content, pages) {
 
     const html = [
       crumbs(trail),
-      heading(page.title, page.tagline),
+      heading(page.title, page.tagline, item.logo),
       `<section class="prose">\n${paragraphs(page.summary)}\n</section>`,
       section('What it does', list(strings(page.features).map(escapeHtml))),
       section('Details', list(facts)),
@@ -357,7 +365,7 @@ function buildOpenSourcePages(content, pages) {
       description: clip(`${page.tagline ?? ''} ${strings(page.problem)[0] ?? ''}`, 158),
       html: [
         crumbs(trail),
-        heading(page.title, page.tagline),
+        heading(page.title, page.tagline, ownerIcon(page.repo)),
         section('The problem', paragraphs(page.problem)),
         section('What changed', paragraphs(page.change)),
         section(page.prs.length > 1 ? 'Pull requests' : 'Pull request', list(page.prs.map(prLine))),
