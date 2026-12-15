@@ -47,6 +47,7 @@ export const linkedinEducation = [
   },
   {
     institution: 'Jyoti School Jayant - MP',
+    logo: 'jyoti-school',
     dates: 'Apr 2008 – Mar 2020',
     program: 'CBSE 10th',
     grade: '94.8%',
