@@ -43,6 +43,7 @@ export const linkedinEducation = [
   },
   {
     institution: 'SSG Coaching, Shaktinagar',
+    logo: 'ssg',
     dates: 'Apr 2017 – Nov 2018',
     program: 'Foundation Coaching — JEE + NTSE + Olympiads, Physics, Chemistry, Mathematics, Biology, Mental Ability, Social Science',
   },

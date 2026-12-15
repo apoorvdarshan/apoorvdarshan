@@ -115,9 +115,9 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .org-list + .after-list { margin-left: 3.05em; }
 .entry-body { flex: 1; min-width: 0; }
 .item-icon { flex: none; display: block; width: 1.25em; height: 1.25em; margin-top: .175em; border-radius: 24%; object-fit: cover; }
-.item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin-top: .224em; font-size: .78em; line-height: 1; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin-top: .224em; font-size: .78em; line-height: 1; }
 .org-list li { gap: .75em; }
-.org-logo { flex: none; display: block; width: 2.3em; height: 2.3em; margin-top: .2em; border-radius: 22%; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
+.org-logo { flex: none; display: block; width: 2.3em; height: 2.3em; margin-top: .2em; border-radius: 22%; object-fit: cover; }
 .org-logo-letter { display: flex; align-items: center; justify-content: center; color: var(--secondary); font-weight: 700; line-height: 1; background: color-mix(in srgb, var(--text) 7%, transparent); }
 .book-list li { align-items: center; gap: .7em; }
 .book-cover { flex: none; display: block; width: 2em; height: 3em; border-radius: 2px 4px 4px 2px; object-fit: cover; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
@@ -125,6 +125,26 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .resume-link { display: inline-flex; align-items: center; gap: .3em; }
 .resume-icon { width: .95em; height: .95em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .heading-icon { display: block; width: 2.8em; height: 2.8em; margin-bottom: .7em; border-radius: 22%; object-fit: cover; }
+.featured-logo { display: inline-block; margin: 0 .35em 0 0; vertical-align: -.22em; }
+
+/* Icons, logos and covers stay grey until their entry is hovered. Touch screens
+   light them while the entry passes the middle of the screen or just after a tap
+   (src/logoLight.js). One-colour marks are masks painted in the text colour; dark
+   logos (icon-invert) are inverted in the dark theme so they stay visible. */
+.icon-mask { background: currentColor; color: var(--secondary); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
+:is(.item-icon, .org-logo, .book-cover, .heading-icon) { transition: filter .35s ease, opacity .35s ease, color .35s ease; }
+img:is(.item-icon, .org-logo, .book-cover, .heading-icon), .item-icon-emoji { filter: grayscale(1); opacity: .8; }
+:root[data-theme="dark"] img.icon-invert { filter: grayscale(1) invert(1); }
+:is(.icon-list, .org-list, .book-list) li:focus-within :is(.item-icon, .org-logo, .book-cover),
+.featured:focus-within .featured-logo,
+:is(.is-lit, .is-centred) :is(.item-icon, .org-logo, .book-cover, .heading-icon) { filter: none; opacity: 1; color: var(--text); }
+:root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:focus-within, .featured:focus-within, .is-lit, .is-centred) img.icon-invert { filter: invert(1) hue-rotate(180deg); }
+@media (hover: hover) {
+  :is(.icon-list, .org-list, .book-list) li:hover :is(.item-icon, .org-logo, .book-cover),
+  .featured:hover .featured-logo,
+  .page-heading:hover .heading-icon { filter: none; opacity: 1; color: var(--text); }
+  :root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:hover, .featured:hover, .page-heading:hover) img.icon-invert { filter: invert(1) hue-rotate(180deg); }
+}
 .last-section { margin-bottom: 3em; }
 .last-section p { margin-bottom: 0; }
 
@@ -152,13 +172,13 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 /* Lit state: real colours. Mouse and keyboard get it on hover/focus, touch gets it while pressed. */
 .brand-tile:focus-visible .brand-tile-inner { transform: translateY(-3px) scale(1.14); }
 .brand-tile:active .brand-tile-inner { transform: scale(.94); transition-duration: .06s; }
-.brand-tile:is(:focus-visible, :active) .brand-icon { color: var(--brand, var(--text)); }
-.brand-tile:is(:focus-visible, :active) .brand-icon-image { filter: none; opacity: 1; }
-.brand-tile:is(:focus-visible, :active) .has-color-logo > :first-child { opacity: 0; }
-.brand-tile:is(:focus-visible, :active) .brand-icon-color { opacity: 1; }
-.brand-tile:is(:focus-visible, :active) .brand-label { color: var(--text); }
-:root[data-theme="dark"] .brand-tile:is(:focus-visible, :active) [data-tone="dark"] .brand-icon,
-:root[data-theme="light"] .brand-tile:is(:focus-visible, :active) [data-tone="light"] .brand-icon { color: var(--text); }
+.brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .brand-icon { color: var(--brand, var(--text)); }
+.brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .brand-icon-image { filter: none; opacity: 1; }
+.brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .has-color-logo > :first-child { opacity: 0; }
+.brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .brand-icon-color { opacity: 1; }
+.brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .brand-label { color: var(--text); }
+:root[data-theme="dark"] .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) [data-tone="dark"] .brand-icon,
+:root[data-theme="light"] .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) [data-tone="light"] .brand-icon { color: var(--text); }
 @media (hover: hover) {
   .brand-tile:hover .brand-tile-inner { transform: translateY(-3px) scale(1.14); }
   .brand-tile:hover:active .brand-tile-inner { transform: scale(.94); }

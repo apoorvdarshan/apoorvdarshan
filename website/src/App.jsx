@@ -263,9 +263,16 @@ function DownloadBadge({ item }) {
   )
 }
 
+// An image from scripts/fetch-icons.mjs. A one-colour mark (kind "mask") is painted in
+// the text colour; a dark logo (kind "invert") turns light in the dark theme.
+function IconImage({ src, kind, className, size }) {
+  if (kind === 'mask') return <span className={`${className} icon-mask`} style={{ '--icon': `url("${src}")` }} aria-hidden="true" />
+  return <img className={kind === 'invert' ? `${className} icon-invert` : className} src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+}
+
 // App icon, avatar or logo beside an entry; entries without one show their README emoji.
-function ItemIcon({ item }) {
-  if (item.logo) return <img className="item-icon" src={item.logo} alt="" width="24" height="24" loading="lazy" decoding="async" />
+function ItemIcon({ item, className = '' }) {
+  if (item.logo) return <IconImage className={`item-icon ${className}`.trim()} src={item.logo} kind={item.logoKind} size="24" />
   return <span className="item-icon item-icon-emoji" aria-hidden="true">{item.marker || displayName(item.name).charAt(0)}</span>
 }
 
@@ -430,8 +437,8 @@ function ReadmeDetails() {
 
 // Company or school logo; institutions without one get their initial.
 function OrgLogo({ logo, name }) {
-  const src = logo && profile.orgIcons?.[logo]
-  if (src) return <img className="org-logo" src={src} alt="" width="46" height="46" loading="lazy" decoding="async" />
+  const icon = logo && profile.orgIcons?.[logo]
+  if (icon?.src) return <IconImage className="org-logo" src={icon.src} kind={icon.kind} size="46" />
   return <span className="org-logo org-logo-letter" aria-hidden="true">{name.charAt(0)}</span>
 }
 
@@ -514,7 +521,7 @@ function HomePage({ navigate }) {
               <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
             </picture>
           </a>
-          <p className="featured-line">🎬 <strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <StarBadge item={profile.featured} /> – {profile.featured.description}</p>
+          <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <StarBadge item={profile.featured} /> – {profile.featured.description}</p>
         </section>
       )}
 

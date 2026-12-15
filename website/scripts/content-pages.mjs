@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { installLogoLight } from '../src/logoLight.js'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
 import {
   ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES, PRIVACY_PAGE,
@@ -213,8 +214,12 @@ function crumbs(trail) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([href, text], index) => (index === trail.length - 1 || !href ? `<span aria-current="page">${escapeHtml(text)}</span>` : link(href, text))).join('<span aria-hidden="true"> / </span>')}</nav>`
 }
 
-function heading(title, lede, icon) {
-  const image = icon ? `<img class="heading-icon" src="${escapeHtml(icon)}" alt="" width="56" height="56" decoding="async">\n` : ''
+// kind comes from content/icons.json: "mask" (a one-colour mark in the text colour)
+// or "invert" (a dark logo, inverted in the dark theme).
+function heading(title, lede, icon, kind) {
+  const image = !icon ? ''
+    : kind === 'mask' ? `<span class="heading-icon icon-mask" style="--icon: url(${escapeHtml(icon)})" aria-hidden="true"></span>\n`
+      : `<img class="heading-icon${kind === 'invert' ? ' icon-invert' : ''}" src="${escapeHtml(icon)}" alt="" width="56" height="56" decoding="async">\n`
   return `<section class="page-heading content-heading">\n${image}<h1>${escapeHtml(title)}</h1>\n${lede ? `<p>${escapeHtml(lede)}</p>` : ''}\n</section>`
 }
 
@@ -282,7 +287,7 @@ function buildProjectPages(content, pages) {
 
     const html = [
       crumbs(trail),
-      heading(page.title, page.tagline, item.logo),
+      heading(page.title, page.tagline, item.logo, item.logoKind),
       `<section class="prose">\n${paragraphs(page.summary)}\n</section>`,
       section('What it does', list(strings(page.features).map(escapeHtml))),
       section('Details', list(facts)),
@@ -777,7 +782,8 @@ ${page.html}
 <a href="/">Home</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
 </div></footer>
 </div></div>
-<script>${THEME_SCRIPT}</script>`
+<script>${THEME_SCRIPT}</script>
+<script>(${installLogoLight})()</script>`
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)

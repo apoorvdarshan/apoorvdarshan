@@ -104,7 +104,8 @@
     "imageAlt": "Compilm: short films made entirely in code",
     "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=3",
     "starCount": "6",
-    "logo": "/icons/projects/compilm.webp?v=68f57205"
+    "logo": "/icons/projects/compilm.webp?v=87542247",
+    "logoKind": "mask"
   },
   "extensions": [
     {
@@ -288,7 +289,8 @@
       "starBadgeUrl": "",
       "downloads": "5",
       "metric": "downloads",
-      "logo": "/icons/projects/lithosai-bar.webp?v=f1466eb4"
+      "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
+      "logoKind": "mask"
     },
     {
       "name": "DesktopWorm",
@@ -360,7 +362,8 @@
       "status": "",
       "marker": "🏆",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/omi-leaderboard.webp?v=ecd2c50d"
+      "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+      "logoKind": "mask"
     },
     {
       "name": "ringtone-cropper",
@@ -380,7 +383,7 @@
       "downloads": "4K+",
       "metric": "downloads",
       "starCount": "39",
-      "logo": "/icons/projects/crossposter.webp?v=a36f04f9"
+      "logo": "/icons/projects/crossposter.webp?v=cbd5e2e5"
     },
     {
       "name": "apoorvdarshan",
@@ -445,7 +448,8 @@
       "status": "closed source",
       "marker": "💼",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/axentra-os-affiliate.webp?v=2853fb04"
+      "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
+      "logoKind": "mask"
     },
     {
       "name": "resume-codes",
@@ -633,7 +637,7 @@
       "status": "",
       "marker": "🏫",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/dtu-clone.webp?v=b1e0082e"
+      "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
     },
     {
       "name": "redbull",
@@ -695,7 +699,8 @@
       "status": "",
       "marker": "🐱",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/random-cat-facts.webp?v=e976e4d3"
+      "logo": "/icons/projects/random-cat-facts.webp?v=606c8c94",
+      "logoKind": "mask"
     },
     {
       "name": "spotify-clone",
@@ -855,7 +860,8 @@
           "starBadgeUrl": "",
           "downloads": "5",
           "metric": "downloads",
-          "logo": "/icons/projects/lithosai-bar.webp?v=f1466eb4"
+          "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
+          "logoKind": "mask"
         },
         {
           "name": "DesktopWorm",
@@ -930,7 +936,8 @@
           "status": "",
           "marker": "🏆",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/omi-leaderboard.webp?v=ecd2c50d"
+          "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+          "logoKind": "mask"
         },
         {
           "name": "ringtone-cropper",
@@ -949,7 +956,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=3",
           "downloads": "4K+",
           "metric": "downloads",
-          "logo": "/icons/projects/crossposter.webp?v=a36f04f9"
+          "logo": "/icons/projects/crossposter.webp?v=cbd5e2e5"
         },
         {
           "name": "apoorvdarshan",
@@ -1013,7 +1020,8 @@
           "status": "closed source",
           "marker": "💼",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/axentra-os-affiliate.webp?v=2853fb04"
+          "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
+          "logoKind": "mask"
         },
         {
           "name": "resume-codes",
@@ -1209,7 +1217,7 @@
           "status": "",
           "marker": "🏫",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/dtu-clone.webp?v=b1e0082e"
+          "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
         },
         {
           "name": "redbull",
@@ -1271,7 +1279,8 @@
           "status": "",
           "marker": "🐱",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/random-cat-facts.webp?v=e976e4d3"
+          "logo": "/icons/projects/random-cat-facts.webp?v=606c8c94",
+          "logoKind": "mask"
         },
         {
           "name": "spotify-clone",
@@ -3027,19 +3036,56 @@
     "Hit the gym when I'm not at the keyboard"
   ],
   "orgIcons": {
-    "allen": "/icons/orgs/allen.webp?v=53a84657",
-    "compilm": "/icons/orgs/compilm.webp?v=727a9e00",
-    "dhruva-school": "/icons/orgs/dhruva-school.webp?v=2093cb3b",
-    "dtu": "/icons/orgs/dtu.webp?v=8be6fc5b",
-    "fiitjee": "/icons/orgs/fiitjee.webp?v=8744d1cf",
-    "fud-ai": "/icons/orgs/fud-ai.webp?v=92e59169",
-    "jyoti-school": "/icons/orgs/jyoti-school.webp?v=73d9fd87",
-    "mensa": "/icons/orgs/mensa.webp?v=733efa31",
-    "omi": "/icons/orgs/omi.webp?v=36a3c008",
-    "outlier": "/icons/orgs/outlier.webp?v=3de6f97a",
-    "soul-ai": "/icons/orgs/soul-ai.webp?v=9fee431c",
-    "uopeople": "/icons/orgs/uopeople.webp?v=606b8e7f",
-    "xircls": "/icons/orgs/xircls.webp?v=222a5c37",
-    "youtube": "/icons/orgs/youtube.webp?v=55dc6be4"
+    "allen": {
+      "src": "/icons/orgs/allen.webp?v=53a84657"
+    },
+    "compilm": {
+      "src": "/icons/orgs/compilm.webp?v=6e74b211",
+      "kind": "mask"
+    },
+    "dhruva-school": {
+      "src": "/icons/orgs/dhruva-school.webp?v=7a2ccf63"
+    },
+    "dtu": {
+      "src": "/icons/orgs/dtu.webp?v=05a2077f"
+    },
+    "fiitjee": {
+      "src": "/icons/orgs/fiitjee.webp?v=8ae80171"
+    },
+    "fud-ai": {
+      "src": "/icons/orgs/fud-ai.webp?v=92e59169"
+    },
+    "jyoti-school": {
+      "src": "/icons/orgs/jyoti-school.webp?v=c2a54c6a"
+    },
+    "mensa": {
+      "src": "/icons/orgs/mensa.webp?v=359094ca"
+    },
+    "omi": {
+      "src": "/icons/orgs/omi.webp?v=f0abae21",
+      "kind": "mask"
+    },
+    "outlier": {
+      "src": "/icons/orgs/outlier.webp?v=e96b7f60",
+      "kind": "invert"
+    },
+    "soul-ai": {
+      "src": "/icons/orgs/soul-ai.webp?v=9fee431c"
+    },
+    "ssg": {
+      "src": "/icons/orgs/ssg.webp?v=77fa9a7c",
+      "kind": "invert"
+    },
+    "uopeople": {
+      "src": "/icons/orgs/uopeople.webp?v=a027e6dd",
+      "kind": "invert"
+    },
+    "xircls": {
+      "src": "/icons/orgs/xircls.webp?v=d47842ee",
+      "kind": "invert"
+    },
+    "youtube": {
+      "src": "/icons/orgs/youtube.webp?v=4ccf9a9d"
+    }
   }
 }

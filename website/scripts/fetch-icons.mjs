@@ -80,9 +80,79 @@ async function edgeColour(buffer) {
   return { r: data[0], g: data[1], b: data[2], alpha: 1 }
 }
 
+// Makes the plain light ground around a logo transparent: a flood fill from the
+// edges through near-white pixels, so white inside the logo itself stays. Pixels
+// along the cut are un-blended from white, so no light halo shows on dark pages.
+async function clearBackground(buffer) {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { width, height } = info
+  const whiteness = (p) => Math.min(data[p * 4], data[p * 4 + 1], data[p * 4 + 2])
+  const cleared = new Uint8Array(width * height)
+  const stack = []
+  for (let x = 0; x < width; x += 1) stack.push(x, (height - 1) * width + x)
+  for (let y = 0; y < height; y += 1) stack.push(y * width, y * width + width - 1)
+  while (stack.length) {
+    const p = stack.pop()
+    if (cleared[p] || (data[p * 4 + 3] > 16 && whiteness(p) < 228)) continue
+    cleared[p] = 1
+    data[p * 4 + 3] = 0
+    const x = p % width
+    if (x > 0) stack.push(p - 1)
+    if (x < width - 1) stack.push(p + 1)
+    if (p >= width) stack.push(p - width)
+    if (p < width * (height - 1)) stack.push(p + width)
+  }
+  for (let p = 0; p < width * height; p += 1) {
+    const x = p % width
+    if (cleared[p] || !((x > 0 && cleared[p - 1]) || (x < width - 1 && cleared[p + 1]) || (p >= width && cleared[p - width]) || (p < width * (height - 1) && cleared[p + width]))) continue
+    const alpha = Math.min(1, (255 - whiteness(p)) / 160)
+    for (let c = 0; c < 3; c += 1) data[p * 4 + c] = alpha > 0 ? Math.max(0, Math.min(255, Math.round((data[p * 4 + c] - 255 * (1 - alpha)) / alpha))) : 0
+    data[p * 4 + 3] = Math.round(data[p * 4 + 3] * alpha)
+  }
+  return sharp(data, { raw: info }).png().toBuffer()
+}
+
+// A one-colour mark: only the shape of the ink is kept, as an alpha mask that the
+// site paints in the text colour. ink is 'dark' (dark mark on a light ground) or
+// 'light' (light mark on a dark ground).
+async function monoMask(buffer, ink) {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  for (let index = 0; index < data.length; index += 4) {
+    const lightness = (0.2126 * data[index] + 0.7152 * data[index + 1] + 0.0722 * data[index + 2]) / 255
+    const coverage = Math.min(1, Math.max(0, ((ink === 'light' ? lightness : 1 - lightness) - 0.15) / 0.7))
+    data[index + 3] = Math.round(data[index + 3] * coverage)
+    data.fill(0, index, index + 3)
+  }
+  return sharp(data, { raw: info }).png().toBuffer()
+}
+
+// Crops away transparent margins so a logo fills its box.
+async function trimTransparent(buffer) {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  let [left, top, right, bottom] = [info.width, info.height, -1, -1]
+  for (let y = 0; y < info.height; y += 1) {
+    for (let x = 0; x < info.width; x += 1) {
+      if (data[(y * info.width + x) * 4 + 3] <= 10) continue
+      left = Math.min(left, x)
+      right = Math.max(right, x)
+      top = Math.min(top, y)
+      bottom = Math.max(bottom, y)
+    }
+  }
+  return right < 0 ? buffer : sharp(buffer).extract({ left, top, width: right - left + 1, height: bottom - top + 1 }).png().toBuffer()
+}
+
 async function render(buffer, [width, height], options = {}) {
   let input = options.clean === 'checkerboard' ? await cleanCheckerboard(buffer) : buffer
-  input = await sharp(input, { animated: false, density: 384 }).png().toBuffer()
+  let decoded = sharp(input, { animated: false, density: 384 })
+  if (options.crop) {
+    const [left, top, cropWidth, cropHeight] = options.crop
+    decoded = decoded.extract({ left, top, width: cropWidth, height: cropHeight })
+  }
+  input = await decoded.resize({ width: 1024, height: 1024, fit: 'inside', withoutEnlargement: true }).png().toBuffer()
+  if (options.clear) input = await clearBackground(input)
+  if (options.mono) input = await monoMask(input, options.mono)
+  if (options.clear || options.mono) input = await trimTransparent(input)
   const background = options.background === 'edge' ? await edgeColour(input)
     : options.background ? options.background : { r: 0, g: 0, b: 0, alpha: 0 }
   const padding = Math.round(width * (options.padding || 0))

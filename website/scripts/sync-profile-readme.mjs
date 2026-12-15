@@ -63,6 +63,14 @@ function monoBadgeIcon(name, badgeUrl) {
 // one only when its file exists; the site shows the README emoji otherwise. The
 // ?v= content hash gives a changed image a new URL, so browsers never keep a stale one.
 const ICONS_URL = new URL('../public/icons/', import.meta.url)
+const ICON_SPECS = JSON.parse(await readFile(new URL('../content/icons.json', import.meta.url), 'utf8'))
+
+// How the site draws an icon: "mask" paints a one-colour mark in the text colour,
+// "invert" shows a dark logo inverted in the dark theme (see content/icons.json).
+function iconKind(group, key) {
+  const spec = ICON_SPECS[group]?.[key]
+  return spec?.mono ? 'mask' : spec?.tone === 'dark' ? 'invert' : undefined
+}
 
 export async function iconUrl(group, key) {
   try {
@@ -88,6 +96,7 @@ async function attachIcons(data) {
     const key = repo ? repo.toLowerCase() : iconSlug(item.name)
     const logo = await iconUrl('projects', key)
     if (logo) item.logo = logo
+    if (logo && iconKind('projects', key)) item.logoKind = iconKind('projects', key)
   }
   for (const item of data.openSource) {
     const owner = item.url?.match(/^https:\/\/github\.com\/([^/]+)\//i)?.[1]
@@ -105,7 +114,7 @@ async function attachIcons(data) {
   const orgFiles = await readdir(new URL('orgs/', ICONS_URL)).catch(() => [])
   for (const file of orgFiles.filter((name) => name.endsWith('.webp')).sort()) {
     const key = file.slice(0, -5)
-    data.orgIcons[key] = await iconUrl('orgs', key)
+    data.orgIcons[key] = { src: await iconUrl('orgs', key), ...(iconKind('orgs', key) && { kind: iconKind('orgs', key) }) }
   }
 }
 
