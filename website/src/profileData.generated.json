@@ -24,7 +24,8 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "20K+",
       "metric": "downloads",
-      "starCount": "598",
+      "siteVisits": "4K+",
+      "starCount": "599",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -36,6 +37,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&v=4",
       "downloads": "1K+",
       "metric": "downloads",
+      "siteVisits": "1K+",
       "starCount": "45",
       "logo": "/icons/projects/verceltics.webp?v=99afe41a",
       "logoKind": "invert-light"
@@ -49,6 +51,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
       "downloads": "900+",
       "metric": "downloads",
+      "siteVisits": "80+",
       "starCount": "42",
       "logo": "/icons/projects/scowld.webp?v=8852e370"
     },
@@ -72,6 +75,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
+      "siteVisits": "80+",
       "logo": "/icons/projects/pcm-notes.webp?v=00e3cb25"
     }
   ],
@@ -85,6 +89,7 @@
       "starBadgeUrl": "",
       "downloads": "4",
       "metric": "downloads",
+      "siteVisits": "50+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     },
     {
@@ -96,6 +101,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
+      "siteVisits": "80+",
       "logo": "/icons/projects/abysm.webp?v=aa44e376"
     }
   ],
@@ -246,6 +252,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
       "downloads": "1K+",
       "metric": "downloads",
+      "siteVisits": "800+",
       "starCount": "5",
       "logo": "/icons/projects/coincide.webp?v=cb3650a9"
     },
@@ -316,6 +323,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
       "downloads": "4K+",
       "metric": "downloads",
+      "siteVisits": "60+",
       "starCount": "16",
       "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
     },
@@ -340,6 +348,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
       "downloads": "5K+",
       "metric": "downloads",
+      "siteVisits": "200+",
       "starCount": "30",
       "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
     },
@@ -378,7 +387,8 @@
       "description": "Audio/YouTube to Android/iPhone ringtones",
       "status": "",
       "marker": "🔔",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "visitors": "100+"
     },
     {
       "name": "crossposter",
@@ -400,7 +410,7 @@
       "status": "",
       "marker": "👤",
       "starBadgeUrl": "",
-      "visitors": "200+",
+      "visitors": "900+",
       "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
     },
     {
@@ -830,6 +840,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
           "downloads": "1K+",
           "metric": "downloads",
+          "siteVisits": "800+",
           "logo": "/icons/projects/coincide.webp?v=cb3650a9"
         },
         {
@@ -899,6 +910,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
           "downloads": "4K+",
           "metric": "downloads",
+          "siteVisits": "60+",
           "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
         },
         {
@@ -922,6 +934,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
           "downloads": "5K+",
           "metric": "downloads",
+          "siteVisits": "200+",
           "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
         }
       ]
@@ -964,7 +977,8 @@
           "description": "Audio/YouTube to Android/iPhone ringtones",
           "status": "",
           "marker": "🔔",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "visitors": "100+"
         },
         {
           "name": "crossposter",
@@ -985,7 +999,7 @@
           "status": "",
           "marker": "👤",
           "starBadgeUrl": "",
-          "visitors": "200+",
+          "visitors": "900+",
           "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
         },
         {
@@ -1622,16 +1636,6 @@
       "logo": "/icons/oss/zhuima.webp?v=91a6e926"
     },
     {
-      "name": "jupyterlab",
-      "url": "https://github.com/jupyterlab/jupyterlab/pull/18530",
-      "description": "fix: theme settings in non-English locales (by Jupyter)",
-      "status": "",
-      "marker": "📓",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jupyterlab/jupyterlab&v=4",
-      "starCount": "15k",
-      "logo": "/icons/oss/jupyterlab.webp?v=2d5a1e28"
-    },
-    {
       "name": "prowler",
       "url": "https://github.com/prowler-cloud/prowler/pull/10102",
       "description": "fix: remove return statements from finally blocks",
@@ -1641,6 +1645,16 @@
       "starCount": "15k",
       "logo": "/icons/oss/prowler-cloud.webp?v=12a479a0",
       "logoKind": "mask"
+    },
+    {
+      "name": "jupyterlab",
+      "url": "https://github.com/jupyterlab/jupyterlab/pull/18530",
+      "description": "fix: theme settings in non-English locales (by Jupyter)",
+      "status": "",
+      "marker": "📓",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jupyterlab/jupyterlab&v=4",
+      "starCount": "15k",
+      "logo": "/icons/oss/jupyterlab.webp?v=2d5a1e28"
     },
     {
       "name": "omi",
