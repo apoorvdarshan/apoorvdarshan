@@ -10,7 +10,8 @@
     {
       "id": "6761645656",
       "name": "verceltics",
-      "link": "https://github.com/apoorvdarshan/verceltics"
+      "link": "https://github.com/apoorvdarshan/verceltics",
+      "android_package": "com.apoorvdarshan.verceltics"
     },
     {
       "id": "6760672848",

@@ -19,9 +19,9 @@
       "status": "",
       "marker": "🥦",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
-      "downloads": "19K+",
+      "downloads": "20K+",
       "metric": "downloads",
-      "starCount": "594"
+      "starCount": "597"
     },
     {
       "name": "verceltics",
@@ -74,7 +74,7 @@
       "status": "closed source",
       "marker": "🚌",
       "starBadgeUrl": "",
-      "downloads": "3",
+      "downloads": "4",
       "metric": "downloads"
     },
     {
@@ -93,7 +93,9 @@
     "url": "https://github.com/apoorvdarshan/compilm",
     "description": "My film studio: short films made entirely in code",
     "image": "/featured/compilm-featured.jpg",
-    "imageAlt": "Compilm: short films made entirely in code"
+    "imageAlt": "Compilm: short films made entirely in code",
+    "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=3",
+    "starCount": "6"
   },
   "extensions": [
     {
@@ -103,8 +105,8 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "",
-      "downloads": "100+",
-      "metric": "users"
+      "downloads": "1K+",
+      "metric": "downloads"
     },
     {
       "name": "newest-youtube-search",
@@ -121,8 +123,8 @@
       "status": "",
       "marker": "⏸️",
       "starBadgeUrl": "",
-      "downloads": "10+",
-      "metric": "users"
+      "downloads": "1K+",
+      "metric": "downloads"
     },
     {
       "name": "streaming-indian-filter",
@@ -291,7 +293,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=3",
       "downloads": "4K+",
       "metric": "downloads",
-      "starCount": "14"
+      "starCount": "16"
     },
     {
       "name": "hash-harbor",
@@ -438,6 +440,14 @@
       "description": "Harry Potter-themed To-Do app",
       "status": "",
       "marker": "🧙",
+      "starBadgeUrl": ""
+    },
+    {
+      "name": "eclipse-toggle",
+      "url": "https://github.com/apoorvdarshan/eclipse-toggle",
+      "description": "Three.js dark mode toggle with a real-time solar eclipse",
+      "status": "",
+      "marker": "🌘",
       "starBadgeUrl": ""
     },
     {
@@ -963,6 +973,14 @@
       "name": "Creative, 3D & Vision",
       "items": [
         {
+          "name": "eclipse-toggle",
+          "url": "https://github.com/apoorvdarshan/eclipse-toggle",
+          "description": "Three.js dark mode toggle with a real-time solar eclipse",
+          "status": "",
+          "marker": "🌘",
+          "starBadgeUrl": ""
+        },
+        {
           "name": "inkwind",
           "url": "https://github.com/apoorvdarshan/inkwind",
           "description": "Herculaneum scroll text lines as unrolling guides",
@@ -1187,7 +1205,7 @@
       "status": "",
       "marker": "🔶",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=3",
-      "starCount": "201k"
+      "starCount": "200k"
     },
     {
       "name": "flutter",
@@ -1214,7 +1232,7 @@
       "status": "",
       "marker": "☸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kubernetes/kubernetes&v=3",
-      "starCount": "129k"
+      "starCount": "128k"
     },
     {
       "name": "awesome-mac",
@@ -1340,7 +1358,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=3",
-      "starCount": "26k"
+      "starCount": "27k"
     },
     {
       "name": "CodexBar",
@@ -1610,7 +1628,7 @@
       "status": "",
       "marker": "🆙",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=3",
-      "starCount": "6k"
+      "starCount": "6.1k"
     },
     {
       "name": "websockets",
@@ -1667,6 +1685,15 @@
       "starCount": "5.1k"
     },
     {
+      "name": "agent-client-protocol",
+      "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
+      "description": "add Coincide to Desktop and Web",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
+      "starCount": "4.9k"
+    },
+    {
       "name": "geopy",
       "url": "https://github.com/geopy/geopy/pull/610",
       "description": "fix: guard Point.from_string against ReDoS on very long inputs",
@@ -1676,13 +1703,13 @@
       "starCount": "4.9k"
     },
     {
-      "name": "agent-client-protocol",
-      "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
-      "description": "add Coincide to Desktop and Web",
+      "name": "kotest",
+      "url": "https://github.com/kotest/kotest/pull/6345",
+      "description": "Skip the kotest task when customGradleTask is not set",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
-      "starCount": "4.9k"
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kotest/kotest&v=3",
+      "starCount": "4.8k"
     },
     {
       "name": "returns",
@@ -1928,6 +1955,15 @@
       "starCount": "1.1k"
     },
     {
+      "name": "mistletoe",
+      "url": "https://github.com/miyuchina/mistletoe/pull/284",
+      "description": "Fix Heading.content leaking the last heading's text (#212)",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=miyuchina/mistletoe&v=3",
+      "starCount": "1.1k"
+    },
+    {
       "name": "djLint",
       "url": "https://github.com/djlint/djLint/pull/2206",
       "description": "fix: keep template variable in HTML attribute name on one line",
@@ -1943,7 +1979,7 @@
       "status": "",
       "marker": "📺",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=3",
-      "starCount": "923"
+      "starCount": "924"
     },
     {
       "name": "decorator",
@@ -1970,7 +2006,7 @@
       "status": "",
       "marker": "🕸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=3",
-      "starCount": "846"
+      "starCount": "847"
     },
     {
       "name": "flynt",
@@ -1997,7 +2033,7 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=3",
-      "starCount": "690"
+      "starCount": "691"
     },
     {
       "name": "python-barcode",
@@ -2033,7 +2069,7 @@
       "status": "",
       "marker": "📧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=3",
-      "starCount": "591"
+      "starCount": "592"
     },
     {
       "name": "awesome-openrouter",
@@ -2069,7 +2105,7 @@
       "status": "",
       "marker": "🏦",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=3",
-      "starCount": "557"
+      "starCount": "558"
     },
     {
       "name": "vermin",
@@ -2105,7 +2141,7 @@
       "status": "",
       "marker": "✉️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=3",
-      "starCount": "461"
+      "starCount": "462"
     },
     {
       "name": "xsdata",
@@ -2114,7 +2150,7 @@
       "status": "",
       "marker": "🧬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tefra/xsdata&v=3",
-      "starCount": "457"
+      "starCount": "458"
     },
     {
       "name": "WebOb",
@@ -2150,7 +2186,7 @@
       "status": "",
       "marker": "🔬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=3",
-      "starCount": "291"
+      "starCount": "292"
     },
     {
       "name": "awesome-readme-tools",
@@ -2159,7 +2195,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dhyeythumar/awesome-readme-tools&v=3",
-      "starCount": "281"
+      "starCount": "280"
     },
     {
       "name": "docstring_parser",
@@ -2186,7 +2222,7 @@
       "status": "",
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=3",
-      "starCount": "241"
+      "starCount": "242"
     },
     {
       "name": "asttokens",
@@ -2213,7 +2249,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jrhizor/awesome-nutrition-tracking&v=3",
-      "starCount": "156"
+      "starCount": "157"
     },
     {
       "name": "awesome-ai-dev-tools",
@@ -2222,7 +2258,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=3",
-      "starCount": "82"
+      "starCount": "84"
     },
     {
       "name": "awesome-ai-companions",
@@ -2258,7 +2294,7 @@
       "status": "",
       "marker": "📋",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=opcotech/elemo&v=3",
-      "starCount": "40"
+      "starCount": "39"
     },
     {
       "name": "awesome-coding-agents",
@@ -2267,7 +2303,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kailiu42/awesome-coding-agents&v=3",
-      "starCount": "14"
+      "starCount": "15"
     }
   ],
   "activityImage": "https://github-contribution-merger.apoorvdarshan.com/api/merge?users=apoorvdarshan&mode=sum&colors=39d353%2C58a6ff&v=20260824",

@@ -436,7 +436,7 @@ function HomePage({ navigate }) {
           <a className="featured-image" href={profile.featured.url}>
             <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" />
           </a>
-          <p className="featured-line">🎬 <strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> – {profile.featured.description}</p>
+          <p className="featured-line">🎬 <strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <StarBadge item={profile.featured} /> – {profile.featured.description}</p>
         </section>
       )}
 
