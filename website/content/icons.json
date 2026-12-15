@@ -45,7 +45,7 @@
     "dob-selector": { "src": "github:apoorvdarshan/dob-selector/sun.png" },
     "slot-machine-date-picker": { "src": "github:apoorvdarshan/slot-machine-date-picker/assets/favicon/android-chrome-512x512.png" },
     "zombie-game": { "src": "github:apoorvdarshan/zombie-game/assets/favicon.png" },
-    "dtu-clone": { "src": "github:apoorvdarshan/dtu-clone/assets/logo.png" },
+    "dtu-clone": { "src": "https://upload.wikimedia.org/wikipedia/en/b/b5/DTU%2C_Delhi_official_logo.png", "background": "#ffffff", "padding": 0.05 },
     "redbull": { "src": "github:apoorvdarshan/redbull/assets/favicon.png" },
     "simon-says": { "src": "github:apoorvdarshan/simon-says/favicon.png" },
     "toggle-button": { "src": "github:apoorvdarshan/toggle-button/assets/starwar-favicon.png" },
@@ -65,7 +65,7 @@
     "outlier": { "src": "https://framerusercontent.com/images/jmyE1tA0fo4HY3Y8PG7zYFmvNw.svg", "background": "#ffffff", "padding": 0.16 },
     "youtube": { "src": "repo:website/public/brand/youtube.svg", "background": "#ffffff", "padding": 0.18 },
     "uopeople": { "src": "https://www.uopeople.edu/wp-content/uploads/2024/05/Favicon.webp", "background": "#ffffff", "padding": 0.04 },
-    "dtu": { "src": "github:apoorvdarshan/dtu-clone/assets/logo.png", "background": "#ffffff", "padding": 0.06 },
+    "dtu": { "src": "https://upload.wikimedia.org/wikipedia/en/b/b5/DTU%2C_Delhi_official_logo.png", "background": "#ffffff", "padding": 0.05 },
     "allen": { "src": "https://www.allen.ac.in/assets/img/allen.webp", "background": "edge", "padding": 0.08 },
     "fiitjee": { "src": "https://www.fiitjee.com/favicon.ico", "background": "#ffffff", "padding": 0.1 }
   },

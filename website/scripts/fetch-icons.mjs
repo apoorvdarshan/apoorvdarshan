@@ -29,7 +29,7 @@ export function slugify(value) {
 }
 
 async function download(url) {
-  const response = await fetch(url, { headers: { 'user-agent': 'apoorvdarshan.com icon fetcher' }, redirect: 'follow' })
+  const response = await fetch(url, { headers: { 'user-agent': 'icon-fetcher/1.0' }, redirect: 'follow' })
   if (!response.ok) throw new Error(`${response.status} for ${url}`)
   return Buffer.from(await response.arrayBuffer())
 }
