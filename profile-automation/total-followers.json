@@ -1,19 +1,19 @@
 {
   "version": 1,
   "metric": "total followers across Apoorv Darshan's social accounts and his products' accounts",
-  "total": 15520,
+  "total": 15522,
   "badge": "15K+",
   "accounts_counted": 22,
   "updated_on": "2026-12-15",
   "public_checked_on": "2026-12-15",
-  "signed_in_checked_at": "2026-12-15T09:35:00Z",
+  "signed_in_checked_at": "2026-12-15T11:41:32Z",
   "note": "Sum of the latest follower count of every account listed here: Apoorv Darshan's social accounts and the accounts of his products (Fud AI, Verceltics and Compilm). Someone who follows on two platforms counts twice. Public accounts are read from their public APIs once a day; the others are read signed in on Apoorv's Mac once a day. An account that cannot be read keeps its last count.",
   "accounts": [
     {
       "id": "linkedin:in/apoorvdarshan",
       "name": "LinkedIn",
       "url": "https://www.linkedin.com/in/apoorvdarshan/",
-      "followers": 14110,
+      "followers": 14111,
       "checked_on": "2026-12-15",
       "read": "signed in on the Mac"
     },
@@ -37,7 +37,7 @@
       "id": "linkedin:company/fud-ai-app",
       "name": "Fud AI on LinkedIn",
       "url": "https://www.linkedin.com/company/fud-ai-app/",
-      "followers": 191,
+      "followers": 192,
       "checked_on": "2026-12-15",
       "read": "signed in on the Mac"
     },
