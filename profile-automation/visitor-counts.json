@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "visitors of Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 6809,
+  "total": 6814,
   "badge": "6K+",
   "show_at": 50,
   "sites_counted": 12,
@@ -57,7 +57,7 @@
       "id": "dob-selector",
       "name": "dob-selector",
       "url": "https://dob-selector.apoorvdarshan.com",
-      "visitors": 3,
+      "visitors": 4,
       "shown": false,
       "checked_on": "2026-12-15",
       "counter": "shared counter"
@@ -66,7 +66,7 @@
       "id": "github-readme-contribution-merger",
       "name": "github-readme-contribution-merger",
       "url": "https://github-contribution-merger.apoorvdarshan.com",
-      "visitors": 3,
+      "visitors": 4,
       "shown": false,
       "checked_on": "2026-12-15",
       "counter": "shared counter"
@@ -84,6 +84,24 @@
       "id": "how-rich-are-you",
       "name": "how-rich-are-you",
       "url": "https://how-rich-are-you.apoorvdarshan.com",
+      "visitors": 2,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "opengraph-studio",
+      "name": "opengraph-studio",
+      "url": "https://opengraph.apoorvdarshan.com",
+      "visitors": 1,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "uopeople-journey",
+      "name": "uopeople-journey",
+      "url": "https://uopeople.apoorvdarshan.com",
       "visitors": 1,
       "shown": false,
       "checked_on": "2026-12-15",
@@ -93,24 +111,6 @@
       "id": "daxerly",
       "name": "daxerly",
       "url": "https://daxerly.apoorvdarshan.com",
-      "visitors": 0,
-      "shown": false,
-      "checked_on": "2026-12-15",
-      "counter": "shared counter"
-    },
-    {
-      "id": "opengraph-studio",
-      "name": "opengraph-studio",
-      "url": "https://opengraph.apoorvdarshan.com",
-      "visitors": 0,
-      "shown": false,
-      "checked_on": "2026-12-15",
-      "counter": "shared counter"
-    },
-    {
-      "id": "uopeople-journey",
-      "name": "uopeople-journey",
-      "url": "https://uopeople.apoorvdarshan.com",
       "visitors": 0,
       "shown": false,
       "checked_on": "2026-12-15",
