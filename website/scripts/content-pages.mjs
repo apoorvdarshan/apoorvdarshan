@@ -272,6 +272,7 @@ function buildProjectPages(content, pages) {
       strings(page.platforms).length && `Platforms: ${escapeHtml(strings(page.platforms).join(', '))}`,
       strings(page.stack).length && `Built with: ${escapeHtml(strings(page.stack).join(', '))}`,
       item.downloads && `${item.metric === 'users' ? 'Users' : 'Downloads'}: ${escapeHtml(item.downloads)}`,
+      item.visitors && `Website visitors: ${escapeHtml(item.visitors)}`,
       stars && `GitHub stars: ${escapeHtml(stars)}`,
       item.status && `Status: ${escapeHtml(item.status)}`,
       typeof page.license === 'string' && page.license && page.license !== 'NOASSERTION' && `License: ${escapeHtml(page.license)}`,

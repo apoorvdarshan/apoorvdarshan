@@ -11,7 +11,8 @@
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
     "totalDownloads": "47K+",
     "totalFollowers": "15K+",
-    "totalStars": "800+"
+    "totalStars": "800+",
+    "totalVisitors": "6K+"
   },
   "technologies": [],
   "apps": [
@@ -395,6 +396,7 @@
       "status": "",
       "marker": "👤",
       "starBadgeUrl": "",
+      "visitors": "200+",
       "logo": "/icons/projects/apoorvdarshan.webp?v=358afcfa"
     },
     {
@@ -487,6 +489,7 @@
       "status": "",
       "marker": "🌘",
       "starBadgeUrl": "",
+      "visitors": "50+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
     },
     {
@@ -594,7 +597,8 @@
       "description": "Head-to-head voting on Forbes billionaires",
       "status": "",
       "marker": "💰",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "visitors": "6K+"
     },
     {
       "name": "daxerly",
@@ -968,6 +972,7 @@
           "status": "",
           "marker": "👤",
           "starBadgeUrl": "",
+          "visitors": "200+",
           "logo": "/icons/projects/apoorvdarshan.webp?v=358afcfa"
         },
         {
@@ -1064,6 +1069,7 @@
           "status": "",
           "marker": "🌘",
           "starBadgeUrl": "",
+          "visitors": "50+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
         },
         {
@@ -1175,7 +1181,8 @@
           "description": "Head-to-head voting on Forbes billionaires",
           "status": "",
           "marker": "💰",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "visitors": "6K+"
         },
         {
           "name": "daxerly",

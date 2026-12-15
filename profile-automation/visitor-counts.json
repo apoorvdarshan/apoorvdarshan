@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "metric": "visitors of Apoorv Darshan's websites, from each site's own visit counter",
+  "total": 6809,
+  "badge": "6K+",
+  "show_at": 50,
+  "sites_counted": 12,
+  "updated_on": "2026-12-15",
+  "note": "Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the shared counter at visits.apoorvdarshan.com or the counter built into the site. Each counter started from the visits its site had before it (Cloudflare Web Analytics and Google Search data) and counts a browser at most once a day. A project shows its count once it reaches 50 visitors. A counter that cannot be read, or reads lower than before, keeps its last count.",
+  "sites": [
+    {
+      "id": "billionaire-smash",
+      "name": "billionaire-smash",
+      "url": "https://bsmash.apoorvdarshan.com",
+      "visitors": 6466,
+      "shown": true,
+      "checked_on": "2026-12-15",
+      "counter": "the site's own counter"
+    },
+    {
+      "id": "apoorvdarshan",
+      "name": "apoorvdarshan",
+      "url": "https://apoorvdarshan.com",
+      "visitors": 246,
+      "shown": true,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "eclipse-toggle",
+      "name": "eclipse-toggle",
+      "url": "https://eclipse.apoorvdarshan.com",
+      "visitors": 58,
+      "shown": true,
+      "checked_on": "2026-12-15",
+      "counter": "the site's own counter"
+    },
+    {
+      "id": "ringtone-cropper",
+      "name": "ringtone-cropper",
+      "url": "https://ringtone.apoorvdarshan.com",
+      "visitors": 16,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "inkwind",
+      "name": "inkwind",
+      "url": "https://inkwind.apoorvdarshan.com",
+      "visitors": 13,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "dob-selector",
+      "name": "dob-selector",
+      "url": "https://dob-selector.apoorvdarshan.com",
+      "visitors": 3,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "github-readme-contribution-merger",
+      "name": "github-readme-contribution-merger",
+      "url": "https://github-contribution-merger.apoorvdarshan.com",
+      "visitors": 3,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "nornlore",
+      "name": "nornlore",
+      "url": "https://nornlore.apoorvdarshan.com",
+      "visitors": 3,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "how-rich-are-you",
+      "name": "how-rich-are-you",
+      "url": "https://how-rich-are-you.apoorvdarshan.com",
+      "visitors": 1,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "daxerly",
+      "name": "daxerly",
+      "url": "https://daxerly.apoorvdarshan.com",
+      "visitors": 0,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "opengraph-studio",
+      "name": "opengraph-studio",
+      "url": "https://opengraph.apoorvdarshan.com",
+      "visitors": 0,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    },
+    {
+      "id": "uopeople-journey",
+      "name": "uopeople-journey",
+      "url": "https://uopeople.apoorvdarshan.com",
+      "visitors": 0,
+      "shown": false,
+      "checked_on": "2026-12-15",
+      "counter": "shared counter"
+    }
+  ]
+}

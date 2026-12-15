@@ -125,7 +125,7 @@ const OUTPUT_URL = new URL('../src/profileData.generated.json', import.meta.url)
 const decode = (value = '') => decodeEntities(value).replaceAll('•', '')
 
 export const plainText = (value = '') => htmlText(value,
-  alt => (alt === 'Stars' || alt.startsWith('Downloads:') || alt.startsWith('Users:')) ? '' : alt)
+  alt => (alt === 'Stars' || alt.startsWith('Downloads:') || alt.startsWith('Users:') || alt.startsWith('Visitors:')) ? '' : alt)
   .replaceAll('•', '')
   .replace(/\s+/g, ' ')
   .trim()
@@ -171,6 +171,7 @@ function htmlEntriesFrom(text) {
     const downloadsFromBadge = line.match(/<img[^>]*alt="Downloads:\s*([^"]+)"[^>]*>/i)?.[1]?.trim() ?? ''
     const downloadsLive = liveDownloadsUrl(decode(line.match(/<img[^>]*alt="Downloads:[^"]*"[^>]*src="([^"]+)"/i)?.[1] ?? ''))
     const usersFromBadge = line.match(/<img[^>]*alt="Users:\s*([^"]+)"[^>]*>/i)?.[1]?.trim() ?? ''
+    const visitors = line.match(/<img[^>]*alt="Visitors:\s*([^"]+)"[^>]*>/i)?.[1]?.trim() ?? ''
     const downloadsMatch = description.match(/\((\d+[KkMm]?\+?)\s+downloads\)\s*$/i)
     const downloads = downloadsFromBadge || usersFromBadge || (downloadsMatch?.[1] ?? '')
     if (downloadsMatch) {
@@ -186,6 +187,7 @@ function htmlEntriesFrom(text) {
       starBadgeUrl,
       ...(downloads ? { downloads, metric: usersFromBadge ? 'users' : 'downloads' } : {}),
       ...(downloads && downloadsLive ? { downloadsLiveUrl: downloadsLive } : {}),
+      ...(visitors ? { visitors } : {}),
     }]
   })
 }
@@ -313,6 +315,7 @@ export function parseReadme(readme) {
   const totalDownloads = beforeApps.match(/<img alt="Total downloads: ([^"]+)"/)?.[1] ?? ''
   const totalFollowers = beforeApps.match(/<img alt="Total followers: ([^"]+)"/)?.[1] ?? ''
   const totalStars = beforeApps.match(/<img alt="Total stars: ([^"]+)"/)?.[1] ?? ''
+  const totalVisitors = beforeApps.match(/<img alt="Total visitors: ([^"]+)"/)?.[1] ?? ''
   const activitySection = section(readme, '## GitHub Activity', '## What I Use')
   const activityImage = activitySection.match(/<img src="([^"]+)"/)?.[1] ?? ''
   const philosophySection = section(readme, '### Philosophy')
@@ -333,6 +336,7 @@ export function parseReadme(readme) {
       totalDownloads: decode(totalDownloads),
       totalFollowers: decode(totalFollowers),
       totalStars: decode(totalStars),
+      totalVisitors: decode(totalVisitors),
     },
     technologies,
     apps: htmlEntries(readme, '## Mobile Apps', '## Games'),

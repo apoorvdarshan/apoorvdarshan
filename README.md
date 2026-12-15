@@ -2,7 +2,7 @@
 
 📍 **Delhi** | 🤖 **Agentic engineering** | 🚀 **Building web, apps, bots, APIs, and everything in between**
 
-<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v1/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg"></a>
+<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v1/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total visitors: 6K+" src="https://apoorvdarshan.com/badges/total-visitors/v1/6K%2B.svg"></a>
 
 > I build things people actually use: apps, tools, and open-source fixes.
 
@@ -71,7 +71,7 @@
   <li>🏆 <strong><a href="https://github.com/apoorvdarshan/omi-leaderboard">omi-leaderboard</a></strong> - Omi contributor rankings, merged PRs, and shareable profiles</li>
   <li>🔔 <strong><a href="https://github.com/apoorvdarshan/ringtone-cropper">ringtone-cropper</a></strong> - Audio/YouTube to Android/iPhone ringtones</li>
   <li>📣 <strong><a href="https://github.com/apoorvdarshan/crossposter">crossposter</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&amp;v=3"> <img alt="Downloads: 4K+" src="https://apoorvdarshan.com/badges/downloads/v1/4K%2B.svg"> - Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube &amp; more</li>
-  <li>👤 <strong><a href="https://github.com/apoorvdarshan/apoorvdarshan">apoorvdarshan</a></strong> - My GitHub profile, website, and résumé</li>
+  <li>👤 <strong><a href="https://github.com/apoorvdarshan/apoorvdarshan">apoorvdarshan</a></strong> <img alt="Visitors: 200+" src="https://apoorvdarshan.com/badges/visitors/v1/200%2B.svg"> - My GitHub profile, website, and résumé</li>
   <li>🌐 <strong><a href="https://github.com/apoorvdarshan/opengraph-studio">opengraph-studio</a></strong> - Edit and preview OpenGraph metadata live</li>
   <li>🌌 <strong><a href="https://github.com/apoorvdarshan/nornlore">nornlore</a></strong> - Discover what the universe was doing the day you were born</li>
   <li>📊 <strong><a href="https://github.com/apoorvdarshan/github-readme-contribution-merger">github-readme-contribution-merger</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&amp;v=3"> - Combine contribution graphs into one SVG</li>
@@ -93,7 +93,7 @@
 
 ## Creative, 3D & Vision
 <ul>
-<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> - Three.js dark mode toggle with a real-time solar eclipse</li>
+<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v1/50%2B.svg"> - Three.js dark mode toggle with a real-time solar eclipse</li>
 <li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>
@@ -109,7 +109,7 @@
 <ul>
   <li>🦀 <strong><a href="https://github.com/apoorvdarshan/dax-in-rust">dax-in-rust</a></strong> - Dax's watercolour pfp painted in pure Rust, no crates</li>
   <li>💸 <strong><a href="https://github.com/apoorvdarshan/how-rich-are-you">how-rich-are-you</a></strong> - 90s-style income rankings with meme GIF reactions</li>
-  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong> - Head-to-head voting on Forbes billionaires</li>
+  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong> <img alt="Visitors: 6K+" src="https://apoorvdarshan.com/badges/visitors/v1/6K%2B.svg"> - Head-to-head voting on Forbes billionaires</li>
   <li>🧾 <strong><a href="https://github.com/apoorvdarshan/daxerly">daxerly</a></strong> - Proof of work as a priced receipt</li>
   <li>🌍 <strong><a href="https://github.com/apoorvdarshan/dob-selector">dob-selector</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&amp;v=3"> - Intentionally bad UI date picker; viral on Reddit (130K+ views)</li>
   <li>🎰 <strong><a href="https://github.com/apoorvdarshan/slot-machine-date-picker">slot-machine-date-picker</a></strong> - Slot machine date picker; intentionally bad UI</li>

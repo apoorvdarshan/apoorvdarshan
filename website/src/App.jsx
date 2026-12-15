@@ -15,6 +15,7 @@ const INTRO_TOTALS = [
   { key: 'downloads', icon: '↓', value: profile.intro.totalDownloads, label: 'downloads' },
   { key: 'followers', icon: '', value: profile.intro.totalFollowers, label: 'followers' },
   { key: 'stars', icon: '★', value: profile.intro.totalStars, label: 'GitHub stars' },
+  { key: 'visitors', icon: '', value: profile.intro.totalVisitors, label: 'website visitors' },
 ].filter(total => total.value)
 
 const NAME_OVERRIDES = {
@@ -270,6 +271,53 @@ function DownloadBadge({ item }) {
   )
 }
 
+// A project's visitor count from its README tile (shown from 50 visitors; see visitor_counts.py).
+function VisitorBadge({ item }) {
+  if (!item.visitors) return null
+  return (
+    <span className="download-count" aria-label={`${displayName(item.name)} has ${item.visitors} website visitors`}>
+      <span aria-hidden="true">{item.visitors} visitors</span>
+    </span>
+  )
+}
+
+// This site's own visitor count from the shared counter (visit-counter/ in the repository). It counts this
+// browser at most once a day and shows nothing until the count loads, or at all if the request fails.
+const VISIT_API = 'https://visits.apoorvdarshan.com/v1/apoorvdarshan'
+const VISIT_KEY = 'visit-day'
+
+function SiteVisitors() {
+  const [visits, setVisits] = useState(null)
+
+  useEffect(() => {
+    if (window.location.protocol !== 'https:' || /^(localhost|127\.|\[::1\])/.test(window.location.hostname)) return undefined
+    const today = new Date().toISOString().slice(0, 10)
+    let counted = true // storage blocked: only read, so a browser without storage cannot inflate the count
+    try {
+      counted = window.localStorage.getItem(VISIT_KEY) === today
+    } catch { /* keep the read-only request */ }
+    const controller = new AbortController()
+    fetch(VISIT_API, { method: counted ? 'GET' : 'POST', headers: { Accept: 'application/json' }, signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!data || !Number.isInteger(data.visits) || data.visits <= 0) return
+        try {
+          window.localStorage.setItem(VISIT_KEY, today)
+        } catch { /* ignore */ }
+        setVisits(data.visits)
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
+
+  if (visits === null) return null
+  return (
+    <footer className="site-footer">
+      <p className="container site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>
+    </footer>
+  )
+}
+
 // An image from scripts/fetch-icons.mjs. A one-colour mark (kind "mask") is painted in
 // the text colour; a dark logo (kind "invert") turns light in the dark theme.
 function IconImage({ src, kind, className, size }) {
@@ -296,6 +344,7 @@ function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
               : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
             <StarBadge item={item} />
             <DownloadBadge item={item} />
+            <VisitorBadge item={item} />
             {item.status && <span className="item-status">({item.status})</span>}
             {item.description && <span className="entry-summary"> — {item.description}</span>}
           </span>
@@ -323,6 +372,7 @@ function DetailList({ items, pages = {}, pageKey = 'name' }) {
           ) : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
           <StarBadge item={item} />
           <DownloadBadge item={item} />
+          <VisitorBadge item={item} />
           {item.status && <span className="item-status">({item.status})</span>}
           {item.description && <span className="entry-summary"> — {item.description}</span>}
           </span>
@@ -733,6 +783,8 @@ function App({ initialPath }) {
           {page}
         </article>
       </main>
+
+      <SiteVisitors />
     </div>
   )
 }

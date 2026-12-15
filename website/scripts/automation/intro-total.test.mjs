@@ -29,3 +29,13 @@ test('the README header star total reaches the site intro beside the other total
   assert.ok(!intro.tagline.includes('800'))
   assert.equal(parseReadme(readme('')).intro.totalStars, '')
 })
+
+test('the README header visitor total and a project visitor tile reach the site', () => {
+  const badges = '<a href="z"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg"></a> <a href="v"><img alt="Total visitors: 6K+" src="https://apoorvdarshan.com/badges/total-visitors/v1/6K%2B.svg"></a>\n\n'
+  const entry = '<ul>\n  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong> <img alt="Visitors: 6K+" src="https://apoorvdarshan.com/badges/visitors/v1/6K%2B.svg"> - Head-to-head voting</li>\n</ul>'
+  const page = parseReadme(readme(badges).replace('<ul>\n</ul>', entry))
+  assert.equal(page.intro.totalVisitors, '6K+')
+  assert.ok(!page.intro.tagline.includes('6K'))
+  assert.deepEqual([page.apps[0].visitors, page.apps[0].description, page.apps[0].downloads], ['6K+', 'Head-to-head voting', undefined])
+  assert.equal(parseReadme(readme('')).intro.totalVisitors, '')
+})

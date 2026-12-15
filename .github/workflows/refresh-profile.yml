@@ -202,10 +202,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Keep the last star total if the star check fails
-        if: steps.total-stars.outcome == 'failure'
+        if: steps.total-stars.outcome == 'failure' || steps.visitor-counts.outcome == 'failure'
         run: |
           echo '::warning::GitHub star total check failed. The last verified total is kept; the next run retries.'
           echo 'GitHub star total check failed; kept the last verified total. See the star step for details.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Count visitors across my websites
+        id: visitor-counts
+        continue-on-error: true
+        run: python3 scripts/automation/visitor_counts.py
+      - name: Keep the last visitor counts if the visitor check fails
+        if: steps.visitor-counts.outcome == 'failure'
+        run: |
+          echo '::warning::Visitor count check failed or a count is stale. The last verified counts are kept; the next run retries.'
+          echo 'Visitor count check failed or a count is stale; kept the last verified counts. See the visitor step for details.' >> "$GITHUB_STEP_SUMMARY"
       - name: Install resume build tools
         run: |
           sudo apt-get update -qq
@@ -273,7 +282,7 @@ jobs:
               git -C "$repo" push origin HEAD:main
             fi
           }
-          commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json profile-automation/total-downloads.json profile-automation/total-followers.json profile-automation/total-stars.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json
+          commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json profile-automation/total-downloads.json profile-automation/total-followers.json profile-automation/total-stars.json profile-automation/visitor-counts.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json
       - name: Save the live sitemap for IndexNow
         continue-on-error: true
         run: node scripts/indexnow.mjs --snapshot

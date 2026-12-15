@@ -1,0 +1,248 @@
+"""Visitors of Apoorv's websites, for the README tiles and header badge, the site and the résumé.
+
+Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
+(visit-counter/ in this repository) for the sites without one of their own, and the counters built into
+eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
+A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors; the
+Total visitors badge and the résumé Highlights line add up every site. A counter that cannot be read, or that
+reads lower than before (a reset), keeps its last count, so a failure never shows a lower number.
+"""
+import json
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlparse
+from urllib.request import Request, urlopen
+
+from download_badges import badge, check
+
+SHOW_AT = 50
+STALE_DAYS = 7
+SHARED = 'https://visits.apoorvdarshan.com/v1'
+HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
+ID = re.compile(r'[a-z0-9-]{1,64}')
+LINK = re.compile(r'https://github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}')
+HEADER = re.compile(r'<img alt="Total visitors: [^"]*" '
+                    r'src="https://apoorvdarshan\.com/badges/total-visitors/v1/[^"]*\.svg">')
+TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v1/[^"]*\.svg">')
+RESUME_TOTAL = re.compile(r'(\\textcolor\{Maroon\}\{)[^{}$]+(\} total website visitors)')
+RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ visitors\}\}')
+NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the "
+        'shared counter at visits.apoorvdarshan.com or the counter built into the site. Each counter started from '
+        'the visits its site had before it (Cloudflare Web Analytics and Google Search data) and counts a browser '
+        f'at most once a day. A project shows its count once it reaches {SHOW_AT} visitors. A counter that cannot '
+        'be read, or reads lower than before, keeps its last count.')
+
+
+def fetch(url):
+    """Return the body of one request to a fixed visit counter host."""
+    parsed = urlparse(url)
+    check(parsed.scheme == 'https' and parsed.hostname in HOSTS, 'Unexpected visit counter URL')
+    for attempt in range(3):
+        try:
+            request = Request(url, headers={'User-Agent': 'apoorvdarshan-profile-visitors',
+                                            'Accept': 'application/json'})
+            with urlopen(request, timeout=30) as response:  # nosec B310 # fixed HTTPS hosts checked above
+                return response.read(100_000)
+        except HTTPError as error:
+            error.close()
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+
+
+def whole(value, name):
+    check(type(value) is int and 0 <= value < 1_000_000_000, f'Invalid visitor count for {name}')
+    return value
+
+
+def validate(config):
+    """The configured sites by id, after checking every field."""
+    check(isinstance(config, dict) and config.get('version') == 1 and isinstance(config.get('sites'), list)
+          and config['sites'], 'Unexpected visitor-sites.json')
+    sites = {}
+    for site in config['sites']:
+        key = site.get('id', '') if isinstance(site, dict) else ''
+        check(ID.fullmatch(key) and key not in sites, f'Invalid or duplicate visitor site id: {key!r}')
+        check(isinstance(site.get('name'), str) and site['name'], f'Missing name for {key}')
+        check(LINK.fullmatch(site.get('link', '')), f'Invalid README link for {key}')
+        check(urlparse(site.get('site', '')).scheme == 'https', f'Invalid site URL for {key}')
+        if site.get('counter') != 'shared':
+            parsed = urlparse(site.get('counter', ''))
+            check(parsed.scheme == 'https' and parsed.hostname in HOSTS and ID.fullmatch(site.get('field', '')),
+                  f'Invalid counter for {key}')
+        sites[key] = site
+    return sites
+
+
+def read(sites, request):
+    """Fresh counts by site id, and a problem for every counter that failed."""
+    counts, problems = {}, []
+    shared = [key for key, site in sites.items() if site['counter'] == 'shared']
+    if shared:
+        try:
+            listed = json.loads(request(SHARED)).get('sites')
+            check(isinstance(listed, dict), 'The shared counter listed no sites')
+        except Exception as error:  # Any failure keeps the last counts.
+            problems.append(f'shared counter: {type(error).__name__}: {error}')
+        else:
+            for key in shared:
+                try:
+                    check(key in listed, 'not on the shared counter')
+                    counts[key] = whole(listed[key], key)
+                except ValueError as error:
+                    problems.append(f'{key}: {error}')
+    for key, site in sites.items():
+        if site['counter'] != 'shared':
+            try:
+                counts[key] = whole(json.loads(request(site['counter'])).get(site['field']), key)
+            except Exception as error:  # Any failure keeps the last count.
+                problems.append(f'{key}: {type(error).__name__}: {error}')
+    return counts, problems
+
+
+def merge(sites, saved, counts, problems, today):
+    """The latest count of every site: a fresh reading, or the last one when the reading failed or fell."""
+    previous = {row.get('id'): row for row in saved.get('sites', []) if isinstance(row, dict)}
+    rows = {}
+    for key in sites:
+        old = previous.get(key) or {}
+        last = old.get('visitors') if type(old.get('visitors')) is int else None
+        value = counts.get(key)
+        if value is not None and last is not None and value < last:
+            problems.append(f'{key}: counter fell from {last} to {value}; kept {last}')
+            value = None
+        elif value is not None and last is not None and value > last * 3 + 1000:
+            problems.append(f'{key}: implausible jump from {last} to {value}; kept {last}')
+            value = None
+        if value is not None:
+            rows[key] = {'visitors': value, 'checked_on': today}
+        elif last is not None and isinstance(old.get('checked_on'), str):
+            rows[key] = {'visitors': last, 'checked_on': old['checked_on']}
+    return rows
+
+
+def set_tile(readme, site, label):
+    """Add, refresh or (label None) remove one project's README visitor tile."""
+    rows = readme.splitlines(keepends=True)
+    matched = [i for i, line in enumerate(rows) if f'<strong><a href="{site["link"]}">' in line]
+    check(len(matched) == 1, f'Expected one README entry for {site["name"]}')
+    i = matched[0]
+    line, found = TILE.subn('', rows[i])
+    check(found <= 1, f'Duplicate visitor tile for {site["name"]}')
+    if label is not None:
+        # The tile goes after the name and any star or download badge, before the description.
+        head, strong, tail = line.partition('</strong>')
+        check(strong and ' - ' in tail, f'Missing description boundary for {site["name"]}')
+        image = (f' <img alt="Visitors: {label}" src="https://apoorvdarshan.com/badges/visitors/v1/'
+                 f'{quote(label, safe="")}.svg">')
+        line = head + strong + tail.replace(' - ', image + ' - ', 1)
+    rows[i] = line
+    return ''.join(rows)
+
+
+def set_resume_count(resume, site, label):
+    """Add, refresh or (label None) remove the visitor count on the project's résumé heading, if it has one."""
+    rows = resume.splitlines(keepends=True)
+    matched = [i for i, line in enumerate(rows)
+               if line.lstrip().startswith(r'\resumeProjectHeading') and ('\\href{' + site['link'] + '}') in line]
+    check(len(matched) <= 1, f'Duplicate resume entry for {site["name"]}')
+    if not matched:
+        return resume
+    i = matched[0]
+    line, found = RESUME_COUNT.subn('', rows[i])
+    check(found <= 1, f'Duplicate resume visitor count for {site["name"]}')
+    if label is not None:
+        check(r' \textnormal{' in line, f'Missing resume description boundary for {site["name"]}')
+        line = line.replace(r' \textnormal{', r' $|$ {\small \textcolor{Maroon}{' + label + r' visitors}} \textnormal{', 1)
+    rows[i] = line
+    return ''.join(rows)
+
+
+def update(readme_path, resume_path, config, now, request=fetch):
+    """Refresh the audit snapshot, the README tiles and header badge, and the résumé."""
+    sites = validate(config)
+    snapshot_path = readme_path.parent / 'profile-automation/visitor-counts.json'
+    saved = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
+    today = now.date().isoformat()
+    counts, problems = read(sites, request)
+    rows = merge(sites, saved, counts, problems, today)
+    check(rows, 'No visitor counts available')
+    ordered = sorted(
+        ({'id': key, 'name': sites[key]['name'], 'url': sites[key]['site'], 'visitors': rows[key]['visitors'],
+          'shown': rows[key]['visitors'] >= SHOW_AT, 'checked_on': rows[key]['checked_on'],
+          'counter': 'shared counter' if sites[key]['counter'] == 'shared' else "the site's own counter"}
+         for key in sites if key in rows),
+        key=lambda row: (-row['visitors'], row['name'].lower()))
+    total = sum(row['visitors'] for row in ordered)
+    missing = [key for key in sites if key not in rows]
+    oldest = (now.date() - timedelta(days=STALE_DAYS)).isoformat()
+    stale = [row['id'] for row in ordered if row['checked_on'] < oldest]
+    unchanged = ({row.get('id'): row.get('visitors') for row in saved.get('sites', []) if isinstance(row, dict)}
+                 == {row['id']: row['visitors'] for row in ordered})
+    result = {
+        'version': 1,
+        'metric': "visitors of Apoorv Darshan's websites, from each site's own visit counter",
+        'total': total,
+        'badge': badge(total),
+        'show_at': SHOW_AT,
+        'sites_counted': len(ordered),
+        # Changes only when a count does.
+        'updated_on': (saved.get('updated_on') if unchanged else None) or today,
+        'note': NOTE,
+        'sites': ordered,
+    }
+    readme, resume = readme_path.read_text(), resume_path.read_text()
+    for row in ordered:
+        label = badge(row['visitors']) if row['shown'] else None
+        readme = set_tile(readme, sites[row['id']], label)
+        resume = set_resume_count(resume, sites[row['id']], label)
+    label = result['badge']
+    image = (f'<img alt="Total visitors: {label}" src="https://apoorvdarshan.com/badges/total-visitors/v1/'
+             f'{quote(label, safe="")}.svg">')
+    readme, found = HEADER.subn(lambda _: image, readme)
+    check(found == 1, 'Expected one total visitors badge in the README header')
+    resume, found = RESUME_TOTAL.subn(lambda match: match[1] + label + match[2], resume)
+    check(found == 1, 'Expected one total website visitors line in the resume')
+    # Every check passed; replace each managed file atomically, and only when it changed.
+    outputs = {readme_path: readme, resume_path: resume, snapshot_path: json.dumps(result, indent=2) + '\n'}
+    for path, content in outputs.items():
+        if not path.exists() or path.read_text() != content:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = path.with_name(path.name + '.tmp')
+            temporary.write_text(content)
+            temporary.replace(path)
+    return result, problems, missing, stale
+
+
+def main():
+    config = json.loads(Path(__file__).with_name('visitor-sites.json').read_text())
+    readme_path = Path(os.environ.get('PROFILE_README_PATH', '../README.md'))
+    resume_path = Path(os.environ.get('PROFILE_RESUME_PATH', '../resume/Apoorv_Darshan_Resume.tex'))
+    result, problems, missing, stale = update(readme_path, resume_path, config, datetime.now(timezone.utc))
+    lines = [f'## Total website visitors: {result["total"]:,} ({result["badge"]})', '',
+             f'A project shows its count from {SHOW_AT} visitors.', '',
+             '| Site | Visitors | Shown | Counter | Last read |', '| --- | ---: | --- | --- | --- |']
+    lines += [f'| [{row["name"]}]({row["url"]}) | {row["visitors"]:,} | {"yes" if row["shown"] else "no"} | '
+              f'{row["counter"]} | {row["checked_on"]} |' for row in result['sites']]
+    summary = '\n'.join(lines) + '\n'
+    print(summary)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as handle:
+            handle.write(summary + '\n')
+    for problem in problems:
+        print(f'::warning::{problem}')
+    if missing or stale:
+        print(f'::error::Visitor counts never read ({", ".join(missing) or "none"}) or older than {STALE_DAYS} days '
+              f'({", ".join(stale) or "none"}). The badge keeps their last counts.')
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()

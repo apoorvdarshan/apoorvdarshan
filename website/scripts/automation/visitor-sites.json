@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "billionaire-smash",
+      "name": "billionaire-smash",
+      "link": "https://github.com/apoorvdarshan/billionaire-smash",
+      "site": "https://bsmash.apoorvdarshan.com",
+      "counter": "https://bsmash.apoorvdarshan.com/api/visitors",
+      "field": "count"
+    },
+    {
+      "id": "eclipse-toggle",
+      "name": "eclipse-toggle",
+      "link": "https://github.com/apoorvdarshan/eclipse-toggle",
+      "site": "https://eclipse.apoorvdarshan.com",
+      "counter": "https://eclipse.apoorvdarshan.com/api/visits",
+      "field": "visits"
+    },
+    {
+      "id": "apoorvdarshan",
+      "name": "apoorvdarshan",
+      "link": "https://github.com/apoorvdarshan/apoorvdarshan",
+      "site": "https://apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "ringtone-cropper",
+      "name": "ringtone-cropper",
+      "link": "https://github.com/apoorvdarshan/ringtone-cropper",
+      "site": "https://ringtone.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "inkwind",
+      "name": "inkwind",
+      "link": "https://github.com/apoorvdarshan/inkwind",
+      "site": "https://inkwind.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "github-readme-contribution-merger",
+      "name": "github-readme-contribution-merger",
+      "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
+      "site": "https://github-contribution-merger.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "dob-selector",
+      "name": "dob-selector",
+      "link": "https://github.com/apoorvdarshan/dob-selector",
+      "site": "https://dob-selector.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "how-rich-are-you",
+      "name": "how-rich-are-you",
+      "link": "https://github.com/apoorvdarshan/how-rich-are-you",
+      "site": "https://how-rich-are-you.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "nornlore",
+      "name": "nornlore",
+      "link": "https://github.com/apoorvdarshan/nornlore",
+      "site": "https://nornlore.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "opengraph-studio",
+      "name": "opengraph-studio",
+      "link": "https://github.com/apoorvdarshan/opengraph-studio",
+      "site": "https://opengraph.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "uopeople-journey",
+      "name": "uopeople-journey",
+      "link": "https://github.com/apoorvdarshan/uopeople-journey",
+      "site": "https://uopeople.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "daxerly",
+      "name": "daxerly",
+      "link": "https://github.com/apoorvdarshan/daxerly",
+      "site": "https://daxerly.apoorvdarshan.com",
+      "counter": "shared"
+    }
+  ]
+}

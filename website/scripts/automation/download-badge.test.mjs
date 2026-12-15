@@ -106,3 +106,20 @@ test('the README header star total renders its own labelled, cacheable badge', a
   const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v1/%3Cb%3E.svg`), noAssets)
   assert.equal(response.status, 404)
 })
+
+test('visitor tiles and the README header visitor total render their own labelled, cacheable badges', async () => {
+  for (const [kind, title, left] of [['visitors', 'Visitors', 'visitors'], ['total-visitors', 'Total visitors', 'total visitors']]) {
+    for (const label of ['0', '50+', '6K+']) {
+      const response = await worker.fetch(new Request(`${origin}/badges/${kind}/v1/${encodeURIComponent(label)}.svg`), noAssets)
+      assert.equal(response.status, 200)
+      assert.match(response.headers.get('Cache-Control'), /immutable/)
+      const svg = await response.text()
+      assert.ok(svg.includes(`<title>${title}: ${label}</title>`))
+      assert.ok(svg.includes(`lengthAdjust="spacingAndGlyphs">${left}</text>`))
+    }
+    for (const value of ['bad', '%3Cb%3E', '1234567890']) {
+      const response = await worker.fetch(new Request(`${origin}/badges/${kind}/v1/${value}.svg`), noAssets)
+      assert.equal(response.status, 404)
+    }
+  }
+})
