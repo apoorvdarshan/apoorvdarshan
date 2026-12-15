@@ -32,6 +32,7 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 ## itch.io downloads
 
 - `scripts/automation/itch-downloads.json` maps games to their itch.io id and page. `itch_downloads.py` refreshes their lifetime download totals daily from the account's `my-games` API listing with the `ITCH_API_KEY` secret; the audit snapshot is `profile-automation/itch-downloads.json`. See the automation README.
+- Last Bus to Bellwick also ships on Google Play: its `android_package` in `itch-downloads.json` adds the verified Play first-time installs from `resume/android-downloads.json` (configured in `android-downloads.json`) to the itch.io total for one badge. The snapshot keeps both parts.
 
 ## npm downloads
 

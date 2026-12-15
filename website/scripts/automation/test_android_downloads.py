@@ -171,7 +171,7 @@ class AndroidTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'android-downloads.json'
             saved = {'version': 1, 'checked_on': '2026-10-10', 'config_sha256': android.fingerprint(config),
-                     'apps': {package: {'first_time': 2579, 'as_of': '2026-10-07'}}}
+                     'apps': {app['package']: {'first_time': 2579, 'as_of': '2026-10-07'} for app in config['apps']}}
             original = json.dumps(saved)
             path.write_text(original)
             env = {'PROFILE_RESUME_PATH': str(Path(folder) / 'resume.tex'),
@@ -209,7 +209,7 @@ class AndroidTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             saved = {'version': 1, 'checked_on': android.datetime.now(android.timezone.utc).date().isoformat(),
                      'config_sha256': android.fingerprint(config),
-                     'apps': {package: {'first_time': 20, 'as_of': TODAY.isoformat()}}}
+                     'apps': {app['package']: {'first_time': 20, 'as_of': TODAY.isoformat()} for app in config['apps']}}
             (Path(folder) / 'android-downloads.json').write_text(json.dumps(saved))
             with patch.dict(os.environ, {'PROFILE_RESUME_PATH': str(Path(folder) / 'resume.tex'),
                                          'PLAY_DOWNLOADS_FORCE': 'false'}), \

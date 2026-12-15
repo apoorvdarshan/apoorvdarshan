@@ -6,6 +6,12 @@
       "name": "fud-ai",
       "history_start": "2026-04-25",
       "metric_validation": "Daily User Installs summed from the first report matches Play Console Statistics > New user acquisitions > Cumulative: 2579 through 2026-10-07, checked 2026-10-11."
+    },
+    {
+      "package": "com.apoorvdarshan.lastbustobellwick",
+      "name": "Last Bus to Bellwick",
+      "history_start": "2026-12-10",
+      "metric_validation": "First Play overview report row is 2026-12-10, the first day with installs after production approval; Daily User Installs summed the same way as Fud AI. Checked 2026-12-15."
     }
   ]
 }
