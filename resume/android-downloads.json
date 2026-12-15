@@ -1,7 +1,7 @@
 {
   "version": 1,
   "checked_on": "2026-12-15",
-  "config_sha256": "d8579b92acf51e08fd853954fea9061ca31f89b00f5dd44958ed613a5612e0f8",
+  "config_sha256": "36c01ef7aa3ae5a5a24b165cab73f5b3b5c47065796fb28252943bc5b79465ae",
   "metric": "sum of Daily User Installs in complete overview report history",
   "apps": {
     "com.apoorvdarshan.calorietracker": {
@@ -87,6 +87,36 @@
       "name": "Last Bus to Bellwick",
       "first_time": 1,
       "metric_validation": "First Play overview report row is 2026-12-10, the first day with installs after production approval; Daily User Installs summed the same way as Fud AI. Checked 2026-12-15."
+    },
+    "com.apoorvdarshan.verceltics": {
+      "history_start": "2026-10-09",
+      "as_of": "2026-12-10",
+      "days": 63,
+      "user_installs": 89,
+      "install_events": 95,
+      "reports": [
+        {
+          "object": "stats/installs/installs_com.apoorvdarshan.verceltics_202610_overview.csv",
+          "generation": "1794494433885285",
+          "md5": "PDhL+ppoiCxBrlA/yEM3pg==",
+          "rows": 23
+        },
+        {
+          "object": "stats/installs/installs_com.apoorvdarshan.verceltics_202611_overview.csv",
+          "generation": "1797069689673729",
+          "md5": "a6IinShCwbEAR6USVGPpLw==",
+          "rows": 30
+        },
+        {
+          "object": "stats/installs/installs_com.apoorvdarshan.verceltics_202612_overview.csv",
+          "generation": "1797266988993305",
+          "md5": "Jhoj7QteiB0cZT7IQdPo0g==",
+          "rows": 10
+        }
+      ],
+      "name": "verceltics",
+      "first_time": 89,
+      "metric_validation": "First Play overview report row is 2026-10-09; 63 contiguous days through 2026-12-10 sum to 89 Daily User Installs (95 install events). Summed the same way as Fud AI; not cross-checked against the Play Console UI. Checked 2026-12-15."
     }
   },
   "reporting_identity": "profile-reporting@fudai-play-publisher-2026.iam.gserviceaccount.com"

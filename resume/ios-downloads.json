@@ -21,9 +21,11 @@
       "first_time": 1566,
       "redownload": 61,
       "ios_total_downloads": 1627,
-      "other_platform_downloads": 0,
-      "display_total": 1566,
-      "badge": "1K+"
+      "other_platform_downloads": 89,
+      "display_total": 1655,
+      "badge": "1K+",
+      "android_as_of": "2026-12-10",
+      "android_package": "com.apoorvdarshan.verceltics"
     },
     "6760672848": {
       "name": "scowld",
