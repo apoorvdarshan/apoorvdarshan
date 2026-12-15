@@ -9,9 +9,16 @@
 // hours) at most once every six hours per site, so clearing storage or calling the API directly cannot
 // inflate a count. A site shows start + counted, where start is the visits it had before this counter.
 
-// start: visits before this counter existed, read on 2026-12-15: Cloudflare Web Analytics visits since
-// 2026-09-17 (when its data begins) plus Google Search clicks before that day; dob-selector is on GitHub
-// Pages, which Cloudflare cannot see, so it starts from its Google Search clicks.
+// start: visits before this counter existed, read on 2026-12-15.
+// - The first ten (apoorvdarshan to daxerly): Cloudflare Web Analytics visits from its exact data, which
+//   begins on 2026-12-07, plus Google Search clicks before 2026-09-17. dob-selector is on GitHub Pages,
+//   which Cloudflare cannot see, so it starts from its Google Search clicks.
+// - The sites added after them: Cloudflare Web Analytics visits since 2026-09-17 (its 1-in-10 sample up to
+//   2026-12-06, exact data from 2026-12-07) plus Google Search clicks before 2026-09-17. pcm-notes includes
+//   its old hostname, iitjee.apoorvdarshan.com. fud-ai's CSP blocks Cloudflare's analytics script and the
+//   GitHub Pages sites (bmw onwards) are invisible to Cloudflare, so these start from all their Google Search
+//   clicks (Search Console has data from 2026-04-01). apoorvdarshan.github.io is not in Search Console, so
+//   spotify-clone starts at 0.
 export const SITES = {
   'apoorvdarshan': { start: 246, origins: ['https://apoorvdarshan.com'] },
   'ringtone-cropper': { start: 16, origins: ['https://ringtone.apoorvdarshan.com'] },
@@ -23,23 +30,23 @@ export const SITES = {
   'opengraph-studio': { start: 0, origins: ['https://opengraph.apoorvdarshan.com'] },
   'uopeople-journey': { start: 0, origins: ['https://uopeople.apoorvdarshan.com'] },
   'daxerly': { start: 0, origins: ['https://daxerly.apoorvdarshan.com'] },
-  'fud-ai': { start: 0, origins: ['https://www.fud-ai.app', 'https://fud-ai.app'] },
-  'verceltics': { start: 0, origins: ['https://verceltics.com', 'https://www.verceltics.com'] },
-  'scowld': { start: 0, origins: ['https://scowld.xyz', 'https://www.scowld.xyz'] },
-  'quit-all': { start: 0, origins: ['https://quit-all.com', 'https://www.quit-all.com'] },
-  'coincide': { start: 0, origins: ['https://coincide.dev', 'https://www.coincide.dev'] },
-  'compilm': { start: 0, origins: ['https://compilm.com'] },
-  'pcm-notes': { start: 0, origins: ['https://pcm-notes.apoorvdarshan.com'] },
-  'browser-cookie-bridge': { start: 0, origins: ['https://cookiebridge.apoorvdarshan.com'] },
-  'tethershot': { start: 0, origins: ['https://tethershot.apoorvdarshan.com'] },
-  'abysm': { start: 0, origins: ['https://abysm.apoorvdarshan.com'] },
-  'last-bus-to-bellwick': { start: 0, origins: ['https://last-bus-to-bellwick.apoorvdarshan.com', 'https://bellwick.apoorvdarshan.com'] },
+  'fud-ai': { start: 4148, origins: ['https://www.fud-ai.app', 'https://fud-ai.app'] },
+  'verceltics': { start: 1467, origins: ['https://verceltics.com', 'https://www.verceltics.com'] },
+  'scowld': { start: 79, origins: ['https://scowld.xyz', 'https://www.scowld.xyz'] },
+  'quit-all': { start: 23, origins: ['https://quit-all.com', 'https://www.quit-all.com'] },
+  'coincide': { start: 852, origins: ['https://coincide.dev', 'https://www.coincide.dev'] },
+  'compilm': { start: 21, origins: ['https://compilm.com'] },
+  'pcm-notes': { start: 83, origins: ['https://pcm-notes.apoorvdarshan.com'] },
+  'browser-cookie-bridge': { start: 60, origins: ['https://cookiebridge.apoorvdarshan.com'] },
+  'tethershot': { start: 215, origins: ['https://tethershot.apoorvdarshan.com'] },
+  'abysm': { start: 81, origins: ['https://abysm.apoorvdarshan.com'] },
+  'last-bus-to-bellwick': { start: 56, origins: ['https://last-bus-to-bellwick.apoorvdarshan.com', 'https://bellwick.apoorvdarshan.com'] },
   'bmw': { start: 0, origins: ['https://bmw.apoorvdarshan.com'] },
   'compress-image': { start: 0, origins: ['https://compress-image.apoorvdarshan.com'] },
   'doodle-beats': { start: 0, origins: ['https://doodle-beats.apoorvdarshan.com'] },
-  'drawtica': { start: 0, origins: ['https://drawtica.apoorvdarshan.com'] },
+  'drawtica': { start: 1, origins: ['https://drawtica.apoorvdarshan.com'] },
   'dtu-clone': { start: 0, origins: ['https://dtu-clone.apoorvdarshan.com'] },
-  'gesture-keyboard': { start: 0, origins: ['https://gesture-keyboard.apoorvdarshan.com'] },
+  'gesture-keyboard': { start: 1, origins: ['https://gesture-keyboard.apoorvdarshan.com'] },
   'healthcare-dashboard': { start: 0, origins: ['https://healthcare-dashboard.apoorvdarshan.com'] },
   'monster-energy': { start: 0, origins: ['https://monster-energy.apoorvdarshan.com'] },
   'peek-a-pupil': { start: 0, origins: ['https://peek-a-pupil.apoorvdarshan.com'] },
@@ -52,7 +59,7 @@ export const SITES = {
   'slot-machine-date-picker': { start: 0, origins: ['https://slot-machine-date-picker.apoorvdarshan.com'] },
   'todo-app': { start: 0, origins: ['https://todo-app.apoorvdarshan.com'] },
   'toggle-button': { start: 0, origins: ['https://toggle-button.apoorvdarshan.com'] },
-  'zombie-game': { start: 0, origins: ['https://zombie-game.apoorvdarshan.com'] },
+  'zombie-game': { start: 2, origins: ['https://zombie-game.apoorvdarshan.com'] },
   'zyro': { start: 0, origins: ['https://zyro.apoorvdarshan.com'] },
   'spotify-clone': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
 }
