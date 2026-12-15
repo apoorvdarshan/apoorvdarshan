@@ -165,6 +165,13 @@
       "counter": "shared"
     },
     {
+      "id": "glow-agent",
+      "name": "glow-agent",
+      "link": "https://github.com/apoorvdarshan/glow-agent",
+      "site": "https://glow.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
       "id": "bmw",
       "name": "bmw",
       "link": "https://github.com/apoorvdarshan/bmw",
@@ -204,6 +211,13 @@
       "name": "gesture-keyboard",
       "link": "https://github.com/apoorvdarshan/gesture-keyboard",
       "site": "https://gesture-keyboard.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "headshot-tracker",
+      "name": "headshot-tracker",
+      "link": "https://github.com/apoorvdarshan/headshot-tracker",
+      "site": "https://headshot-tracker.apoorvdarshan.com",
       "counter": "shared"
     },
     {

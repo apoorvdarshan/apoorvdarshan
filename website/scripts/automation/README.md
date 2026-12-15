@@ -303,6 +303,7 @@ unarchived project website on the profile; the shared counter also counts
 healthcare-dashboard and sidebar-menu-panel, which have no profile entry and so
 no tile. Each entry's `name` and `link` match its README entry; a closed-source
 project links its own apoorvdarshan.com website instead of a repository (Last
-Bus to Bellwick). To count another site, add it to `SITES` (start and origin)
-and `visitor-sites.json`, show the counter on the site, and allow
+Bus to Bellwick). To count another site, add it to `SITES` (origin and its real
+start, worked out first and committed together, never a 0 placeholder) and
+`visitor-sites.json`, show the counter on the site, and allow
 `https://visits.apoorvdarshan.com` in its CSP `connect-src`.

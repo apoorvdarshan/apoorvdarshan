@@ -10,14 +10,14 @@
 // inflate a count. A site shows start + counted, where start is the visits it had before this counter.
 
 // start: visits before this counter existed, read on 2026-12-15 (up to 11:00 UTC for the first ten sites,
-// apoorvdarshan to daxerly, and 15:40 UTC for the rest, before their counters began): Google Search clicks before
-// 2026-09-17, plus the larger of two counts since then, so no visit counts twice and no site falls below Google's
-// clicks: Cloudflare Web Analytics visits (its 1-in-10 sample up to 2026-12-06, exact data from 2026-12-07) or
-// Google Search clicks (up to 2026-12-14). The larger count keeps sites whose CSP blocks Cloudflare's script, such
-// as fud-ai, at Google's count. Cloudflare cannot see GitHub Pages (dob-selector, and bmw onwards), so those
-// have Google Search clicks only. Search Console's data starts on 2026-04-01 at the earliest, and it has no
-// property for apoorvdarshan.github.io, so spotify-clone starts at 0. pcm-notes includes its old hostname,
-// iitjee.apoorvdarshan.com.
+// apoorvdarshan to daxerly, 16:52 UTC for glow-agent and headshot-tracker, added last, and 15:40 UTC for the rest,
+// before their counters began): Google Search clicks before 2026-09-17, plus the larger of two counts since then, so
+// no visit counts twice and no site falls below Google's clicks: Cloudflare Web Analytics visits (its 1-in-10 sample
+// up to 2026-12-06, exact data from 2026-12-07) or Google Search clicks (up to 2026-12-14). The larger count keeps
+// sites whose CSP blocks Cloudflare's script, such as fud-ai, at Google's count. Cloudflare cannot see GitHub Pages
+// (dob-selector, and bmw onwards), so those have Google Search clicks only. Search Console's data starts on
+// 2026-04-01 at the earliest, and it has no property for apoorvdarshan.github.io, so spotify-clone starts at 0; every
+// other 0 is a site with no clicks or visits to count. pcm-notes includes its old hostname, iitjee.apoorvdarshan.com.
 export const SITES = {
   'apoorvdarshan': { start: 913, origins: ['https://apoorvdarshan.com'] },
   'ringtone-cropper': { start: 126, origins: ['https://ringtone.apoorvdarshan.com'] },
@@ -40,12 +40,14 @@ export const SITES = {
   'tethershot': { start: 215, origins: ['https://tethershot.apoorvdarshan.com'] },
   'abysm': { start: 81, origins: ['https://abysm.apoorvdarshan.com'] },
   'last-bus-to-bellwick': { start: 56, origins: ['https://last-bus-to-bellwick.apoorvdarshan.com', 'https://bellwick.apoorvdarshan.com'] },
+  'glow-agent': { start: 33, origins: ['https://glow.apoorvdarshan.com'] },
   'bmw': { start: 0, origins: ['https://bmw.apoorvdarshan.com'] },
   'compress-image': { start: 0, origins: ['https://compress-image.apoorvdarshan.com'] },
   'doodle-beats': { start: 0, origins: ['https://doodle-beats.apoorvdarshan.com'] },
   'drawtica': { start: 1, origins: ['https://drawtica.apoorvdarshan.com'] },
   'dtu-clone': { start: 0, origins: ['https://dtu-clone.apoorvdarshan.com'] },
   'gesture-keyboard': { start: 1, origins: ['https://gesture-keyboard.apoorvdarshan.com'] },
+  'headshot-tracker': { start: 0, origins: ['https://headshot-tracker.apoorvdarshan.com'] },
   'healthcare-dashboard': { start: 0, origins: ['https://healthcare-dashboard.apoorvdarshan.com'] },
   'monster-energy': { start: 0, origins: ['https://monster-energy.apoorvdarshan.com'] },
   'peek-a-pupil': { start: 0, origins: ['https://peek-a-pupil.apoorvdarshan.com'] },
