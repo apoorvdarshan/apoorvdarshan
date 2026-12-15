@@ -175,16 +175,17 @@ Source: [itch.io server-side API](https://itch.io/docs/api/serverside).
 - Reporting dates stay attached to the snapshots; old totals are never described as freshly fetched. No switch to public Play Store milestone estimates, new API key, publishing key or owner credential happens automatically.
 
 
-## Public release downloads, Homebrew and Chrome users
+## Public release downloads, Homebrew and Chrome installs
 
 `distribution_counts.py` runs daily after mobile/npm composition. Configuration is
 `distribution-counts.json`; audit snapshots are committed to the README repository
 at `profile-automation/distribution-counts.json`. `DISTRIBUTION_FORCE=true` bypasses
-the daily cache. The GitHub token is sent only to api.github.com; store pages need
-no credentials. Chrome requests fix `hl=en` and parse only the listing header.
-Only Country Filter and Streaming Auto-Pause are published; no counts are invented
-for local-only extensions. Publicly readable unlisted pages can also be configured.
-Restricted/private listings are not accessed with personal cookies.
+the daily cache. The GitHub token is sent only to api.github.com. Chrome installs come from the publisher-only Chrome Web Store API
+(`publishers.items.queryMetrics`, metric `installs`, full daily history summed). The
+workflow step `cws-auth` gets a short-lived `chromewebstore.readonly` token through the
+`profile-automation` workload identity pool; it is passed only as `CWS_ACCESS_TOKEN`.
+Installs count every store install request, including automated ones; uninstalls are
+not subtracted.
 
 Seven repositories have stable release assets: Fud AI (APK only), LithosAI Bar,
 DesktopWorm, Browser Cookie Bridge, Hash Harbor, and TetherShot. Both releases and
@@ -197,7 +198,7 @@ event total**, not unique users or successful installs. A single npm installatio
 can fetch a release binary too (for example Hash Harbor); both are file downloads.
 Fud AI adds APK download events to its independently verified iOS + Android
 first-time store subtotal. The store snapshots in `resume/` keep their original metric.
-Chrome users are never added to downloads and may decrease.
+Chrome installs are a separate lifetime total per extension and only go up.
 
 TetherShot and Browser Cookie Bridge are in `apoorvdarshan/homebrew-tap`. Their
 casks fetch the same GitHub release DMGs, so those fetches are already represented
