@@ -30,6 +30,7 @@ export const linkedinEducation = [
   },
   {
     institution: 'Dhruva Public School Jai Vihar - New Delhi',
+    logo: 'dhruva-school',
     dates: 'Apr 2020 – Jun 2022',
     program: 'CBSE 12th, Mathematics',
     grade: '85.4%',

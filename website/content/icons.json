@@ -67,6 +67,7 @@
     "uopeople": { "src": "https://www.uopeople.edu/wp-content/uploads/2024/05/Favicon.webp", "background": "#ffffff", "padding": 0.04 },
     "dtu": { "src": "https://upload.wikimedia.org/wikipedia/en/b/b5/DTU%2C_Delhi_official_logo.png", "background": "#ffffff", "padding": 0.05 },
     "allen": { "src": "https://www.allen.ac.in/assets/img/allen.webp", "background": "edge", "padding": 0.08 },
+    "dhruva-school": { "src": "repo:website/content/icon-sources/dhruva-school.png", "background": "#ffffff", "padding": 0.06 },
     "jyoti-school": { "src": "repo:website/content/icon-sources/jyoti-school.png", "background": "#ffffff", "padding": 0.04 },
     "fiitjee": { "src": "https://www.fiitjee.com/favicon.ico", "background": "#ffffff", "padding": 0.1 }
   },
