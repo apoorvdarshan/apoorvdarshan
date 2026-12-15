@@ -194,7 +194,8 @@ jobs:
         if: steps.total-followers.outcome == 'failure'
         run: |
           echo '::warning::Follower total check failed or a count is stale. The last verified counts are kept; the next run retries.'
-          echo 'Follower total check failed or a count is stale; kept the last verified counts. See the follower step for details.' >> "$GITHUB_STEP_SUMMARY"      - name: Install resume build tools
+          echo 'Follower total check failed or a count is stale; kept the last verified counts. See the follower step for details.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Install resume build tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils
