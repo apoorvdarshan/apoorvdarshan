@@ -1,12 +1,15 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { installLaserCursor } from './laserCursor.js'
 import { installLogoLight } from './logoLight.js'
 import './styles.css'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById('root')
+const app = <StrictMode><App /></StrictMode>
+// Built pages carry the route pre-rendered (scripts/prerender.mjs), so the app
+// hydrates it; the dev server serves an empty root and renders from scratch.
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)
 installLogoLight()
+installLaserCursor()

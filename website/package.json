@@ -8,7 +8,7 @@
     "predev": "npm run sync-profile && npm run content-index",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "prebuild": "npm run sync-profile && npm run content-index",
-    "build": "vite build && node scripts/content-pages.mjs && node scripts/generate-route-pages.mjs",
+    "build": "vite build && node scripts/inline-css.mjs && node scripts/content-pages.mjs && node scripts/generate-route-pages.mjs && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "lint": "eslint .",
     "deploy": "npm run build && node scripts/indexnow.mjs --snapshot && wrangler deploy && node scripts/indexnow.mjs",

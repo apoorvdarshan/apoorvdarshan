@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
 import { linkedinEducation } from './linkedinEducation'
@@ -521,7 +521,7 @@ function HomePage({ navigate }) {
           <a className="featured-image" href={profile.featured.url}>
             <picture>
               {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.image.replace(/\.jpe?g$/i, '.webp')} type="image/webp" />}
-              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
+              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" fetchPriority="high" decoding="async" />
             </picture>
           </a>
           <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <StarBadge item={profile.featured} /> – {profile.featured.description}</p>
@@ -617,18 +617,27 @@ function OpenSourcePage() {
   )
 }
 
-function App() {
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem('apoorv-theme-v2')
-    return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
-  })
-  const [path, setPath] = useState(currentPath)
+// The theme lives on <html data-theme>, set before the first paint by the inline
+// script in index.html. Reading it through a store lets the pre-rendered HTML,
+// which cannot know the visitor's theme, hydrate without a mismatch.
+function subscribeTheme(onChange) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  return () => observer.disconnect()
+}
+const themeIsDark = () => document.documentElement.dataset.theme === 'dark'
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    localStorage.setItem('apoorv-theme-v2', dark ? 'dark' : 'light')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1f1e1d' : '#f0eee6')
-  }, [dark])
+// initialPath is set when scripts/prerender.mjs renders a route at build time.
+function App({ initialPath }) {
+  const dark = useSyncExternalStore(subscribeTheme, themeIsDark, () => false)
+  const [path, setPath] = useState(() => initialPath ?? currentPath())
+
+  const setDark = (next) => {
+    const theme = next ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('apoorv-theme-v2', theme)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#1f1e1d' : '#f0eee6')
+  }
 
   useEffect(() => {
     const handlePopState = () => setPath(currentPath())
