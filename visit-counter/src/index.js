@@ -9,28 +9,27 @@
 // hours) at most once every six hours per site, so clearing storage or calling the API directly cannot
 // inflate a count. A site shows start + counted, where start is the visits it had before this counter.
 
-// start: visits before this counter existed, read on 2026-12-15.
-// - The first ten (apoorvdarshan to daxerly): Cloudflare Web Analytics visits from its exact data, which
-//   begins on 2026-12-07, plus Google Search clicks before 2026-09-17. dob-selector is on GitHub Pages,
-//   which Cloudflare cannot see, so it starts from its Google Search clicks.
-// - The sites added after them: Cloudflare Web Analytics visits since 2026-09-17 (its 1-in-10 sample up to
-//   2026-12-06, exact data from 2026-12-07) plus Google Search clicks before 2026-09-17. pcm-notes includes
-//   its old hostname, iitjee.apoorvdarshan.com. fud-ai's CSP blocks Cloudflare's analytics script and the
-//   GitHub Pages sites (bmw onwards) are invisible to Cloudflare, so these start from all their Google Search
-//   clicks (Search Console has data from 2026-04-01). apoorvdarshan.github.io is not in Search Console, so
-//   spotify-clone starts at 0.
+// start: visits before this counter existed, read on 2026-12-15 (up to 11:00 UTC for the first ten sites,
+// apoorvdarshan to daxerly, and 15:40 UTC for the rest, before their counters began): Google Search clicks before
+// 2026-09-17, plus the larger of two counts since then, so no visit counts twice and no site falls below Google's
+// clicks: Cloudflare Web Analytics visits (its 1-in-10 sample up to 2026-12-06, exact data from 2026-12-07) or
+// Google Search clicks (up to 2026-12-14). The larger count keeps sites whose CSP blocks Cloudflare's script, such
+// as fud-ai, at Google's count. Cloudflare cannot see GitHub Pages (dob-selector, and bmw onwards), so those
+// have Google Search clicks only. Search Console's data starts on 2026-04-01 at the earliest, and it has no
+// property for apoorvdarshan.github.io, so spotify-clone starts at 0. pcm-notes includes its old hostname,
+// iitjee.apoorvdarshan.com.
 export const SITES = {
-  'apoorvdarshan': { start: 246, origins: ['https://apoorvdarshan.com'] },
-  'ringtone-cropper': { start: 16, origins: ['https://ringtone.apoorvdarshan.com'] },
+  'apoorvdarshan': { start: 913, origins: ['https://apoorvdarshan.com'] },
+  'ringtone-cropper': { start: 126, origins: ['https://ringtone.apoorvdarshan.com'] },
   'inkwind': { start: 13, origins: ['https://inkwind.apoorvdarshan.com'] },
-  'github-readme-contribution-merger': { start: 3, origins: ['https://github-contribution-merger.apoorvdarshan.com'] },
+  'github-readme-contribution-merger': { start: 33, origins: ['https://github-contribution-merger.apoorvdarshan.com'] },
   'dob-selector': { start: 3, origins: ['https://dob-selector.apoorvdarshan.com'] },
   'how-rich-are-you': { start: 1, origins: ['https://how-rich-are-you.apoorvdarshan.com'] },
-  'nornlore': { start: 3, origins: ['https://nornlore.apoorvdarshan.com'] },
-  'opengraph-studio': { start: 0, origins: ['https://opengraph.apoorvdarshan.com'] },
-  'uopeople-journey': { start: 0, origins: ['https://uopeople.apoorvdarshan.com'] },
+  'nornlore': { start: 23, origins: ['https://nornlore.apoorvdarshan.com'] },
+  'opengraph-studio': { start: 40, origins: ['https://opengraph.apoorvdarshan.com'] },
+  'uopeople-journey': { start: 20, origins: ['https://uopeople.apoorvdarshan.com'] },
   'daxerly': { start: 0, origins: ['https://daxerly.apoorvdarshan.com'] },
-  'fud-ai': { start: 4148, origins: ['https://www.fud-ai.app', 'https://fud-ai.app'] },
+  'fud-ai': { start: 4208, origins: ['https://www.fud-ai.app', 'https://fud-ai.app'] },
   'verceltics': { start: 1467, origins: ['https://verceltics.com', 'https://www.verceltics.com'] },
   'scowld': { start: 79, origins: ['https://scowld.xyz', 'https://www.scowld.xyz'] },
   'quit-all': { start: 23, origins: ['https://quit-all.com', 'https://www.quit-all.com'] },
