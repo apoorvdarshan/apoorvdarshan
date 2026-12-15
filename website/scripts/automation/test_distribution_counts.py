@@ -102,6 +102,28 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(row['homebrew']['counted_via'], 'github_release_downloads')
 
 
+    def test_pypi_total_is_added_to_release_downloads(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            audit = root / 'profile-automation'
+            audit.mkdir()
+            item = {'repo': 'owner/app', 'name': 'app', 'asset_pattern': '.*', 'pypi': 'app'}
+            (root / 'distribution-counts.json').write_text(json.dumps({'releases': [item], 'extensions': []}))
+            (root / 'ios-downloads.json').write_text(json.dumps({'apps': []}))
+            (audit / 'npm-downloads.json').write_text(json.dumps({'as_of': '2026-10-10', 'packages': {}}))
+            (audit / 'pypi-downloads.json').write_text(json.dumps({'projects': {'app': {'downloads': 2700, 'checked_on': '2026-10-10'}}}))
+            readme, resume = root / 'README.md', root / 'resume.tex'
+            readme.write_text('<li><strong><a href="https://github.com/owner/app">app</a></strong> - Description</li>')
+            resume.write_text(r'\resumeProjectHeading{\textbf{\href{https://github.com/owner/app}{app}} \textnormal{ -- Description}}{}')
+            env = {'PROFILE_README_PATH': str(readme), 'PROFILE_RESUME_PATH': str(resume), 'DISTRIBUTION_FORCE': 'true'}
+            with patch.object(d, '__file__', str(root / 'distribution_counts.py')), patch.dict(os.environ, env), \
+                 patch.object(d, 'release_count', return_value={'count': 30}):
+                d.main()
+            row = json.loads((audit / 'distribution-counts.json').read_text())['sources']['releases:owner/app']
+            self.assertEqual(row['display_total'], 2730)
+            self.assertEqual(row['breakdown'], {'github_release_downloads': 30, 'pypi_downloads': 2700})
+            self.assertIn('Downloads: 2K+', readme.read_text())
+
     def test_zero_downloads_shows_no_count_anywhere(self):
         item = {'name': 'app', 'repo': 'owner/app'}
         readme = '<li>X <strong><a href="https://github.com/owner/app">app</a></strong> - An app</li>\n'

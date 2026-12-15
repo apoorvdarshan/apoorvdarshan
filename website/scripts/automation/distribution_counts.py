@@ -172,6 +172,7 @@ def main():
     ios = json.loads((resume_path.parent / 'ios-downloads.json').read_text())
     mobile_configs = json.loads(Path(__file__).with_name('ios-downloads.json').read_text())['apps']
     readme, resume = readme_path.read_text(), resume_path.read_text()
+    pypi = None
     errors = []
     for kind, items in [('releases', config['releases']), ('extensions', config['extensions'])]:
         for item in items:
@@ -204,6 +205,15 @@ def main():
                 total += number
                 breakdown['npm_downloads'] = number
                 result['npm_as_of'] = npm['as_of']
+            if item.get('pypi'):
+                if pypi is None:
+                    pypi = json.loads((snapshot_path.parent / 'pypi-downloads.json').read_text())
+                project = pypi['projects'][item['pypi']]
+                number = project['downloads']
+                check(type(number) is int and number >= 0, 'Invalid saved PyPI count')
+                total += number
+                breakdown['pypi_downloads'] = number
+                result['pypi_as_of'] = project['checked_on']
             if item.get('mobile'):
                 c = next(c for c in mobile_configs if c['name'] == item['name'])
                 row = ios['apps'][c['id']]
@@ -218,7 +228,7 @@ def main():
             result.update(display_total=total, badge=label, breakdown=breakdown)
             readme, resume = update_copy(readme, resume, item, label)
             saved['sources'][key] = result
-    saved['note'] = 'Download events include repeat, CI and updater requests, not unique users. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted.'
+    saved['note'] = 'Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted.'
     for path, text in [(readme_path, readme), (resume_path, resume), (snapshot_path, json.dumps(saved, indent=2) + '\n')]:
         if not path.exists() or path.read_text() != text:
             path.parent.mkdir(parents=True, exist_ok=True)

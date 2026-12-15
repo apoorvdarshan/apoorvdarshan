@@ -50,6 +50,18 @@
       "asset_pattern": ".*\\.dmg$",
       "npm": "tethershot",
       "homebrew": "apoorvdarshan/tap/tethershot"
+    },
+    {
+      "name": "verceltics",
+      "repo": "apoorvdarshan/verceltics",
+      "asset_pattern": ".*\\.apk$",
+      "mobile": true
+    },
+    {
+      "name": "store-release",
+      "repo": "apoorvdarshan/store-release",
+      "asset_pattern": "store_release-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",
+      "pypi": "store-release"
     }
   ],
   "extensions": [
