@@ -15,7 +15,7 @@ export const linkedinExperience = [
     dates: 'Dec 2026 – Present',
     duration: '1 mo',
     location: 'Delhi, India',
-    summary: 'Scored IQ 156 (Cattell) on the Mensa India admission test.',
+    summary: 'Scored IQ 156 (Cattell) on the Mensa admission test.',
     description: [
       'Member of Mensa, the high-IQ society open to people who score in the top 2% of the population on a supervised IQ test. Qualified in the 99th percentile on the Mensa India admission test (Cattell), equivalent to an IQ of 156.',
     ],
