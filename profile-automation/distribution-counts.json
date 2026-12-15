@@ -2,13 +2,13 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2409,
+      "count": 2410,
       "assets": [
         {
           "id": 845190141,
           "name": "fudai-v9.2.0.apk",
           "tag": "android-v9.2.0",
-          "downloads": 211,
+          "downloads": 212,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.2.0/fudai-v9.2.0.apk"
         },
         {
@@ -261,10 +261,10 @@
       "url": "https://github.com/apoorvdarshan/fud-ai/releases",
       "checked_on": "2026-12-15",
       "config_sha256": "1a8f5da41d26b7b0aa4d62ebd10af85f0fc090e2e8d88d8173eda4c4245109a1",
-      "display_total": 20190,
+      "display_total": 20191,
       "badge": "20K+",
       "breakdown": {
-        "github_release_downloads": 2409,
+        "github_release_downloads": 2410,
         "store_first_time_downloads": 17781
       }
     },
@@ -1298,7 +1298,129 @@
         "github_release_downloads": 106,
         "npm_downloads": 1396
       }
+    },
+    "releases:apoorvdarshan/verceltics": {
+      "count": 16,
+      "assets": [
+        {
+          "id": 806038014,
+          "name": "verceltics-android-1.0.4-48.apk",
+          "tag": "android-v1.0.4",
+          "downloads": 5,
+          "url": "https://github.com/apoorvdarshan/verceltics/releases/download/android-v1.0.4/verceltics-android-1.0.4-48.apk"
+        },
+        {
+          "id": 793703500,
+          "name": "verceltics-android-1.0.2-46.apk",
+          "tag": "android-v1.0.2",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/verceltics/releases/download/android-v1.0.2/verceltics-android-1.0.2-46.apk"
+        },
+        {
+          "id": 700630975,
+          "name": "verceltics-android-1.0.1-45.apk",
+          "tag": "android-v1.0.1",
+          "downloads": 9,
+          "url": "https://github.com/apoorvdarshan/verceltics/releases/download/android-v1.0.1/verceltics-android-1.0.1-45.apk"
+        }
+      ],
+      "metric": "downloads of available stable release assets",
+      "url": "https://github.com/apoorvdarshan/verceltics/releases",
+      "checked_on": "2026-12-15",
+      "config_sha256": "4fbc7046c63cdc4f340e4b46ef3e034ebc051903bc7f9f02ceb0438be03269ca",
+      "display_total": 1671,
+      "badge": "1K+",
+      "breakdown": {
+        "github_release_downloads": 16,
+        "store_first_time_downloads": 1655
+      }
+    },
+    "releases:apoorvdarshan/store-release": {
+      "count": 30,
+      "assets": [
+        {
+          "id": 846436528,
+          "name": "store_release-0.6.1-py3-none-any.whl",
+          "tag": "v0.6.1",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.6.1/store_release-0.6.1-py3-none-any.whl"
+        },
+        {
+          "id": 846436488,
+          "name": "store_release-0.6.1.tar.gz",
+          "tag": "v0.6.1",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.6.1/store_release-0.6.1.tar.gz"
+        },
+        {
+          "id": 793505844,
+          "name": "store_release-0.6.0-py3-none-any.whl",
+          "tag": "v0.6.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.6.0/store_release-0.6.0-py3-none-any.whl"
+        },
+        {
+          "id": 793505819,
+          "name": "store_release-0.6.0.tar.gz",
+          "tag": "v0.6.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.6.0/store_release-0.6.0.tar.gz"
+        },
+        {
+          "id": 701006854,
+          "name": "store_release-0.5.1-py3-none-any.whl",
+          "tag": "v0.5.1",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.5.1/store_release-0.5.1-py3-none-any.whl"
+        },
+        {
+          "id": 701006838,
+          "name": "store_release-0.5.1.tar.gz",
+          "tag": "v0.5.1",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.5.1/store_release-0.5.1.tar.gz"
+        },
+        {
+          "id": 700811602,
+          "name": "store_release-0.5.0-py3-none-any.whl",
+          "tag": "v0.5.0",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.5.0/store_release-0.5.0-py3-none-any.whl"
+        },
+        {
+          "id": 700811593,
+          "name": "store_release-0.5.0.tar.gz",
+          "tag": "v0.5.0",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.5.0/store_release-0.5.0.tar.gz"
+        },
+        {
+          "id": 661090049,
+          "name": "store_release-0.4.0-py3-none-any.whl",
+          "tag": "v0.4.0",
+          "downloads": 5,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.4.0/store_release-0.4.0-py3-none-any.whl"
+        },
+        {
+          "id": 661090013,
+          "name": "store_release-0.4.0.tar.gz",
+          "tag": "v0.4.0",
+          "downloads": 6,
+          "url": "https://github.com/apoorvdarshan/store-release/releases/download/v0.4.0/store_release-0.4.0.tar.gz"
+        }
+      ],
+      "metric": "downloads of available stable release assets",
+      "url": "https://github.com/apoorvdarshan/store-release/releases",
+      "checked_on": "2026-12-15",
+      "config_sha256": "89a91e37a3a32a3cb4a46865017a5c635c31828149573eeb7f54a4c5e5628958",
+      "pypi_as_of": "2026-12-15",
+      "display_total": 2760,
+      "badge": "2K+",
+      "breakdown": {
+        "github_release_downloads": 30,
+        "pypi_downloads": 2730
+      }
     }
   },
-  "note": "Download events include repeat, CI and updater requests, not unique users. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted."
+  "note": "Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted."
 }
