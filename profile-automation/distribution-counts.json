@@ -2,13 +2,13 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2358,
+      "count": 2409,
       "assets": [
         {
           "id": 845190141,
           "name": "fudai-v9.2.0.apk",
           "tag": "android-v9.2.0",
-          "downloads": 162,
+          "downloads": 211,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.2.0/fudai-v9.2.0.apk"
         },
         {
@@ -43,7 +43,7 @@
           "id": 717564572,
           "name": "fudai-v8.1.1.apk",
           "tag": "android-v8.1.1",
-          "downloads": 166,
+          "downloads": 167,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v8.1.1/fudai-v8.1.1.apk"
         },
         {
@@ -71,7 +71,7 @@
           "id": 588720871,
           "name": "fudai-v7.1.1.apk",
           "tag": "android-v7.1.1",
-          "downloads": 130,
+          "downloads": 131,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v7.1.1/fudai-v7.1.1.apk"
         },
         {
@@ -259,13 +259,13 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/fud-ai/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "1a8f5da41d26b7b0aa4d62ebd10af85f0fc090e2e8d88d8173eda4c4245109a1",
-      "display_total": 19981,
-      "badge": "19K+",
+      "display_total": 20190,
+      "badge": "20K+",
       "breakdown": {
-        "github_release_downloads": 2358,
-        "store_first_time_downloads": 17623
+        "github_release_downloads": 2409,
+        "store_first_time_downloads": 17781
       }
     },
     "releases:apoorvdarshan/lithosai-bar": {
@@ -281,7 +281,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/lithosai-bar/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "cee05da977f2d8a121aba20364494bef10299302aaf794aca3d65d7dd1a99893",
       "display_total": 5,
       "badge": "5",
@@ -302,7 +302,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/DesktopWorm/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "3bd2b395ca5401ae3cfa9b497e267d8fbfc0d0a1f2584b09cb27db00b459fd2b",
       "display_total": 5,
       "badge": "5",
@@ -311,423 +311,444 @@
       }
     },
     "releases:apoorvdarshan/browser-cookie-bridge": {
-      "count": 371,
+      "count": 438,
       "assets": [
+        {
+          "id": 880869912,
+          "name": "browser-cookie-bridge-1.6.0.tgz",
+          "tag": "v1.6.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.6.0/browser-cookie-bridge-1.6.0.tgz"
+        },
+        {
+          "id": 880869913,
+          "name": "Browser-Cookie-Bridge-arm64.dmg",
+          "tag": "v1.6.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.6.0/Browser-Cookie-Bridge-arm64.dmg"
+        },
+        {
+          "id": 880869902,
+          "name": "Browser-Cookie-Bridge-x64.dmg",
+          "tag": "v1.6.0",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.6.0/Browser-Cookie-Bridge-x64.dmg"
+        },
         {
           "id": 567067483,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.10",
-          "downloads": 120,
+          "downloads": 123,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 567067480,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.10",
-          "downloads": 19,
+          "downloads": 20,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 566880097,
           "name": "browser-cookie-bridge-1.5.6.tgz",
           "tag": "v1.5.6",
-          "downloads": 8,
+          "downloads": 9,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.6/browser-cookie-bridge-1.5.6.tgz"
         },
         {
           "id": 566880099,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.6",
-          "downloads": 7,
+          "downloads": 8,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.6/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 566880096,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.6",
-          "downloads": 4,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.6/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 566826034,
           "name": "browser-cookie-bridge-1.5.5.tgz",
           "tag": "v1.5.5",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.5/browser-cookie-bridge-1.5.5.tgz"
         },
         {
           "id": 566826035,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.5",
-          "downloads": 3,
+          "downloads": 4,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.5/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 566826037,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.5",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.5/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 566810793,
           "name": "browser-cookie-bridge-1.5.4.tgz",
           "tag": "v1.5.4",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.4/browser-cookie-bridge-1.5.4.tgz"
         },
         {
           "id": 566810791,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.4",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.4/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 566810789,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.4",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.4/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 553443717,
           "name": "browser-cookie-bridge-1.5.3.tgz",
           "tag": "v1.5.3",
-          "downloads": 0,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.3/browser-cookie-bridge-1.5.3.tgz"
         },
         {
           "id": 553443713,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.3",
-          "downloads": 8,
+          "downloads": 9,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.3/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 553443714,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.3",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.3/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 551051769,
           "name": "browser-cookie-bridge-1.5.2.tgz",
           "tag": "v1.5.2",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.2/browser-cookie-bridge-1.5.2.tgz"
         },
         {
           "id": 551051765,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.2",
-          "downloads": 4,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.2/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 551051767,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.2",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.2/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 547644393,
           "name": "browser-cookie-bridge-1.5.1.tgz",
           "tag": "v1.5.1",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.1/browser-cookie-bridge-1.5.1.tgz"
         },
         {
           "id": 547644387,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.1",
-          "downloads": 17,
+          "downloads": 18,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.1/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 547644388,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.1",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.1/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 545900285,
           "name": "browser-cookie-bridge-1.5.0.tgz",
           "tag": "v1.5.0",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.0/browser-cookie-bridge-1.5.0.tgz"
         },
         {
           "id": 545900286,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.0",
-          "downloads": 4,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 545900283,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.0",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 539311846,
           "name": "browser-cookie-bridge-1.4.7.tgz",
           "tag": "v1.4.7",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.7/browser-cookie-bridge-1.4.7.tgz"
         },
         {
           "id": 539311844,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.7",
-          "downloads": 29,
+          "downloads": 30,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.7/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 539311848,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.7",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.7/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 513450475,
           "name": "browser-cookie-bridge-1.4.6.tgz",
           "tag": "v1.4.6",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.6/browser-cookie-bridge-1.4.6.tgz"
         },
         {
           "id": 513450474,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.6",
-          "downloads": 78,
+          "downloads": 80,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.6/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 513450478,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.6",
-          "downloads": 5,
+          "downloads": 6,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.6/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 513438990,
           "name": "browser-cookie-bridge-1.4.5.tgz",
           "tag": "v1.4.5",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.5/browser-cookie-bridge-1.4.5.tgz"
         },
         {
           "id": 513438988,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.5",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.5/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 513438981,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.5",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.5/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 513425424,
           "name": "browser-cookie-bridge-1.4.4.tgz",
           "tag": "v1.4.4",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.4/browser-cookie-bridge-1.4.4.tgz"
         },
         {
           "id": 513425421,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.4",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.4/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 513425429,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.4",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.4/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 513376695,
           "name": "browser-cookie-bridge-1.4.3.tgz",
           "tag": "v1.4.3",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.3/browser-cookie-bridge-1.4.3.tgz"
         },
         {
           "id": 513376690,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.3",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.3/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 513376691,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.3",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.3/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 511247363,
           "name": "browser-cookie-bridge-1.4.2.tgz",
           "tag": "v1.4.2",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.2/browser-cookie-bridge-1.4.2.tgz"
         },
         {
           "id": 511247359,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.2",
-          "downloads": 19,
+          "downloads": 20,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.2/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 511247360,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.2",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.2/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 511214738,
           "name": "browser-cookie-bridge-1.4.1.tgz",
           "tag": "v1.4.1",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.1/browser-cookie-bridge-1.4.1.tgz"
         },
         {
           "id": 511214736,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.1",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.1/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 511214734,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.1",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.1/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 511123350,
           "name": "browser-cookie-bridge-1.4.0.tgz",
           "tag": "v1.4.0",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.0/browser-cookie-bridge-1.4.0.tgz"
         },
         {
           "id": 511123353,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.4.0",
-          "downloads": 4,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 511123352,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.4.0",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.4.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 510228456,
           "name": "browser-cookie-bridge-1.3.0.tgz",
           "tag": "v1.3.0",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.3.0/browser-cookie-bridge-1.3.0.tgz"
         },
         {
           "id": 510228457,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.3.0",
-          "downloads": 4,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.3.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 510228451,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.3.0",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.3.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 509631753,
           "name": "browser-cookie-bridge-1.2.0.tgz",
           "tag": "v1.2.0",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.2.0/browser-cookie-bridge-1.2.0.tgz"
         },
         {
           "id": 509631752,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.2.0",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.2.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 509631751,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.2.0",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.2.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 509562999,
           "name": "browser-cookie-bridge-1.1.0.tgz",
           "tag": "v1.1.0",
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.1.0/browser-cookie-bridge-1.1.0.tgz"
         },
         {
           "id": 509562998,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.1.0",
-          "downloads": 3,
+          "downloads": 4,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.1.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 509562996,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.1.0",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.1.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 508346226,
           "name": "browser-cookie-bridge-1.0.0.tgz",
           "tag": "v1.0.0",
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.0.0/browser-cookie-bridge-1.0.0.tgz"
         }
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "583a568a4afb53bb6a9b566f14c0736f8075ecd47ba94ea1ea5dee21c6b9c7ed",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/browser-cookie-bridge",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 4341,
+      "display_total": 4467,
       "badge": "4K+",
       "breakdown": {
-        "github_release_downloads": 371,
-        "npm_downloads": 3970
+        "github_release_downloads": 438,
+        "npm_downloads": 4029
       }
     },
     "releases:apoorvdarshan/hash-harbor": {
@@ -946,14 +967,14 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/hash-harbor/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "d43a99f8690a375d31d7d9dc5ba11587b3e1a17f31f03ad7721ec1a4d1821d59",
-      "npm_as_of": "2026-12-11",
-      "display_total": 949,
+      "npm_as_of": "2026-12-13",
+      "display_total": 955,
       "badge": "900+",
       "breakdown": {
         "github_release_downloads": 47,
-        "npm_downloads": 902
+        "npm_downloads": 908
       }
     },
     "releases:apoorvdarshan/TetherShot": {
@@ -1081,45 +1102,47 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/TetherShot/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "73602770a1effa88601d597595f91e966db53bd78de8870350a059a10c6c53eb",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/tethershot",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 5566,
+      "display_total": 5597,
       "badge": "5K+",
       "breakdown": {
         "github_release_downloads": 310,
-        "npm_downloads": 5256
+        "npm_downloads": 5287
       }
     },
     "extensions:apoorvdarshan/x-country-filter": {
-      "count": 124,
-      "lower_bound": false,
-      "metric": "Chrome Web Store users",
-      "url": "https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa?hl=en",
-      "checked_on": "2026-12-13",
-      "config_sha256": "cc0dfed07c7cae93a165c9eba947046e309e7277bf2f4d0b5800bb63c3acc790",
-      "display_total": 124,
-      "badge": "100+",
+      "count": 1472,
+      "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
+      "history_start": "2026-07-05",
+      "days": 161,
+      "url": "https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa",
+      "checked_on": "2026-12-15",
+      "config_sha256": "5111a493a0d319be4f721a14819e14df662a86909c893650b7589021dfe8935d",
+      "display_total": 1472,
+      "badge": "1K+",
       "breakdown": {
-        "chrome_users": 124
+        "chrome_installs": 1472
       }
     },
     "extensions:apoorvdarshan/streaming-autopause": {
-      "count": 10,
-      "lower_bound": false,
-      "metric": "Chrome Web Store users",
-      "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl?hl=en",
-      "checked_on": "2026-12-13",
-      "config_sha256": "bd41a61372303f03bf4d6c157b53904f7cc861b27a0c095a0a28fe638d69560c",
-      "display_total": 10,
-      "badge": "10+",
+      "count": 1329,
+      "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
+      "history_start": "2026-07-05",
+      "days": 158,
+      "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl",
+      "checked_on": "2026-12-15",
+      "config_sha256": "4fb6428becfe54894cbcab773e4f5b3f2e5569c55496c6e9bc256860b72d1c44",
+      "display_total": 1329,
+      "badge": "1K+",
       "breakdown": {
-        "chrome_users": 10
+        "chrome_installs": 1329
       }
     },
     "releases:apoorvdarshan/dot-bridge": {
@@ -1142,43 +1165,43 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/dot-bridge/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "457ede04d8ecd94655cdd978d62637005bf66bb18bd14ea02b93ea4c3538ea47",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/dot-bridge",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 468,
+      "display_total": 474,
       "badge": "400+",
       "breakdown": {
         "github_release_downloads": 14,
-        "npm_downloads": 454
+        "npm_downloads": 460
       }
     },
     "releases:apoorvdarshan/coincide": {
-      "count": 80,
+      "count": 106,
       "assets": [
         {
           "id": 868670495,
           "name": "Coincide-0.1.6.dmg",
           "tag": "v0.1.6",
-          "downloads": 11,
+          "downloads": 26,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.6/Coincide-0.1.6.dmg"
         },
         {
           "id": 868670498,
           "name": "Coincide.dmg",
           "tag": "v0.1.6",
-          "downloads": 6,
+          "downloads": 12,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.6/Coincide.dmg"
         },
         {
           "id": 845078109,
           "name": "Coincide-0.1.5.dmg",
           "tag": "v0.1.5",
-          "downloads": 8,
+          "downloads": 12,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.5/Coincide-0.1.5.dmg"
         },
         {
@@ -1248,7 +1271,7 @@
           "id": 835226731,
           "name": "Coincide-0.1.0.dmg",
           "tag": "v0.1.0",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.0/Coincide-0.1.0.dmg"
         },
         {
@@ -1261,21 +1284,21 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/coincide/releases",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-15",
       "config_sha256": "a09b8317c572f1cf9464318ce058a04be6dfbc53cd86cb00b16a17af60cc283c",
-      "npm_as_of": "2026-12-11",
+      "npm_as_of": "2026-12-13",
       "homebrew": {
         "package": "apoorvdarshan/tap/coincide",
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 1221,
+      "display_total": 1502,
       "badge": "1K+",
       "breakdown": {
-        "github_release_downloads": 80,
-        "npm_downloads": 1141
+        "github_release_downloads": 106,
+        "npm_downloads": 1396
       }
     }
   },
-  "note": "Download events include repeat, CI and updater requests, not unique users. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome users are separate."
+  "note": "Download events include repeat, CI and updater requests, not unique users. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted."
 }

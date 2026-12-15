@@ -184,6 +184,7 @@ function badgeTiles(value) {
 async function attachStarCounts(data, previousStarCounts = new Map(), verifiedStars) {
   const queue = ['apps', 'games', 'extensions', 'projects', 'openSource']
     .flatMap((key) => data[key])
+    .concat(data.featured ? [data.featured] : [])
     .filter((item) => item.starBadgeUrl)
 
   const workers = Array.from({ length: Math.min(8, queue.length) }, async () => {
@@ -218,7 +219,8 @@ async function attachStarCounts(data, previousStarCounts = new Map(), verifiedSt
 function featuredEntry(readme) {
   const block = readme.split('<!-- featured:start -->')[1]?.split('<!-- featured:end -->')[0]
   if (!block) return null
-  const link = block.match(/<strong><a href="([^"]+)">([^<]+)<\/a><\/strong>\s*-\s*([^<]+)</)
+  // a star badge (or other <img> tiles) may sit between the name and the dash
+  const link = block.match(/<strong><a href="([^"]+)">([^<]+)<\/a><\/strong>\s*(?:<img[^>]*>\s*)*-\s*([^<]+)</)
   const image = block.match(/<img src="([^"]+)" alt="([^"]*)"/)
   if (!link) return null
   return {
@@ -227,6 +229,7 @@ function featuredEntry(readme) {
     description: plainText(link[3]).trim(),
     image: image ? `/featured/${image[1].split('/').pop()}` : '',
     imageAlt: image ? plainText(image[2]) : '',
+    starBadgeUrl: decode(block.match(/<img alt="Stars" src="([^"]+)"/)?.[1] ?? ''),
   }
 }
 

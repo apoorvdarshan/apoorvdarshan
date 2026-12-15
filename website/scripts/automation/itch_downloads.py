@@ -19,7 +19,7 @@ from download_badges import badge, check, upsert_download_copy
 CONFIG = Path(__file__).with_name('itch-downloads.json')
 SOURCE = 'https://itch.io/api/1/key/my-games'
 LIMIT = 4_000_000
-METRIC = 'lifetime itch.io downloads'
+METRIC = 'lifetime itch.io downloads, plus Google Play first-time installs where configured'
 NOTE = ('itch.io dashboard download totals: every download of any file on the game page, including the free '
         'demo and repeat downloads, so not unique players or purchases.')
 
@@ -79,6 +79,22 @@ def refresh(item, today, previous, listed):
             'downloads': total, 'badge': badge(total), 'checked_on': str(today), 'source': SOURCE}, None
 
 
+def with_android(row, item, android):
+    """Add the verified Google Play first-time installs for a game that also ships on Android."""
+    row = dict(row)
+    package = item.get('android_package')
+    other = 0
+    if package:
+        report = (android or {}).get('apps', {}).get(package)
+        check(report is not None, f'Missing verified Android snapshot for {item["name"]}')
+        other = report.get('first_time')
+        check(type(other) is int and other >= 0, 'Invalid Android first-time count')
+        row.update(android_package=package, android_first_time=other, android_as_of=report['as_of'])
+    row['display_total'] = row['downloads'] + other
+    row['badge'] = badge(row['display_total'])
+    return row
+
+
 def utc_today():
     return datetime.now(timezone.utc).date()
 
@@ -95,6 +111,8 @@ def main():
     keys = [str(item['game_id']) for item in config['games']]
     check(len(keys) == len(set(keys)), 'Duplicate configured itch.io game')
     readme, resume = readme_path.read_text(), resume_path.read_text()
+    android_path = resume_path.parent / 'android-downloads.json'
+    android = json.loads(android_path.read_text()) if android_path.exists() else {}
     projects, pending, errors, listed = {}, {}, [], None
     for key, item in zip(keys, config['games']):
         fingerprint = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
@@ -112,14 +130,16 @@ def main():
                 # Keep the last verified count (and its README tile); the final health check reports this.
                 errors.append(f'{key}: {type(error).__name__}: {error}')
                 if previous:
-                    projects[key] = previous
+                    projects[key] = previous = with_android(previous, item, android)
+                    readme, resume = upsert_download_copy(readme, resume, item, previous['badge'])
                 continue
             if not row:
                 pending[key] = reason
                 continue
             row['config_sha256'] = fingerprint
+        row = with_android(row, item, android)
         projects[key] = row
-        readme, resume = upsert_download_copy(readme, resume, item, badge(row['downloads']))
+        readme, resume = upsert_download_copy(readme, resume, item, row['badge'])
     result = {'version': 1, 'metric': METRIC, 'note': NOTE, 'games': projects}
     if pending:
         result['pending'] = pending
@@ -132,15 +152,15 @@ def main():
             temporary.write_text(content)
             temporary.replace(path)
     lines = [f'## itch.io lifetime downloads, checked {today}', '',
-             '| Game | Downloads | Badge | Status |', '| --- | ---: | --- | --- |']
+             '| Game | itch.io | Google Play | Badge | Status |', '| --- | ---: | ---: | --- | --- |']
     failed = {error.split(':', 1)[0] for error in errors}
     for key, row in projects.items():
         status = f'check failed; kept the count verified {row["checked_on"]}' if key in failed else f'verified {row["checked_on"]}'
-        lines.append(f'| {row["name"]} | {row["downloads"]} | {row["badge"]} | {status} |')
+        lines.append(f'| {row["name"]} | {row["downloads"]} | {row.get("android_first_time", "-")} | {row["badge"]} | {status} |')
     for key in sorted(failed - set(projects)):
-        lines.append(f'| {key} | - | - | check failed; no verified count yet |')
+        lines.append(f'| {key} | - | - | - | check failed; no verified count yet |')
     for key, reason in pending.items():
-        lines.append(f'| {key} | - | - | pending, no badge: {reason} |')
+        lines.append(f'| {key} | - | - | - | pending, no badge: {reason} |')
     lines += ['', NOTE, '']
     summary = '\n'.join(lines)
     print(summary)

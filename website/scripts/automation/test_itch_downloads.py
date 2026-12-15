@@ -90,9 +90,19 @@ class ItchDownloadsTest(unittest.TestCase):
         config = json.loads(itch.CONFIG.read_text())
         self.assertTrue(config['games'])
         for item in config['games']:
-            self.assertEqual(set(item), {'name', 'game_id', 'page', 'link'})
+            self.assertEqual(set(item) - {'android_package'}, {'name', 'game_id', 'page', 'link'})
             self.assertIs(type(item['game_id']), int)
             self.assertTrue(item['page'].startswith('https://apoorvdarshan.itch.io/'))
+
+    def test_android_installs_are_added_to_the_badge(self):
+        item = {**ITEM, 'android_package': 'com.example.game'}
+        row = {'name': 'Example Game', 'downloads': 3}
+        android = {'apps': {'com.example.game': {'first_time': 8, 'as_of': '2026-12-02'}}}
+        combined = itch.with_android(row, item, android)
+        self.assertEqual((combined['display_total'], combined['badge'], combined['android_first_time']), (11, '10+', 8))
+        self.assertEqual(itch.with_android(row, ITEM, {})['badge'], '3')
+        with self.assertRaises(ValueError):
+            itch.with_android(row, item, {'apps': {}})
 
     def run_main(self, root, text, today=TODAY, force='false', key='secret-key'):
         env = {'PROFILE_README_PATH': str(root / 'README.md'), 'PROFILE_RESUME_PATH': str(root / 'resume.tex'),
