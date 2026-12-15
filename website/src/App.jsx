@@ -430,7 +430,8 @@ function ReadmeDetails() {
 
 // Company or school logo; institutions without one get their initial.
 function OrgLogo({ logo, name }) {
-  if (logo) return <img className="org-logo" src={`/icons/orgs/${logo}.webp`} alt="" width="46" height="46" loading="lazy" decoding="async" />
+  const src = logo && profile.orgIcons?.[logo]
+  if (src) return <img className="org-logo" src={src} alt="" width="46" height="46" loading="lazy" decoding="async" />
   return <span className="org-logo org-logo-letter" aria-hidden="true">{name.charAt(0)}</span>
 }
 

@@ -1,5 +1,6 @@
 import { htmlText, decodeEntities } from './html-text.mjs'
-import { access, readFile, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
 
@@ -59,9 +60,18 @@ function monoBadgeIcon(name, badgeUrl) {
 }
 
 // Small images beside list entries, built by scripts/fetch-icons.mjs. An entry links
-// one only when its file exists; the site shows the README emoji otherwise.
+// one only when its file exists; the site shows the README emoji otherwise. The
+// ?v= content hash gives a changed image a new URL, so browsers never keep a stale one.
 const ICONS_URL = new URL('../public/icons/', import.meta.url)
-const iconExists = (group, key) => access(new URL(`${group}/${key}.webp`, ICONS_URL)).then(() => true, () => false)
+
+export async function iconUrl(group, key) {
+  try {
+    const bytes = await readFile(new URL(`${group}/${key}.webp`, ICONS_URL))
+    return `/icons/${group}/${key}.webp?v=${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}`
+  } catch {
+    return ''
+  }
+}
 
 export function iconSlug(value) {
   return String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -76,17 +86,26 @@ async function attachIcons(data) {
   for (const item of projects) {
     const repo = item.url?.match(/^https:\/\/github\.com\/apoorvdarshan\/([^/#?]+)/i)?.[1]
     const key = repo ? repo.toLowerCase() : iconSlug(item.name)
-    if (await iconExists('projects', key)) item.logo = `/icons/projects/${key}.webp`
+    const logo = await iconUrl('projects', key)
+    if (logo) item.logo = logo
   }
   for (const item of data.openSource) {
     const owner = item.url?.match(/^https:\/\/github\.com\/([^/]+)\//i)?.[1]
     if (!owner) continue
     // New contributors' avatars come straight from GitHub until fetch-icons.mjs saves them.
-    item.logo = await iconExists('oss', owner.toLowerCase()) ? `/icons/oss/${owner.toLowerCase()}.webp` : `https://github.com/${owner}.png?size=96`
+    item.logo = await iconUrl('oss', owner.toLowerCase()) || `https://github.com/${owner}.png?size=96`
   }
   for (const book of data.books) {
     const key = iconSlug(book.name)
-    if (await iconExists('books', key)) book.cover = `/icons/books/${key}.webp`
+    const cover = await iconUrl('books', key)
+    if (cover) book.cover = cover
+  }
+  // Company and school logos, keyed by the logo field in src/linkedin*.js.
+  data.orgIcons = {}
+  const orgFiles = await readdir(new URL('orgs/', ICONS_URL)).catch(() => [])
+  for (const file of orgFiles.filter((name) => name.endsWith('.webp')).sort()) {
+    const key = file.slice(0, -5)
+    data.orgIcons[key] = await iconUrl('orgs', key)
   }
 }
 

@@ -10,7 +10,8 @@
 // The pages are plain HTML that reuse the built stylesheet. They do not load the
 // React bundle, so their content is in the document a crawler downloads.
 
-import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
@@ -220,7 +221,9 @@ function heading(title, lede, icon) {
 // Avatar of a contribution's repository owner, when scripts/fetch-icons.mjs saved one.
 function ownerIcon(repo) {
   const owner = String(repo ?? '').split('/')[0].toLowerCase()
-  return owner && existsSync(new URL(`public/icons/oss/${owner}.webp`, ROOT)) ? `/icons/oss/${owner}.webp` : ''
+  const file = new URL(`public/icons/oss/${owner}.webp`, ROOT)
+  if (!owner || !existsSync(file)) return ''
+  return `/icons/oss/${owner}.webp?v=${createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8)}`
 }
 
 function contactBlock() {
