@@ -499,10 +499,12 @@ export const PRIVACY_PAGE = {
   metaTitle: 'Privacy Policy — Apoorv Darshan',
   description: 'Privacy policy for apoorvdarshan.com and for Apoorv Darshan’s personal YouTube API tool, which only manages videos on his own YouTube channels.',
   lede: 'This policy covers apoorvdarshan.com and the personal YouTube tool Apoorv Darshan uses to publish his own videos.',
-  updated: '2026-12-10',
+  updated: '2026-12-15',
   sections: [
     ['This website', [
-      'apoorvdarshan.com sets no cookies and runs no analytics, advertising or tracking scripts. It has no accounts or forms, so it does not ask you for personal information.',
+      'apoorvdarshan.com uses Cloudflare Web Analytics (https://www.cloudflare.com/web-analytics/) to see how many people visit and which pages they view. Cloudflare Web Analytics sets no cookies, stores nothing on your device and does not follow you to other sites. Apoorv only sees totals, such as page views, referring sites, countries, browser and device types, and page load times.',
+      'The site’s visitor count comes from Apoorv’s own counter at visits.apoorvdarshan.com. So that each browser counts at most once a day, the site keeps the date in your browser’s storage, and the counter keeps only a salted hash of your IP address and browser, for six hours. Only the total is shown.',
+      'The site sets no cookies and runs no advertising scripts. It keeps a few display settings in your browser, such as your light or dark theme choice. It has no accounts or forms, so it does not ask you for personal information.',
       'The site is hosted on Cloudflare, which processes standard request data such as IP addresses to deliver and protect the site.',
     ]],
     ['YouTube API Personal', [
