@@ -89,8 +89,9 @@ When a new top item pushes a section past 10 `<li>` entries, move the last `<li>
 - Fetch each repository's current star count with `gh api repos/OWNER/REPO --jq '.stargazers_count'`.
 - For own projects, if the count is **5 or greater**, ensure the entry includes this live badge immediately after the linked project name:
   ```html
-  <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=OWNER/REPO&amp;v=3">
+  <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=OWNER/REPO&amp;v=4">
   ```
+- The star badge is GitHub's star yellow (`#e3b341`, dark count text), drawn by `star-badge-worker/`. When its look changes, bump `v=` in every star URL (README and `profile-core.mjs`) so GitHub's image cache fetches the new one.
 - For own projects, if the count is **below 5**, do not show a star badge; remove any stale badge already present.
 - Closed-source and non-GitHub entries do not receive GitHub star badges.
 - Before finishing, verify that every own-project entry with 5+ stars has a badge and every own-project entry below 5 has none.
@@ -100,7 +101,7 @@ When a new top item pushes a section past 10 `<li>` entries, move the last `<li>
 - The current App Store Connect snapshot is `resume/ios-downloads.json`, also linked from `~/Documents/asc_downloads.json`. The cloud checker updates the six configured iOS apps once per UTC day; see `~/apoorvdarshan/website/scripts/automation/README.md`. Marketing download figures use **first-time** downloads only (not all-events totals that include auto/manual updates).
 - **Fud AI** combines automated ASC first-time downloads with daily verified Google Play first-time installs from `resume/android-downloads.json`. Never substitute the all-events total. Exact download history is published in `resume/`; badges round down.
 - In this README, show download counts as **maroon/blood-red flat-square tiles** beside the star badges (or right after `</strong>` / status if no stars). Automated iOS and npm badges use the site's Cloudflare Worker directly, e.g. `<img alt="Downloads: 9K+" src="https://apoorvdarshan.com/badges/downloads/v1/9K%2B.svg">` (encode `+` as `%2B`, color `8B1A1A`). Preserve these URLs in automation; other curated download badges may retain Shields URLs.
-- Website projects get maroon **`Visitors: N`** tiles the same way (`/badges/visitors/v1/<encoded-label>.svg`), written only by `visitor_counts.py` and shown only from **50 visitors**; the site renders plain `{count} visitors` text beside ★ and the résumé heading gets `$|$ {\small \textcolor{Maroon}{N visitors}}`. Never hand-edit them.
+- Website projects get green (`0D7C37`) **`Visitors: N`** tiles from the same Worker (`/badges/visitors/v2/<encoded-label>.svg`), written only by `visitor_counts.py` and shown only from **50 visitors**; the site renders plain `{count} visitors` text beside ★ and the résumé heading gets `$|$ {\small \textcolor{Maroon}{N visitors}}`. Never hand-edit them.
 - Chrome Web Store extensions use the same maroon **`Downloads: N`** tiles, showing lifetime store installs from the publisher-only Chrome Web Store metrics API (`queryMetrics`, sum of daily `installs`, uninstalls not subtracted, automated installs included). The refresh workflow reads it through the `profile-automation` workload identity pool impersonating `chrome-store-publisher@apoorv-chrome-store-publisher` with the read-only `chromewebstore.readonly` scope. Public user counts are no longer shown (the owner's choice, 2026-12-15).
 - Do **not** keep trailing `(Nk+ downloads)` parentheticals in README descriptions once download badges exist — the profile site parses `alt="Downloads: …"` and renders plain `↓` text beside ★ (same look as `.star-count`, not a maroon pill).
 
@@ -135,7 +136,7 @@ label and destination in the mirrored portfolio and applicable résumé entry.
 ### Open Source Contributions (HTML, inside `<ul>`)
 Top 10 as `<li>`, rest inside `<details>` as `<div>&bull; ...`:
 ```html
-<li>EMOJI <strong><a href="PR-URL">repo-name</a></strong> <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/REPO?v=2&amp;style=flat-square&amp;label=%E2%98%85&amp;color=0D7C37"> - description</li>
+<li>EMOJI <strong><a href="PR-URL">repo-name</a></strong> <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/REPO?v=2&amp;style=flat-square&amp;label=%E2%98%85&amp;color=e3b341"> - description</li>
 ```
 For multiple PRs to same repo, link to author's PR list and say "N merged PRs: ...".
 

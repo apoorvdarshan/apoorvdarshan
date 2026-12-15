@@ -27,7 +27,7 @@ export function entries(readme) {
 }
 export function starBadge(repo) {
   assert(/^[\w.-]+\/[\w.-]+$/.test(repo), 'Invalid repository name')
-  return `<img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=${repo}&amp;v=3">`
+  return `<img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=${repo}&amp;v=4">`
 }
 export function badge(html, repo, stars, minimum = 1) {
   const cleaned = html.replace(STAR, '')

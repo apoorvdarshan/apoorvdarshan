@@ -27,3 +27,17 @@ test('valid counts, invalid upstream values and hostile identifiers', async () =
     }
   } finally {globalThis.fetch=oldFetch}
 })
+
+test('the star badge is GitHub star yellow with dark, readable text', async () => {
+  globalThis.caches = {default: {match: async () => null, put: async () => {}}}
+  const oldFetch = globalThis.fetch
+  try {
+    globalThis.fetch = async () => Response.json({stargazers_count: 598})
+    const r = await worker.fetch(new Request('https://example.com/api/stars?repo=owner/repo&v=4'), {}, {waitUntil() {}})
+    const svg = await r.text()
+    assert.ok(svg.includes('fill="#e3b341"'))
+    assert.ok(svg.includes('fill="#333">598</text>'))
+    assert.ok(svg.includes('aria-label="★: 598"'))
+    assert.ok(!svg.includes('#0D7C37'))
+  } finally {globalThis.fetch = oldFetch}
+})

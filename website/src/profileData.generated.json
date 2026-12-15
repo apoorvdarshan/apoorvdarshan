@@ -21,7 +21,7 @@
       "description": "AI-powered calorie and nutrition tracker app",
       "status": "",
       "marker": "🥦",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "20K+",
       "metric": "downloads",
       "starCount": "598",
@@ -33,7 +33,7 @@
       "description": "Open-source iOS hub for hosting, domains, analytics, and uptime",
       "status": "",
       "marker": "📈",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&v=4",
       "downloads": "1K+",
       "metric": "downloads",
       "starCount": "45",
@@ -46,7 +46,7 @@
       "description": "iOS AI companion with a live VRM avatar that sees you",
       "status": "",
       "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
       "downloads": "900+",
       "metric": "downloads",
       "starCount": "42",
@@ -106,7 +106,7 @@
     "image": "/featured/compilm-featured.jpg",
     "imageSet": "/featured/compilm-featured-800.webp 800w, /featured/compilm-featured-1200.webp 1200w, /featured/compilm-featured.webp 1500w",
     "imageAlt": "Compilm: short films made entirely in code",
-    "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=3",
+    "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=4",
     "starCount": "6",
     "logo": "/icons/projects/compilm.webp?v=87542247",
     "logoKind": "mask"
@@ -234,7 +234,7 @@
       "description": "Claude Code reimplemented in pure C",
       "status": "",
       "marker": "🦀",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
       "starCount": "5"
     },
     {
@@ -243,7 +243,7 @@
       "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
       "status": "",
       "marker": "✉️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
       "downloads": "1K+",
       "metric": "downloads",
       "starCount": "5",
@@ -313,7 +313,7 @@
       "description": "Transfer local Chromium sessions to Codex on macOS",
       "status": "",
       "marker": "🍪",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
       "downloads": "4K+",
       "metric": "downloads",
       "starCount": "16",
@@ -337,7 +337,7 @@
       "description": "macOS menu-bar iPhone screenshots to a folder you choose",
       "status": "",
       "marker": "📸",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
       "downloads": "5K+",
       "metric": "downloads",
       "starCount": "30",
@@ -386,7 +386,7 @@
       "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
       "status": "",
       "marker": "📣",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
       "downloads": "4K+",
       "metric": "downloads",
       "starCount": "39",
@@ -429,7 +429,7 @@
       "description": "Combine contribution graphs into one SVG",
       "status": "",
       "marker": "📊",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
       "starCount": "16"
     },
     {
@@ -580,7 +580,7 @@
       "description": "Real-time face tracking with sci-fi HUD",
       "status": "",
       "marker": "🎯",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
       "starCount": "6",
       "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
     },
@@ -625,7 +625,7 @@
       "description": "Intentionally bad UI date picker; viral on Reddit (130K+ views)",
       "status": "",
       "marker": "🌍",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
       "starCount": "9",
       "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
     },
@@ -814,7 +814,7 @@
           "description": "Claude Code reimplemented in pure C",
           "status": "",
           "marker": "🦀",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=3"
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4"
         }
       ]
     },
@@ -827,7 +827,7 @@
           "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
           "status": "",
           "marker": "✉️",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=3",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
           "downloads": "1K+",
           "metric": "downloads",
           "logo": "/icons/projects/coincide.webp?v=cb3650a9"
@@ -896,7 +896,7 @@
           "description": "Transfer local Chromium sessions to Codex on macOS",
           "status": "",
           "marker": "🍪",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=3",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
           "downloads": "4K+",
           "metric": "downloads",
           "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
@@ -919,7 +919,7 @@
           "description": "macOS menu-bar iPhone screenshots to a folder you choose",
           "status": "",
           "marker": "📸",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=3",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
           "downloads": "5K+",
           "metric": "downloads",
           "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
@@ -972,7 +972,7 @@
           "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
           "status": "",
           "marker": "📣",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=3",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
           "downloads": "4K+",
           "metric": "downloads",
           "logo": "/icons/projects/crossposter.webp?v=a36f04f9",
@@ -1014,7 +1014,7 @@
           "description": "Combine contribution graphs into one SVG",
           "status": "",
           "marker": "📊",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=3"
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4"
         },
         {
           "name": "Xscore",
@@ -1169,7 +1169,7 @@
           "description": "Real-time face tracking with sci-fi HUD",
           "status": "",
           "marker": "🎯",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=3",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
           "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
         }
       ]
@@ -1218,7 +1218,7 @@
           "description": "Intentionally bad UI date picker; viral on Reddit (130K+ views)",
           "status": "",
           "marker": "🌍",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=3",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
           "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
         },
         {
@@ -1330,7 +1330,7 @@
       "description": "fix(curriculum): correct example for ochenta y uno gender rule",
       "status": "",
       "marker": "🏕️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=freeCodeCamp/freeCodeCamp&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=freeCodeCamp/freeCodeCamp&v=4",
       "starCount": "460k",
       "logo": "/icons/oss/freecodecamp.webp?v=a0c7ffc8",
       "logoKind": "mask"
@@ -1341,7 +1341,7 @@
       "description": "fix: resource misclassification for unsorted read-only inputs (by TensorFlow)",
       "status": "",
       "marker": "🔶",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=4",
       "starCount": "200k",
       "logo": "/icons/oss/tensorflow.webp?v=5d18e253"
     },
@@ -1351,7 +1351,7 @@
       "description": "remove material imports from navigator and overlay tests (by Flutter)",
       "status": "",
       "marker": "🦋",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=flutter/flutter&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=flutter/flutter&v=4",
       "starCount": "182k",
       "logo": "/icons/oss/flutter.webp?v=f08673fc"
     },
@@ -1361,7 +1361,7 @@
       "description": "Use RegExp.exec() for non-global regex matches",
       "status": "",
       "marker": "🧠",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=langgenius/dify&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=langgenius/dify&v=4",
       "starCount": "163k",
       "logo": "/icons/oss/langgenius.webp?v=fda60e33",
       "logoKind": "invert"
@@ -1372,7 +1372,7 @@
       "description": "migrate SignerName to declarative validation (by Kubernetes)",
       "status": "",
       "marker": "☸️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kubernetes/kubernetes&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kubernetes/kubernetes&v=4",
       "starCount": "128k",
       "logo": "/icons/oss/kubernetes.webp?v=0fade48e"
     },
@@ -1382,7 +1382,7 @@
       "description": "Add Coincide to IDEs",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-mac&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-mac&v=4",
       "starCount": "121k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
     },
@@ -1392,7 +1392,7 @@
       "description": "fix: keep select.__value current when effect is deferred (by Svelte)",
       "status": "",
       "marker": "🔥",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sveltejs/svelte&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sveltejs/svelte&v=4",
       "starCount": "90k",
       "logo": "/icons/oss/sveltejs.webp?v=418df9a5"
     },
@@ -1402,7 +1402,7 @@
       "description": "add APP_NAME fallback in mail config (merged by @taylorotwell, creator of Laravel)",
       "status": "",
       "marker": "🔴",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=4",
       "starCount": "85k",
       "logo": "/icons/oss/laravel.webp?v=5033009f",
       "logoKind": "mask"
@@ -1413,7 +1413,7 @@
       "description": "fix: align TestRestTemplate cookie handling with RestTemplate (by Spring)",
       "status": "",
       "marker": "🍃",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spring-projects/spring-boot&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spring-projects/spring-boot&v=4",
       "starCount": "82k",
       "logo": "/icons/oss/spring-projects.webp?v=380f3aef"
     },
@@ -1423,7 +1423,7 @@
       "description": "ansible-config: default to checking all plugin configs",
       "status": "",
       "marker": "⚙️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ansible/ansible&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ansible/ansible&v=4",
       "starCount": "72k",
       "logo": "/icons/oss/ansible.webp?v=aafe0504"
     },
@@ -1433,7 +1433,7 @@
       "description": "fix: use createElementNS for XSLT documents (by jQuery)",
       "status": "",
       "marker": "💲",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jquery/jquery&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jquery/jquery&v=4",
       "starCount": "60k",
       "logo": "/icons/oss/jquery.webp?v=4548d93b"
     },
@@ -1443,7 +1443,7 @@
       "description": "3 merged PRs: Add Fud AI; Add Verceltics; Add Scowld",
       "status": "",
       "marker": "📱",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dkhamsing/open-source-ios-apps&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dkhamsing/open-source-ios-apps&v=4",
       "starCount": "54k"
     },
     {
@@ -1452,7 +1452,7 @@
       "description": "2 merged PRs: Add Browser Cookie Bridge; Add TetherShot",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=serhii-londar/open-source-mac-os-apps&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=serhii-londar/open-source-mac-os-apps&v=4",
       "starCount": "52k",
       "logo": "/icons/oss/serhii-londar.webp?v=570f66be"
     },
@@ -1462,7 +1462,7 @@
       "description": "fix: interpolate leaving NAs unfilled for pyarrow dtypes (by pandas)",
       "status": "",
       "marker": "🐼",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pandas-dev/pandas&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pandas-dev/pandas&v=4",
       "starCount": "51k",
       "logo": "/icons/oss/pandas-dev.webp?v=53ba0d69"
     },
@@ -1472,7 +1472,7 @@
       "description": "fix: quote Symbol values in @test failure output (by Julia)",
       "status": "",
       "marker": "🟣",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=JuliaLang/julia&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=JuliaLang/julia&v=4",
       "starCount": "49k",
       "logo": "/icons/oss/julialang.webp?v=8d44c6d5"
     },
@@ -1482,7 +1482,7 @@
       "description": "fix: return 404 for version operations when versions are disabled",
       "status": "",
       "marker": "🧱",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=payloadcms/payload&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=payloadcms/payload&v=4",
       "starCount": "46k",
       "logo": "/icons/oss/payloadcms.webp?v=e39caa4f",
       "logoKind": "mask"
@@ -1493,7 +1493,7 @@
       "description": "2 merged PRs: improve error handling for…; provide clear error when cwd… (by Google)",
       "status": "",
       "marker": "🐚",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=google/zx&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=google/zx&v=4",
       "starCount": "46k",
       "logo": "/icons/oss/google.webp?v=6ead14e1"
     },
@@ -1503,7 +1503,7 @@
       "description": "fix graph reports for non-string identity values",
       "status": "",
       "marker": "🔍",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&v=4",
       "starCount": "42k",
       "logo": "/icons/oss/soxoj.webp?v=6b7cfebd"
     },
@@ -1513,7 +1513,7 @@
       "description": "stop scanning every cursor event on each rendered frame",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=4",
       "starCount": "27k",
       "logo": "/icons/oss/capsoftware.webp?v=ddf2041a"
     },
@@ -1523,7 +1523,7 @@
       "description": "fix: region-specific API endpoint for MiniMax (by @steipete, 🦞 OpenClaw)",
       "status": "",
       "marker": "🛠️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=steipete/CodexBar&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=steipete/CodexBar&v=4",
       "starCount": "24k",
       "logo": "/icons/oss/steipete.webp?v=a82a2ae4"
     },
@@ -1533,7 +1533,7 @@
       "description": "add F# release notes for .NET 11 Preview 3 (by .NET)",
       "status": "",
       "marker": "🔷",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/core&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/core&v=4",
       "starCount": "22k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
@@ -1544,7 +1544,7 @@
       "description": "Fix CS8618 suggesting 'required' on events",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/roslyn&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/roslyn&v=4",
       "starCount": "21k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
@@ -1555,7 +1555,7 @@
       "description": "Replace deprecated utcfromtimestamp() calls (by Spotify)",
       "status": "",
       "marker": "🎵",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spotify/luigi&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spotify/luigi&v=4",
       "starCount": "19k",
       "logo": "/icons/oss/spotify.webp?v=2c5a5437"
     },
@@ -1565,7 +1565,7 @@
       "description": "fix: fractional-token AttemptAcquire(0) behavior (by .NET)",
       "status": "",
       "marker": "🔷",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=4",
       "starCount": "18k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
@@ -1576,7 +1576,7 @@
       "description": "fix(atom-solid): forward default idle TTL",
       "status": "",
       "marker": "⚡",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Effect-TS/effect&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Effect-TS/effect&v=4",
       "starCount": "18k",
       "logo": "/icons/oss/effect-ts.webp?v=5e8f8315",
       "logoKind": "mask"
@@ -1587,7 +1587,7 @@
       "description": "fix: share language matcher with plain diff provider",
       "status": "",
       "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=The-PR-Agent/pr-agent&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=The-PR-Agent/pr-agent&v=4",
       "starCount": "17k",
       "logo": "/icons/oss/the-pr-agent.webp?v=77fb86ea"
     },
@@ -1597,7 +1597,7 @@
       "description": "fix(store): exclude adapter-matched tensors from unused",
       "status": "",
       "marker": "🦀",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tracel-ai/burn&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tracel-ai/burn&v=4",
       "starCount": "16k",
       "logo": "/icons/oss/tracel-ai.webp?v=bb81aea7"
     },
@@ -1607,7 +1607,7 @@
       "description": "Fix setLocalTimeZone timezone conversion (by Adobe)",
       "status": "",
       "marker": "🎨",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adobe/react-spectrum&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adobe/react-spectrum&v=4",
       "starCount": "16k",
       "logo": "/icons/oss/adobe.webp?v=3f402d6b"
     },
@@ -1617,7 +1617,7 @@
       "description": "Add Verceltics to 开发者工具 / Others",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zhuima/awesome-cloudflare&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zhuima/awesome-cloudflare&v=4",
       "starCount": "16k",
       "logo": "/icons/oss/zhuima.webp?v=91a6e926"
     },
@@ -1627,7 +1627,7 @@
       "description": "fix: theme settings in non-English locales (by Jupyter)",
       "status": "",
       "marker": "📓",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jupyterlab/jupyterlab&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jupyterlab/jupyterlab&v=4",
       "starCount": "15k",
       "logo": "/icons/oss/jupyterlab.webp?v=2d5a1e28"
     },
@@ -1637,7 +1637,7 @@
       "description": "fix: remove return statements from finally blocks",
       "status": "",
       "marker": "🛡️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=prowler-cloud/prowler&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=prowler-cloud/prowler&v=4",
       "starCount": "15k",
       "logo": "/icons/oss/prowler-cloud.webp?v=12a479a0",
       "logoKind": "mask"
@@ -1648,7 +1648,7 @@
       "description": "135 merged PRs: deliver the in-flight Whisper…; detect introduced names that…",
       "status": "",
       "marker": "🎙️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=BasedHardware/omi&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=BasedHardware/omi&v=4",
       "starCount": "14k",
       "logo": "/icons/oss/basedhardware.webp?v=20cd91d0",
       "logoKind": "mask"
@@ -1659,7 +1659,7 @@
       "description": "fix(geometry): validate NMS box shape",
       "status": "",
       "marker": "👁️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kornia/kornia&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kornia/kornia&v=4",
       "starCount": "13k",
       "logo": "/icons/oss/kornia.webp?v=738353d5"
     },
@@ -1669,7 +1669,7 @@
       "description": "Add Verceltics to Android projects",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Heapy/awesome-kotlin&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Heapy/awesome-kotlin&v=4",
       "starCount": "11k",
       "logo": "/icons/oss/heapy.webp?v=d806aee2",
       "logoKind": "invert"
@@ -1680,7 +1680,7 @@
       "description": "Fix ASGI connection count on server close (authored commit)",
       "status": "",
       "marker": "🦄",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=benoitc/gunicorn&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=benoitc/gunicorn&v=4",
       "starCount": "11k",
       "logo": "/icons/oss/benoitc.webp?v=3381c0cc"
     },
@@ -1690,7 +1690,7 @@
       "description": "2 merged PRs: Add Fud AI to Health & Fitness; Add Verceltics to Tools",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pcqpcq/open-source-android-apps&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pcqpcq/open-source-android-apps&v=4",
       "starCount": "11k",
       "logo": "/icons/oss/pcqpcq.webp?v=cd4aa587"
     },
@@ -1700,7 +1700,7 @@
       "description": "7 merged PRs: Read Jinja macro files with the…; ClickHouse: parse GROUP BY WITH…",
       "status": "",
       "marker": "❄️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sqlfluff/sqlfluff&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sqlfluff/sqlfluff&v=4",
       "starCount": "10k",
       "logo": "/icons/oss/sqlfluff.webp?v=c8ddde68"
     },
@@ -1710,7 +1710,7 @@
       "description": "fix: line_height() crash on calc() values",
       "status": "",
       "marker": "📄",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Kozea/WeasyPrint&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Kozea/WeasyPrint&v=4",
       "starCount": "9.8k",
       "logo": "/icons/oss/kozea.webp?v=435e5ad8"
     },
@@ -1720,7 +1720,7 @@
       "description": "Fix 429 Retry-After delay (by @steipete, 🦞 OpenClaw)",
       "status": "",
       "marker": "🦞",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=openclaw/clawhub&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=openclaw/clawhub&v=4",
       "starCount": "9.6k",
       "logo": "/icons/oss/openclaw.webp?v=62beb141"
     },
@@ -1730,7 +1730,7 @@
       "description": "fix: keep statistics visible when @retry is further wrapped",
       "status": "",
       "marker": "🔁",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jd/tenacity&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jd/tenacity&v=4",
       "starCount": "8.8k",
       "logo": "/icons/oss/jd.webp?v=3752ae59"
     },
@@ -1740,7 +1740,7 @@
       "description": "fix: console launch fails when Windows username contains spaces",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gitextensions/gitextensions&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gitextensions/gitextensions&v=4",
       "starCount": "8.7k",
       "logo": "/icons/oss/gitextensions.webp?v=4f8509a7"
     },
@@ -1750,7 +1750,7 @@
       "description": "fix: segfault in Record.get() with invalid positional argument count",
       "status": "",
       "marker": "🐘",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=MagicStack/asyncpg&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=MagicStack/asyncpg&v=4",
       "starCount": "8.1k",
       "logo": "/icons/oss/magicstack.webp?v=86e964bf",
       "logoKind": "mask"
@@ -1761,7 +1761,7 @@
       "description": "feat: implement BOM stripping and ignoreBOM option in TextDecoder",
       "status": "",
       "marker": "🐍",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=boa-dev/boa&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=boa-dev/boa&v=4",
       "starCount": "7.8k",
       "logo": "/icons/oss/boa-dev.webp?v=70554e72",
       "logoKind": "mask"
@@ -1772,7 +1772,7 @@
       "description": "Fixed #1110 -- Do not report symlink create/delete as a move in DirectorySnapshotDiff",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gorakhargosh/watchdog&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gorakhargosh/watchdog&v=4",
       "starCount": "7.5k",
       "logo": "/icons/oss/gorakhargosh.webp?v=3db8dfba"
     },
@@ -1782,7 +1782,7 @@
       "description": "dsl,Tmain: avoid undefined behavior in optscript's bitshift operator",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=universal-ctags/ctags&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=universal-ctags/ctags&v=4",
       "starCount": "7.3k",
       "logo": "/icons/oss/universal-ctags.webp?v=d722d9b8"
     },
@@ -1792,7 +1792,7 @@
       "description": "Use stdlib JSON when Response.json() receives kwargs",
       "status": "",
       "marker": "🌀",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=4",
       "starCount": "7k",
       "logo": "/icons/oss/lexiforest.webp?v=9ee8fa51"
     },
@@ -1802,7 +1802,7 @@
       "description": "fix: honor # isort: skip when a __future__ import is present",
       "status": "",
       "marker": "🔤",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/isort&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/isort&v=4",
       "starCount": "7k",
       "logo": "/icons/oss/pycqa.webp?v=cd936677",
       "logoKind": "invert"
@@ -1813,7 +1813,7 @@
       "description": "fix: preserve lexer callbacks for keyword terminals",
       "status": "",
       "marker": "🐦",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lark-parser/lark&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lark-parser/lark&v=4",
       "starCount": "6.1k",
       "logo": "/icons/oss/lark-parser.webp?v=7d834927"
     },
@@ -1823,7 +1823,7 @@
       "description": "8 merged PRs: Add Verceltics project; Add Fud AI project; Add Nornlore project",
       "status": "",
       "marker": "🆙",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=4",
       "starCount": "6.1k",
       "logo": "/icons/oss/up-for-grabs.webp?v=4602e3fd"
     },
@@ -1833,7 +1833,7 @@
       "description": "fix: handle rejected handshakes cleanly in the threading server",
       "status": "",
       "marker": "🔌",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-websockets/websockets&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-websockets/websockets&v=4",
       "starCount": "5.8k",
       "logo": "/icons/oss/python-websockets.webp?v=7e008ccf"
     },
@@ -1843,7 +1843,7 @@
       "description": "fix: include git submodule files in code archive",
       "status": "",
       "marker": "🔮",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zenml-io/zenml&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zenml-io/zenml&v=4",
       "starCount": "5.7k",
       "logo": "/icons/oss/zenml-io.webp?v=92df999b",
       "logoKind": "mask"
@@ -1854,7 +1854,7 @@
       "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
       "status": "",
       "marker": "🐢",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=4",
       "starCount": "5.6k",
       "logo": "/icons/oss/tortoise.webp?v=ca9bd00c"
     },
@@ -1864,7 +1864,7 @@
       "description": "2 merged PRs: Add functools.partial.__get__ for…; Fix frozendict constructor: drop…",
       "status": "",
       "marker": "🏷️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&v=4",
       "starCount": "5.2k",
       "logo": "/icons/oss/python.webp?v=485c6067"
     },
@@ -1874,7 +1874,7 @@
       "description": "docs: add Scowld mobile AI companion",
       "status": "",
       "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&v=4",
       "starCount": "5.1k",
       "logo": "/icons/oss/tonyzedginidze.webp?v=085b0ba4"
     },
@@ -1884,7 +1884,7 @@
       "description": "fix: downgrade RemoveChild log from Warning to Debug",
       "status": "",
       "marker": "⚡",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=akkadotnet/akka.net&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=akkadotnet/akka.net&v=4",
       "starCount": "5.1k",
       "logo": "/icons/oss/akkadotnet.webp?v=bcaa7b8d"
     },
@@ -1894,7 +1894,7 @@
       "description": "add Coincide to Desktop and Web",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=4",
       "starCount": "4.9k",
       "logo": "/icons/oss/agentclientprotocol.webp?v=f8ed33f1",
       "logoKind": "mask"
@@ -1905,7 +1905,7 @@
       "description": "fix: guard Point.from_string against ReDoS on very long inputs",
       "status": "",
       "marker": "📍",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=geopy/geopy&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=geopy/geopy&v=4",
       "starCount": "4.9k",
       "logo": "/icons/oss/geopy.webp?v=c82c2f27"
     },
@@ -1915,7 +1915,7 @@
       "description": "Skip the kotest task when customGradleTask is not set",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kotest/kotest&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kotest/kotest&v=4",
       "starCount": "4.8k",
       "logo": "/icons/oss/kotest.webp?v=a7362816"
     },
@@ -1925,7 +1925,7 @@
       "description": "Fix partial plugin keyword-only argument binding",
       "status": "",
       "marker": "↩️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dry-python/returns&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dry-python/returns&v=4",
       "starCount": "4.4k",
       "logo": "/icons/oss/dry-python.webp?v=85e1318d",
       "logoKind": "mask"
@@ -1936,7 +1936,7 @@
       "description": "fix: Seq.empty serializer rendering (by .NET)",
       "status": "",
       "marker": "🔷",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/fsharp&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/fsharp&v=4",
       "starCount": "4.4k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
@@ -1947,7 +1947,7 @@
       "description": "feat: support list values for environment configuration",
       "status": "",
       "marker": "🧰",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dynaconf/dynaconf&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dynaconf/dynaconf&v=4",
       "starCount": "4.3k",
       "logo": "/icons/oss/dynaconf.webp?v=5d1dc8e9"
     },
@@ -1957,7 +1957,7 @@
       "description": "feat: add configurable API key support for Rule34Ripper",
       "status": "",
       "marker": "📥",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=RipMeApp/ripme&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=RipMeApp/ripme&v=4",
       "starCount": "4.2k",
       "logo": "/icons/oss/ripmeapp.webp?v=94e3ef82"
     },
@@ -1967,7 +1967,7 @@
       "description": "fix: recognize ROW_FORMAT as a keyword",
       "status": "",
       "marker": "🗃️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=andialbrecht/sqlparse&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=andialbrecht/sqlparse&v=4",
       "starCount": "4k",
       "logo": "/icons/oss/andialbrecht.webp?v=a7c07ee3"
     },
@@ -1977,7 +1977,7 @@
       "description": "fix: don't double-close the child pty fd (parallel Bad file descriptor)",
       "status": "",
       "marker": "🧪",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tox-dev/tox&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tox-dev/tox&v=4",
       "starCount": "4k",
       "logo": "/icons/oss/tox-dev.webp?v=4e7ab591"
     },
@@ -1987,7 +1987,7 @@
       "description": "Fix false missing branch for one-line class body with sysmon core (#2167)",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=coveragepy/coveragepy&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=coveragepy/coveragepy&v=4",
       "starCount": "3.4k",
       "logo": "/icons/oss/coveragepy.webp?v=dd56024e"
     },
@@ -1997,7 +1997,7 @@
       "description": "fix: validate Netlify double-dash wildcard redirect URIs",
       "status": "",
       "marker": "🔐",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=django-oauth/django-oauth-toolkit&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=django-oauth/django-oauth-toolkit&v=4",
       "starCount": "3.4k",
       "logo": "/icons/oss/django-oauth.webp?v=e844a636"
     },
@@ -2007,7 +2007,7 @@
       "description": "2 merged PRs: Fix reference leak and…; Fix reference leak in…",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mkleehammer/pyodbc&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mkleehammer/pyodbc&v=4",
       "starCount": "3.1k",
       "logo": "/icons/oss/mkleehammer.webp?v=6901744d"
     },
@@ -2017,7 +2017,7 @@
       "description": "Fix serialization of frozen_box with nested lists (#272)",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=cdgriffith/Box&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=cdgriffith/Box&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/cdgriffith.webp?v=b0faa11c"
     },
@@ -2027,7 +2027,7 @@
       "description": "Support decimal points and fraction slashes in superscript exponents",
       "status": "",
       "marker": "📐",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=hgrecco/pint&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=hgrecco/pint&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/hgrecco.webp?v=0644fd4b"
     },
@@ -2037,7 +2037,7 @@
       "description": "fix: prevent duplicate IDs from the header-ids extra",
       "status": "",
       "marker": "📝",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=trentm/python-markdown2&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=trentm/python-markdown2&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/trentm.webp?v=1626197f"
     },
@@ -2047,7 +2047,7 @@
       "description": "2 merged PRs: Mathematica: recognize \\[Name]…; Add 'yml' as an alias for the YAML…",
       "status": "",
       "marker": "🖍️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygments/pygments&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygments/pygments&v=4",
       "starCount": "2.2k",
       "logo": "/icons/oss/pygments.webp?v=de82661d"
     },
@@ -2057,7 +2057,7 @@
       "description": "replace file-saver with native browser APIs",
       "status": "",
       "marker": "👥",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=TEAMMATES/teammates&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=TEAMMATES/teammates&v=4",
       "starCount": "1.9k",
       "logo": "/icons/oss/teammates.webp?v=dcabfb83",
       "logoKind": "mask"
@@ -2068,7 +2068,7 @@
       "description": "add __repr__ to Invalid so it surfaces the path and error type",
       "status": "",
       "marker": "✅",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=alecthomas/voluptuous&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=alecthomas/voluptuous&v=4",
       "starCount": "1.9k",
       "logo": "/icons/oss/alecthomas.webp?v=df03e380"
     },
@@ -2078,7 +2078,7 @@
       "description": "2 merged PRs: Add Coincide to AI; Add TetherShot",
       "status": "",
       "marker": "🍎",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=4",
       "starCount": "1.8k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
     },
@@ -2088,7 +2088,7 @@
       "description": "fix: handle non-finite Decimal values like floats in the encoder",
       "status": "",
       "marker": "🔢",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=simplejson/simplejson&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=simplejson/simplejson&v=4",
       "starCount": "1.7k",
       "logo": "/icons/oss/simplejson.webp?v=212b97f3",
       "logoKind": "invert-light"
@@ -2099,7 +2099,7 @@
       "description": "fix: sync server metadata version with published package",
       "status": "",
       "marker": "☸️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Flux159/mcp-server-kubernetes&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Flux159/mcp-server-kubernetes&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/flux159.webp?v=aaf87347"
     },
@@ -2109,7 +2109,7 @@
       "description": "fix: expand ~ in DirectoriesCompleter",
       "status": "",
       "marker": "⌨️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kislyuk/argcomplete&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kislyuk/argcomplete&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/kislyuk.webp?v=76948732"
     },
@@ -2119,7 +2119,7 @@
       "description": "fix: return False from isValidFont for missing fonts",
       "status": "",
       "marker": "🔤",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pwaller/pyfiglet&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pwaller/pyfiglet&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/pwaller.webp?v=2a1d10b4"
     },
@@ -2129,7 +2129,7 @@
       "description": "Handle escaped markdown markers inside markdown links",
       "status": "",
       "marker": "📄",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=py-pdf/fpdf2&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=py-pdf/fpdf2&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/py-pdf.webp?v=304ce4dc"
     },
@@ -2139,7 +2139,7 @@
       "description": "Add Verceltics to Continuous Monitoring",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SquadcastHub/awesome-sre-tools&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SquadcastHub/awesome-sre-tools&v=4",
       "starCount": "1.5k",
       "logo": "/icons/oss/squadcasthub.webp?v=6d227eed"
     },
@@ -2149,7 +2149,7 @@
       "description": "docs: add Scowld companion client",
       "status": "",
       "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=DasterProkio/awesome-ai-companion&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=DasterProkio/awesome-ai-companion&v=4",
       "starCount": "1.4k",
       "logo": "/icons/oss/dasterprokio.webp?v=bba1111b"
     },
@@ -2159,7 +2159,7 @@
       "description": "fix: NumPy view py/id desync when base is shared",
       "status": "",
       "marker": "🥒",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jsonpickle/jsonpickle&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jsonpickle/jsonpickle&v=4",
       "starCount": "1.3k",
       "logo": "/icons/oss/jsonpickle.webp?v=30cd16f3",
       "logoKind": "invert-light"
@@ -2170,7 +2170,7 @@
       "description": "fix: close leftover figure in plot/cplot/splot on error",
       "status": "",
       "marker": "🧮",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mpmath/mpmath&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mpmath/mpmath&v=4",
       "starCount": "1.2k",
       "logo": "/icons/oss/mpmath.webp?v=7e1be01d"
     },
@@ -2180,7 +2180,7 @@
       "description": "Handle negative numbers in ordinal() (#192)",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaraco/inflect&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaraco/inflect&v=4",
       "starCount": "1.1k",
       "logo": "/icons/oss/jaraco.webp?v=6ee598bf"
     },
@@ -2190,7 +2190,7 @@
       "description": "2 merged PRs: Add Fud AI to iOS open source apps; Add Verceltics to iOS open source apps",
       "status": "",
       "marker": "🍏",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=onmyway133/awesome-swiftui&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=onmyway133/awesome-swiftui&v=4",
       "starCount": "1.1k",
       "logo": "/icons/oss/onmyway133.webp?v=0a555167"
     },
@@ -2200,7 +2200,7 @@
       "description": "Fix Heading.content leaking the last heading's text (#212)",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=miyuchina/mistletoe&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=miyuchina/mistletoe&v=4",
       "starCount": "1.1k",
       "logo": "/icons/oss/miyuchina.webp?v=7042eae5"
     },
@@ -2210,7 +2210,7 @@
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
       "marker": "🧹",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
       "starCount": "969",
       "logo": "/icons/oss/djlint.webp?v=addf28d8",
       "logoKind": "invert-light"
@@ -2221,7 +2221,7 @@
       "description": "2 merged PRs: Fix null pointer dereference in…; Fix configuration file parsing bugs…",
       "status": "",
       "marker": "📺",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=4",
       "starCount": "924",
       "logo": "/icons/oss/ccextractor.webp?v=b5b5d1f2"
     },
@@ -2231,7 +2231,7 @@
       "description": "fix: FunctionMaker.create() with return type annotation",
       "status": "",
       "marker": "🎀",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=micheles/decorator&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=micheles/decorator&v=4",
       "starCount": "905",
       "logo": "/icons/oss/micheles.webp?v=6ad52f24"
     },
@@ -2241,7 +2241,7 @@
       "description": "fix: nested generic dataclass deserialization",
       "status": "",
       "marker": "🧬",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=yukinarit/pyserde&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=yukinarit/pyserde&v=4",
       "starCount": "855",
       "logo": "/icons/oss/yukinarit.webp?v=0dc04502"
     },
@@ -2251,7 +2251,7 @@
       "description": "fix: graph-level attribute masking node/edge default",
       "status": "",
       "marker": "🕸️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=4",
       "starCount": "847",
       "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
     },
@@ -2261,7 +2261,7 @@
       "description": "fix: don't convert %c percent formatting to f-strings",
       "status": "",
       "marker": "🪶",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ikamensh/flynt&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ikamensh/flynt&v=4",
       "starCount": "733",
       "logo": "/icons/oss/ikamensh.webp?v=1caccfc7"
     },
@@ -2271,7 +2271,7 @@
       "description": "Convert bytes/fixed field defaults to bytes during schema resolution",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fastavro/fastavro&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fastavro/fastavro&v=4",
       "starCount": "713",
       "logo": "/icons/oss/fastavro.webp?v=970f3306"
     },
@@ -2281,7 +2281,7 @@
       "description": "fix: export crash for generic GEOMETRY Z/M/ZM geometry types",
       "status": "",
       "marker": "🗺️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=4",
       "starCount": "691",
       "logo": "/icons/oss/koordinates.webp?v=33782b68",
       "logoKind": "mask"
@@ -2292,7 +2292,7 @@
       "description": "fix: make Code128 build() deterministic across repeated calls",
       "status": "",
       "marker": "🏷️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=WhyNotHugo/python-barcode&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=WhyNotHugo/python-barcode&v=4",
       "starCount": "656"
     },
     {
@@ -2301,7 +2301,7 @@
       "description": "Improve site accessibility for WCAG 2.1",
       "status": "",
       "marker": "💅",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=styled-components/styled-components-website&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=styled-components/styled-components-website&v=4",
       "starCount": "619",
       "logo": "/icons/oss/styled-components.webp?v=b75ec30d"
     },
@@ -2311,7 +2311,7 @@
       "description": "Fix crashes on blank lines with trailing whitespace",
       "status": "",
       "marker": "📏",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&v=4",
       "starCount": "601",
       "logo": "/icons/oss/pycqa.webp?v=cd936677",
       "logoKind": "invert"
@@ -2322,7 +2322,7 @@
       "description": "feat: better order of validation for command running",
       "status": "",
       "marker": "📧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
       "starCount": "592",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
       "logoKind": "mask"
@@ -2333,7 +2333,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "marker": "🔀",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
       "starCount": "576",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11",
       "logoKind": "invert-light"
@@ -2344,7 +2344,7 @@
       "description": "fix: reset IMAP state to AUTH after unselect_folder()",
       "status": "",
       "marker": "📬",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mjs/imapclient&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mjs/imapclient&v=4",
       "starCount": "568",
       "logo": "/icons/oss/mjs.webp?v=31e51856"
     },
@@ -2354,7 +2354,7 @@
       "description": "fix: use continue instead of return in handleEdgesChange",
       "status": "",
       "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&v=4",
       "starCount": "563",
       "logo": "/icons/oss/giselles-ai.webp?v=d4d152a5",
       "logoKind": "invert-light"
@@ -2365,7 +2365,7 @@
       "description": "fix: redirected bank URLs reported by link checker",
       "status": "",
       "marker": "🏦",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=4",
       "starCount": "558",
       "logo": "/icons/oss/guibranco.webp?v=5b44afae"
     },
@@ -2375,7 +2375,7 @@
       "description": "fix: detect keyword arguments correctly for chained receivers",
       "status": "",
       "marker": "🐍",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=netromdk/vermin&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=netromdk/vermin&v=4",
       "starCount": "542",
       "logo": "/icons/oss/netromdk.webp?v=ba2ce8df"
     },
@@ -2385,7 +2385,7 @@
       "description": "solve: filter even numbers from array",
       "status": "",
       "marker": "🍴",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
       "starCount": "529",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888",
       "logoKind": "invert"
@@ -2396,7 +2396,7 @@
       "description": "fix: Version.difference with local variants of the same version",
       "status": "",
       "marker": "📝",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-poetry/poetry-core&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-poetry/poetry-core&v=4",
       "starCount": "483",
       "logo": "/icons/oss/python-poetry.webp?v=60d2fc6a"
     },
@@ -2406,7 +2406,7 @@
       "description": "fix: address parsing on Python versions before 3.13",
       "status": "",
       "marker": "✉️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=4",
       "starCount": "462",
       "logo": "/icons/oss/spamscope.webp?v=6e5e400e"
     },
@@ -2416,7 +2416,7 @@
       "description": "fix: wrapper binding when collection item element name is reused",
       "status": "",
       "marker": "🧬",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tefra/xsdata&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tefra/xsdata&v=4",
       "starCount": "458",
       "logo": "/icons/oss/tefra.webp?v=cb9d030c"
     },
@@ -2426,7 +2426,7 @@
       "description": "fix: make timedelta date headers UTC-based (authored commit)",
       "status": "",
       "marker": "🌐",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Pylons/webob&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Pylons/webob&v=4",
       "starCount": "443",
       "logo": "/icons/oss/pylons.webp?v=6589d27e"
     },
@@ -2436,7 +2436,7 @@
       "description": "fix: markdown parser crash on emphasized text inside HTML tags",
       "status": "",
       "marker": "📝",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=moinwiki/moin&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=moinwiki/moin&v=4",
       "starCount": "377",
       "logo": "/icons/oss/moinwiki.webp?v=8e45b61b"
     },
@@ -2446,7 +2446,7 @@
       "description": "add comprehensive unit tests for the String class",
       "status": "",
       "marker": "🧪",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
       "starCount": "369",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
       "logoKind": "mask"
@@ -2457,7 +2457,7 @@
       "description": "fix: inconsistent spectral_points reporting",
       "status": "",
       "marker": "🔬",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=4",
       "starCount": "292",
       "logo": "/icons/oss/radis.webp?v=70a043e8"
     },
@@ -2467,7 +2467,7 @@
       "description": "Add GitHub Readme Contribution Merger",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dhyeythumar/awesome-readme-tools&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dhyeythumar/awesome-readme-tools&v=4",
       "starCount": "280",
       "logo": "/icons/oss/dhyeythumar.webp?v=bd4221d2"
     },
@@ -2477,7 +2477,7 @@
       "description": "Fix RST field list absorbing trailing blocks into last field (#86)",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=rr-/docstring_parser&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=rr-/docstring_parser&v=4",
       "starCount": "274",
       "logo": "/icons/oss/rr-.webp?v=86b139e7"
     },
@@ -2487,7 +2487,7 @@
       "description": "fix: stop boolean flags from offering value completions",
       "status": "",
       "marker": "🖱️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=click-contrib/click-repl&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=click-contrib/click-repl&v=4",
       "starCount": "244",
       "logo": "/icons/oss/click-contrib.webp?v=e3283a7a"
     },
@@ -2497,7 +2497,7 @@
       "description": "fix: MD001 heading violations in WinForms docs (by .NET)",
       "status": "",
       "marker": "🔷",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=4",
       "starCount": "242",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
@@ -2508,7 +2508,7 @@
       "description": "fix: IndexError when source mixes lone CR with LF line endings",
       "status": "",
       "marker": "🌳",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gristlabs/asttokens&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gristlabs/asttokens&v=4",
       "starCount": "198",
       "logo": "/icons/oss/gristlabs.webp?v=b31928bc",
       "logoKind": "invert-light"
@@ -2519,7 +2519,7 @@
       "description": "fix: preserve time and timezone for regex-extracted dates",
       "status": "",
       "marker": "🕰️",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adbar/htmldate&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adbar/htmldate&v=4",
       "starCount": "162",
       "logo": "/icons/oss/adbar.webp?v=1050833d"
     },
@@ -2529,7 +2529,7 @@
       "description": "Add Fud AI to Open Source Tools",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jrhizor/awesome-nutrition-tracking&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jrhizor/awesome-nutrition-tracking&v=4",
       "starCount": "157",
       "logo": "/icons/oss/jrhizor.webp?v=17e4e6b7"
     },
@@ -2539,7 +2539,7 @@
       "description": "Add Coincide",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=4",
       "starCount": "84",
       "logo": "/icons/oss/pierrunoyt.webp?v=525a0a77",
       "logoKind": "mask"
@@ -2550,7 +2550,7 @@
       "description": "add Scowld to open-source companions",
       "status": "",
       "marker": "🤖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=4",
       "starCount": "67",
       "logo": "/icons/oss/tomasz-buczek.webp?v=4dd4f733"
     },
@@ -2560,7 +2560,7 @@
       "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
       "status": "",
       "marker": "🍎",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
       "starCount": "48",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
@@ -2570,7 +2570,7 @@
       "description": "fix: NameError in choose_bg_color when color picker is cancelled",
       "status": "",
       "marker": "📖",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=petertzy/markdown-reader&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=petertzy/markdown-reader&v=4",
       "starCount": "48",
       "logo": "/icons/oss/petertzy.webp?v=d7b1001a"
     },
@@ -2580,7 +2580,7 @@
       "description": "feat: add project endpoints to the OpenAPI spec",
       "status": "",
       "marker": "📋",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=opcotech/elemo&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=opcotech/elemo&v=4",
       "starCount": "39",
       "logo": "/icons/oss/opcotech.webp?v=6cbee043"
     },
@@ -2590,7 +2590,7 @@
       "description": "Add Coincide to CLI Agent Helpers",
       "status": "",
       "marker": "🔧",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kailiu42/awesome-coding-agents&v=3",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kailiu42/awesome-coding-agents&v=4",
       "starCount": "15",
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }

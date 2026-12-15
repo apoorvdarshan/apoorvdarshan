@@ -106,7 +106,7 @@ async function getStarCount(repo, env) {
 
 async function getShieldsBadge(repo) {
   const response = await fetch(
-    `https://img.shields.io/github/stars/${repo}?style=flat-square&label=%E2%98%85&color=0D7C37`,
+    `https://img.shields.io/github/stars/${repo}?style=flat-square&label=%E2%98%85&color=e3b341`,
     {
       headers: {
         accept: "image/svg+xml",
@@ -159,7 +159,16 @@ function trimDecimal(value) {
   return value.replace(/\.0$/, "");
 }
 
-function renderBadge(value, color = "#0D7C37", description = `★: ${value}`) {
+// GitHub's star yellow. Light colors get dark text so the count stays readable.
+const STAR_COLOR = "#e3b341";
+
+function isLightColor(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5;
+}
+
+function renderBadge(value, color = STAR_COLOR, description = `★: ${value}`) {
+  const light = isLightColor(color);
   const leftWidth = 19;
   const rightWidth = value.length * 6 + 13;
   const width = leftWidth + rightWidth;
@@ -183,8 +192,8 @@ function renderBadge(value, color = "#0D7C37", description = `★: ${value}`) {
   <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="11">
     <text x="9.5" y="15" fill="#010101" fill-opacity=".3">★</text>
     <text x="9.5" y="14">★</text>
-    <text x="${valueX}" y="15" fill="#010101" fill-opacity=".3">${escapedValue}</text>
-    <text x="${valueX}" y="14">${escapedValue}</text>
+    <text x="${valueX}" y="15" fill="${light ? "#ccc" : "#010101"}" fill-opacity=".3">${escapedValue}</text>
+    <text x="${valueX}" y="14"${light ? ' fill="#333"' : ""}>${escapedValue}</text>
   </g>
 </svg>`;
 }

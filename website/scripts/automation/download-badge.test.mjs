@@ -107,19 +107,21 @@ test('the README header star total renders its own labelled, cacheable badge', a
   assert.equal(response.status, 404)
 })
 
-test('visitor tiles render their own labelled, cacheable badges', async () => {
-  for (const [kind, title, left] of [['visitors', 'Visitors', 'visitors']]) {
+test('visitor tiles render green, labelled, cacheable badges at v1 and v2', async () => {
+  for (const version of ['v1', 'v2']) {
     for (const label of ['0', '50+', '6K+']) {
-      const response = await worker.fetch(new Request(`${origin}/badges/${kind}/v1/${encodeURIComponent(label)}.svg`), noAssets)
+      const response = await worker.fetch(new Request(`${origin}/badges/visitors/${version}/${encodeURIComponent(label)}.svg`), noAssets)
       assert.equal(response.status, 200)
       assert.match(response.headers.get('Cache-Control'), /immutable/)
       const svg = await response.text()
-      assert.ok(svg.includes(`<title>${title}: ${label}</title>`))
-      assert.ok(svg.includes(`lengthAdjust="spacingAndGlyphs">${left}</text>`))
+      assert.ok(svg.includes(`<title>Visitors: ${label}</title>`))
+      assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">visitors</text>'))
+      assert.ok(svg.includes('fill="#0D7C37"'))
+      assert.ok(!svg.includes('#8B1A1A'))
     }
-    for (const value of ['bad', '%3Cb%3E', '1234567890']) {
-      const response = await worker.fetch(new Request(`${origin}/badges/${kind}/v1/${value}.svg`), noAssets)
-      assert.equal(response.status, 404)
-    }
+  }
+  for (const value of ['v2/bad', 'v2/%3Cb%3E', 'v2/1234567890', 'v3/50%2B']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/visitors/${value}.svg`), noAssets)
+    assert.equal(response.status, 404)
   }
 })

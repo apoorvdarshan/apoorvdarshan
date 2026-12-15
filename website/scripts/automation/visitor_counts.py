@@ -26,7 +26,7 @@ SHARED = 'https://visits.apoorvdarshan.com/v1'
 HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
 ID = re.compile(r'[a-z0-9-]{1,64}')
 LINK = re.compile(r'https://github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}')
-TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v1/[^"]*\.svg">')
+TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v[0-9]+/[^"]*\.svg">')
 RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ visitors\}\}')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the "
         'shared counter at visits.apoorvdarshan.com or the counter built into the site. Each counter started from '
@@ -138,7 +138,7 @@ def set_tile(readme, site, label):
         # The tile goes after the name and any star or download badge, before the description.
         head, strong, tail = line.partition('</strong>')
         check(strong and ' - ' in tail, f'Missing description boundary for {site["name"]}')
-        image = (f' <img alt="Visitors: {label}" src="https://apoorvdarshan.com/badges/visitors/v1/'
+        image = (f' <img alt="Visitors: {label}" src="https://apoorvdarshan.com/badges/visitors/v2/'
                  f'{quote(label, safe="")}.svg">')
         line = head + strong + tail.replace(' - ', image + ' - ', 1)
     rows[i] = line

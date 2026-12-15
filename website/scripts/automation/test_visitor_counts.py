@@ -14,7 +14,7 @@ README = ('# Hi\n\n<a href="x"><img alt="Total stars: 800+" src="https://apoorvd
           '  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong>'
           ' - Voting</li>\n'
           '  <li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> <img '
-          'alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/eclipse-toggle&amp;v=3">'
+          'alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/eclipse-toggle&amp;v=4">'
           ' - Toggle</li>\n'
           '  <li>🖋 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Scrolls</li>\n'
           '</ul>\n')
@@ -69,8 +69,8 @@ class VisitorCountsTest(unittest.TestCase):
         readme = self.readme.read_text()
         self.assertNotIn('Total visitors', readme)
         self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
-                      'src="https://apoorvdarshan.com/badges/visitors/v1/6K%2B.svg"> - Voting', readme)
-        self.assertIn('&amp;v=3"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v1/50%2B.svg">'
+                      'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
+        self.assertIn('&amp;v=4"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg">'
                       ' - Toggle', readme)
         self.assertIn('inkwind</a></strong> - Scrolls', readme)
         self.assertIn('Total stars: 800+', readme)
@@ -86,10 +86,19 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertEqual((self.readme.read_text(), self.resume.read_text()), copy)
         self.assertEqual(json.loads(self.snapshot.read_text())['updated_on'], '2026-12-15')
 
+    def test_an_old_v1_visitor_tile_is_replaced_by_the_current_one(self):
+        self.readme.write_text(README.replace(
+            'billionaire-smash</a></strong>', 'billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
+            'src="https://apoorvdarshan.com/badges/visitors/v1/6K%2B.svg">'))
+        self.update(counters())
+        readme = self.readme.read_text()
+        self.assertNotIn('/badges/visitors/v1/', readme)
+        self.assertEqual(readme.count('<img alt="Visitors: 6K+" src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg">'), 1)
+
     def test_a_project_below_the_threshold_loses_its_tile_and_resume_count(self):
         self.readme.write_text(README.replace(
             'inkwind</a></strong> - Scrolls', 'inkwind</a></strong> <img alt="Visitors: 50+" '
-            'src="https://apoorvdarshan.com/badges/visitors/v1/50%2B.svg"> - Scrolls'))
+            'src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Scrolls'))
         self.resume.write_text(RESUME.replace(r'{inkwind}} $|$', r'{inkwind}} $|$ {\small \textcolor{Maroon}{50+ visitors}} $|$'))
         self.update(counters())
         self.assertIn('inkwind</a></strong> - Scrolls', self.readme.read_text())

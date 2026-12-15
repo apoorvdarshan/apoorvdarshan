@@ -281,7 +281,7 @@ existed; the shared counter's starting counts (`SITES` in
 Sites count a browser at most once a day, and the shared counter also at most
 once every six hours per IP address and browser (kept only as a salted hash).
 
-A project's maroon **Visitors** tile (`/badges/visitors/v1/<label>.svg`), its
+A project's green **Visitors** tile (`/badges/visitors/v2/<label>.svg`), its
 count on the site and its résumé heading count appear once it reaches 50 visitors
 and go away below that. No visitor total is shown in the README header, the
 site intro or the résumé: Apoorv removed it because, beside the site's own
