@@ -5,20 +5,39 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 import distribution_counts as d
-from distribution_counts import chrome_count, release_count, update_copy
+from distribution_counts import chrome_installs, release_count, update_copy
 
 
 class DistributionTests(unittest.TestCase):
-    def test_chrome_header_only_and_bounds(self):
-        html = '<script>999 users</script><h1>Extension</h1>1,000+ users<h2>Overview</h2>500 users'
-        result = chrome_count(html)
-        self.assertEqual(result['count'], 1000)
-        self.assertTrue(result['lower_bound'])
-        for bad in ['Sign in', '12 users Overview 45 users'.replace('Overview', ''), '2 users 3 users Overview', '1,2 users Overview']:
+    def test_chrome_installs_sum_pages_and_validate(self):
+        item = {'id': 'a' * 32, 'slug': 'app'}
+        publisher = 'f362fbdc-fc09-4a49-a6a1-ce7201ff9c1a'
+        row = lambda day, n: {'date': {'year': 2026, 'month': 12, 'day': day},
+                              'metricValues': [{'metric': 'installs', 'value': str(n)}]}
+        calls = []
+        def fetch(url, chrome):
+            self.assertTrue(chrome)
+            self.assertTrue(url.startswith(f'https://chromewebstore.googleapis.com/v2/publishers/{publisher}/items/{"a" * 32}:queryMetrics?'))
+            calls.append(url)
+            if 'pageToken' not in url:
+                return {'metricRows': [row(2, 4), row(1, 3)], 'nextPageToken': 'next'}
+            return {'metricRows': [row(3, 5), {'date': {'year': 2026, 'month': 12, 'day': 4}, 'metricValues': []}]}
+        result = chrome_installs(item, publisher, '2026-12-15', fetch)
+        self.assertEqual(result['count'], 12)
+        self.assertEqual(result['history_start'], '2026-12-01')
+        self.assertEqual(len(calls), 2)
+        self.assertIn('timeSpec.lastDate.day=15', calls[0])
+        for bad in [{'metricRows': [row(1, 1), row(1, 2)]}, {'metricRows': [row(1, -1)]}, {'metricRows': []}, []]:
             with self.assertRaises(ValueError):
-                chrome_count(bad)
-        self.assertEqual(chrome_count('4 users Overview')['count'], 4)
-        self.assertEqual(chrome_count('0 users Overview')['count'], 0)
+                chrome_installs(item, publisher, '2026-12-15', lambda url, chrome: bad)
+        with self.assertRaises(ValueError):
+            chrome_installs({'id': 'bad', 'slug': 'app'}, publisher, '2026-12-15', fetch)
+
+    def test_chrome_fetch_requires_token_and_fixed_host(self):
+        with patch.dict(os.environ, {}, clear=True), self.assertRaises(ValueError):
+            d.fetch('https://chromewebstore.googleapis.com/v2/publishers/x/items/y:queryMetrics', chrome=True)
+        with self.assertRaises(ValueError):
+            d.fetch('https://example.com/v2/publishers/x', chrome=True)
 
     def test_assets_paginate_filter_and_exclude_prereleases(self):
         item = {'repo': 'owner/app', 'asset_pattern': r'.*\.dmg$'}

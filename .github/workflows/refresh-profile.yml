@@ -22,7 +22,7 @@ on:
         type: boolean
         default: false
       refresh_distribution_counts:
-        description: Recheck GitHub release downloads and public Chrome users today
+        description: Recheck GitHub release downloads and Chrome installs today
         type: boolean
         default: false
       refresh_android_downloads:
@@ -147,12 +147,25 @@ jobs:
         run: |
           echo '::warning::itch.io download check failed. Previous verified counts are preserved; other profile updates continue. The next run will retry.'
           echo 'itch.io download check failed; retained previous verified counts. See the itch.io step for details.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Refresh release downloads and Chrome users once per day
+      - name: Authenticate read-only Chrome Web Store metrics
+        id: cws-auth
+        continue-on-error: true
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          project_id: apoorv-chrome-store-publisher
+          workload_identity_provider: projects/945540252044/locations/global/workloadIdentityPools/profile-automation/providers/github
+          service_account: chrome-store-publisher@apoorv-chrome-store-publisher.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Refresh release downloads and Chrome installs once per day
         id: distribution-counts
         continue-on-error: true
         run: python3 scripts/automation/distribution_counts.py
         env:
           GH_TOKEN: ${{ github.token }}
+          CWS_ACCESS_TOKEN: ${{ steps.cws-auth.outputs.access_token }}
           DISTRIBUTION_FORCE: ${{ inputs.refresh_distribution_counts && 'true' || 'false' }}
       - name: Install resume build tools
         run: |
@@ -236,7 +249,7 @@ jobs:
         run: node scripts/indexnow.mjs
       - name: Report incomplete download refresh
         # Publish valid updates first, then expose failures instead of a green fallback run.
-        if: ${{ !cancelled() && (steps.play-auth.outcome == 'failure' || steps.android-downloads.outcome == 'failure' || steps.ios-downloads.outcome == 'failure' || steps.npm-downloads.outcome == 'failure' || steps.pypi-downloads.outcome == 'failure' || steps.itch-downloads.outcome == 'failure' || steps.distribution-counts.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.play-auth.outcome == 'failure' || steps.android-downloads.outcome == 'failure' || steps.ios-downloads.outcome == 'failure' || steps.npm-downloads.outcome == 'failure' || steps.pypi-downloads.outcome == 'failure' || steps.itch-downloads.outcome == 'failure' || steps.cws-auth.outcome == 'failure' || steps.distribution-counts.outcome == 'failure') }}
         run: |
           echo '::error::Download refresh incomplete. Failed sources retain their last verified counts; the next scheduled run retries. See the earlier steps for the affected source and build/deployment status.'
           echo '## Download refresh needs attention' >> "$GITHUB_STEP_SUMMARY"

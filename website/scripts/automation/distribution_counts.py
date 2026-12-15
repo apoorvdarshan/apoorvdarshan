@@ -1,10 +1,9 @@
-"""Daily public distribution events and Chrome users, with independent cached sources.
+"""Daily distribution events and Chrome Web Store installs, with independent cached sources.
 
 npm + release assets count requests, not unique installs. Homebrew casks fetch
 these same release assets, so Homebrew is attribution, never an additional sum.
 """
 from datetime import datetime, timezone
-from html.parser import HTMLParser
 import hashlib
 import json
 import os
@@ -13,15 +12,20 @@ import re
 import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlencode, urlparse
 
 from download_badges import badge, check
 
 
-def fetch(url, github=False):
+def fetch(url, github=False, chrome=False):
     parsed = urlparse(url)
-    check(parsed.scheme == 'https' and parsed.hostname in ('api.github.com', 'chromewebstore.google.com'), 'Unexpected distribution API URL')
+    check(parsed.scheme == 'https' and parsed.hostname in ('api.github.com', 'chromewebstore.googleapis.com'), 'Unexpected distribution API URL')
     headers = {'User-Agent': 'apoorvdarshan-profile-metrics', 'Accept-Language': 'en-US,en;q=0.9'}
+    if chrome:
+        check(url.startswith('https://chromewebstore.googleapis.com/v2/publishers/'), 'Unexpected authenticated host')
+        token = os.environ.get('CWS_ACCESS_TOKEN')
+        check(bool(token), 'Chrome Web Store access token unavailable')
+        headers['Authorization'] = 'Bearer ' + token
     if github:
         check(url.startswith('https://api.github.com/'), 'Unexpected authenticated host')
         headers['Accept'] = 'application/vnd.github+json'
@@ -31,7 +35,7 @@ def fetch(url, github=False):
         try:
             with urlopen(Request(url, headers=headers), timeout=30) as response:  # nosec B310 # fixed HTTPS hosts checked above
                 text = response.read().decode('utf-8')
-            return json.loads(text) if github else text
+            return json.loads(text) if github or chrome else text
         except HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
                 raise
@@ -77,34 +81,44 @@ def release_count(item, request=fetch):
             'url': f'https://github.com/{item["repo"]}/releases'}
 
 
-class VisibleText(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.hidden = 0
-        self.parts = []
-    def handle_starttag(self, tag, attrs):
-        if tag in ('script', 'style'):
-            self.hidden += 1
-    def handle_endtag(self, tag):
-        if tag in ('script', 'style'):
-            self.hidden = max(0, self.hidden - 1)
-    def handle_data(self, text):
-        if not self.hidden:
-            self.parts.append(text)
+def chrome_installs(item, publisher, today, request=fetch):
+    """Lifetime Chrome Web Store installs: the sum of the store's daily install counts.
 
-
-def chrome_count(html):
-    parser = VisibleText()
-    parser.feed(html)
-    text = ' '.join(parser.parts)
-    # Only listing header, not recommendations/reviews/description prose.
-    check('Overview' in text, 'Missing public listing overview')
-    header = text.split('Overview', 1)[0]
-    matches = re.findall(r'(?<![\w.,])([0-9][0-9,]*)(\+?)\s+users\b', header)
-    check(len(matches) == 1, 'Missing or ambiguous public Chrome user count')
-    number, lower_bound = matches[0]
-    check(re.fullmatch(r'\d+|\d{1,3}(,\d{3})+', number), 'Invalid Chrome count formatting')
-    return {'count': int(number.replace(',', '')), 'lower_bound': bool(lower_bound), 'metric': 'Chrome Web Store users'}
+    The store counts every install request, including automated ones, and never
+    subtracts uninstalls. This is the publisher-only figure, not the public user count.
+    """
+    check(re.fullmatch('[a-p]{32}', item['id']), 'Invalid store ID')
+    check(re.fullmatch('[0-9a-f-]{36}', publisher), 'Invalid publisher ID')
+    year, month, day = (int(part) for part in today.split('-'))
+    base = f'https://chromewebstore.googleapis.com/v2/publishers/{publisher}/items/{item["id"]}:queryMetrics'
+    params = {'metrics': 'installs', 'pageSize': 1000, 'timeSpec.lastDate.year': year,
+              'timeSpec.lastDate.month': month, 'timeSpec.lastDate.day': day}
+    total, dates, token = 0, set(), None
+    for _ in range(100):
+        query = dict(params, **({'pageToken': token} if token else {}))
+        data = request(base + '?' + urlencode(query), chrome=True)
+        check(isinstance(data, dict), 'Invalid Chrome metrics response')
+        for row in data.get('metricRows', []):
+            date = row.get('date', {})
+            key = (date.get('year'), date.get('month'), date.get('day'))
+            check(all(type(part) is int for part in key) and key not in dates, 'Invalid or duplicate metrics date')
+            dates.add(key)
+            values = [v for v in row.get('metricValues', []) if v.get('metric') == 'installs']
+            check(len(values) <= 1, 'Duplicate installs metric')
+            if values:
+                number = values[0].get('value', '0')
+                check(isinstance(number, str) and number.isdigit(), 'Invalid installs value')
+                total += int(number)
+        token = data.get('nextPageToken')
+        if not token:
+            break
+    else:
+        raise ValueError('Chrome metrics pagination limit exceeded')
+    check(dates, 'No Chrome install history returned')
+    first = min(dates)
+    return {'count': total, 'metric': 'lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)',
+            'history_start': f'{first[0]:04d}-{first[1]:02d}-{first[2]:02d}', 'days': len(dates),
+            'url': 'https://chromewebstore.google.com/detail/' + item['slug'] + '/' + item['id']}
 
 
 def update_copy(readme, resume, item, label, users=False):
@@ -163,7 +177,9 @@ def main():
         for item in items:
             key = kind + ':' + item['repo']
             previous = saved['sources'].get(key)
-            fingerprint = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
+            # Extensions moved from public users to publisher installs; the metric is part of the cache key.
+            fingerprinted = item if kind == 'releases' else {**item, 'metric': 'installs'}
+            fingerprint = hashlib.sha256(json.dumps(fingerprinted, sort_keys=True).encode()).hexdigest()
             try:
                 if (previous and previous.get('checked_on') == today and previous.get('config_sha256') == fingerprint
                         and os.environ.get('DISTRIBUTION_FORCE') != 'true'):
@@ -172,10 +188,8 @@ def main():
                     if kind == 'releases':
                         result = release_count(item)
                     else:
-                        check(re.fullmatch('[a-p]{32}', item['id']), 'Invalid store ID')
                         check(re.fullmatch('[a-z0-9-]+', item['slug']), 'Invalid store slug')
-                        url = 'https://chromewebstore.google.com/detail/' + item['slug'] + '/' + item['id'] + '?hl=en'
-                        result = {**chrome_count(fetch(url)), 'url': url}
+                        result = chrome_installs(item, config['chrome_publisher'], today)
                     result.update(checked_on=today, config_sha256=fingerprint)
             except Exception as error:
                 errors.append(f'{key}: {type(error).__name__}: {error}')
@@ -183,7 +197,7 @@ def main():
                     continue
                 result = dict(previous)
             total = result['count']
-            breakdown = {'github_release_downloads': total} if kind == 'releases' else {'chrome_users': total}
+            breakdown = {'github_release_downloads': total} if kind == 'releases' else {'chrome_installs': total}
             if item.get('npm'):
                 number = npm['packages'][item['npm']]['downloads']
                 check(type(number) is int and number >= 0, 'Invalid saved npm count')
@@ -202,9 +216,9 @@ def main():
                                       'note': 'Cask fetches the same GitHub assets; never add Homebrew installs again.'}
             label = badge(total)
             result.update(display_total=total, badge=label, breakdown=breakdown)
-            readme, resume = update_copy(readme, resume, item, label, kind == 'extensions')
+            readme, resume = update_copy(readme, resume, item, label)
             saved['sources'][key] = result
-    saved['note'] = 'Download events include repeat, CI and updater requests, not unique users. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome users are separate.'
+    saved['note'] = 'Download events include repeat, CI and updater requests, not unique users. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted.'
     for path, text in [(readme_path, readme), (resume_path, resume), (snapshot_path, json.dumps(saved, indent=2) + '\n')]:
         if not path.exists() or path.read_text() != text:
             path.parent.mkdir(parents=True, exist_ok=True)

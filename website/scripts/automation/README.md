@@ -60,7 +60,7 @@ The updater reads **App Downloads Standard**, DAILY instances only, paginates al
 
 `resume/ios-download-history.json` stores per-day aggregates, processed-instance IDs, and the complete daily lifetime history verified against the App Store Connect Analytics UI on 2026-10-11 (through 2026-10-09). This survives Apple's 35-day report retention and runner/cache resets. Fresh ONE_TIME_SNAPSHOT requests were made on 2026-10-11 for all six apps; once generated, the job automatically imports the full report history and reconciles the bootstrapped UI history. It validates the snapshot covers the known app history. The checked daily totals are saved as `resume/ios-downloads.json`. Raw reports, signed download URLs and credentials are never committed.
 
-Fud AI adds **the latest verified Android first-time install total** from `resume/android-downloads.json`; `android_package` in the iOS config maps the two platforms. The Android and iOS reporting dates are retained separately. All other configured badges use iOS alone. Milestones round down (35 → 30+, 188 → 100+, 1,358 → 1K+). Project descriptions and order remain curated; the final distribution step refreshes mapped release downloads and Chrome users.
+Fud AI adds **the latest verified Android first-time install total** from `resume/android-downloads.json`; `android_package` in the iOS config maps the two platforms. The Android and iOS reporting dates are retained separately. Verceltics adds its Play installs the same way (`com.apoorvdarshan.verceltics`); all other configured badges use iOS alone. Milestones round down (35 → 30+, 188 → 100+, 1,358 → 1K+). Project descriptions and order remain curated; the final distribution step refreshes mapped release downloads and Chrome users.
 
 The exact same labels update the GitHub README and resume source before the existing PDF build/site sync. Both public PDF URLs therefore follow automatically. The Mac's existing six-hour pull brings the history, source and PDF down; Documents resume symlinks follow. `~/Documents/asc_downloads.json` is a symlink to the current `resume/ios-downloads.json` aggregate after its original snapshot was archived; read the current `apps` mapping rather than the legacy array format.
 
@@ -175,16 +175,17 @@ Source: [itch.io server-side API](https://itch.io/docs/api/serverside).
 - Reporting dates stay attached to the snapshots; old totals are never described as freshly fetched. No switch to public Play Store milestone estimates, new API key, publishing key or owner credential happens automatically.
 
 
-## Public release downloads, Homebrew and Chrome users
+## Public release downloads, Homebrew and Chrome installs
 
 `distribution_counts.py` runs daily after mobile/npm composition. Configuration is
 `distribution-counts.json`; audit snapshots are committed to the README repository
 at `profile-automation/distribution-counts.json`. `DISTRIBUTION_FORCE=true` bypasses
-the daily cache. The GitHub token is sent only to api.github.com; store pages need
-no credentials. Chrome requests fix `hl=en` and parse only the listing header.
-Only Country Filter and Streaming Auto-Pause are published; no counts are invented
-for local-only extensions. Publicly readable unlisted pages can also be configured.
-Restricted/private listings are not accessed with personal cookies.
+the daily cache. The GitHub token is sent only to api.github.com. Chrome installs come from the publisher-only Chrome Web Store API
+(`publishers.items.queryMetrics`, metric `installs`, full daily history summed). The
+workflow step `cws-auth` gets a short-lived `chromewebstore.readonly` token through the
+`profile-automation` workload identity pool; it is passed only as `CWS_ACCESS_TOKEN`.
+Installs count every store install request, including automated ones; uninstalls are
+not subtracted.
 
 Seven repositories have stable release assets: Fud AI (APK only), LithosAI Bar,
 DesktopWorm, Browser Cookie Bridge, Hash Harbor, and TetherShot. Both releases and
@@ -197,7 +198,7 @@ event total**, not unique users or successful installs. A single npm installatio
 can fetch a release binary too (for example Hash Harbor); both are file downloads.
 Fud AI adds APK download events to its independently verified iOS + Android
 first-time store subtotal. The store snapshots in `resume/` keep their original metric.
-Chrome users are never added to downloads and may decrease.
+Chrome installs are a separate lifetime total per extension and only go up.
 
 TetherShot and Browser Cookie Bridge are in `apoorvdarshan/homebrew-tap`. Their
 casks fetch the same GitHub release DMGs, so those fetches are already represented

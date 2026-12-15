@@ -75,12 +75,12 @@ button { font: inherit; }
 .container { width: 100%; max-width: 38.75rem; margin-inline: auto; padding-inline: 20px; }
 
 .header { z-index: 5; position: relative; margin-top: 15px; margin-bottom: 25px; padding-top: 15px; padding-bottom: 10px; background: var(--background); transition: background-color .2s, transform .3s cubic-bezier(.165,.84,.44,1); }
-.header-container { display: flex; align-items: center; justify-content: space-between; }
+.header-container { display: flex; align-items: center; justify-content: space-between; gap: .75em; }
 .header-name { margin: 0; color: var(--text); font-size: 1.44em; font-weight: 600; line-height: 1; text-decoration: none; }
 .header-name:hover { color: var(--text); }
-.header-actions { display: flex; align-items: center; gap: .7em; }
-.home-link { padding: .1em .55em; border: 1px solid currentColor; border-radius: 2rem; font-size: .7em; line-height: 1.25; text-decoration: none; }
-.toggle-switch { width: 40px; height: 20px; padding: 0; position: relative; border: 1px solid #1f1e1d; border-radius: 2rem; background: #faf9f5; cursor: pointer; transform: translateY(-2px); }
+.header-actions { display: flex; flex-shrink: 0; align-items: center; gap: .7em; }
+.home-link { white-space: nowrap; padding: .1em .55em; border: 1px solid currentColor; border-radius: 2rem; font-size: .7em; line-height: 1.25; text-decoration: none; }
+.toggle-switch { flex-shrink: 0; width: 40px; height: 20px; padding: 0; position: relative; border: 1px solid #1f1e1d; border-radius: 2rem; background: #faf9f5; cursor: pointer; transform: translateY(-2px); }
 .toggle-knob { position: absolute; width: 14px; height: 14px; left: 2px; bottom: 2px; border-radius: 50%; background: #1f1e1d; transition: transform .2s; }
 :root[data-theme='dark'] .toggle-knob { transform: translateX(20px); }
 
@@ -218,6 +218,12 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
   .page-heading h1 { font-size: 2.35em; }
   .content-page .content-heading h1 { font-size: 1.8em; }
   .header-actions { gap: .45em; }
+  .header-name { font-size: 1.2em; }
+  .home-link { padding: .1em .45em; font-size: .62em; }
+}
+
+@media screen and (max-width: 359px) {
+  .header-container { flex-wrap: wrap; row-gap: .5em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

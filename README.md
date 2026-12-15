@@ -8,12 +8,12 @@
 <p align="center">
   <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
 </p>
-<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> - My film studio: short films made entirely in code</p>
+<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=3"> - My film studio: short films made entirely in code</p>
 <!-- featured:end -->
 
 ## Mobile Apps
 <ul>
-  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 19K+" src="https://apoorvdarshan.com/badges/downloads/v1/19K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
+  <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=3"> <img alt="Downloads: 20K+" src="https://apoorvdarshan.com/badges/downloads/v1/20K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
   <li>📈 <strong><a href="https://github.com/apoorvdarshan/verceltics">verceltics</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&amp;v=3"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Open-source iOS hub for hosting, domains, analytics, and uptime</li>
   <li>🤖 <strong><a href="https://github.com/apoorvdarshan/scowld">scowld</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&amp;v=3"> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> - iOS AI companion with a live VRM avatar that sees you</li>
   <li>🚫 <strong><a href="https://github.com/apoorvdarshan/quit-all">quit-all</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - iOS app to quit smoking, alcohol, social media, and more</li>
@@ -22,15 +22,15 @@
 
 ## Games
 <ul>
-  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 3" src="https://apoorvdarshan.com/badges/downloads/v1/3.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
+  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/4.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
   <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
 </ul>
 
 ## Chrome Extensions
 <ul>
-  <li>🗺️ <strong><a href="https://github.com/apoorvdarshan/x-country-filter">x-country-filter</a></strong> <img alt="Users: 100+" src="https://apoorvdarshan.com/badges/users/v1/100%2B.svg"> - Hide X (Twitter) posts from selected countries</li>
+  <li>🗺️ <strong><a href="https://github.com/apoorvdarshan/x-country-filter">x-country-filter</a></strong> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Hide X (Twitter) posts from selected countries</li>
   <li>🆕 <strong><a href="https://github.com/apoorvdarshan/newest-youtube-search">newest-youtube-search</a></strong> - True newest-first YouTube search</li>
-  <li>⏸️ <strong><a href="https://github.com/apoorvdarshan/streaming-autopause">streaming-autopause</a></strong> <img alt="Users: 10+" src="https://apoorvdarshan.com/badges/users/v1/10%2B.svg"> - Auto-pauses Netflix &amp; Prime Video when you switch away</li>
+  <li>⏸️ <strong><a href="https://github.com/apoorvdarshan/streaming-autopause">streaming-autopause</a></strong> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> - Auto-pauses Netflix &amp; Prime Video when you switch away</li>
   <li>🎬 <strong><a href="https://github.com/apoorvdarshan/streaming-indian-filter">streaming-indian-filter</a></strong> - Hides Indian Netflix &amp; Prime Video titles (personal preference)</li>
 </ul>
 
@@ -91,6 +91,7 @@
 
 ## Creative, 3D & Vision
 <ul>
+<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> - Three.js dark mode toggle with a real-time solar eclipse</li>
 <li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>
@@ -193,8 +194,9 @@
       <div>&bull; 🏷️ <strong><a href="https://github.com/python/typeshed/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan">typeshed</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&amp;v=3"> - 2 merged PRs: Add functools.partial.__get__ for…; Fix frozendict constructor: drop…</div>
       <div>&bull; 🤖 <strong><a href="https://github.com/tonyzedginidze/awesome-opensource-ai/pull/664">awesome-opensource-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&amp;v=3"> - docs: add Scowld mobile AI companion</div>
       <div>&bull; ⚡ <strong><a href="https://github.com/akkadotnet/akka.net/pull/8048">akka.net</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=akkadotnet/akka.net&amp;v=3"> - fix: downgrade RemoveChild log from Warning to Debug</div>
-      <div>&bull; 📍 <strong><a href="https://github.com/geopy/geopy/pull/610">geopy</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=geopy/geopy&amp;v=3"> - fix: guard Point.from_string against ReDoS on very long inputs</div>
       <div>&bull; 🔧 <strong><a href="https://github.com/agentclientprotocol/agent-client-protocol/pull/2742">agent-client-protocol</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&amp;v=3"> - add Coincide to Desktop and Web</div>
+      <div>&bull; 📍 <strong><a href="https://github.com/geopy/geopy/pull/610">geopy</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=geopy/geopy&amp;v=3"> - fix: guard Point.from_string against ReDoS on very long inputs</div>
+      <div>&bull; 🔧 <strong><a href="https://github.com/kotest/kotest/pull/6345">kotest</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=kotest/kotest&amp;v=3"> - Skip the kotest task when customGradleTask is not set</div>
       <div>&bull; ↩️ <strong><a href="https://github.com/dry-python/returns/pull/2446">returns</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=dry-python/returns&amp;v=3"> - Fix partial plugin keyword-only argument binding</div>
       <div>&bull; 🔷 <strong><a href="https://github.com/dotnet/fsharp/pull/19317">fsharp</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/fsharp&amp;v=3"> - fix: Seq.empty serializer rendering (by <a href="https://github.com/dotnet"><img alt=".NET" src="https://img.shields.io/badge/.NET-512BD4?style=flat-square&amp;logo=dotnet&amp;logoColor=white"></a>)</div>
       <div>&bull; 🧰 <strong><a href="https://github.com/dynaconf/dynaconf/pull/1421">dynaconf</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=dynaconf/dynaconf&amp;v=3"> - feat: support list values for environment configuration</div>
@@ -222,6 +224,7 @@
       <div>&bull; 🧮 <strong><a href="https://github.com/mpmath/mpmath/pull/1123">mpmath</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=mpmath/mpmath&amp;v=3"> - fix: close leftover figure in plot/cplot/splot on error</div>
       <div>&bull; 🔧 <strong><a href="https://github.com/jaraco/inflect/pull/259">inflect</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaraco/inflect&amp;v=3"> - Handle negative numbers in ordinal() (#192)</div>
       <div>&bull; 🍏 <strong><a href="https://github.com/onmyway133/awesome-swiftui/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan">awesome-swiftui</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=onmyway133/awesome-swiftui&amp;v=3"> - 2 merged PRs: Add Fud AI to iOS open source apps; Add Verceltics to iOS open source apps</div>
+      <div>&bull; 🔧 <strong><a href="https://github.com/miyuchina/mistletoe/pull/284">mistletoe</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=miyuchina/mistletoe&amp;v=3"> - Fix Heading.content leaking the last heading&#39;s text (#212)</div>
       <div>&bull; 🧹 <strong><a href="https://github.com/djlint/djLint/pull/2206">djLint</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&amp;v=3"> - fix: keep template variable in HTML attribute name on one line</div>
       <div>&bull; 📺 <strong><a href="https://github.com/CCExtractor/ccextractor/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan">ccextractor</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&amp;v=3"> - 2 merged PRs: Fix null pointer dereference in…; Fix configuration file parsing bugs…</div>
       <div>&bull; 🎀 <strong><a href="https://github.com/micheles/decorator/pull/186">decorator</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=micheles/decorator&amp;v=3"> - fix: FunctionMaker.create() with return type annotation</div>
