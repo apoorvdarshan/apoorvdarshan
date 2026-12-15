@@ -146,9 +146,37 @@ class VisitorCountsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.update(counters(), config=duplicate)
 
+    def test_a_closed_source_project_linked_to_its_website_gets_its_tile(self):
+        config = json.loads(json.dumps(CONFIG))
+        config['sites'].append({'id': 'last-bus-to-bellwick', 'name': 'Last Bus to Bellwick',
+                                'link': 'https://last-bus-to-bellwick.apoorvdarshan.com/',
+                                'site': 'https://last-bus-to-bellwick.apoorvdarshan.com', 'counter': 'shared'})
+        self.readme.write_text(README.replace('</ul>', (
+            '  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong>'
+            ' <em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/4.svg">'
+            ' - Night bus horror</li>\n</ul>')))
+        self.resume.write_text(RESUME + r'\resumeProjectHeading{\textbf{\href{https://last-bus-to-bellwick.apoorvdarshan.com/}'
+                               r'{Last Bus to Bellwick}} $|$ {\small \textcolor{Maroon}{$\downarrow$ 4}} \textnormal{ (closed '
+                               r'source) -- night bus horror}}{}' '\n')
+        result, problems, missing, stale = self.update(counters(shared={'inkwind': 13, 'last-bus-to-bellwick': 57}),
+                                                       config=config)
+        self.assertEqual((problems, missing, stale), ([], [], []))
+        self.assertIn('<em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/'
+                      '4.svg"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Night '
+                      'bus horror', self.readme.read_text())
+        self.assertIn(r'{$\downarrow$ 4}} $|$ {\small \textcolor{Maroon}{50+ visitors}} \textnormal{ (closed source)',
+                      self.resume.read_text())
+        # Only Apoorv's own sites can stand in for a repository link.
+        for link in ('https://evil.example/', 'https://apoorvdarshan.com.evil.example/',
+                     'http://last-bus-to-bellwick.apoorvdarshan.com/', 'https://last-bus-to-bellwick.apoorvdarshan.com/x'):
+            bad = json.loads(json.dumps(config))
+            bad['sites'][-1]['link'] = link
+            with self.assertRaises(ValueError):
+                self.update(counters(), config=bad)
+
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
-        self.assertEqual(len(sites), 12)
+        self.assertEqual(len(sites), 42)
         self.assertEqual(sorted(key for key, site in sites.items() if site['counter'] != 'shared'),
                          ['billionaire-smash', 'eclipse-toggle'])
 

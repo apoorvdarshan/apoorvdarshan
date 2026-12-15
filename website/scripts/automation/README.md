@@ -276,8 +276,12 @@ run (`visitor-sites.json`): the shared counter at `https://visits.apoorvdarshan.
 counters built into eclipse-toggle (`/api/visits`) and billionaire-smash
 (`/api/visitors`). Every counter includes the visits its site had before it
 existed; the shared counter's starting counts (`SITES` in
-`visit-counter/src/index.js`) are Cloudflare Web Analytics visits since
-2026-09-17, when its data begins, plus Google Search clicks before that day.
+`visit-counter/src/index.js`) are Google Search clicks before 2026-09-17 plus
+the larger of two counts since then: Cloudflare Web Analytics visits (Cloudflare
+keeps a 1-in-10 sample up to 2026-12-06 and exact data from 2026-12-07) or
+Google Search clicks. Taking the larger never counts a visit twice and keeps
+sites whose CSP blocks Cloudflare's script at Google's count. Cloudflare cannot
+see GitHub Pages, so those sites start from their Google Search clicks.
 Sites count a browser at most once a day, and the shared counter also at most
 once every six hours per IP address and browser (kept only as a salted hash).
 
@@ -290,6 +294,11 @@ sum, is
 `profile-automation/visitor-counts.json`; `updated_on` changes only when a count
 does. A counter that cannot be read, or reads lower than before, keeps its last
 count; one never read, or not read for 7 days, fails the step and marks the run
-incomplete while the tiles still publish. To count another site, add it to
-`SITES` (start and origin) and `visitor-sites.json`, show the counter on the site,
-and allow `https://visits.apoorvdarshan.com` in its CSP `connect-src`.
+incomplete while the tiles still publish. `visitor-sites.json` lists every
+unarchived project website on the profile; the shared counter also counts
+healthcare-dashboard and sidebar-menu-panel, which have no profile entry and so
+no tile. Each entry's `name` and `link` match its README entry; a closed-source
+project links its own apoorvdarshan.com website instead of a repository (Last
+Bus to Bellwick). To count another site, add it to `SITES` (start and origin)
+and `visitor-sites.json`, show the counter on the site, and allow
+`https://visits.apoorvdarshan.com` in its CSP `connect-src`.

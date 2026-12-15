@@ -25,7 +25,8 @@ STALE_DAYS = 7
 SHARED = 'https://visits.apoorvdarshan.com/v1'
 HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
 ID = re.compile(r'[a-z0-9-]{1,64}')
-LINK = re.compile(r'https://github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}')
+# A project's README link: its repository, or for a closed-source project its own website on apoorvdarshan.com.
+LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/)')
 TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v[0-9]+/[^"]*\.svg">')
 RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ visitors\}\}')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the "

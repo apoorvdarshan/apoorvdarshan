@@ -86,6 +86,216 @@
       "link": "https://github.com/apoorvdarshan/daxerly",
       "site": "https://daxerly.apoorvdarshan.com",
       "counter": "shared"
+    },
+    {
+      "id": "fud-ai",
+      "name": "fud-ai",
+      "link": "https://github.com/apoorvdarshan/fud-ai",
+      "site": "https://www.fud-ai.app",
+      "counter": "shared"
+    },
+    {
+      "id": "verceltics",
+      "name": "verceltics",
+      "link": "https://github.com/apoorvdarshan/verceltics",
+      "site": "https://verceltics.com",
+      "counter": "shared"
+    },
+    {
+      "id": "scowld",
+      "name": "scowld",
+      "link": "https://github.com/apoorvdarshan/scowld",
+      "site": "https://scowld.xyz",
+      "counter": "shared"
+    },
+    {
+      "id": "quit-all",
+      "name": "quit-all",
+      "link": "https://github.com/apoorvdarshan/quit-all",
+      "site": "https://quit-all.com",
+      "counter": "shared"
+    },
+    {
+      "id": "coincide",
+      "name": "coincide",
+      "link": "https://github.com/apoorvdarshan/coincide",
+      "site": "https://coincide.dev",
+      "counter": "shared"
+    },
+    {
+      "id": "compilm",
+      "name": "Compilm",
+      "link": "https://github.com/apoorvdarshan/compilm",
+      "site": "https://compilm.com",
+      "counter": "shared"
+    },
+    {
+      "id": "pcm-notes",
+      "name": "pcm-notes",
+      "link": "https://github.com/apoorvdarshan/pcm-notes",
+      "site": "https://pcm-notes.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "browser-cookie-bridge",
+      "name": "browser-cookie-bridge",
+      "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
+      "site": "https://cookiebridge.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "tethershot",
+      "name": "TetherShot",
+      "link": "https://github.com/apoorvdarshan/TetherShot",
+      "site": "https://tethershot.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "abysm",
+      "name": "abysm",
+      "link": "https://github.com/apoorvdarshan/abysm",
+      "site": "https://abysm.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "last-bus-to-bellwick",
+      "name": "Last Bus to Bellwick",
+      "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
+      "site": "https://last-bus-to-bellwick.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "bmw",
+      "name": "bmw",
+      "link": "https://github.com/apoorvdarshan/bmw",
+      "site": "https://bmw.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "compress-image",
+      "name": "compress-image",
+      "link": "https://github.com/apoorvdarshan/compress-image",
+      "site": "https://compress-image.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "doodle-beats",
+      "name": "doodle-beats",
+      "link": "https://github.com/apoorvdarshan/doodle-beats",
+      "site": "https://doodle-beats.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "drawtica",
+      "name": "drawtica",
+      "link": "https://github.com/apoorvdarshan/drawtica",
+      "site": "https://drawtica.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "dtu-clone",
+      "name": "dtu-clone",
+      "link": "https://github.com/apoorvdarshan/dtu-clone",
+      "site": "https://dtu-clone.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "gesture-keyboard",
+      "name": "gesture-keyboard",
+      "link": "https://github.com/apoorvdarshan/gesture-keyboard",
+      "site": "https://gesture-keyboard.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "monster-energy",
+      "name": "monster-energy",
+      "link": "https://github.com/apoorvdarshan/monster-energy",
+      "site": "https://monster-energy.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "peek-a-pupil",
+      "name": "peek-a-pupil",
+      "link": "https://github.com/apoorvdarshan/peek-a-pupil",
+      "site": "https://peek-a-pupil.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "random-cat-facts",
+      "name": "random-cat-facts",
+      "link": "https://github.com/apoorvdarshan/random-cat-facts",
+      "site": "https://random-cat-facts.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "random-dog-images",
+      "name": "random-dog-images",
+      "link": "https://github.com/apoorvdarshan/random-dog-images",
+      "site": "https://random-dog-images.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "redbull",
+      "name": "redbull",
+      "link": "https://github.com/apoorvdarshan/redbull",
+      "site": "https://redbull.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "resume-codes",
+      "name": "resume-codes",
+      "link": "https://github.com/apoorvdarshan/resume-codes",
+      "site": "https://resume-codes.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "simon-says",
+      "name": "simon-says",
+      "link": "https://github.com/apoorvdarshan/simon-says",
+      "site": "https://simon-says.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "slot-machine-date-picker",
+      "name": "slot-machine-date-picker",
+      "link": "https://github.com/apoorvdarshan/slot-machine-date-picker",
+      "site": "https://slot-machine-date-picker.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "todo-app",
+      "name": "todo-app",
+      "link": "https://github.com/apoorvdarshan/todo-app",
+      "site": "https://todo-app.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "toggle-button",
+      "name": "toggle-button",
+      "link": "https://github.com/apoorvdarshan/toggle-button",
+      "site": "https://toggle-button.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "zombie-game",
+      "name": "zombie-game",
+      "link": "https://github.com/apoorvdarshan/zombie-game",
+      "site": "https://zombie-game.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "zyro",
+      "name": "zyro",
+      "link": "https://github.com/apoorvdarshan/zyro",
+      "site": "https://zyro.apoorvdarshan.com",
+      "counter": "shared"
+    },
+    {
+      "id": "spotify-clone",
+      "name": "spotify-clone",
+      "link": "https://github.com/apoorvdarshan/spotify-clone",
+      "site": "https://apoorvdarshan.github.io/spotify-clone/",
+      "counter": "shared"
     }
   ]
 }
