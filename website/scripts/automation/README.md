@@ -283,10 +283,10 @@ once every six hours per IP address and browser (kept only as a salted hash).
 
 A project's maroon **Visitors** tile (`/badges/visitors/v1/<label>.svg`), its
 count on the site and its résumé heading count appear once it reaches 50 visitors
-and go away below that. The résumé Highlights line adds up every site. The
-README header and the site intro show no visitor total: Apoorv removed it there
-because, beside the site's own footer count, it read as that site's count. The
-audit snapshot is
+and go away below that. No visitor total is shown in the README header, the
+site intro or the résumé: Apoorv removed it because, beside the site's own
+footer count, it read as that site's count. The audit snapshot, which keeps the
+sum, is
 `profile-automation/visitor-counts.json`; `updated_on` changes only when a count
 does. A counter that cannot be read, or reads lower than before, keeps its last
 count; one never read, or not read for 7 days, fails the step and marks the run

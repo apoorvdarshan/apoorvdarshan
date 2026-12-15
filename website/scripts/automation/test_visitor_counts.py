@@ -18,8 +18,7 @@ README = ('# Hi\n\n<a href="x"><img alt="Total stars: 800+" src="https://apoorvd
           ' - Toggle</li>\n'
           '  <li>🖋 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Scrolls</li>\n'
           '</ul>\n')
-RESUME = (r'\small{\item{\textbf{\textcolor{Maroon}{0} total website visitors} across my websites}}' '\n'
-          r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/billionaire-smash}{billionaire-smash}}'
+RESUME = (r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/billionaire-smash}{billionaire-smash}}'
           r' \textnormal{ -- Voting}}{}' '\n'
           r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/inkwind}{inkwind}} $|$ {\small '
           r'$\bigstar$ 3 stars} \textnormal{ -- Scrolls}}{}' '\n')
@@ -76,7 +75,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('inkwind</a></strong> - Scrolls', readme)
         self.assertIn('Total stars: 800+', readme)
         resume = self.resume.read_text()
-        self.assertIn(r'\textcolor{Maroon}{6K+} total website visitors', resume)
+        self.assertNotIn('total website visitors', resume)
         self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}} \textnormal{ -- Voting}', resume)
         self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal{ -- Scrolls}', resume)
         saved = json.loads(self.snapshot.read_text())
@@ -105,7 +104,7 @@ class VisitorCountsTest(unittest.TestCase):
                           'inkwind': (13, '2026-12-15')})
         self.assertEqual(len(problems), 3, problems)
         self.assertEqual((missing, stale), ([], []))
-        self.assertIn(r'\textcolor{Maroon}{6K+} total website visitors', self.resume.read_text())
+        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}}', self.resume.read_text())
 
     def test_a_counter_never_read_is_missing_and_one_unread_for_a_week_is_stale(self):
         result, problems, missing, stale = self.update(counters(fail={vc.SHARED}))
@@ -113,9 +112,9 @@ class VisitorCountsTest(unittest.TestCase):
         result, problems, missing, stale = self.update(counters(fail={ECLIPSE}), NOW + timedelta(days=8))
         self.assertEqual((missing, stale), ([], ['eclipse-toggle']))
 
-    def test_a_missing_readme_entry_or_resume_total_changes_nothing(self):
+    def test_a_missing_readme_entry_or_duplicate_resume_entry_changes_nothing(self):
         for readme, resume in ((README.replace('billionaire-smash">', 'billionaire-smash-old">'), RESUME),
-                               (README, RESUME.replace('total website visitors', 'website visitors in total'))):
+                               (README, RESUME + RESUME.splitlines(keepends=True)[0])):
             self.readme.write_text(readme)
             self.resume.write_text(resume)
             with self.assertRaises(ValueError):

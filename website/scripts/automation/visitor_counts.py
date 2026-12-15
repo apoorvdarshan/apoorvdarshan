@@ -3,10 +3,10 @@
 Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
 (visit-counter/ in this repository) for the sites without one of their own, and the counters built into
 eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
-A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors; the
-résumé Highlights line adds up every site. The README header and the site intro show no visitor total (Apoorv's
-choice). A counter that cannot be read, or that reads lower than before (a reset), keeps its last count, so a
-failure never shows a lower number.
+A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors. No
+visitor total is shown anywhere (Apoorv's choice); the snapshot keeps the sum for the audit. A counter that
+cannot be read, or that reads lower than before (a reset), keeps its last count, so a failure never shows a
+lower number.
 """
 import json
 import os
@@ -27,7 +27,6 @@ HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorv
 ID = re.compile(r'[a-z0-9-]{1,64}')
 LINK = re.compile(r'https://github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}')
 TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v1/[^"]*\.svg">')
-RESUME_TOTAL = re.compile(r'(\\textcolor\{Maroon\}\{)[^{}$]+(\} total website visitors)')
 RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ visitors\}\}')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the "
         'shared counter at visits.apoorvdarshan.com or the counter built into the site. Each counter started from '
@@ -202,9 +201,6 @@ def update(readme_path, resume_path, config, now, request=fetch):
         label = badge(row['visitors']) if row['shown'] else None
         readme = set_tile(readme, sites[row['id']], label)
         resume = set_resume_count(resume, sites[row['id']], label)
-    label = result['badge']
-    resume, found = RESUME_TOTAL.subn(lambda match: match[1] + label + match[2], resume)
-    check(found == 1, 'Expected one total website visitors line in the resume')
     # Every check passed; replace each managed file atomically, and only when it changed.
     outputs = {readme_path: readme, resume_path: resume, snapshot_path: json.dumps(result, indent=2) + '\n'}
     for path, content in outputs.items():
