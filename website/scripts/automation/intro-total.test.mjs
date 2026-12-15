@@ -21,3 +21,11 @@ test('the README header follower total reaches the site intro beside the downloa
   assert.ok(!intro.tagline.includes('15K'))
   assert.equal(parseReadme(readme('')).intro.totalFollowers, '')
 })
+
+test('the README header star total reaches the site intro beside the other totals', () => {
+  const badges = '<a href="x"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a> <a href="y"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v1/15K%2B.svg"></a> <a href="z"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg"></a>\n\n'
+  const { intro } = parseReadme(readme(badges))
+  assert.deepEqual([intro.totalDownloads, intro.totalFollowers, intro.totalStars], ['47K+', '15K+', '800+'])
+  assert.ok(!intro.tagline.includes('800'))
+  assert.equal(parseReadme(readme('')).intro.totalStars, '')
+})

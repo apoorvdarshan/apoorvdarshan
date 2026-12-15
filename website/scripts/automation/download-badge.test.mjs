@@ -93,3 +93,16 @@ test('the README header follower total renders its own labelled, cacheable badge
     assert.equal(response.status, 404)
   }
 })
+
+test('the README header star total renders its own labelled, cacheable badge', async () => {
+  for (const label of ['0', '800+', '1K+']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v1/${encodeURIComponent(label)}.svg`), noAssets)
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('Cache-Control'), /immutable/)
+    const svg = await response.text()
+    assert.ok(svg.includes(`<title>Total stars: ${label}</title>`))
+    assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total stars</text>'))
+  }
+  const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v1/%3Cb%3E.svg`), noAssets)
+  assert.equal(response.status, 404)
+})

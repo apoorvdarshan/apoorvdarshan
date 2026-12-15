@@ -312,6 +312,7 @@ export function parseReadme(readme) {
   const statement = beforeApps.split('\n').find((line) => line.startsWith('> '))?.slice(2) ?? ''
   const totalDownloads = beforeApps.match(/<img alt="Total downloads: ([^"]+)"/)?.[1] ?? ''
   const totalFollowers = beforeApps.match(/<img alt="Total followers: ([^"]+)"/)?.[1] ?? ''
+  const totalStars = beforeApps.match(/<img alt="Total stars: ([^"]+)"/)?.[1] ?? ''
   const activitySection = section(readme, '## GitHub Activity', '## What I Use')
   const activityImage = activitySection.match(/<img src="([^"]+)"/)?.[1] ?? ''
   const philosophySection = section(readme, '### Philosophy')
@@ -331,6 +332,7 @@ export function parseReadme(readme) {
       statement: plainText(statement),
       totalDownloads: decode(totalDownloads),
       totalFollowers: decode(totalFollowers),
+      totalStars: decode(totalStars),
     },
     technologies,
     apps: htmlEntries(readme, '## Mobile Apps', '## Games'),

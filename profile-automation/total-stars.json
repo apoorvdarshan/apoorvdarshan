@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
+  "total": 881,
+  "badge": "800+",
+  "repositories_counted": 91,
+  "updated_on": "2026-12-15",
+  "note": "Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are not counted: their stars belong to the projects they copy. Repositories without stars are counted but not listed. Refreshed on every profile refresh run; a failed or implausible reading keeps the last total.",
+  "repositories": [
+    {
+      "name": "fud-ai",
+      "url": "https://github.com/apoorvdarshan/fud-ai",
+      "stars": 597
+    },
+    {
+      "name": "verceltics",
+      "url": "https://github.com/apoorvdarshan/verceltics",
+      "stars": 45
+    },
+    {
+      "name": "scowld",
+      "url": "https://github.com/apoorvdarshan/scowld",
+      "stars": 42
+    },
+    {
+      "name": "crossposter",
+      "url": "https://github.com/apoorvdarshan/crossposter",
+      "stars": 39,
+      "archived": true
+    },
+    {
+      "name": "TetherShot",
+      "url": "https://github.com/apoorvdarshan/TetherShot",
+      "stars": 30
+    },
+    {
+      "name": "coincide-archived",
+      "url": "https://github.com/apoorvdarshan/coincide-archived",
+      "stars": 20,
+      "archived": true
+    },
+    {
+      "name": "browser-cookie-bridge",
+      "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
+      "stars": 16
+    },
+    {
+      "name": "github-readme-contribution-merger",
+      "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
+      "stars": 16
+    },
+    {
+      "name": "dob-selector",
+      "url": "https://github.com/apoorvdarshan/dob-selector",
+      "stars": 9
+    },
+    {
+      "name": "compilm",
+      "url": "https://github.com/apoorvdarshan/compilm",
+      "stars": 6
+    },
+    {
+      "name": "headshot-tracker",
+      "url": "https://github.com/apoorvdarshan/headshot-tracker",
+      "stars": 6
+    },
+    {
+      "name": "claw-c",
+      "url": "https://github.com/apoorvdarshan/claw-c",
+      "stars": 5,
+      "archived": true
+    },
+    {
+      "name": "coincide",
+      "url": "https://github.com/apoorvdarshan/coincide",
+      "stars": 5
+    },
+    {
+      "name": "newest-youtube-search",
+      "url": "https://github.com/apoorvdarshan/newest-youtube-search",
+      "stars": 3
+    },
+    {
+      "name": "spotify-clone",
+      "url": "https://github.com/apoorvdarshan/spotify-clone",
+      "stars": 3
+    },
+    {
+      "name": "zombie-game",
+      "url": "https://github.com/apoorvdarshan/zombie-game",
+      "stars": 3
+    },
+    {
+      "name": "delts",
+      "url": "https://github.com/apoorvdarshan/delts",
+      "stars": 2,
+      "archived": true
+    },
+    {
+      "name": "dtu-clone",
+      "url": "https://github.com/apoorvdarshan/dtu-clone",
+      "stars": 2
+    },
+    {
+      "name": "peek-a-pupil",
+      "url": "https://github.com/apoorvdarshan/peek-a-pupil",
+      "stars": 2
+    },
+    {
+      "name": "simon-says",
+      "url": "https://github.com/apoorvdarshan/simon-says",
+      "stars": 2
+    },
+    {
+      "name": "slot-machine-date-picker",
+      "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
+      "stars": 2
+    },
+    {
+      "name": "toggle-button",
+      "url": "https://github.com/apoorvdarshan/toggle-button",
+      "stars": 2
+    },
+    {
+      "name": "x-country-filter",
+      "url": "https://github.com/apoorvdarshan/x-country-filter",
+      "stars": 2
+    },
+    {
+      "name": "apoorvdarshan",
+      "url": "https://github.com/apoorvdarshan/apoorvdarshan",
+      "stars": 1
+    },
+    {
+      "name": "bmw",
+      "url": "https://github.com/apoorvdarshan/bmw",
+      "stars": 1
+    },
+    {
+      "name": "chatcraft-frontend",
+      "url": "https://github.com/apoorvdarshan/chatcraft-frontend",
+      "stars": 1
+    },
+    {
+      "name": "compress-image",
+      "url": "https://github.com/apoorvdarshan/compress-image",
+      "stars": 1
+    },
+    {
+      "name": "DesktopWorm",
+      "url": "https://github.com/apoorvdarshan/DesktopWorm",
+      "stars": 1
+    },
+    {
+      "name": "doodle-beats",
+      "url": "https://github.com/apoorvdarshan/doodle-beats",
+      "stars": 1
+    },
+    {
+      "name": "drawtica",
+      "url": "https://github.com/apoorvdarshan/drawtica",
+      "stars": 1
+    },
+    {
+      "name": "gesture-keyboard",
+      "url": "https://github.com/apoorvdarshan/gesture-keyboard",
+      "stars": 1
+    },
+    {
+      "name": "healthcare-dashboard",
+      "url": "https://github.com/apoorvdarshan/healthcare-dashboard",
+      "stars": 1
+    },
+    {
+      "name": "helios-01",
+      "url": "https://github.com/apoorvdarshan/helios-01",
+      "stars": 1
+    },
+    {
+      "name": "karasufumi",
+      "url": "https://github.com/apoorvdarshan/karasufumi",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "linkedin-connection-sender",
+      "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "macbook-24x7-agents",
+      "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
+      "stars": 1
+    },
+    {
+      "name": "monster-energy",
+      "url": "https://github.com/apoorvdarshan/monster-energy",
+      "stars": 1
+    },
+    {
+      "name": "pcm-notes",
+      "url": "https://github.com/apoorvdarshan/pcm-notes",
+      "stars": 1
+    },
+    {
+      "name": "random-cat-facts",
+      "url": "https://github.com/apoorvdarshan/random-cat-facts",
+      "stars": 1
+    },
+    {
+      "name": "random-dog-images",
+      "url": "https://github.com/apoorvdarshan/random-dog-images",
+      "stars": 1
+    },
+    {
+      "name": "re7-mac-controller-fix",
+      "url": "https://github.com/apoorvdarshan/re7-mac-controller-fix",
+      "stars": 1
+    },
+    {
+      "name": "redbull",
+      "url": "https://github.com/apoorvdarshan/redbull",
+      "stars": 1
+    },
+    {
+      "name": "sidebar-menu-panel",
+      "url": "https://github.com/apoorvdarshan/sidebar-menu-panel",
+      "stars": 1
+    },
+    {
+      "name": "todo-app",
+      "url": "https://github.com/apoorvdarshan/todo-app",
+      "stars": 1
+    },
+    {
+      "name": "zyro",
+      "url": "https://github.com/apoorvdarshan/zyro",
+      "stars": 1
+    }
+  ]
+}

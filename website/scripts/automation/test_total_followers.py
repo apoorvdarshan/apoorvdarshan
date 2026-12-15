@@ -21,6 +21,8 @@ CONFIG = {'version': 1, 'accounts': [
     {'id': 'x:a', 'name': 'X', 'url': 'https://x.com/a', 'source': 'signed-in'},
 ]}
 ENV = {'GH_TOKEN': 'gh-token', 'YOUTUBE_API_KEY': 'yt-key'}
+RESUME_TEX = (r'\small{\item{\textbf{\textcolor{Maroon}{$\downarrow$ 47K+} total downloads} across my apps}}' '\n'
+              r'\small{\item{\textbf{\textcolor{Maroon}{1K+} total followers} across LinkedIn}}' '\n')
 
 
 def api(overrides=None):
@@ -136,7 +138,7 @@ class TotalFollowersTest(unittest.TestCase):
         self.assertEqual((missing, stale), ([], ['linkedin:a', 'x:a']))
         self.assertEqual(result['updated_on'], saved['updated_on'])
 
-    def test_update_rewrites_the_header_badge_and_snapshot(self):
+    def test_update_rewrites_the_header_badge_resume_line_and_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             readme = Path(folder) / 'README.md'
             readme.write_text(
@@ -144,29 +146,46 @@ class TotalFollowersTest(unittest.TestCase):
                 'src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a> <a href="y">'
                 '<img alt="Total followers: 1K+" src="https://apoorvdarshan.com/badges/total-followers/v1/1K%2B.svg">'
                 '</a>\n')
+            resume = Path(folder) / 'resume.tex'
+            resume.write_text(RESUME_TEX)
             env = {**ENV, 'SIGNED_IN_FOLLOWERS': signed({'linkedin:a': 14110, 'x:a': 670})}
-            result, *_ = tf.update(readme, CONFIG, env, NOW, api())
+            result, *_ = tf.update(readme, resume, CONFIG, env, NOW, api())
             text = readme.read_text()
             self.assertIn('<img alt="Total followers: 15K+" '
                           'src="https://apoorvdarshan.com/badges/total-followers/v1/15K%2B.svg">', text)
             self.assertIn('Total downloads: 47K+', text)
+            tex = resume.read_text()
+            self.assertIn(r'\textbf{\textcolor{Maroon}{15K+} total followers} across LinkedIn', tex)
+            self.assertIn(r'\textcolor{Maroon}{$\downarrow$ 47K+} total downloads', tex)
             snapshot = json.loads((Path(folder) / 'profile-automation/total-followers.json').read_text())
             self.assertEqual((snapshot['total'], snapshot['public_checked_on']), (result['total'], '2026-12-15'))
             # Later the same day only the signed-in data is merged; the public APIs are not called again.
             request = api()
-            tf.update(readme, CONFIG, env, NOW + timedelta(hours=6), request)
+            tf.update(readme, resume, CONFIG, env, NOW + timedelta(hours=6), request)
             self.assertEqual(request.calls, [])
-            tf.update(readme, CONFIG, {**env, 'FOLLOWERS_FORCE': 'true'}, NOW + timedelta(hours=6), request)
+            tf.update(readme, resume, CONFIG, {**env, 'FOLLOWERS_FORCE': 'true'}, NOW + timedelta(hours=6), request)
             self.assertTrue(request.calls)
 
-    def test_update_needs_exactly_one_header_badge(self):
-        with tempfile.TemporaryDirectory() as folder:
-            readme = Path(folder) / 'README.md'
-            readme.write_text('# Hi\n')
-            with self.assertRaises(ValueError):
-                tf.update(readme, CONFIG, {**ENV, 'SIGNED_IN_FOLLOWERS': signed({'linkedin:a': 1})}, NOW, api())
-            self.assertFalse((Path(folder) / 'profile-automation/total-followers.json').exists())
+    def test_update_needs_exactly_one_badge_and_resume_line(self):
+        env = {**ENV, 'SIGNED_IN_FOLLOWERS': signed({'linkedin:a': 1})}
+        badge = '<img alt="Total followers: 1K+" src="https://apoorvdarshan.com/badges/total-followers/v1/1K%2B.svg">\n'
+        for readme_text, resume_text in [('# Hi\n', RESUME_TEX), (badge, '\\section{Highlights}\n'),
+                                         (badge + badge, RESUME_TEX)]:
+            with tempfile.TemporaryDirectory() as folder:
+                readme = Path(folder) / 'README.md'
+                readme.write_text(readme_text)
+                resume = Path(folder) / 'resume.tex'
+                resume.write_text(resume_text)
+                with self.assertRaises(ValueError):
+                    tf.update(readme, resume, CONFIG, env, NOW, api())
+                # Nothing is written unless every managed file can be updated.
+                self.assertEqual((readme.read_text(), resume.read_text()), (readme_text, resume_text))
+                self.assertFalse((Path(folder) / 'profile-automation/total-followers.json').exists())
 
+    def test_the_real_readme_and_resume_carry_one_badge_and_one_line(self):
+        root = Path(tf.__file__).resolve().parents[3]
+        self.assertEqual(len(tf.HEADER.findall((root / 'README.md').read_text())), 1)
+        self.assertEqual(len(tf.RESUME.findall((root / 'resume/Apoorv_Darshan_Resume.tex').read_text())), 1)
     def test_the_real_configuration_is_consistent(self):
         config = json.loads(Path(tf.__file__).with_name('total-followers.json').read_text())
         ids = [account['id'] for account in config['accounts']]

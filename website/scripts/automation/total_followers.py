@@ -1,4 +1,5 @@
-"""Total followers across Apoorv's social accounts and his products' accounts, for the README header badge.
+"""Total followers across Apoorv's social accounts and his products' accounts, for the README header badge, the site intro and
+the résumé.
 
 Public accounts are read here from their public APIs once per UTC day. Accounts that need a signed-in
 browser (LinkedIn, Instagram, X, Product Hunt, Medium, Pinterest and Spotify) and DEV, whose follower list
@@ -23,6 +24,7 @@ HOSTS = {'api.github.com', 'public.api.bsky.app', 'mastodon.social', 'www.google
          'decapi.me'}
 HEADER = re.compile(r'<img alt="Total followers: [^"]*" '
                     r'src="https://apoorvdarshan\.com/badges/total-followers/v1/[^"]*\.svg">')
+RESUME = re.compile(r'(\\textcolor\{Maroon\}\{)[^{}$]+(\} total followers)')
 STALE_DAYS = 7
 NOTE = ("Sum of the latest follower count of every account listed here: Apoorv Darshan's social accounts and "
         'the accounts of his products (Fud AI, Verceltics and Compilm). Someone who follows on two platforms '
@@ -204,8 +206,8 @@ def refresh(config, saved, now, raw_signed_in, env, fetch_public, request=fetch)
     return result, problems, missing, stale
 
 
-def update(readme_path, config, env, now, request=fetch):
-    """Refresh the audit snapshot and the README header badge."""
+def update(readme_path, resume_path, config, env, now, request=fetch):
+    """Refresh the audit snapshot, the README header badge and the résumé highlight."""
     fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
     snapshot_path = readme_path.parent / 'profile-automation/total-followers.json'
     saved = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
@@ -221,8 +223,10 @@ def update(readme_path, config, env, now, request=fetch):
              f'{quote(label, safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme_path.read_text())
     check(found == 1, 'Expected one total followers badge in the README header')
+    resume, found = RESUME.subn(lambda match: match[1] + label + match[2], resume_path.read_text())
+    check(found == 1, 'Expected one total followers line in the resume')
     # Every check passed; replace each managed file atomically, and only when it changed.
-    outputs = {readme_path: readme, snapshot_path: json.dumps(result, indent=2) + '\n'}
+    outputs = {readme_path: readme, resume_path: resume, snapshot_path: json.dumps(result, indent=2) + '\n'}
     for path, content in outputs.items():
         if not path.exists() or path.read_text() != content:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -235,7 +239,9 @@ def update(readme_path, config, env, now, request=fetch):
 def main():
     config = json.loads(Path(__file__).with_name('total-followers.json').read_text())
     readme_path = Path(os.environ.get('PROFILE_README_PATH', '../README.md'))
-    result, problems, missing, stale = update(readme_path, config, os.environ, datetime.now(timezone.utc))
+    resume_path = Path(os.environ.get('PROFILE_RESUME_PATH', '../resume/Apoorv_Darshan_Resume.tex'))
+    result, problems, missing, stale = update(readme_path, resume_path, config, os.environ,
+                                              datetime.now(timezone.utc))
     lines = [f'## Total followers: {result["total"]:,} ({result["badge"]})', '',
              '| Account | Followers | Last read |', '| --- | ---: | --- |']
     lines += [f'| [{row["name"]}]({row["url"]}) | {row["followers"]:,} | {row["checked_on"]}, {row["read"]} |'

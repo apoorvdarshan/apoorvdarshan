@@ -195,6 +195,17 @@ jobs:
         run: |
           echo '::warning::Follower total check failed or a count is stale. The last verified counts are kept; the next run retries.'
           echo 'Follower total check failed or a count is stale; kept the last verified counts. See the follower step for details.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Total GitHub stars across my repositories
+        id: total-stars
+        continue-on-error: true
+        run: python3 scripts/automation/total_stars.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Keep the last star total if the star check fails
+        if: steps.total-stars.outcome == 'failure'
+        run: |
+          echo '::warning::GitHub star total check failed. The last verified total is kept; the next run retries.'
+          echo 'GitHub star total check failed; kept the last verified total. See the star step for details.' >> "$GITHUB_STEP_SUMMARY"
       - name: Install resume build tools
         run: |
           sudo apt-get update -qq
@@ -262,7 +273,7 @@ jobs:
               git -C "$repo" push origin HEAD:main
             fi
           }
-          commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json profile-automation/total-downloads.json profile-automation/total-followers.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json
+          commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json profile-automation/total-downloads.json profile-automation/total-followers.json profile-automation/total-stars.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json
       - name: Save the live sitemap for IndexNow
         continue-on-error: true
         run: node scripts/indexnow.mjs --snapshot
@@ -277,7 +288,7 @@ jobs:
         run: node scripts/indexnow.mjs
       - name: Report incomplete download refresh
         # Publish valid updates first, then expose failures instead of a green fallback run.
-        if: ${{ !cancelled() && (steps.play-auth.outcome == 'failure' || steps.android-downloads.outcome == 'failure' || steps.ios-downloads.outcome == 'failure' || steps.npm-downloads.outcome == 'failure' || steps.pypi-downloads.outcome == 'failure' || steps.itch-downloads.outcome == 'failure' || steps.cws-auth.outcome == 'failure' || steps.distribution-counts.outcome == 'failure' || steps.total-downloads.outcome == 'failure' || steps.total-followers.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.play-auth.outcome == 'failure' || steps.android-downloads.outcome == 'failure' || steps.ios-downloads.outcome == 'failure' || steps.npm-downloads.outcome == 'failure' || steps.pypi-downloads.outcome == 'failure' || steps.itch-downloads.outcome == 'failure' || steps.cws-auth.outcome == 'failure' || steps.distribution-counts.outcome == 'failure' || steps.total-downloads.outcome == 'failure' || steps.total-followers.outcome == 'failure' || steps.total-stars.outcome == 'failure') }}
         run: |
           echo '::error::Download refresh incomplete. Failed sources retain their last verified counts; the next scheduled run retries. See the earlier steps for the affected source and build/deployment status.'
           echo '## Download refresh needs attention' >> "$GITHUB_STEP_SUMMARY"

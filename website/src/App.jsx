@@ -10,6 +10,13 @@ const ROUTES = new Set(['/', '/experience', '/education', '/projects', '/open-so
 const RESUME_URL = '/resume'
 const RESUME_FILENAME = 'Apoorv_Darshan_Resume.pdf'
 
+// The README header totals, kept short on one line in the intro.
+const INTRO_TOTALS = [
+  { key: 'downloads', icon: '↓', value: profile.intro.totalDownloads, label: 'downloads' },
+  { key: 'followers', icon: '', value: profile.intro.totalFollowers, label: 'followers' },
+  { key: 'stars', icon: '★', value: profile.intro.totalStars, label: 'GitHub stars' },
+].filter(total => total.value)
+
 const NAME_OVERRIDES = {
   'fud-ai': 'Fud AI',
   'freeCodeCamp': 'freeCodeCamp',
@@ -504,11 +511,13 @@ function HomePage({ navigate }) {
       <section className="intro">
         <p>Apoorv Darshan is an AI-powered builder in Delhi, building web apps, mobile apps, bots, APIs, and everything in between.</p>
         <p className="intro-deck">{profile.intro.statement}</p>
-        {profile.intro.totalDownloads && (
-          <p className="intro-total"><strong><span aria-hidden="true">↓ </span>{profile.intro.totalDownloads}</strong> total downloads across my apps, games, extensions and tools</p>
-        )}
-        {profile.intro.totalFollowers && (
-          <p className="intro-total"><strong>{profile.intro.totalFollowers}</strong> followers across LinkedIn, X, GitHub, Instagram, YouTube and more</p>
+        {INTRO_TOTALS.length > 0 && (
+          <p className="intro-total">
+            {INTRO_TOTALS.flatMap(({ key, icon, value, label }, index) => [
+              index > 0 ? '\u00a0· ' : null,
+              <span key={key} className="intro-stat"><strong>{icon && <span aria-hidden="true">{icon} </span>}{value}</strong> {label}</span>,
+            ])}
+          </p>
         )}
       </section>
 

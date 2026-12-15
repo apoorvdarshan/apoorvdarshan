@@ -236,7 +236,7 @@ run incomplete.
 `total-followers.json` (Apoorv's social accounts and those of Fud AI, Verceltics
 and Compilm) into the README header **Total followers** badge, served by the
 Worker at `/badges/total-followers/v1/<label>.svg`, and, through the README, the
-site intro. It is not on the résumé. Public accounts (GitHub, Bluesky, Mastodon,
+site intro and the résumé Highlights line. Public accounts (GitHub, Bluesky, Mastodon,
 YouTube, daily.dev, and Twitch through decapi.me) are read from public APIs once
 per UTC day; YouTube uses the `YOUTUBE_API_KEY` secret, sent only in the
 `x-goog-api-key` header.
@@ -255,3 +255,15 @@ above triple the last count is ignored as a misread page. The audit snapshot is
 does. An account never read, or not read for 7 days, fails the step and marks the
 run incomplete while the badge still publishes. Run the workflow with
 `refresh_followers` to recheck the public accounts the same day.
+
+## Total stars
+
+`total_stars.py` adds up the stars of every public repository the GitHub account
+owns on every refresh run, archived ones included and forks excluded (their stars
+belong to the projects they copy). It updates the README header **Total stars**
+badge (`/badges/total-stars/v1/<label>.svg`), through the README the site intro,
+and the résumé Highlights line. The audit snapshot
+`profile-automation/total-stars.json` lists every repository with stars;
+`updated_on` changes only when a count does. A failed read, or half the stars
+gone together with a tenth of the repositories (an incomplete listing), keeps the
+last total and marks the run incomplete.
