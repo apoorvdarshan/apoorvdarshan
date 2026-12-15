@@ -425,6 +425,9 @@ function HomePage({ navigate }) {
       <section className="intro">
         <p>Apoorv Darshan is an AI-powered builder in Delhi, building web apps, mobile apps, bots, APIs, and everything in between.</p>
         <p className="intro-deck">{profile.intro.statement}</p>
+        {profile.intro.totalDownloads && (
+          <p className="intro-total"><strong><span aria-hidden="true">↓ </span>{profile.intro.totalDownloads}</strong> total downloads across my apps, games, extensions and tools</p>
+        )}
       </section>
 
       <ExperienceSection navigate={navigate} />

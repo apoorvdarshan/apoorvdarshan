@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { parseReadme } from '../sync-profile-readme.mjs'
+
+const readme = (badge) => `# Hi, I'm Apoorv 👋\n\n📍 **Delhi** | 🤖 **Agentic engineering**\n\n${badge}> I build things people actually use.\n\n## Mobile Apps\n<ul>\n</ul>\n`
+
+test('the README header total reaches the site intro without joining the tagline or statement', () => {
+  const badge = '<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a>\n\n'
+  const { intro } = parseReadme(readme(badge))
+  assert.equal(intro.totalDownloads, '47K+')
+  assert.equal(intro.statement, 'I build things people actually use.')
+  assert.ok(!intro.tagline.includes('47K'))
+  assert.equal(parseReadme(readme('')).intro.totalDownloads, '')
+})

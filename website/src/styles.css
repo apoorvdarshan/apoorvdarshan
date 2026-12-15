@@ -87,6 +87,8 @@ button { font: inherit; }
 .page-main { display: flex; flex: 1; flex-flow: column; padding-bottom: 3.5em; }
 .intro p:last-child { margin-bottom: 0; }
 .intro-deck { font-style: italic; }
+.intro-total { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.intro-total strong { color: var(--text); font-weight: 600; }
 section + section { margin-top: 1.3em; }
 h1 { margin: 0; font-weight: 600; }
 h2 { margin: 0 0 .7em; font-size: 1.2em; font-weight: 600; line-height: 1.2; }

@@ -48,6 +48,27 @@ test('badge routing preserves normal assets and the resume PDF response', async 
 })
 
 
+test('the README header total renders its own labelled, cacheable badge', async () => {
+  for (const label of ['9', '40K+', '1M+']) {
+    const url = `${origin}/badges/total-downloads/v1/${encodeURIComponent(label)}.svg`
+    const response = await worker.fetch(new Request(url), noAssets)
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('Content-Type'), /^image\/svg\+xml/)
+    assert.match(response.headers.get('Cache-Control'), /immutable/)
+    const svg = await response.text()
+    assert.ok(svg.includes(`<title>Total downloads: ${label}</title>`))
+    assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total downloads</text>'))
+    assert.ok(svg.includes('fill="#8B1A1A"'))
+  }
+  for (const value of ['bad', '%3Cscript%3E', '1234567890']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/total-downloads/v1/${value}.svg`), noAssets)
+    assert.equal(response.status, 404)
+  }
+  // Project tiles keep their arrow-only left side.
+  const tile = await (await worker.fetch(new Request(`${origin}/badges/downloads/v1/9K%2B.svg`), noAssets)).text()
+  assert.ok(tile.includes('<text x="7.5" y="14">↓</text>'))
+})
+
 test('user badges preserve the metric and reject invalid input', async () => {
   for (const label of ['4', '40+', '1K+']) {
     const response = await worker.fetch(new Request(`${origin}/badges/users/v1/${encodeURIComponent(label)}.svg`), noAssets)

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "metric": "total downloads across every project with a download tile",
+  "total": 47227,
+  "badge": "47K+",
+  "projects_counted": 19,
+  "updated_on": "2026-12-15",
+  "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
+  "projects": [
+    {
+      "name": "fud-ai",
+      "link": "https://github.com/apoorvdarshan/fud-ai",
+      "downloads": 20191,
+      "source": "GitHub release downloads + App Store + Google Play first-time downloads"
+    },
+    {
+      "name": "TetherShot",
+      "link": "https://github.com/apoorvdarshan/TetherShot",
+      "downloads": 5597,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "crossposter",
+      "link": "https://github.com/apoorvdarshan/crossposter",
+      "downloads": 4909,
+      "source": "npm downloads"
+    },
+    {
+      "name": "browser-cookie-bridge",
+      "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
+      "downloads": 4467,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "store-release",
+      "link": "https://github.com/apoorvdarshan/store-release",
+      "downloads": 2760,
+      "source": "GitHub release downloads + PyPI downloads"
+    },
+    {
+      "name": "verceltics",
+      "link": "https://github.com/apoorvdarshan/verceltics",
+      "downloads": 1671,
+      "source": "GitHub release downloads + App Store + Google Play first-time downloads"
+    },
+    {
+      "name": "coincide",
+      "link": "https://github.com/apoorvdarshan/coincide",
+      "downloads": 1502,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "x-country-filter",
+      "link": "https://github.com/apoorvdarshan/x-country-filter",
+      "downloads": 1472,
+      "source": "Chrome Web Store installs"
+    },
+    {
+      "name": "streaming-autopause",
+      "link": "https://github.com/apoorvdarshan/streaming-autopause",
+      "downloads": 1329,
+      "source": "Chrome Web Store installs"
+    },
+    {
+      "name": "hash-harbor",
+      "link": "https://github.com/apoorvdarshan/hash-harbor",
+      "downloads": 955,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "scowld",
+      "link": "https://github.com/apoorvdarshan/scowld",
+      "downloads": 954,
+      "source": "App Store first-time downloads"
+    },
+    {
+      "name": "Xscore",
+      "link": "https://github.com/apoorvdarshan/Xscore",
+      "downloads": 527,
+      "source": "npm downloads"
+    },
+    {
+      "name": "dot-bridge",
+      "link": "https://github.com/apoorvdarshan/dot-bridge",
+      "downloads": 474,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "quit-all",
+      "link": "https://github.com/apoorvdarshan/quit-all",
+      "downloads": 164,
+      "source": "App Store first-time downloads"
+    },
+    {
+      "name": "pcm-notes",
+      "link": "https://github.com/apoorvdarshan/pcm-notes",
+      "downloads": 134,
+      "source": "App Store first-time downloads"
+    },
+    {
+      "name": "abysm",
+      "link": "https://github.com/apoorvdarshan/abysm",
+      "downloads": 107,
+      "source": "App Store first-time downloads"
+    },
+    {
+      "name": "DesktopWorm",
+      "link": "https://github.com/apoorvdarshan/DesktopWorm",
+      "downloads": 5,
+      "source": "GitHub release downloads"
+    },
+    {
+      "name": "lithosai-bar",
+      "link": "https://github.com/apoorvdarshan/lithosai-bar",
+      "downloads": 5,
+      "source": "GitHub release downloads"
+    },
+    {
+      "name": "Last Bus to Bellwick",
+      "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
+      "downloads": 4,
+      "source": "itch.io downloads + Google Play first-time downloads"
+    }
+  ]
+}

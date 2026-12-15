@@ -2,6 +2,8 @@
 
 📍 **Delhi** | 🤖 **Agentic engineering** | 🚀 **Building web, apps, bots, APIs, and everything in between**
 
+<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a>
+
 > I build things people actually use: apps, tools, and open-source fixes.
 
 <!-- featured:start -->

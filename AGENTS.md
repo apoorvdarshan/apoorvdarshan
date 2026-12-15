@@ -40,7 +40,7 @@ local-edit protection. Follow repository protections.
 ## README Section Structure
 
 The README has these sections in order:
-1. **Header** — name, location, badges, tagline
+1. **Header** — name, location, badges (the automated **Total downloads** badge), tagline
 2. **Mobile Apps** — Android/iOS apps (HTML format, same `<li>` patterns as Projects)
 3. **Games** — games (HTML format, same `<li>` patterns as Projects)
 4. **Chrome Extensions** — browser extensions (HTML format, same `<li>` patterns as Projects)
@@ -158,6 +158,8 @@ For multiple PRs to same repo, link to author's PR list and say "N merged PRs: .
 - The same run updates/reorders resume OSS, rebuilds and validates its PDF, and publishes both existing resume URLs. Personal source/PDF/build manifest live in `resume/`; commit manual edits there so the next cloud run preserves them. The Mac sync keeps dated backups and refuses to overwrite local edits.
 
 - `distribution_counts.py` runs after mobile/npm/PyPI refresh: explicitly mapped release repositories and two Chrome Web Store items (installs from the publisher metrics API). GitHub assets are allowlisted (no checksums, signatures, AABs, drafts or prereleases), paginated and summed once per asset. Combined download events are not unique installs; Fud AI and Verceltics add APK events to their unchanged first-time store subtotals, and store-release adds its GitHub wheel/sdist downloads to its PyPI total. Homebrew casks for TetherShot, Browser Cookie Bridge and Coincide use GitHub assets: never sum those installs again. Coincide counts only Mac DMG/ZIP assets of stable `v…` releases (its `ios-v…` App Store releases have no assets) plus `coincide-mail` on npm. Chrome installs are a separate lifetime metric. Public audit: `profile-automation/distribution-counts.json`. Failed sources keep their previous verified snapshot; missing first snapshots leave existing copy untouched and fail the health check. Newest YouTube Search and Streaming Indian Filter have no store listings or release assets; do not invent counts.
+
+- `total_downloads.py` runs after every download step. It adds the exact count behind each README download tile, reading the per-source snapshots in workflow order so a combined count replaces the subtotal it includes (each project counts once), and checks every tile's label against its count before writing. It refreshes the header **Total downloads** badge (`/badges/total-downloads/v1/<label>.svg`, linked to the audit `profile-automation/total-downloads.json`), the résumé's Highlights line (outside the fixed header) and, through the README, the site intro. The total is download events and store installs, not unique users. A mismatch keeps the previous total and marks the run incomplete.
 
 - Chrome install badges use `/badges/downloads/v1/<encoded-label>.svg` like other downloads; never restore Shields URLs.
 

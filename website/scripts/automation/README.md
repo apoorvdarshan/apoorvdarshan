@@ -215,3 +215,17 @@ snapshot (including its original date), compose against current saved subtotals,
 and let other sources publish. A first-time failure leaves that project's badge
 alone. The workflow publishes valid changes, then fails its final health check.
 This avoids silently green stale-source runs. No source count is clamped upwards.
+
+## Total downloads
+
+`total_downloads.py` runs after the release and Chrome step. It reads the verified
+snapshots (iOS + Android, npm, PyPI, itch.io, then the release/Chrome combinations)
+in the order those steps write README tiles, so a combined count replaces the
+subtotal it already includes and every project counts once. Before writing, it
+checks that each visible `Downloads:` tile shows the label of its exact count and
+that no tile lacks a verified source. It then updates the README header badge
+(served by the Worker at `/badges/total-downloads/v1/<label>.svg`), the résumé
+Highlights line, and `profile-automation/total-downloads.json` (per-project counts;
+`updated_on` changes only when a count does). The site intro reads the badge from
+the README. Any mismatch fails the step, keeps the previous total, and marks the
+run incomplete.
