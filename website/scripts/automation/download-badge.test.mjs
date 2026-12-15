@@ -78,3 +78,18 @@ test('user badges preserve the metric and reject invalid input', async () => {
   const response = await worker.fetch(new Request(`${origin}/badges/users/v1/bad.svg`), noAssets)
   assert.equal(response.status, 404)
 })
+
+test('the README header follower total renders its own labelled, cacheable badge', async () => {
+  for (const label of ['9', '15K+', '1M+']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v1/${encodeURIComponent(label)}.svg`), noAssets)
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('Cache-Control'), /immutable/)
+    const svg = await response.text()
+    assert.ok(svg.includes(`<title>Total followers: ${label}</title>`))
+    assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total followers</text>'))
+  }
+  for (const value of ['bad', '%3Cscript%3E', '1234567890']) {
+    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v1/${value}.svg`), noAssets)
+    assert.equal(response.status, 404)
+  }
+})

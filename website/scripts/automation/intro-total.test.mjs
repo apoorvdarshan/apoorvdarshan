@@ -12,3 +12,12 @@ test('the README header total reaches the site intro without joining the tagline
   assert.ok(!intro.tagline.includes('47K'))
   assert.equal(parseReadme(readme('')).intro.totalDownloads, '')
 })
+
+test('the README header follower total reaches the site intro beside the download total', () => {
+  const badges = '<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v1/15K%2B.svg"></a>\n\n'
+  const { intro } = parseReadme(readme(badges))
+  assert.equal(intro.totalDownloads, '47K+')
+  assert.equal(intro.totalFollowers, '15K+')
+  assert.ok(!intro.tagline.includes('15K'))
+  assert.equal(parseReadme(readme('')).intro.totalFollowers, '')
+})

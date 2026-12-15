@@ -3,6 +3,7 @@ const KINDS = {
   users: { title: 'Users', left: 'users', leftWidth: 39 },
   // The README header total names its metric; textLength keeps the words inside the box in any font.
   'total-downloads': { title: 'Total downloads', left: 'total downloads', leftWidth: 97, leftTextWidth: 87 },
+  'total-followers': { title: 'Total followers', left: 'total followers', leftWidth: 97, leftTextWidth: 87 },
 }
 const PREFIXES = Object.keys(KINDS).map(kind => `/badges/${kind}/`)
 
@@ -14,7 +15,7 @@ export function downloadBadge(request, pathname) {
 
   let match
   try {
-    match = decodeURIComponent(pathname).match(/^\/badges\/(downloads|users|total-downloads)\/v1\/(\d{1,6}[KM]?\+?)\.svg$/)
+    match = decodeURIComponent(pathname).match(/^\/badges\/(downloads|users|total-downloads|total-followers)\/v1\/(\d{1,6}[KM]?\+?)\.svg$/)
   } catch { /* Malformed paths return 404 instead of the SPA. */ }
   if (!match) return new Response('Badge not found', { status: 404 })
 

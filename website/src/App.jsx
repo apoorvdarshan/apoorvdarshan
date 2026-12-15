@@ -507,6 +507,9 @@ function HomePage({ navigate }) {
         {profile.intro.totalDownloads && (
           <p className="intro-total"><strong><span aria-hidden="true">↓ </span>{profile.intro.totalDownloads}</strong> total downloads across my apps, games, extensions and tools</p>
         )}
+        {profile.intro.totalFollowers && (
+          <p className="intro-total"><strong>{profile.intro.totalFollowers}</strong> followers across LinkedIn, X, GitHub, Instagram, YouTube and more</p>
+        )}
       </section>
 
       <ExperienceSection navigate={navigate} />

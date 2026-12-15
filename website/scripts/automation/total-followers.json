@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "accounts": [
+    {"id": "linkedin:in/apoorvdarshan", "name": "LinkedIn", "url": "https://www.linkedin.com/in/apoorvdarshan/", "source": "signed-in"},
+    {"id": "x:apoorvdarshan", "name": "X", "url": "https://x.com/apoorvdarshan", "source": "signed-in"},
+    {"id": "github:apoorvdarshan", "name": "GitHub", "url": "https://github.com/apoorvdarshan", "source": "github", "user": "apoorvdarshan"},
+    {"id": "dev:apoorvdarshan", "name": "DEV", "url": "https://dev.to/apoorvdarshan", "source": "signed-in"},
+    {"id": "instagram:apoorvxi", "name": "Instagram", "url": "https://www.instagram.com/apoorvxi/", "source": "signed-in"},
+    {"id": "youtube:apoorvdarshan", "name": "YouTube", "url": "https://www.youtube.com/@apoorvdarshan", "source": "youtube", "channel_id": "UCTjn9FFZu2JlpfCS7dnFcoA"},
+    {"id": "producthunt:apoorvdarshan", "name": "Product Hunt", "url": "https://www.producthunt.com/@apoorvdarshan", "source": "signed-in"},
+    {"id": "mastodon:apoorvcodes", "name": "Mastodon", "url": "https://mastodon.social/@apoorvcodes", "source": "mastodon", "account_id": "117456547781840157", "acct": "apoorvcodes"},
+    {"id": "bluesky:apoorvdarshan.com", "name": "Bluesky", "url": "https://bsky.app/profile/apoorvdarshan.com", "source": "bluesky", "did": "did:plc:mvi6lwhnyhd6e4s5ivujvsyv"},
+    {"id": "medium:apoorvdarshan", "name": "Medium", "url": "https://apoorvdarshan.medium.com/", "source": "signed-in"},
+    {"id": "pinterest:apoorvdarshan", "name": "Pinterest", "url": "https://www.pinterest.com/apoorvdarshan/", "source": "signed-in"},
+    {"id": "spotify:31lawlmexv2yrccl6xbhxggb6bza", "name": "Spotify", "url": "https://open.spotify.com/user/31lawlmexv2yrccl6xbhxggb6bza", "source": "signed-in"},
+    {"id": "twitch:apoorvv", "name": "Twitch", "url": "https://www.twitch.tv/apoorvv", "source": "twitch", "login": "apoorvv"},
+    {"id": "dailydev:apoorvdarshan", "name": "daily.dev", "url": "https://daily.dev/apoorvdarshan", "source": "dailydev", "user_id": "CLmH6yrOCZHkXBVGVI4Uu"},
+    {"id": "linkedin:company/fud-ai-app", "name": "Fud AI on LinkedIn", "url": "https://www.linkedin.com/company/fud-ai-app/", "source": "signed-in"},
+    {"id": "instagram:fudaiapp", "name": "Fud AI on Instagram", "url": "https://www.instagram.com/fudaiapp/", "source": "signed-in"},
+    {"id": "x:fudaiapp", "name": "Fud AI on X", "url": "https://x.com/fudaiapp", "source": "signed-in"},
+    {"id": "linkedin:company/verceltics", "name": "Verceltics on LinkedIn", "url": "https://www.linkedin.com/company/verceltics/", "source": "signed-in"},
+    {"id": "instagram:compilmstudio", "name": "Compilm on Instagram", "url": "https://www.instagram.com/compilmstudio/", "source": "signed-in"},
+    {"id": "x:compilmstudio", "name": "Compilm on X", "url": "https://x.com/compilmstudio", "source": "signed-in"},
+    {"id": "youtube:compilm", "name": "Compilm on YouTube", "url": "https://www.youtube.com/@compilm", "source": "youtube", "channel_id": "UCtyKuqDmfw0izF0KG_c8Imw"},
+    {"id": "linkedin:company/compilm", "name": "Compilm on LinkedIn", "url": "https://www.linkedin.com/company/compilm/", "source": "signed-in"}
+  ]
+}

@@ -229,3 +229,29 @@ Highlights line, and `profile-automation/total-downloads.json` (per-project coun
 `updated_on` changes only when a count does). The site intro reads the badge from
 the README. Any mismatch fails the step, keeps the previous total, and marks the
 run incomplete.
+
+## Total followers
+
+`total_followers.py` adds the latest follower count of every account in
+`total-followers.json` (Apoorv's social accounts and those of Fud AI, Verceltics
+and Compilm) into the README header **Total followers** badge, served by the
+Worker at `/badges/total-followers/v1/<label>.svg`, and, through the README, the
+site intro. It is not on the résumé. Public accounts (GitHub, Bluesky, Mastodon,
+YouTube, daily.dev, and Twitch through decapi.me) are read from public APIs once
+per UTC day; YouTube uses the `YOUTUBE_API_KEY` secret, sent only in the
+`x-goog-api-key` header.
+
+LinkedIn, Instagram, X, Product Hunt, Medium, Pinterest and Spotify need a
+signed-in browser, and DEV needs its API key, so the OpenCode automation
+**Signed-in follower counts** reads them on the Mac once a day at 05:20 IST
+through the paired Chrome and stores them in the `SIGNED_IN_FOLLOWERS` repository
+variable (`{"version": 1, "checked_at": "…Z", "counts": {"<account id>": N}}`),
+which every run merges. Its source is in
+`~/.local/share/opencode/files/scripts/follower-counts/`.
+
+An account that cannot be read keeps its last count, and a reading below half or
+above triple the last count is ignored as a misread page. The audit snapshot is
+`profile-automation/total-followers.json`; `updated_on` changes only when a count
+does. An account never read, or not read for 7 days, fails the step and marks the
+run incomplete while the badge still publishes. Run the workflow with
+`refresh_followers` to recheck the public accounts the same day.
