@@ -24,7 +24,7 @@ HOSTS = {'api.github.com', 'public.api.bsky.app', 'mastodon.social', 'www.google
          'decapi.me'}
 HEADER = re.compile(r'<img alt="Total followers: [^"]*" '
                     r'src="https://apoorvdarshan\.com/badges/total-followers/v1/[^"]*\.svg">')
-RESUME = re.compile(r'(\\textcolor\{Maroon\}\{)[^{}$]+(\} total followers)')
+RESUME = re.compile(r'(\\textbf\{)[^{}$\\]+( total followers\})')
 STALE_DAYS = 7
 NOTE = ("Sum of the latest follower count of every account listed here: Apoorv Darshan's social accounts and "
         'the accounts of his products (Fud AI, Verceltics and Compilm). Someone who follows on two platforms '

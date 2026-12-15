@@ -20,7 +20,7 @@ USER = 'apoorvdarshan'
 PER_PAGE = 100
 MAX_PAGES = 50
 HEADER = re.compile(r'<img alt="Total stars: [^"]*" src="https://apoorvdarshan\.com/badges/total-stars/v1/[^"]*\.svg">')
-RESUME = re.compile(r'(\\textcolor\{Maroon\}\{\$\\bigstar\$ )[^{}$]+(\} total GitHub stars)')
+RESUME = re.compile(r'(\\textbf\{)[^{}$\\]+( total GitHub stars\})')
 NAME = re.compile(r'[A-Za-z0-9._-]{1,100}')
 NOTE = ("Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are "
         'not counted: their stars belong to the projects they copy. Repositories without stars are counted but not '

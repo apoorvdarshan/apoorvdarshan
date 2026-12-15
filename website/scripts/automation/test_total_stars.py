@@ -11,8 +11,8 @@ NOW = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
 README = ('# Hi\n\n<a href="x"><img alt="Total downloads: 47K+" '
           'src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a> <a href="y">'
           '<img alt="Total stars: 1" src="https://apoorvdarshan.com/badges/total-stars/v1/1.svg"></a>\n')
-RESUME = (r'\small{\item{\textbf{\textcolor{Maroon}{$\downarrow$ 47K+} total downloads} across my apps}}' '\n'
-          r'\small{\item{\textbf{\textcolor{Maroon}{$\bigstar$ 1} total GitHub stars} across my repositories}}' '\n'
+RESUME = (r'\resumeProjectHeading{\textbf{47K+ total downloads} \textnormal{ -- across my apps}}{}' '\n'
+          r'\resumeProjectHeading{\textbf{1 total GitHub stars} \textnormal{ -- across my repositories}}{}' '\n'
           r'\resumeProjectHeading{\textbf{fud-ai} $|$ {\small $\bigstar$ 597 stars}}' '\n')
 PREFIX = 'https://api.github.com/users/apoorvdarshan/repos?type=owner&sort=full_name&per_page=100&page='
 
@@ -79,9 +79,9 @@ class TotalStarsTest(unittest.TestCase):
                       readme)
         self.assertIn('Total downloads: 47K+', readme)
         resume = self.resume.read_text()
-        self.assertIn(r'\textcolor{Maroon}{$\bigstar$ 600+} total GitHub stars', resume)
+        self.assertIn(r'\textbf{600+ total GitHub stars} \textnormal{ -- across my repositories}', resume)
         self.assertIn(r'{\small $\bigstar$ 597 stars}', resume)
-        self.assertIn(r'\textcolor{Maroon}{$\downarrow$ 47K+} total downloads', resume)
+        self.assertIn(r'\textbf{47K+ total downloads}', resume)
         self.assertEqual(json.loads(self.snapshot.read_text())['total'], 678)
         # The token travels separately from the URL, and only the GitHub API is called.
         self.assertTrue(all(token == 'secret-token' and 'secret-token' not in url for url, token in request.calls))

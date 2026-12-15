@@ -21,8 +21,8 @@ CONFIG = {'version': 1, 'accounts': [
     {'id': 'x:a', 'name': 'X', 'url': 'https://x.com/a', 'source': 'signed-in'},
 ]}
 ENV = {'GH_TOKEN': 'gh-token', 'YOUTUBE_API_KEY': 'yt-key'}
-RESUME_TEX = (r'\small{\item{\textbf{\textcolor{Maroon}{$\downarrow$ 47K+} total downloads} across my apps}}' '\n'
-              r'\small{\item{\textbf{\textcolor{Maroon}{1K+} total followers} across LinkedIn}}' '\n')
+RESUME_TEX = (r'\resumeProjectHeading{\textbf{47K+ total downloads} \textnormal{ -- across my apps}}{}' '\n'
+              r'\resumeProjectHeading{\textbf{1K+ total followers} \textnormal{ -- across LinkedIn}}{}' '\n')
 
 
 def api(overrides=None):
@@ -155,8 +155,8 @@ class TotalFollowersTest(unittest.TestCase):
                           'src="https://apoorvdarshan.com/badges/total-followers/v1/15K%2B.svg">', text)
             self.assertIn('Total downloads: 47K+', text)
             tex = resume.read_text()
-            self.assertIn(r'\textbf{\textcolor{Maroon}{15K+} total followers} across LinkedIn', tex)
-            self.assertIn(r'\textcolor{Maroon}{$\downarrow$ 47K+} total downloads', tex)
+            self.assertIn(r'\textbf{15K+ total followers} \textnormal{ -- across LinkedIn}', tex)
+            self.assertIn(r'\textbf{47K+ total downloads}', tex)
             snapshot = json.loads((Path(folder) / 'profile-automation/total-followers.json').read_text())
             self.assertEqual((snapshot['total'], snapshot['public_checked_on']), (result['total'], '2026-12-15'))
             # Later the same day only the signed-in data is merged; the public APIs are not called again.

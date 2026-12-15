@@ -20,7 +20,7 @@ TILE = re.compile(r'<img\b[^>]*alt="Downloads: ([^"]*)"[^>]*>')
 ENTRY = re.compile(r'<strong><a href="([^"]+)">')
 HEADER = re.compile(r'<img alt="Total downloads: [^"]*" '
                     r'src="https://apoorvdarshan\.com/badges/total-downloads/v1/[^"]*\.svg">')
-RESUME = re.compile(r'(\\textcolor\{Maroon\}\{\$\\downarrow\$ )[^}]+(\} total downloads)')
+RESUME = re.compile(r'(\\textbf\{)[^{}$\\]+( total downloads\})')
 BREAKDOWN = {
     'github_release_downloads': 'GitHub release downloads',
     'npm_downloads': 'npm downloads',

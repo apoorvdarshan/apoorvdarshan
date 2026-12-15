@@ -19,8 +19,8 @@ def entry(link, name, label=None):
 
 HEADER = ('<a href="https://example.com/audit"><img alt="Total downloads: 1K+" '
           'src="https://apoorvdarshan.com/badges/total-downloads/v1/1K%2B.svg"></a>')
-RESUME = ('\\section{Highlights}\n    \\small{\\item{\\textbf{\\textcolor{Maroon}{$\\downarrow$ 1K+} total downloads}'
-          ' across my apps}}\n\\resumeProjectHeading{\\textbf{\\href{https://github.com/o/app}{app}} $|$ '
+RESUME = ('\\section{Highlights}\n    \\resumeProjectHeading{\\textbf{1K+ total downloads} \\textnormal{ -- across my apps}}{}'
+          '\n\\resumeProjectHeading{\\textbf{\\href{https://github.com/o/app}{app}} $|$ '
           '{\\small \\textcolor{Maroon}{$\\downarrow$ 1K+}} \\textnormal{ -- App}}{}\n')
 
 
@@ -100,7 +100,7 @@ class TotalDownloadsTest(unittest.TestCase):
                       'src="https://apoorvdarshan.com/badges/total-downloads/v1/2K%2B.svg"></a>', readme)
         self.assertIn(tile('1K+'), readme)  # Project tiles are left to their own steps.
         resume = self.resume.read_text()
-        self.assertIn('\\textcolor{Maroon}{$\\downarrow$ 2K+} total downloads', resume)
+        self.assertIn('\\textbf{2K+ total downloads} \\textnormal{ -- across my apps}', resume)
         self.assertIn('{\\small \\textcolor{Maroon}{$\\downarrow$ 1K+}}', resume)
 
     def test_unchanged_counts_keep_the_update_date(self):
@@ -129,6 +129,10 @@ class TotalDownloadsTest(unittest.TestCase):
         self.write_readme()
         self.resume.write_text(RESUME.replace(' total downloads', ''))
         self.assert_nothing_written()
+
+    def test_the_real_resume_carries_one_total_downloads_line(self):
+        root = Path(t.__file__).resolve().parents[3]
+        self.assertEqual(len(t.RESUME.findall((root / 'resume/Apoorv_Darshan_Resume.tex').read_text())), 1)
 
 
 if __name__ == '__main__':
