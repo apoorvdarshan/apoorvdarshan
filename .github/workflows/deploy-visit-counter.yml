@@ -1,0 +1,41 @@
+name: Deploy visit counter
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "visit-counter/**"
+      - ".github/workflows/deploy-visit-counter.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-visit-counter
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Test the counter
+        run: node --test visit-counter/test/*.test.mjs
+
+      - name: Deploy to Cloudflare Workers
+        run: npx --yes wrangler@4.173.0 deploy --config visit-counter/wrangler.toml
+        env:
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}

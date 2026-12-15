@@ -21,6 +21,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node --check star-badge-worker/src/index.js
       - run: node --test star-badge-worker/test/*.test.*js
+      - run: node --check visit-counter/src/index.js
+      - run: node --test visit-counter/test/*.test.*js
       - run: python3 scripts/validate-profile.py
   website:
     defaults:

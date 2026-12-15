@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test star-badge-worker/test/*.test.*js",
+    "test": "node --test star-badge-worker/test/*.test.*js visit-counter/test/*.test.*js",
     "sync-profile": "npm --prefix website run sync-profile",
     "build": "npm --prefix website run build",
     "deploy": "npm --prefix website run deploy",

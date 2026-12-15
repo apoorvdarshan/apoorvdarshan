@@ -1,0 +1,126 @@
+// Visit counter for Apoorv's websites, served at https://visits.apoorvdarshan.com.
+//
+//   GET  /v1         -> { sites: { <site>: visits, ... } }  every counted site (read by the profile refresh)
+//   GET  /v1/<site>  -> { site, visits }                     read only
+//   POST /v1/<site>  -> { site, visits }                     counts one visit; only the site's own origin may send it
+//
+// A page sends POST at most once a day per browser (it keeps the day in localStorage) and GET otherwise.
+// The counter also counts each browser (IP address plus user agent, stored only as a salted hash for six
+// hours) at most once every six hours per site, so clearing storage or calling the API directly cannot
+// inflate a count. A site shows start + counted, where start is the visits it had before this counter.
+
+// start: visits before this counter existed, read on 2026-12-15: Cloudflare Web Analytics visits since
+// 2026-09-17 (when its data begins) plus Google Search clicks before that day; dob-selector is on GitHub
+// Pages, which Cloudflare cannot see, so it starts from its Google Search clicks.
+export const SITES = {
+  'apoorvdarshan': { start: 246, origins: ['https://apoorvdarshan.com'] },
+  'ringtone-cropper': { start: 16, origins: ['https://ringtone.apoorvdarshan.com'] },
+  'inkwind': { start: 13, origins: ['https://inkwind.apoorvdarshan.com'] },
+  'github-readme-contribution-merger': { start: 3, origins: ['https://github-contribution-merger.apoorvdarshan.com'] },
+  'dob-selector': { start: 3, origins: ['https://dob-selector.apoorvdarshan.com'] },
+  'how-rich-are-you': { start: 1, origins: ['https://how-rich-are-you.apoorvdarshan.com'] },
+  'nornlore': { start: 3, origins: ['https://nornlore.apoorvdarshan.com'] },
+  'opengraph-studio': { start: 0, origins: ['https://opengraph.apoorvdarshan.com'] },
+  'uopeople-journey': { start: 0, origins: ['https://uopeople.apoorvdarshan.com'] },
+  'daxerly': { start: 0, origins: ['https://daxerly.apoorvdarshan.com'] },
+}
+
+export const WINDOW_MS = 6 * 60 * 60 * 1000
+
+/** One SQLite-backed Durable Object holds every site's count, so counts are strongly consistent. */
+export class VisitCounter {
+  constructor(state) {
+    this.sql = state.storage.sql
+    state.blockConcurrencyWhile(async () => {
+      this.sql.exec('CREATE TABLE IF NOT EXISTS counts (site TEXT PRIMARY KEY, value INTEGER NOT NULL)')
+      this.sql.exec('CREATE TABLE IF NOT EXISTS recent (client TEXT PRIMARY KEY, at INTEGER NOT NULL)')
+      this.sql.exec('CREATE INDEX IF NOT EXISTS recent_at ON recent (at)')
+      this.sql.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+      // A random salt that never leaves this object, so a stored client hash cannot be traced back to an IP.
+      const row = this.sql.exec("SELECT value FROM meta WHERE key = 'salt'").toArray()[0]
+      this.salt = row ? row.value : crypto.randomUUID()
+      if (!row) this.sql.exec("INSERT INTO meta (key, value) VALUES ('salt', ?)", this.salt)
+    })
+  }
+
+  counts() {
+    const counts = {}
+    for (const row of this.sql.exec('SELECT site, value FROM counts').toArray()) counts[row.site] = Number(row.value)
+    return counts
+  }
+
+  async fetch(request) {
+    const { pathname } = new URL(request.url)
+    if (request.method === 'GET' && pathname === '/counts') return Response.json({ counts: this.counts() })
+    if (request.method !== 'POST' || pathname !== '/visit') return new Response('Not found', { status: 404 })
+    const { site, client } = await request.json()
+    if (typeof site !== 'string' || !Object.hasOwn(SITES, site) || typeof client !== 'string') {
+      return Response.json({ error: 'bad request' }, { status: 400 })
+    }
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${this.salt}\n${site}\n${client}`))
+    const key = [...new Uint8Array(digest).slice(0, 16)].map(byte => byte.toString(16).padStart(2, '0')).join('')
+    // Synchronous from here on: no other request can run between the check and the write.
+    const now = Date.now()
+    this.sql.exec('DELETE FROM recent WHERE at <= ?', now - WINDOW_MS)
+    const seen = this.sql.exec('SELECT at FROM recent WHERE client = ?', key).toArray().length > 0
+    if (!seen) {
+      this.sql.exec('INSERT INTO recent (client, at) VALUES (?, ?)', key, now)
+      this.sql.exec('INSERT INTO counts (site, value) VALUES (?, 1) ON CONFLICT(site) DO UPDATE SET value = value + 1', site)
+    }
+    return Response.json({ counted: !seen, counts: this.counts() })
+  }
+}
+
+const HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+}
+
+function reply(body, status, extra = {}) {
+  return new Response(body === null ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } })
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    if (url.pathname === '/' || url.pathname === '/health') {
+      return new Response('Visit counter is running\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } })
+    }
+    const match = url.pathname.match(/^\/v1(?:\/([a-z0-9-]{1,64}))?$/)
+    if (!match) return reply({ error: 'not found' }, 404)
+    const site = match[1]
+    if (site !== undefined && !Object.hasOwn(SITES, site)) {
+      return reply({ error: 'unknown site' }, 404, { 'access-control-allow-origin': '*' })
+    }
+    const origin = request.headers.get('origin') || ''
+    const allowed = site !== undefined && SITES[site].origins.includes(origin)
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: allowed
+        ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, POST',
+            'access-control-allow-headers': 'Accept, Content-Type', 'access-control-max-age': '86400', vary: 'Origin' }
+        : { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET', 'access-control-max-age': '86400' } })
+    }
+    const counter = env.VISITS.get(env.VISITS.idFromName('all'))
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const { counts } = await (await counter.fetch('https://counter/counts')).json()
+      const body = site === undefined
+        ? { sites: Object.fromEntries(Object.entries(SITES).map(([id, { start }]) => [id, start + (counts[id] || 0)])) }
+        : { site, visits: SITES[site].start + (counts[site] || 0) }
+      return reply(request.method === 'HEAD' ? null : body, 200, { 'access-control-allow-origin': '*' })
+    }
+    if (request.method === 'POST' && site !== undefined) {
+      if (!allowed) return reply({ error: 'forbidden' }, 403)
+      const ip = request.headers.get('cf-connecting-ip') || ''
+      const agent = (request.headers.get('user-agent') || '').slice(0, 512)
+      const response = await counter.fetch('https://counter/visit', {
+        method: 'POST', body: JSON.stringify({ site, client: `${ip}\n${agent}` }),
+      })
+      const { counts } = await response.json()
+      return reply({ site, visits: SITES[site].start + (counts[site] || 0) }, 200,
+        { 'access-control-allow-origin': origin, vary: 'Origin' })
+    }
+    return reply({ error: 'method not allowed' }, 405,
+      { allow: site === undefined ? 'GET, HEAD' : 'GET, HEAD, POST, OPTIONS' })
+  },
+}
