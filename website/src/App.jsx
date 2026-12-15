@@ -15,7 +15,6 @@ const INTRO_TOTALS = [
   { key: 'downloads', icon: '↓', value: profile.intro.totalDownloads, label: 'downloads' },
   { key: 'followers', icon: '', value: profile.intro.totalFollowers, label: 'followers' },
   { key: 'stars', icon: '★', value: profile.intro.totalStars, label: 'GitHub stars' },
-  { key: 'visitors', icon: '', value: profile.intro.totalVisitors, label: 'website visitors' },
 ].filter(total => total.value)
 
 const NAME_OVERRIDES = {

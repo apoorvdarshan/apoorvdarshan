@@ -10,7 +10,6 @@ NOW = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
 BSMASH = 'https://bsmash.apoorvdarshan.com/api/visitors'
 ECLIPSE = 'https://eclipse.apoorvdarshan.com/api/visits'
 README = ('# Hi\n\n<a href="x"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg">'
-          '</a> <a href="y"><img alt="Total visitors: 0" src="https://apoorvdarshan.com/badges/total-visitors/v1/0.svg">'
           '</a>\n\n## Projects\n<ul>\n'
           '  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong>'
           ' - Voting</li>\n'
@@ -69,8 +68,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertEqual([(row['id'], row['visitors'], row['shown']) for row in result['sites']],
                          [('billionaire-smash', 6466, True), ('eclipse-toggle', 58, True), ('inkwind', 13, False)])
         readme = self.readme.read_text()
-        self.assertIn('<img alt="Total visitors: 6K+" src="https://apoorvdarshan.com/badges/total-visitors/v1/6K%2B.svg">',
-                      readme)
+        self.assertNotIn('Total visitors', readme)
         self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
                       'src="https://apoorvdarshan.com/badges/visitors/v1/6K%2B.svg"> - Voting', readme)
         self.assertIn('&amp;v=3"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v1/50%2B.svg">'
@@ -107,7 +105,7 @@ class VisitorCountsTest(unittest.TestCase):
                           'inkwind': (13, '2026-12-15')})
         self.assertEqual(len(problems), 3, problems)
         self.assertEqual((missing, stale), ([], []))
-        self.assertIn('Total visitors: 6K+', self.readme.read_text())
+        self.assertIn(r'\textcolor{Maroon}{6K+} total website visitors', self.resume.read_text())
 
     def test_a_counter_never_read_is_missing_and_one_unread_for_a_week_is_stale(self):
         result, problems, missing, stale = self.update(counters(fail={vc.SHARED}))
@@ -115,13 +113,14 @@ class VisitorCountsTest(unittest.TestCase):
         result, problems, missing, stale = self.update(counters(fail={ECLIPSE}), NOW + timedelta(days=8))
         self.assertEqual((missing, stale), ([], ['eclipse-toggle']))
 
-    def test_a_missing_readme_entry_or_header_badge_changes_nothing(self):
-        for readme in (README.replace('billionaire-smash">', 'billionaire-smash-old">'),
-                       README.replace('Total visitors: 0', 'Visitors total: 0')):
+    def test_a_missing_readme_entry_or_resume_total_changes_nothing(self):
+        for readme, resume in ((README.replace('billionaire-smash">', 'billionaire-smash-old">'), RESUME),
+                               (README, RESUME.replace('total website visitors', 'website visitors in total'))):
             self.readme.write_text(readme)
+            self.resume.write_text(resume)
             with self.assertRaises(ValueError):
                 self.update(counters())
-            self.assertEqual((self.readme.read_text(), self.resume.read_text()), (readme, RESUME))
+            self.assertEqual((self.readme.read_text(), self.resume.read_text()), (readme, resume))
             self.assertFalse(self.snapshot.exists())
 
     def test_only_fixed_counter_hosts_are_contacted(self):

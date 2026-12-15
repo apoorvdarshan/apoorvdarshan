@@ -1,11 +1,12 @@
-"""Visitors of Apoorv's websites, for the README tiles and header badge, the site and the résumé.
+"""Visitors of Apoorv's websites, for the README tiles, the site and the résumé.
 
 Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
 (visit-counter/ in this repository) for the sites without one of their own, and the counters built into
 eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
 A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors; the
-Total visitors badge and the résumé Highlights line add up every site. A counter that cannot be read, or that
-reads lower than before (a reset), keeps its last count, so a failure never shows a lower number.
+résumé Highlights line adds up every site. The README header and the site intro show no visitor total (Apoorv's
+choice). A counter that cannot be read, or that reads lower than before (a reset), keeps its last count, so a
+failure never shows a lower number.
 """
 import json
 import os
@@ -25,8 +26,6 @@ SHARED = 'https://visits.apoorvdarshan.com/v1'
 HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
 ID = re.compile(r'[a-z0-9-]{1,64}')
 LINK = re.compile(r'https://github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}')
-HEADER = re.compile(r'<img alt="Total visitors: [^"]*" '
-                    r'src="https://apoorvdarshan\.com/badges/total-visitors/v1/[^"]*\.svg">')
 TILE = re.compile(r' <img alt="Visitors: [^"]*" src="https://apoorvdarshan\.com/badges/visitors/v1/[^"]*\.svg">')
 RESUME_TOTAL = re.compile(r'(\\textcolor\{Maroon\}\{)[^{}$]+(\} total website visitors)')
 RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ visitors\}\}')
@@ -204,10 +203,6 @@ def update(readme_path, resume_path, config, now, request=fetch):
         readme = set_tile(readme, sites[row['id']], label)
         resume = set_resume_count(resume, sites[row['id']], label)
     label = result['badge']
-    image = (f'<img alt="Total visitors: {label}" src="https://apoorvdarshan.com/badges/total-visitors/v1/'
-             f'{quote(label, safe="")}.svg">')
-    readme, found = HEADER.subn(lambda _: image, readme)
-    check(found == 1, 'Expected one total visitors badge in the README header')
     resume, found = RESUME_TOTAL.subn(lambda match: match[1] + label + match[2], resume)
     check(found == 1, 'Expected one total website visitors line in the resume')
     # Every check passed; replace each managed file atomically, and only when it changed.

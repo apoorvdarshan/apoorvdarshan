@@ -107,8 +107,8 @@ test('the README header star total renders its own labelled, cacheable badge', a
   assert.equal(response.status, 404)
 })
 
-test('visitor tiles and the README header visitor total render their own labelled, cacheable badges', async () => {
-  for (const [kind, title, left] of [['visitors', 'Visitors', 'visitors'], ['total-visitors', 'Total visitors', 'total visitors']]) {
+test('visitor tiles render their own labelled, cacheable badges', async () => {
+  for (const [kind, title, left] of [['visitors', 'Visitors', 'visitors']]) {
     for (const label of ['0', '50+', '6K+']) {
       const response = await worker.fetch(new Request(`${origin}/badges/${kind}/v1/${encodeURIComponent(label)}.svg`), noAssets)
       assert.equal(response.status, 200)

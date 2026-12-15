@@ -6,7 +6,6 @@ const KINDS = {
   'total-downloads': { title: 'Total downloads', left: 'total downloads', leftWidth: 97, leftTextWidth: 87 },
   'total-followers': { title: 'Total followers', left: 'total followers', leftWidth: 97, leftTextWidth: 87 },
   'total-stars': { title: 'Total stars', left: 'total stars', leftWidth: 74, leftTextWidth: 64 },
-  'total-visitors': { title: 'Total visitors', left: 'total visitors', leftWidth: 86, leftTextWidth: 76 },
 }
 const PREFIXES = Object.keys(KINDS).map(kind => `/badges/${kind}/`)
 
@@ -18,7 +17,7 @@ export function downloadBadge(request, pathname) {
 
   let match
   try {
-    match = decodeURIComponent(pathname).match(/^\/badges\/(downloads|users|visitors|total-downloads|total-followers|total-stars|total-visitors)\/v1\/(\d{1,6}[KM]?\+?)\.svg$/)
+    match = decodeURIComponent(pathname).match(/^\/badges\/(downloads|users|visitors|total-downloads|total-followers|total-stars)\/v1\/(\d{1,6}[KM]?\+?)\.svg$/)
   } catch { /* Malformed paths return 404 instead of the SPA. */ }
   if (!match) return new Response('Badge not found', { status: 404 })
 

@@ -283,12 +283,13 @@ once every six hours per IP address and browser (kept only as a salted hash).
 
 A project's maroon **Visitors** tile (`/badges/visitors/v1/<label>.svg`), its
 count on the site and its résumé heading count appear once it reaches 50 visitors
-and go away below that. The README header **Total visitors** badge
-(`/badges/total-visitors/v1/<label>.svg`), the site intro (through the README)
-and the résumé Highlights line add up every site. The audit snapshot is
+and go away below that. The résumé Highlights line adds up every site. The
+README header and the site intro show no visitor total: Apoorv removed it there
+because, beside the site's own footer count, it read as that site's count. The
+audit snapshot is
 `profile-automation/visitor-counts.json`; `updated_on` changes only when a count
 does. A counter that cannot be read, or reads lower than before, keeps its last
 count; one never read, or not read for 7 days, fails the step and marks the run
-incomplete while the badge still publishes. To count another site, add it to
+incomplete while the tiles still publish. To count another site, add it to
 `SITES` (start and origin) and `visitor-sites.json`, show the counter on the site,
 and allow `https://visits.apoorvdarshan.com` in its CSP `connect-src`.
