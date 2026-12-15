@@ -21,7 +21,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=3",
       "downloads": "20K+",
       "metric": "downloads",
-      "starCount": "595"
+      "starCount": "597"
     },
     {
       "name": "verceltics",
@@ -95,7 +95,7 @@
     "image": "/featured/compilm-featured.jpg",
     "imageAlt": "Compilm: short films made entirely in code",
     "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=3",
-    "starCount": "5"
+    "starCount": "6"
   },
   "extensions": [
     {
@@ -105,8 +105,8 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "",
-      "downloads": "100+",
-      "metric": "users"
+      "downloads": "1K+",
+      "metric": "downloads"
     },
     {
       "name": "newest-youtube-search",
@@ -123,8 +123,8 @@
       "status": "",
       "marker": "⏸️",
       "starBadgeUrl": "",
-      "downloads": "10+",
-      "metric": "users"
+      "downloads": "1K+",
+      "metric": "downloads"
     },
     {
       "name": "streaming-indian-filter",
@@ -293,7 +293,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=3",
       "downloads": "4K+",
       "metric": "downloads",
-      "starCount": "15"
+      "starCount": "16"
     },
     {
       "name": "hash-harbor",
@@ -1205,7 +1205,7 @@
       "status": "",
       "marker": "🔶",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=3",
-      "starCount": "201k"
+      "starCount": "200k"
     },
     {
       "name": "flutter",
@@ -1232,7 +1232,7 @@
       "status": "",
       "marker": "☸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kubernetes/kubernetes&v=3",
-      "starCount": "129k"
+      "starCount": "128k"
     },
     {
       "name": "awesome-mac",
@@ -1358,7 +1358,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=3",
-      "starCount": "26k"
+      "starCount": "27k"
     },
     {
       "name": "CodexBar",
@@ -1403,7 +1403,7 @@
       "status": "",
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=3",
-      "starCount": "19k"
+      "starCount": "18k"
     },
     {
       "name": "Effect",
@@ -2006,7 +2006,7 @@
       "status": "",
       "marker": "🕸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=3",
-      "starCount": "846"
+      "starCount": "847"
     },
     {
       "name": "flynt",
@@ -2033,7 +2033,7 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=3",
-      "starCount": "690"
+      "starCount": "691"
     },
     {
       "name": "python-barcode",
@@ -2168,7 +2168,7 @@
       "status": "",
       "marker": "📝",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=moinwiki/moin&v=3",
-      "starCount": "378"
+      "starCount": "377"
     },
     {
       "name": "areg-sdk",
@@ -2186,7 +2186,7 @@
       "status": "",
       "marker": "🔬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=3",
-      "starCount": "291"
+      "starCount": "292"
     },
     {
       "name": "awesome-readme-tools",
@@ -2195,7 +2195,7 @@
       "status": "",
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dhyeythumar/awesome-readme-tools&v=3",
-      "starCount": "281"
+      "starCount": "280"
     },
     {
       "name": "docstring_parser",
@@ -2294,7 +2294,7 @@
       "status": "",
       "marker": "📋",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=opcotech/elemo&v=3",
-      "starCount": "40"
+      "starCount": "39"
     },
     {
       "name": "awesome-coding-agents",

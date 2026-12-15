@@ -1,7 +1,7 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-12-12",
-  "checked_on": "2026-12-14",
+  "target_as_of": "2026-12-13",
+  "checked_on": "2026-12-15",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
@@ -9,10 +9,10 @@
       "first_time": 11914,
       "redownload": 616,
       "ios_total_downloads": 12530,
-      "other_platform_downloads": 5827,
-      "display_total": 17741,
+      "other_platform_downloads": 5867,
+      "display_total": 17781,
       "badge": "17K+",
-      "android_as_of": "2026-12-09",
+      "android_as_of": "2026-12-10",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
