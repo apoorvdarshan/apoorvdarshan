@@ -15,6 +15,6 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/resume", "/resume/", "/badges/downloads/*", "/badges/users/*", "/badges/total-downloads/*", "/badges/total-followers/*", "/badges/total-stars/*", "/badges/visitors/*", "/badges/scorecard/*"]
+    "run_worker_first": ["/resume", "/resume/", "/badges/downloads/*", "/badges/users/*", "/badges/total-downloads/*", "/badges/total-followers/*", "/badges/total-stars/*", "/badges/visitors/*", "/badges/site-visits/*", "/badges/scorecard/*"]
   }
 }

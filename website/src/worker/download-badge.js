@@ -11,6 +11,8 @@ const KINDS = {
   'total-stars': { title: 'Total stars', left: 'total stars', leftWidth: 74, leftTextWidth: 64 },
 }
 const PREFIXES = Object.keys(KINDS).map(kind => `/badges/${kind}/`)
+// Each kind's path must also be in run_worker_first in wrangler.jsonc, or the static site answers it with HTML.
+export const BADGE_KINDS = Object.keys(KINDS)
 
 export function downloadBadge(request, pathname) {
   if (!PREFIXES.some(prefix => pathname.startsWith(prefix))) return null

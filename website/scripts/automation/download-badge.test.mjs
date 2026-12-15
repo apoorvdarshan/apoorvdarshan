@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import worker from '../../src/worker/index.js'
+import { BADGE_KINDS } from '../../src/worker/download-badge.js'
 
 const origin = 'https://apoorvdarshan.com'
 const noAssets = { ASSETS: { fetch() { throw new Error('Badge must not depend on assets or external services') } } }
@@ -145,4 +147,12 @@ test('app projects get green site-visits tiles beside the still-working visitors
     const response = await worker.fetch(new Request(`${origin}/badges/site-visits/${value}.svg`), noAssets)
     assert.equal(response.status, 404)
   }
+})
+
+test('every badge kind reaches the Worker before the static site', () => {
+  // Without a run_worker_first entry, Cloudflare serves the single-page app's HTML for the badge URL.
+  const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8')
+  const runWorkerFirst = JSON.parse(config.match(/"run_worker_first":\s*(\[[^\]]*\])/)[1])
+  assert.ok(BADGE_KINDS.includes('site-visits') && BADGE_KINDS.includes('visitors'))
+  for (const kind of BADGE_KINDS) assert.ok(runWorkerFirst.includes(`/badges/${kind}/*`), kind)
 })
