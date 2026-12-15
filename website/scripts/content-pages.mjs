@@ -215,21 +215,30 @@ function crumbs(trail) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([href, text], index) => (index === trail.length - 1 || !href ? `<span aria-current="page">${escapeHtml(text)}</span>` : link(href, text))).join('<span aria-hidden="true"> / </span>')}</nav>`
 }
 
-// kind comes from content/icons.json: "mask" (a one-colour mark in the text colour)
-// or "invert" (a dark logo, inverted in the dark theme).
+// kind comes from content/icons.json: "mask" (a one-colour mark in the text colour),
+// "invert" (a dark logo, inverted in the dark theme) or "invert-light" (a light logo,
+// inverted in the light theme).
 function heading(title, lede, icon, kind) {
+  const invert = kind === 'invert' ? ' icon-invert' : kind === 'invert-light' ? ' icon-invert-light' : ''
   const image = !icon ? ''
     : kind === 'mask' ? `<span class="heading-icon icon-mask" style="--icon: url(${escapeHtml(icon)})" aria-hidden="true"></span>\n`
-      : `<img class="heading-icon${kind === 'invert' ? ' icon-invert' : ''}" src="${escapeHtml(icon)}" alt="" width="56" height="56" decoding="async">\n`
+      : `<img class="heading-icon${invert}" src="${escapeHtml(icon)}" alt="" width="56" height="56" decoding="async">\n`
   return `<section class="page-heading content-heading">\n${image}<h1>${escapeHtml(title)}</h1>\n${lede ? `<p>${escapeHtml(lede)}</p>` : ''}\n</section>`
 }
 
-// Avatar of a contribution's repository owner, when scripts/fetch-icons.mjs saved one.
+// Avatar of a contribution's repository owner, when scripts/fetch-icons.mjs saved one,
+// and how to draw it (see heading).
+const ICON_SPECS = JSON.parse(readFileSync(new URL('content/icons.json', ROOT), 'utf8'))
+
 function ownerIcon(repo) {
   const owner = String(repo ?? '').split('/')[0].toLowerCase()
   const file = new URL(`public/icons/oss/${owner}.webp`, ROOT)
-  if (!owner || !existsSync(file)) return ''
-  return `/icons/oss/${owner}.webp?v=${createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8)}`
+  if (!owner || !existsSync(file)) return {}
+  const spec = ICON_SPECS.oss?.[owner]
+  return {
+    src: `/icons/oss/${owner}.webp?v=${createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8)}`,
+    kind: spec?.mono ? 'mask' : spec?.tone === 'dark' ? 'invert' : spec?.tone === 'light' ? 'invert-light' : undefined,
+  }
 }
 
 function contactBlock() {
@@ -375,7 +384,7 @@ function buildOpenSourcePages(content, pages) {
       description: clip(`${page.tagline ?? ''} ${strings(page.problem)[0] ?? ''}`, 158),
       html: [
         crumbs(trail),
-        heading(page.title, page.tagline, ownerIcon(page.repo)),
+        heading(page.title, page.tagline, ownerIcon(page.repo).src, ownerIcon(page.repo).kind),
         section('The problem', paragraphs(page.problem)),
         section('What changed', paragraphs(page.change)),
         section(page.prs.length > 1 ? 'Pull requests' : 'Pull request', list(page.prs.map(prLine))),

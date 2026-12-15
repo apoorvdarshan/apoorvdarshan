@@ -319,10 +319,13 @@ function SiteVisitors() {
 }
 
 // An image from scripts/fetch-icons.mjs. A one-colour mark (kind "mask") is painted in
-// the text colour; a dark logo (kind "invert") turns light in the dark theme.
+// the text colour; a dark logo (kind "invert") turns light in the dark theme, and a
+// light one (kind "invert-light") turns dark in the light theme.
+const INVERT_CLASSES = { invert: ' icon-invert', 'invert-light': ' icon-invert-light' }
+
 function IconImage({ src, kind, className, size }) {
   if (kind === 'mask') return <span className={`${className} icon-mask`} style={{ '--icon': `url("${src}")` }} aria-hidden="true" />
-  return <img className={kind === 'invert' ? `${className} icon-invert` : className} src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+  return <img className={`${className}${INVERT_CLASSES[kind] ?? ''}`} src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />
 }
 
 // App icon, avatar or logo beside an entry; entries without one show their README emoji.

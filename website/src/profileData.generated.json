@@ -26,7 +26,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "starCount": "598",
-      "logo": "/icons/projects/fud-ai.webp?v=b3058b74"
+      "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
       "name": "verceltics",
@@ -38,7 +38,8 @@
       "downloads": "1K+",
       "metric": "downloads",
       "starCount": "45",
-      "logo": "/icons/projects/verceltics.webp?v=8a1735db"
+      "logo": "/icons/projects/verceltics.webp?v=99afe41a",
+      "logoKind": "invert-light"
     },
     {
       "name": "scowld",
@@ -50,7 +51,7 @@
       "downloads": "900+",
       "metric": "downloads",
       "starCount": "42",
-      "logo": "/icons/projects/scowld.webp?v=84e2ed15"
+      "logo": "/icons/projects/scowld.webp?v=8852e370"
     },
     {
       "name": "quit-all",
@@ -61,7 +62,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
-      "logo": "/icons/projects/quit-all.webp?v=a655eeba"
+      "logo": "/icons/projects/quit-all.webp?v=5c2bd020"
     },
     {
       "name": "pcm-notes",
@@ -72,7 +73,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
-      "logo": "/icons/projects/pcm-notes.webp?v=a64f58de"
+      "logo": "/icons/projects/pcm-notes.webp?v=00e3cb25"
     }
   ],
   "games": [
@@ -96,7 +97,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
-      "logo": "/icons/projects/abysm.webp?v=525c5b5a"
+      "logo": "/icons/projects/abysm.webp?v=aa44e376"
     }
   ],
   "featured": {
@@ -121,7 +122,8 @@
       "starBadgeUrl": "",
       "downloads": "1K+",
       "metric": "downloads",
-      "logo": "/icons/projects/x-country-filter.webp?v=bf0479a1"
+      "logo": "/icons/projects/x-country-filter.webp?v=0a8bc9c8",
+      "logoKind": "invert-light"
     },
     {
       "name": "newest-youtube-search",
@@ -140,7 +142,7 @@
       "starBadgeUrl": "",
       "downloads": "1K+",
       "metric": "downloads",
-      "logo": "/icons/projects/streaming-autopause.webp?v=0a252f6e"
+      "logo": "/icons/projects/streaming-autopause.webp?v=ca8bf722"
     },
     {
       "name": "streaming-indian-filter",
@@ -246,7 +248,7 @@
       "downloads": "1K+",
       "metric": "downloads",
       "starCount": "5",
-      "logo": "/icons/projects/coincide.webp?v=31198838"
+      "logo": "/icons/projects/coincide.webp?v=cb3650a9"
     },
     {
       "name": "job-calendar",
@@ -316,7 +318,7 @@
       "downloads": "4K+",
       "metric": "downloads",
       "starCount": "16",
-      "logo": "/icons/projects/browser-cookie-bridge.webp?v=05afa167"
+      "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
     },
     {
       "name": "hash-harbor",
@@ -327,7 +329,8 @@
       "starBadgeUrl": "",
       "downloads": "900+",
       "metric": "downloads",
-      "logo": "/icons/projects/hash-harbor.webp?v=1e123e0a"
+      "logo": "/icons/projects/hash-harbor.webp?v=c851af4f",
+      "logoKind": "invert-light"
     },
     {
       "name": "TetherShot",
@@ -339,7 +342,7 @@
       "downloads": "5K+",
       "metric": "downloads",
       "starCount": "30",
-      "logo": "/icons/projects/tethershot.webp?v=3fccdf8f"
+      "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
     },
     {
       "name": "glow-agent",
@@ -357,7 +360,8 @@
       "status": "",
       "marker": "🎓",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/uopeople-journey.webp?v=4979d520"
+      "logo": "/icons/projects/uopeople-journey.webp?v=39ab3032",
+      "logoKind": "mask"
     },
     {
       "name": "omi-leaderboard",
@@ -387,7 +391,8 @@
       "downloads": "4K+",
       "metric": "downloads",
       "starCount": "39",
-      "logo": "/icons/projects/crossposter.webp?v=cbd5e2e5"
+      "logo": "/icons/projects/crossposter.webp?v=a36f04f9",
+      "logoKind": "invert"
     },
     {
       "name": "apoorvdarshan",
@@ -397,7 +402,7 @@
       "marker": "👤",
       "starBadgeUrl": "",
       "visitors": "200+",
-      "logo": "/icons/projects/apoorvdarshan.webp?v=358afcfa"
+      "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
     },
     {
       "name": "opengraph-studio",
@@ -406,7 +411,8 @@
       "status": "",
       "marker": "🌐",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/opengraph-studio.webp?v=f214404d"
+      "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
+      "logoKind": "mask"
     },
     {
       "name": "nornlore",
@@ -415,7 +421,8 @@
       "status": "",
       "marker": "🌌",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/nornlore.webp?v=acbd8860"
+      "logo": "/icons/projects/nornlore.webp?v=e736a248",
+      "logoKind": "mask"
     },
     {
       "name": "github-readme-contribution-merger",
@@ -435,7 +442,8 @@
       "starBadgeUrl": "",
       "downloads": "500+",
       "metric": "downloads",
-      "logo": "/icons/projects/xscore.webp?v=63ff60b4"
+      "logo": "/icons/projects/xscore.webp?v=ee31758e",
+      "logoKind": "invert-light"
     },
     {
       "name": "zyro",
@@ -463,7 +471,8 @@
       "status": "",
       "marker": "📄",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/resume-codes.webp?v=200bd535"
+      "logo": "/icons/projects/resume-codes.webp?v=917c776e",
+      "logoKind": "invert"
     },
     {
       "name": "compress-image",
@@ -490,7 +499,8 @@
       "marker": "🌘",
       "starBadgeUrl": "",
       "visitors": "50+",
-      "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
+      "logo": "/icons/projects/eclipse-toggle.webp?v=3acbcf1d",
+      "logoKind": "invert-light"
     },
     {
       "name": "inkwind",
@@ -499,7 +509,8 @@
       "status": "",
       "marker": "📜",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/inkwind.webp?v=6cfd1965"
+      "logo": "/icons/projects/inkwind.webp?v=e1eae405",
+      "logoKind": "invert-light"
     },
     {
       "name": "tesla-roadster-flying-car",
@@ -526,7 +537,7 @@
       "status": "",
       "marker": "🪐",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/helios-01.webp?v=b42dcbf1"
+      "logo": "/icons/projects/helios-01.webp?v=07aba971"
     },
     {
       "name": "doodle-beats",
@@ -635,7 +646,7 @@
       "status": "",
       "marker": "🎮",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/zombie-game.webp?v=6e21a47c"
+      "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
     },
     {
       "name": "dtu-clone",
@@ -820,7 +831,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=3",
           "downloads": "1K+",
           "metric": "downloads",
-          "logo": "/icons/projects/coincide.webp?v=31198838"
+          "logo": "/icons/projects/coincide.webp?v=cb3650a9"
         },
         {
           "name": "job-calendar",
@@ -889,7 +900,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=3",
           "downloads": "4K+",
           "metric": "downloads",
-          "logo": "/icons/projects/browser-cookie-bridge.webp?v=05afa167"
+          "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
         },
         {
           "name": "hash-harbor",
@@ -900,7 +911,8 @@
           "starBadgeUrl": "",
           "downloads": "900+",
           "metric": "downloads",
-          "logo": "/icons/projects/hash-harbor.webp?v=1e123e0a"
+          "logo": "/icons/projects/hash-harbor.webp?v=c851af4f",
+          "logoKind": "invert-light"
         },
         {
           "name": "TetherShot",
@@ -911,7 +923,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=3",
           "downloads": "5K+",
           "metric": "downloads",
-          "logo": "/icons/projects/tethershot.webp?v=3fccdf8f"
+          "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
         }
       ]
     },
@@ -934,7 +946,8 @@
           "status": "",
           "marker": "🎓",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/uopeople-journey.webp?v=4979d520"
+          "logo": "/icons/projects/uopeople-journey.webp?v=39ab3032",
+          "logoKind": "mask"
         },
         {
           "name": "omi-leaderboard",
@@ -963,7 +976,8 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=3",
           "downloads": "4K+",
           "metric": "downloads",
-          "logo": "/icons/projects/crossposter.webp?v=cbd5e2e5"
+          "logo": "/icons/projects/crossposter.webp?v=a36f04f9",
+          "logoKind": "invert"
         },
         {
           "name": "apoorvdarshan",
@@ -973,7 +987,7 @@
           "marker": "👤",
           "starBadgeUrl": "",
           "visitors": "200+",
-          "logo": "/icons/projects/apoorvdarshan.webp?v=358afcfa"
+          "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
         },
         {
           "name": "opengraph-studio",
@@ -982,7 +996,8 @@
           "status": "",
           "marker": "🌐",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/opengraph-studio.webp?v=f214404d"
+          "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
+          "logoKind": "mask"
         },
         {
           "name": "nornlore",
@@ -991,7 +1006,8 @@
           "status": "",
           "marker": "🌌",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/nornlore.webp?v=acbd8860"
+          "logo": "/icons/projects/nornlore.webp?v=e736a248",
+          "logoKind": "mask"
         },
         {
           "name": "github-readme-contribution-merger",
@@ -1010,7 +1026,8 @@
           "starBadgeUrl": "",
           "downloads": "500+",
           "metric": "downloads",
-          "logo": "/icons/projects/xscore.webp?v=63ff60b4"
+          "logo": "/icons/projects/xscore.webp?v=ee31758e",
+          "logoKind": "invert-light"
         },
         {
           "name": "zyro",
@@ -1038,7 +1055,8 @@
           "status": "",
           "marker": "📄",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/resume-codes.webp?v=200bd535"
+          "logo": "/icons/projects/resume-codes.webp?v=917c776e",
+          "logoKind": "invert"
         },
         {
           "name": "compress-image",
@@ -1070,7 +1088,8 @@
           "marker": "🌘",
           "starBadgeUrl": "",
           "visitors": "50+",
-          "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
+          "logo": "/icons/projects/eclipse-toggle.webp?v=3acbcf1d",
+          "logoKind": "invert-light"
         },
         {
           "name": "inkwind",
@@ -1079,7 +1098,8 @@
           "status": "",
           "marker": "📜",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/inkwind.webp?v=6cfd1965"
+          "logo": "/icons/projects/inkwind.webp?v=e1eae405",
+          "logoKind": "invert-light"
         },
         {
           "name": "tesla-roadster-flying-car",
@@ -1106,7 +1126,7 @@
           "status": "",
           "marker": "🪐",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/helios-01.webp?v=b42dcbf1"
+          "logo": "/icons/projects/helios-01.webp?v=07aba971"
         },
         {
           "name": "doodle-beats",
@@ -1218,7 +1238,7 @@
           "status": "",
           "marker": "🎮",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/zombie-game.webp?v=6e21a47c"
+          "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
         },
         {
           "name": "dtu-clone",
@@ -1313,7 +1333,8 @@
       "marker": "🏕️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=freeCodeCamp/freeCodeCamp&v=3",
       "starCount": "460k",
-      "logo": "/icons/oss/freecodecamp.webp?v=80611763"
+      "logo": "/icons/oss/freecodecamp.webp?v=a0c7ffc8",
+      "logoKind": "mask"
     },
     {
       "name": "tensorflow",
@@ -1343,7 +1364,8 @@
       "marker": "🧠",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=langgenius/dify&v=3",
       "starCount": "163k",
-      "logo": "/icons/oss/langgenius.webp?v=049330fe"
+      "logo": "/icons/oss/langgenius.webp?v=fda60e33",
+      "logoKind": "invert"
     },
     {
       "name": "kubernetes",
@@ -1383,7 +1405,8 @@
       "marker": "🔴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=3",
       "starCount": "85k",
-      "logo": "/icons/oss/laravel.webp?v=de2fa980"
+      "logo": "/icons/oss/laravel.webp?v=5033009f",
+      "logoKind": "mask"
     },
     {
       "name": "spring-boot",
@@ -1422,8 +1445,7 @@
       "status": "",
       "marker": "📱",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dkhamsing/open-source-ios-apps&v=3",
-      "starCount": "54k",
-      "logo": "/icons/oss/dkhamsing.webp?v=0cf6cca9"
+      "starCount": "54k"
     },
     {
       "name": "open-source-mac-os-apps",
@@ -1463,7 +1485,8 @@
       "marker": "🧱",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=payloadcms/payload&v=3",
       "starCount": "46k",
-      "logo": "/icons/oss/payloadcms.webp?v=ccf2d284"
+      "logo": "/icons/oss/payloadcms.webp?v=e39caa4f",
+      "logoKind": "mask"
     },
     {
       "name": "zx",
@@ -1493,7 +1516,7 @@
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=3",
       "starCount": "27k",
-      "logo": "/icons/oss/capsoftware.webp?v=f4d8e4ba"
+      "logo": "/icons/oss/capsoftware.webp?v=ddf2041a"
     },
     {
       "name": "CodexBar",
@@ -1513,7 +1536,8 @@
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/core&v=3",
       "starCount": "22k",
-      "logo": "/icons/oss/dotnet.webp?v=0531d2f3"
+      "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
+      "logoKind": "mask"
     },
     {
       "name": "roslyn",
@@ -1523,7 +1547,8 @@
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/roslyn&v=3",
       "starCount": "21k",
-      "logo": "/icons/oss/dotnet.webp?v=0531d2f3"
+      "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
+      "logoKind": "mask"
     },
     {
       "name": "luigi",
@@ -1543,7 +1568,8 @@
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=3",
       "starCount": "18k",
-      "logo": "/icons/oss/dotnet.webp?v=0531d2f3"
+      "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
+      "logoKind": "mask"
     },
     {
       "name": "Effect",
@@ -1553,7 +1579,8 @@
       "marker": "⚡",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Effect-TS/effect&v=3",
       "starCount": "18k",
-      "logo": "/icons/oss/effect-ts.webp?v=c1c4212c"
+      "logo": "/icons/oss/effect-ts.webp?v=5e8f8315",
+      "logoKind": "mask"
     },
     {
       "name": "pr-agent",
@@ -1563,7 +1590,7 @@
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=The-PR-Agent/pr-agent&v=3",
       "starCount": "17k",
-      "logo": "/icons/oss/the-pr-agent.webp?v=0967b602"
+      "logo": "/icons/oss/the-pr-agent.webp?v=77fb86ea"
     },
     {
       "name": "burn",
@@ -1613,7 +1640,8 @@
       "marker": "🛡️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=prowler-cloud/prowler&v=3",
       "starCount": "15k",
-      "logo": "/icons/oss/prowler-cloud.webp?v=929487d2"
+      "logo": "/icons/oss/prowler-cloud.webp?v=12a479a0",
+      "logoKind": "mask"
     },
     {
       "name": "omi",
@@ -1623,7 +1651,8 @@
       "marker": "🎙️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=BasedHardware/omi&v=3",
       "starCount": "14k",
-      "logo": "/icons/oss/basedhardware.webp?v=ecd2c50d"
+      "logo": "/icons/oss/basedhardware.webp?v=20cd91d0",
+      "logoKind": "mask"
     },
     {
       "name": "kornia",
@@ -1643,7 +1672,8 @@
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Heapy/awesome-kotlin&v=3",
       "starCount": "11k",
-      "logo": "/icons/oss/heapy.webp?v=0f1ff5b0"
+      "logo": "/icons/oss/heapy.webp?v=d806aee2",
+      "logoKind": "invert"
     },
     {
       "name": "gunicorn",
@@ -1683,7 +1713,7 @@
       "marker": "📄",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Kozea/WeasyPrint&v=3",
       "starCount": "9.8k",
-      "logo": "/icons/oss/kozea.webp?v=1b2e6c74"
+      "logo": "/icons/oss/kozea.webp?v=435e5ad8"
     },
     {
       "name": "clawhub",
@@ -1723,7 +1753,8 @@
       "marker": "🐘",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=MagicStack/asyncpg&v=3",
       "starCount": "8.1k",
-      "logo": "/icons/oss/magicstack.webp?v=66d1c64a"
+      "logo": "/icons/oss/magicstack.webp?v=86e964bf",
+      "logoKind": "mask"
     },
     {
       "name": "boa",
@@ -1733,7 +1764,8 @@
       "marker": "🐍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=boa-dev/boa&v=3",
       "starCount": "7.8k",
-      "logo": "/icons/oss/boa-dev.webp?v=af2e4ca7"
+      "logo": "/icons/oss/boa-dev.webp?v=70554e72",
+      "logoKind": "mask"
     },
     {
       "name": "watchdog",
@@ -1763,7 +1795,7 @@
       "marker": "🌀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=3",
       "starCount": "7k",
-      "logo": "/icons/oss/lexiforest.webp?v=776371c1"
+      "logo": "/icons/oss/lexiforest.webp?v=9ee8fa51"
     },
     {
       "name": "isort",
@@ -1773,7 +1805,8 @@
       "marker": "🔤",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/isort&v=3",
       "starCount": "7k",
-      "logo": "/icons/oss/pycqa.webp?v=bfcdf809"
+      "logo": "/icons/oss/pycqa.webp?v=cd936677",
+      "logoKind": "invert"
     },
     {
       "name": "lark",
@@ -1803,7 +1836,7 @@
       "marker": "🔌",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-websockets/websockets&v=3",
       "starCount": "5.8k",
-      "logo": "/icons/oss/python-websockets.webp?v=dc1d3cc3"
+      "logo": "/icons/oss/python-websockets.webp?v=7e008ccf"
     },
     {
       "name": "zenml",
@@ -1813,7 +1846,8 @@
       "marker": "🔮",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zenml-io/zenml&v=3",
       "starCount": "5.7k",
-      "logo": "/icons/oss/zenml-io.webp?v=012c4a71"
+      "logo": "/icons/oss/zenml-io.webp?v=92df999b",
+      "logoKind": "mask"
     },
     {
       "name": "tortoise-orm",
@@ -1833,7 +1867,7 @@
       "marker": "🏷️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&v=3",
       "starCount": "5.2k",
-      "logo": "/icons/oss/python.webp?v=a5b85efd"
+      "logo": "/icons/oss/python.webp?v=485c6067"
     },
     {
       "name": "awesome-opensource-ai",
@@ -1863,7 +1897,8 @@
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=3",
       "starCount": "4.9k",
-      "logo": "/icons/oss/agentclientprotocol.webp?v=3c6d0c3a"
+      "logo": "/icons/oss/agentclientprotocol.webp?v=f8ed33f1",
+      "logoKind": "mask"
     },
     {
       "name": "geopy",
@@ -1873,7 +1908,7 @@
       "marker": "📍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=geopy/geopy&v=3",
       "starCount": "4.9k",
-      "logo": "/icons/oss/geopy.webp?v=c9f350de"
+      "logo": "/icons/oss/geopy.webp?v=c82c2f27"
     },
     {
       "name": "kotest",
@@ -1893,7 +1928,8 @@
       "marker": "↩️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dry-python/returns&v=3",
       "starCount": "4.4k",
-      "logo": "/icons/oss/dry-python.webp?v=0d08423d"
+      "logo": "/icons/oss/dry-python.webp?v=85e1318d",
+      "logoKind": "mask"
     },
     {
       "name": "fsharp",
@@ -1903,7 +1939,8 @@
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/fsharp&v=3",
       "starCount": "4.4k",
-      "logo": "/icons/oss/dotnet.webp?v=0531d2f3"
+      "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
+      "logoKind": "mask"
     },
     {
       "name": "dynaconf",
@@ -1923,7 +1960,7 @@
       "marker": "📥",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=RipMeApp/ripme&v=3",
       "starCount": "4.2k",
-      "logo": "/icons/oss/ripmeapp.webp?v=59d7dac4"
+      "logo": "/icons/oss/ripmeapp.webp?v=94e3ef82"
     },
     {
       "name": "sqlparse",
@@ -2023,7 +2060,8 @@
       "marker": "👥",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=TEAMMATES/teammates&v=3",
       "starCount": "1.9k",
-      "logo": "/icons/oss/teammates.webp?v=f49e6776"
+      "logo": "/icons/oss/teammates.webp?v=dcabfb83",
+      "logoKind": "mask"
     },
     {
       "name": "voluptuous",
@@ -2053,7 +2091,8 @@
       "marker": "🔢",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=simplejson/simplejson&v=3",
       "starCount": "1.7k",
-      "logo": "/icons/oss/simplejson.webp?v=f802bb57"
+      "logo": "/icons/oss/simplejson.webp?v=212b97f3",
+      "logoKind": "invert-light"
     },
     {
       "name": "mcp-server-kubernetes",
@@ -2063,7 +2102,7 @@
       "marker": "☸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Flux159/mcp-server-kubernetes&v=3",
       "starCount": "1.6k",
-      "logo": "/icons/oss/flux159.webp?v=6ce716d7"
+      "logo": "/icons/oss/flux159.webp?v=aaf87347"
     },
     {
       "name": "argcomplete",
@@ -2123,7 +2162,8 @@
       "marker": "🥒",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jsonpickle/jsonpickle&v=3",
       "starCount": "1.3k",
-      "logo": "/icons/oss/jsonpickle.webp?v=b995070d"
+      "logo": "/icons/oss/jsonpickle.webp?v=30cd16f3",
+      "logoKind": "invert-light"
     },
     {
       "name": "mpmath",
@@ -2133,7 +2173,7 @@
       "marker": "🧮",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mpmath/mpmath&v=3",
       "starCount": "1.2k",
-      "logo": "/icons/oss/mpmath.webp?v=1af8145b"
+      "logo": "/icons/oss/mpmath.webp?v=7e1be01d"
     },
     {
       "name": "inflect",
@@ -2173,7 +2213,8 @@
       "marker": "🧹",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=3",
       "starCount": "969",
-      "logo": "/icons/oss/djlint.webp?v=d7de3b40"
+      "logo": "/icons/oss/djlint.webp?v=addf28d8",
+      "logoKind": "invert-light"
     },
     {
       "name": "ccextractor",
@@ -2213,7 +2254,7 @@
       "marker": "🕸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=3",
       "starCount": "847",
-      "logo": "/icons/oss/pygraphviz.webp?v=4ed56482"
+      "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
     },
     {
       "name": "flynt",
@@ -2233,7 +2274,7 @@
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fastavro/fastavro&v=3",
       "starCount": "713",
-      "logo": "/icons/oss/fastavro.webp?v=960f8bf8"
+      "logo": "/icons/oss/fastavro.webp?v=970f3306"
     },
     {
       "name": "kart",
@@ -2243,7 +2284,8 @@
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=3",
       "starCount": "691",
-      "logo": "/icons/oss/koordinates.webp?v=783f2310"
+      "logo": "/icons/oss/koordinates.webp?v=33782b68",
+      "logoKind": "mask"
     },
     {
       "name": "python-barcode",
@@ -2252,8 +2294,7 @@
       "status": "",
       "marker": "🏷️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=WhyNotHugo/python-barcode&v=3",
-      "starCount": "656",
-      "logo": "/icons/oss/whynothugo.webp?v=48f10451"
+      "starCount": "656"
     },
     {
       "name": "styled-components-website",
@@ -2263,7 +2304,7 @@
       "marker": "💅",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=styled-components/styled-components-website&v=3",
       "starCount": "619",
-      "logo": "/icons/oss/styled-components.webp?v=6670cbe9"
+      "logo": "/icons/oss/styled-components.webp?v=b75ec30d"
     },
     {
       "name": "docformatter",
@@ -2273,7 +2314,8 @@
       "marker": "📏",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&v=3",
       "starCount": "601",
-      "logo": "/icons/oss/pycqa.webp?v=bfcdf809"
+      "logo": "/icons/oss/pycqa.webp?v=cd936677",
+      "logoKind": "invert"
     },
     {
       "name": "resend-mcp",
@@ -2283,7 +2325,8 @@
       "marker": "📧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=3",
       "starCount": "592",
-      "logo": "/icons/oss/resend.webp?v=0e8d9223"
+      "logo": "/icons/oss/resend.webp?v=eb6e0a77",
+      "logoKind": "mask"
     },
     {
       "name": "awesome-openrouter",
@@ -2293,7 +2336,8 @@
       "marker": "🔀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=3",
       "starCount": "576",
-      "logo": "/icons/oss/openrouterteam.webp?v=b775a571"
+      "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11",
+      "logoKind": "invert-light"
     },
     {
       "name": "IMAPClient",
@@ -2313,7 +2357,8 @@
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&v=3",
       "starCount": "563",
-      "logo": "/icons/oss/giselles-ai.webp?v=c942e412"
+      "logo": "/icons/oss/giselles-ai.webp?v=d4d152a5",
+      "logoKind": "invert-light"
     },
     {
       "name": "BancosBrasileiros",
@@ -2343,7 +2388,8 @@
       "marker": "🍴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=3",
       "starCount": "529",
-      "logo": "/icons/oss/fork-commit-merge.webp?v=7b13bb7d"
+      "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888",
+      "logoKind": "invert"
     },
     {
       "name": "poetry-core",
@@ -2403,7 +2449,8 @@
       "marker": "🧪",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=3",
       "starCount": "369",
-      "logo": "/icons/oss/aregtech.webp?v=515c6c20"
+      "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
+      "logoKind": "mask"
     },
     {
       "name": "radis",
@@ -2413,7 +2460,7 @@
       "marker": "🔬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=3",
       "starCount": "292",
-      "logo": "/icons/oss/radis.webp?v=b5327d77"
+      "logo": "/icons/oss/radis.webp?v=70a043e8"
     },
     {
       "name": "awesome-readme-tools",
@@ -2453,7 +2500,8 @@
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=3",
       "starCount": "242",
-      "logo": "/icons/oss/dotnet.webp?v=0531d2f3"
+      "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
+      "logoKind": "mask"
     },
     {
       "name": "asttokens",
@@ -2463,7 +2511,8 @@
       "marker": "🌳",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gristlabs/asttokens&v=3",
       "starCount": "198",
-      "logo": "/icons/oss/gristlabs.webp?v=f00df0e3"
+      "logo": "/icons/oss/gristlabs.webp?v=b31928bc",
+      "logoKind": "invert-light"
     },
     {
       "name": "htmldate",
@@ -2493,7 +2542,8 @@
       "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=3",
       "starCount": "84",
-      "logo": "/icons/oss/pierrunoyt.webp?v=518ec512"
+      "logo": "/icons/oss/pierrunoyt.webp?v=525a0a77",
+      "logoKind": "mask"
     },
     {
       "name": "awesome-ai-companions",
@@ -2503,7 +2553,7 @@
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=3",
       "starCount": "67",
-      "logo": "/icons/oss/tomasz-buczek.webp?v=5aba09bf"
+      "logo": "/icons/oss/tomasz-buczek.webp?v=4dd4f733"
     },
     {
       "name": "awesome-mac",
@@ -2523,7 +2573,7 @@
       "marker": "📖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=petertzy/markdown-reader&v=3",
       "starCount": "48",
-      "logo": "/icons/oss/petertzy.webp?v=f552d1b7"
+      "logo": "/icons/oss/petertzy.webp?v=d7b1001a"
     },
     {
       "name": "elemo",
@@ -3047,26 +3097,27 @@
   ],
   "orgIcons": {
     "allen": {
-      "src": "/icons/orgs/allen.webp?v=53a84657"
+      "src": "/icons/orgs/allen.webp?v=3d15ce46",
+      "kind": "mask"
     },
     "compilm": {
       "src": "/icons/orgs/compilm.webp?v=6e74b211",
       "kind": "mask"
     },
     "dhruva-school": {
-      "src": "/icons/orgs/dhruva-school.webp?v=7a2ccf63"
+      "src": "/icons/orgs/dhruva-school.webp?v=39b7dd26"
     },
     "dtu": {
       "src": "/icons/orgs/dtu.webp?v=05a2077f"
     },
     "fiitjee": {
-      "src": "/icons/orgs/fiitjee.webp?v=8ae80171"
+      "src": "/icons/orgs/fiitjee.webp?v=6aa8bfea"
     },
     "fud-ai": {
-      "src": "/icons/orgs/fud-ai.webp?v=92e59169"
+      "src": "/icons/orgs/fud-ai.webp?v=851dfdff"
     },
     "jyoti-school": {
-      "src": "/icons/orgs/jyoti-school.webp?v=c2a54c6a"
+      "src": "/icons/orgs/jyoti-school.webp?v=29912bd2"
     },
     "mensa": {
       "src": "/icons/orgs/mensa.webp?v=359094ca"
@@ -3080,18 +3131,19 @@
       "kind": "invert"
     },
     "soul-ai": {
-      "src": "/icons/orgs/soul-ai.webp?v=9fee431c"
+      "src": "/icons/orgs/soul-ai.webp?v=fe378324",
+      "kind": "mask"
     },
     "ssg": {
-      "src": "/icons/orgs/ssg.webp?v=77fa9a7c",
+      "src": "/icons/orgs/ssg.webp?v=fd95cff9",
       "kind": "invert"
     },
     "uopeople": {
-      "src": "/icons/orgs/uopeople.webp?v=a027e6dd",
+      "src": "/icons/orgs/uopeople.webp?v=5cd6df8b",
       "kind": "invert"
     },
     "xircls": {
-      "src": "/icons/orgs/xircls.webp?v=d47842ee",
+      "src": "/icons/orgs/xircls.webp?v=06937363",
       "kind": "invert"
     },
     "youtube": {

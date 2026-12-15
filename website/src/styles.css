@@ -140,20 +140,30 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 /* Icons, logos and covers stay grey until their entry is hovered. Touch screens
    light them while the entry passes the middle of the screen or just after a tap
    (src/logoLight.js). One-colour marks are masks painted in the text colour; dark
-   logos (icon-invert) are inverted in the dark theme so they stay visible. */
+   logos (icon-invert) are inverted in the dark theme and light ones
+   (icon-invert-light) in the light theme, so they stay visible. On hover they also
+   bounce up like the Connect and What I use icons, and dip when pressed. */
 .icon-mask { background: currentColor; color: var(--secondary); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
-:is(.item-icon, .org-logo, .book-cover, .heading-icon) { transition: filter .35s ease, opacity .35s ease, color .35s ease; }
+:is(.item-icon, .org-logo, .book-cover, .heading-icon) { transition: filter .35s ease, opacity .35s ease, color .35s ease, transform .18s cubic-bezier(.34,1.56,.64,1); }
 img:is(.item-icon, .org-logo, .book-cover, .heading-icon), .item-icon-emoji { filter: grayscale(1); opacity: .8; }
-:root[data-theme="dark"] img.icon-invert { filter: grayscale(1) invert(1); }
+:root[data-theme="dark"] img.icon-invert, :root[data-theme="light"] img.icon-invert-light { filter: grayscale(1) invert(1); }
 :is(.icon-list, .org-list, .book-list) li:focus-within :is(.item-icon, .org-logo, .book-cover),
 .featured:focus-within .featured-logo,
 :is(.is-lit, .is-centred) :is(.item-icon, .org-logo, .book-cover, .heading-icon) { filter: none; opacity: 1; color: var(--text); }
-:root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:focus-within, .featured:focus-within, .is-lit, .is-centred) img.icon-invert { filter: invert(1) hue-rotate(180deg); }
+:root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:focus-within, .featured:focus-within, .is-lit, .is-centred) img.icon-invert,
+:root[data-theme="light"] :is(:is(.icon-list, .org-list, .book-list) li:focus-within, .featured:focus-within, .is-lit, .is-centred) img.icon-invert-light { filter: invert(1) hue-rotate(180deg); }
+:is(.icon-list, .org-list, .book-list) li:has(:focus-visible) :is(.item-icon, .org-logo, .book-cover),
+.featured:has(:focus-visible) .featured-logo { transform: translateY(-3px) scale(1.14); }
+:is(.icon-list, .org-list, .book-list) li:active :is(.item-icon, .org-logo, .book-cover),
+.featured-line:active .featured-logo { transform: scale(.94); transition-duration: .06s; }
 @media (hover: hover) {
   :is(.icon-list, .org-list, .book-list) li:hover :is(.item-icon, .org-logo, .book-cover),
   .featured:hover .featured-logo,
-  .page-heading:hover .heading-icon { filter: none; opacity: 1; color: var(--text); }
-  :root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:hover, .featured:hover, .page-heading:hover) img.icon-invert { filter: invert(1) hue-rotate(180deg); }
+  .page-heading:hover .heading-icon { filter: none; opacity: 1; color: var(--text); transform: translateY(-3px) scale(1.14); }
+  :is(.icon-list, .org-list, .book-list) li:hover:active :is(.item-icon, .org-logo, .book-cover),
+  .featured-line:hover:active .featured-logo { transform: scale(.94); }
+  :root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:hover, .featured:hover, .page-heading:hover) img.icon-invert,
+  :root[data-theme="light"] :is(:is(.icon-list, .org-list, .book-list) li:hover, .featured:hover, .page-heading:hover) img.icon-invert-light { filter: invert(1) hue-rotate(180deg); }
 }
 .last-section { margin-bottom: 3em; }
 .last-section p { margin-bottom: 0; }

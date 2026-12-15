@@ -67,10 +67,11 @@ const ICONS_URL = new URL('../public/icons/', import.meta.url)
 const ICON_SPECS = JSON.parse(await readFile(new URL('../content/icons.json', import.meta.url), 'utf8'))
 
 // How the site draws an icon: "mask" paints a one-colour mark in the text colour,
-// "invert" shows a dark logo inverted in the dark theme (see content/icons.json).
-function iconKind(group, key) {
+// "invert" shows a dark logo inverted in the dark theme and "invert-light" a light
+// logo inverted in the light theme (see content/icons.json).
+export function iconKind(group, key) {
   const spec = ICON_SPECS[group]?.[key]
-  return spec?.mono ? 'mask' : spec?.tone === 'dark' ? 'invert' : undefined
+  return spec?.mono ? 'mask' : spec?.tone === 'dark' ? 'invert' : spec?.tone === 'light' ? 'invert-light' : undefined
 }
 
 export async function iconUrl(group, key) {
@@ -102,8 +103,13 @@ async function attachIcons(data) {
   for (const item of data.openSource) {
     const owner = item.url?.match(/^https:\/\/github\.com\/([^/]+)\//i)?.[1]
     if (!owner) continue
+    const key = owner.toLowerCase()
+    // An owner whose avatar is only a colour (skip in content/icons.json) shows the README emoji.
+    if (ICON_SPECS.oss?.[key]?.skip) continue
     // New contributors' avatars come straight from GitHub until fetch-icons.mjs saves them.
-    item.logo = await iconUrl('oss', owner.toLowerCase()) || `https://github.com/${owner}.png?size=96`
+    const saved = await iconUrl('oss', key)
+    item.logo = saved || `https://github.com/${owner}.png?size=96`
+    if (saved && iconKind('oss', key)) item.logoKind = iconKind('oss', key)
   }
   for (const book of data.books) {
     const key = iconSlug(book.name)
