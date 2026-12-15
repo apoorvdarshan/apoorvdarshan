@@ -520,7 +520,7 @@ function HomePage({ navigate }) {
         <section className="featured">
           <a className="featured-image" href={profile.featured.url}>
             <picture>
-              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.image.replace(/\.jpe?g$/i, '.webp')} type="image/webp" />}
+              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 580px" type="image/webp" />}
               <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" fetchPriority="high" decoding="async" />
             </picture>
           </a>

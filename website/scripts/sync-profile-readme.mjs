@@ -1,5 +1,6 @@
 import { htmlText, decodeEntities } from './html-text.mjs'
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
@@ -276,6 +277,15 @@ async function attachStarCounts(data, previousStarCounts = new Map(), verifiedSt
 }
 
 /** The featured project shown above Mobile Apps, between <!-- featured:start --> and <!-- featured:end -->. */
+// WebP copies of the featured banner at the widths in public/featured/ (made once
+// with sharp: <name>-800.webp, <name>-1200.webp, <name>.webp at full width), so
+// phones download a smaller file. Missing copies are left out.
+function featuredImageSet(file) {
+  const base = file.replace(/\.[a-z]+$/i, '')
+  const copies = [[`${base}-800.webp`, 800], [`${base}-1200.webp`, 1200], [`${base}.webp`, 1500]]
+  return copies.filter(([name]) => existsSync(new URL(`../public/featured/${name}`, import.meta.url))).map(([name, width]) => `/featured/${name} ${width}w`).join(', ')
+}
+
 function featuredEntry(readme) {
   const block = readme.split('<!-- featured:start -->')[1]?.split('<!-- featured:end -->')[0]
   if (!block) return null
@@ -288,6 +298,7 @@ function featuredEntry(readme) {
     url: link[1],
     description: plainText(link[3]).trim(),
     image: image ? `/featured/${image[1].split('/').pop()}` : '',
+    imageSet: image ? featuredImageSet(image[1].split('/').pop()) : '',
     imageAlt: image ? plainText(image[2]) : '',
     starBadgeUrl: decode(block.match(/<img alt="Stars" src="([^"]+)"/)?.[1] ?? ''),
   }

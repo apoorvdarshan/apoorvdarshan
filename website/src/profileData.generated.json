@@ -102,6 +102,7 @@
     "url": "https://github.com/apoorvdarshan/compilm",
     "description": "My film studio: short films made entirely in code",
     "image": "/featured/compilm-featured.jpg",
+    "imageSet": "/featured/compilm-featured-800.webp 800w, /featured/compilm-featured-1200.webp 1200w, /featured/compilm-featured.webp 1500w",
     "imageAlt": "Compilm: short films made entirely in code",
     "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=3",
     "starCount": "6",
