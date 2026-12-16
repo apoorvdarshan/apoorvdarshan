@@ -240,7 +240,11 @@ jobs:
             website/public/snake/github-dark.svg?palette=github-dark
             website/public/snake/site-light.svg?color_snake=#a5482f&color_dots=#e6dfd2,#c9d3b8,#a3b78f,#7a9566,#56704a
             website/public/snake/site-dark.svg?color_snake=#ec9a7d&color_dots=#1f1f1f,#34432d,#4f6a41,#7c9c66,#a9c993
-      - name: Freeze the snake for reduced motion, or keep the last one
+      - name: Tidy the snake, freeze it for reduced motion and stamp its version
+        # Eaten squares grow back and the bar under the graph goes (snake-regrow.mjs); a
+        # file that fails to process keeps the snk output. The still frames are the same
+        # drawings with every animation stopped. The README's snake URLs carry a content
+        # hash, so browsers and GitHub's image proxy fetch a new snake straight away.
         working-directory: .
         run: |
           set -euo pipefail
@@ -250,17 +254,13 @@ jobs:
             exit 0
           fi
           sudo chown -R "$(id -u)" website/public/snake
+          node website/scripts/automation/snake-regrow.mjs website/public/snake/{github-dark,github-light,site-light,site-dark}.svg \
+            || echo '::warning::Snake tidy failed for at least one file; its snk output is kept.'
           for name in site-light site-dark; do
-            # The same drawing with every animation stopped: a still frame for reduced motion.
             sed 's#</svg>$#<style>*{animation:none!important}</style></svg>#' "website/public/snake/$name.svg" > "website/public/snake/$name-static.svg"
           done
+          node website/scripts/automation/snake-version.mjs README.md
           ls -la website/public/snake
-      - name: Let eaten squares grow back
-        # Each eaten square returns about 2 s later, so the graph never drains. A file that
-        # fails to process keeps the snk output.
-        if: steps.snake.outcome == 'success'
-        continue-on-error: true
-        run: node scripts/automation/snake-regrow.mjs public/snake/github-dark.svg public/snake/github-light.svg public/snake/site-light.svg public/snake/site-dark.svg
       - name: Sync and build website from this exact README and star snapshot
         run: npm run build
       - name: Prepare commit signing

@@ -452,6 +452,8 @@ function PageHeading({ title, children }) {
 // after the page's load event, at the first idle moment, so it stays off the critical
 // path; the progress bar waits for it until it has decoded, then it fades in whole.
 const SNAKE_ALT = 'A snake eating Apoorv Darshan’s GitHub contribution squares'
+const SNAKE = profile.snake ?? { version: '', width: 880, height: 176 }
+const snakeUrl = (name) => `/snake/${name}.svg${SNAKE.version ? `?v=${SNAKE.version}` : ''}`
 function GitHubActivity() {
   const [go, setGo] = useState(false)
   const images = useRef([])
@@ -479,8 +481,8 @@ function GitHubActivity() {
     <ExternalLink className="activity-link" href="https://github.com/apoorvdarshan">
       {['light', 'dark'].map((theme, index) => (
         <picture key={theme}>
-          {go && <source media="(prefers-reduced-motion: reduce)" srcSet={`/snake/site-${theme}-static.svg`} />}
-          <img ref={(image) => { images.current[index] = image }} className={`activity-graph activity-graph-${theme}`} src={go ? `/snake/site-${theme}.svg` : undefined} alt={SNAKE_ALT} width="880" height="192" fetchPriority="low" decoding="async" />
+          {go && <source media="(prefers-reduced-motion: reduce)" srcSet={snakeUrl(`site-${theme}-static`)} />}
+          <img ref={(image) => { images.current[index] = image }} className={`activity-graph activity-graph-${theme}`} src={go ? snakeUrl(`site-${theme}`) : undefined} alt={SNAKE_ALT} width={SNAKE.width} height={SNAKE.height} style={{ aspectRatio: `${SNAKE.width} / ${SNAKE.height}` }} fetchPriority="low" decoding="async" />
         </picture>
       ))}
     </ExternalLink>

@@ -2629,7 +2629,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=bbc05b2a9b",
   "uses": {
     "hardware": [
       {
@@ -3180,5 +3180,10 @@
     "youtube": {
       "src": "/icons/orgs/youtube.webp?v=4ccf9a9d"
     }
+  },
+  "snake": {
+    "version": "bbc05b2a9b",
+    "width": 880,
+    "height": 176
   }
 }

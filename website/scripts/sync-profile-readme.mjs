@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
+import { snakeMeta } from './snake-meta.mjs'
 
 const ICONS_BY_SLUG = new Map(Object.values(simpleIcons).filter((icon) => icon?.slug).map((icon) => [icon.slug, icon]))
 // Colourful logos whose official one-colour mark reads better on the site.
@@ -407,6 +408,8 @@ async function main() {
   }
   await attachStarCounts(data, previousStarCounts, verifiedStars)
   await attachIcons(data)
+  // The contribution snake's content hash (for its URLs) and size (for its reserved box).
+  data.snake = await snakeMeta()
   await writeFile(fileURLToPath(OUTPUT_URL), `${JSON.stringify(data, null, 2)}\n`)
   console.log(`Synced GitHub README: ${data.apps.length} apps, ${data.games.length} games, ${data.featured ? 'featured ' + data.featured.name + ', ' : ''}${data.extensions.length} extensions, ${data.projects.length} projects, ${data.openSource.length} open-source contributions.`)
 }
