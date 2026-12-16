@@ -1,6 +1,6 @@
 # Hi, I'm Apoorv 👋
 
-📍 **Delhi** | 🤖 **Agentic engineering** | 🚀 **Building web, apps, bots, APIs, and everything in between**
+📍 **Delhi** | 🤖 **Agentic engineering**
 
 <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 48K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/48K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v3/800%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 15K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/15K%2B.svg"></a>
 
