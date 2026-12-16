@@ -24,7 +24,7 @@ RESUME = (r'\resumeProjectHeading{\textbf{1 total site visits} \textnormal{ -- a
           r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/billionaire-smash}{billionaire-smash}}'
           r' \textnormal{ -- Voting}}{}' '\n'
           r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/inkwind}{inkwind}} $|$ {\small '
-          r'$\bigstar$ 3 stars} \textnormal{ -- Scrolls}}{}' '\n')
+          r'3 stars} \textnormal{ -- Scrolls}}{}' '\n')
 CONFIG = {'version': 1, 'sites': [
     {'id': 'billionaire-smash', 'name': 'billionaire-smash', 'link': 'https://github.com/apoorvdarshan/billionaire-smash',
      'site': 'https://bsmash.apoorvdarshan.com', 'counter': BSMASH, 'field': 'count'},
@@ -82,7 +82,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn(r'\textbf{6K+ total site visits}', resume)
         self.assertNotIn('total website visitors', resume)
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
-        self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal{ -- Scrolls}', resume)
+        self.assertIn(r'{inkwind}} $|$ {\small 3 stars} \textnormal{ -- Scrolls}', resume)
         saved = json.loads(self.snapshot.read_text())
         self.assertEqual((saved['total'], saved['show_at'], saved['updated_on']), (6537, 50, '2026-12-15'))
         # The same counts a day later change no copy and keep updated_on.
@@ -107,7 +107,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.resume.write_text(RESUME.replace(r'{inkwind}} $|$', r'{inkwind}} $|$ {\small 50+ visitors} $|$'))
         self.update(counters())
         self.assertIn('inkwind</a></strong> - Scrolls', self.readme.read_text())
-        self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal', self.resume.read_text())
+        self.assertIn(r'{inkwind}} $|$ {\small 3 stars} \textnormal', self.resume.read_text())
 
     def test_failed_fallen_or_invalid_readings_keep_the_last_count(self):
         self.update(counters())
@@ -161,7 +161,7 @@ class VisitorCountsTest(unittest.TestCase):
             ' <em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/4.svg">'
             ' - Night bus horror</li>\n</ul>')))
         self.resume.write_text(RESUME + r'\resumeProjectHeading{\textbf{\href{https://last-bus-to-bellwick.apoorvdarshan.com/}'
-                               r'{Last Bus to Bellwick}} $|$ {\small $\downarrow$ 4} \textnormal{ (closed '
+                               r'{Last Bus to Bellwick}} $|$ {\small 4 downloads} \textnormal{ (closed '
                                r'source) -- night bus horror}}{}' '\n')
         result, problems, missing, stale = self.update(counters(shared={'inkwind': 13, 'last-bus-to-bellwick': 57}),
                                                        config=config)
@@ -169,7 +169,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('<em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/'
                       '4.svg"> <img alt="Site visits: 50+" src="https://apoorvdarshan.com/badges/site-visits/v1/50%2B.svg"> - '
                       'Night bus horror', self.readme.read_text())
-        self.assertIn(r'{\small $\downarrow$ 4} $|$ {\small 50+ site visits} \textnormal{ (closed source)',
+        self.assertIn(r'{\small 4 downloads} $|$ {\small 50+ site visits} \textnormal{ (closed source)',
                       self.resume.read_text())
         # Only Apoorv's own sites can stand in for a repository link.
         for link in ('https://evil.example/', 'https://apoorvdarshan.com.evil.example/',

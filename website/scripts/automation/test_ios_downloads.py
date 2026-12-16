@@ -105,7 +105,9 @@ class DownloadTests(unittest.TestCase):
         new, tex = ios.update_copy(readme, resume, [app], {'apps':{'123':{'badge':'2K+'}}})
         self.assertIn('Downloads: 2K+', new)
         self.assertIn('https://apoorvdarshan.com/badges/downloads/v1/2K%2B.svg', new)
-        self.assertEqual(tex, resume.replace('1K+', '2K+'))
+        # An old "$\downarrow$" count is rewritten in words.
+        self.assertEqual(tex, resume.replace(r'$\downarrow$ 1K+', '2K+ downloads'))
+        self.assertEqual(ios.update_copy(new, tex, [app], {'apps':{'123':{'badge':'3K+'}}})[1], resume.replace(r'$\downarrow$ 1K+', '3K+ downloads'))
         self.assertIn('Leave prose', new)
         with self.assertRaises(ValueError): ios.update_copy(readme+readme, resume, [app], {'apps':{'123':{'badge':'2K+'}}})
 

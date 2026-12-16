@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlparse
 
-from download_badges import badge, check
+from download_badges import RESUME_DOWNLOADS, badge, check, resume_count
 
 
 def fetch(url, github=False, chrome=False):
@@ -147,17 +147,16 @@ def update_copy(readme, resume, item, label, users=False):
     indices = [i for i, row in enumerate(rows) if row.lstrip().startswith(r'\resumeProjectHeading') and '\\href{' + link + '}' in row]
     check(len(indices) == 1, 'Expected one resume project: ' + item['name'])
     i = indices[0]
-    display = label + (' users' if users else '')
-    pattern = r'(\$\\downarrow\$ )[^}\s]+(?: users)?'
-    if re.search(pattern, rows[i]):
-        rows[i], count = re.subn(pattern, lambda m: m[1] + display, rows[i])
+    display = resume_count(label, 'users' if users else 'downloads')
+    if RESUME_DOWNLOADS.search(rows[i]):
+        rows[i], count = RESUME_DOWNLOADS.subn(lambda _: display, rows[i])
         check(count == 1, 'Duplicate resume metric')
     elif label == '0' and not users:
         # Like the README, the resume shows no count until there is a first download.
         pass
     else:
         check(r' \textnormal{' in rows[i], 'Missing resume description boundary')
-        rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small $\downarrow$ ' + display + r'} \textnormal{', 1)
+        rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small ' + display + r'} \textnormal{', 1)
     return readme, ''.join(rows)
 
 

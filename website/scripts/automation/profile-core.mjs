@@ -168,7 +168,7 @@ export function readmeDescription(html) {
   return plain(text).trim()
 }
 export function updateResume(source, rows, stars, renames = {}) {
-  const heading = '\\section{Open Source Contributions}'
+  const heading = '\\section{Open Source}'
   assert.equal(source.split(heading).length, 2, 'Resume OSS heading must be unique')
   const listStart = source.indexOf('\\resumeSubHeadingListStart', source.indexOf(heading))
   assert(listStart > source.indexOf(heading), 'Resume OSS list start missing')
@@ -184,9 +184,11 @@ export function updateResume(source, rows, stars, renames = {}) {
   const updateStar = (line, n, minimum = 1) => {
     if (n === undefined) return line
     const value = `${formatStars(n)} ${n === 1 ? 'star' : 'stars'}`
-    if (n < minimum) return line.replace(/ \$\|\$ \{\\small \$\\bigstar\$ [\d.]+[kKmM]? stars? \$\|\$/, ' $|$ {\\small').replace(/ \$\|\$ \{\\small \$\\bigstar\$ [\d.]+[kKmM]? stars?\}/, '')
-    if (line.includes('\\bigstar')) return line.replace(/(\\bigstar\$ )[\d.]+[kKmM]? stars?/, `$1${value}`)
-    return line.replace(/(\\textbf\{\\href\{[^}]+\}\{[^}]+\}\})/, `$1 $|$ {\\small $\\bigstar$ ${value}}`)
+    // Stars are written in words ("{\small 600 stars}"); the old "$\bigstar$ 600 stars" form is still read and rewritten.
+    if (n < minimum) return line.replace(/ \$\|\$ \{\\small (?:\$\\bigstar\$ )?[\d.]+[kKmM]? stars? \$\|\$/, ' $|$ {\\small').replace(/ \$\|\$ \{\\small (?:\$\\bigstar\$ )?[\d.]+[kKmM]? stars?\}/, '')
+    const count = /(\{\\small )(?:\$\\bigstar\$ )?[\d.]+[kKmM]? stars?/
+    if (count.test(line)) return line.replace(count, `$1${value}`)
+    return line.replace(/(\\textbf\{\\href\{[^}]+\}\{[^}]+\}\})/, `$1 $|$ {\\small ${value}}`)
   }
   const rendered = rows.map(row => {
     assert(Number.isSafeInteger(stars[row.repo.toLowerCase()]) && stars[row.repo.toLowerCase()] >= 0, `Missing/invalid resume stars for ${row.repo}`)

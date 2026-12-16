@@ -13,7 +13,7 @@ README = ('# Hi\n\n<a href="x"><img alt="Total downloads: 47K+" '
           '<img alt="Total stars: 1" src="https://apoorvdarshan.com/badges/total-stars/v1/1.svg"></a>\n')
 RESUME = (r'\resumeProjectHeading{\textbf{47K+ total downloads} \textnormal{ -- across my apps}}{}' '\n'
           r'\resumeProjectHeading{\textbf{1 total GitHub stars} \textnormal{ -- across my repositories}}{}' '\n'
-          r'\resumeProjectHeading{\textbf{fud-ai} $|$ {\small $\bigstar$ 597 stars}}' '\n')
+          r'\resumeProjectHeading{\textbf{fud-ai} $|$ {\small 597 stars}}' '\n')
 PREFIX = 'https://api.github.com/users/apoorvdarshan/repos?type=owner&sort=full_name&per_page=100&page='
 
 
@@ -81,7 +81,7 @@ class TotalStarsTest(unittest.TestCase):
         self.assertIn('Total downloads: 47K+', readme)
         resume = self.resume.read_text()
         self.assertIn(r'\textbf{600+ total GitHub stars} \textnormal{ -- across my repositories}', resume)
-        self.assertIn(r'{\small $\bigstar$ 597 stars}', resume)
+        self.assertIn(r'{\small 597 stars}', resume)
         self.assertIn(r'\textbf{47K+ total downloads}', resume)
         self.assertEqual(json.loads(self.snapshot.read_text())['total'], 678)
         # The token travels separately from the URL, and only the GitHub API is called.

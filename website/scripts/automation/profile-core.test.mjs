@@ -48,7 +48,7 @@ test('resume reorders contributions without moving projects or altering header',
   const source=String.raw`HEADER-SENTINEL
 \section{Apps}
 \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/app}{app}} $|$ {\small $\bigstar$ 1 star $|$ $\downarrow$ 9K+} \textnormal{ -- my app}}{}
-\section{Open Source Contributions}
+\section{Open Source}
 \resumeSubHeadingListStart
 \resumeProjectHeading{\textbf{\href{https://github.com/org/old/pull/1}{old}} $|$ {\small $\bigstar$ 1 star} \textnormal{ -- resume custom description}}{}
 \resumeSubHeadingListEnd
@@ -59,10 +59,12 @@ FOOTER-SENTINEL`
   assert(tex.startsWith('HEADER-SENTINEL'))
   assert(tex.endsWith('FOOTER-SENTINEL'))
   assert(tex.includes('9K+'))
-  assert(!tex.split('\\section{Open Source Contributions}')[0].includes('\\bigstar'))
-  assert(tex.split('\\section{Open Source Contributions}')[1].includes('1 star'))
+  // The app's old "$\bigstar$ 1 star" drops below the own-project threshold and goes; nothing is left of the icon.
+  assert(!/\d stars?/.test(tex.split('\\section{Open Source}')[0]))
+  assert(!tex.includes('\\bigstar'))
+  assert(tex.split('\\section{Open Source}')[1].includes('1 star'))
   const five = updateResume(tex,r.rows,{...stars,'apoorvdarshan/app':5})
-  assert(five.split('\\section{Open Source Contributions}')[0].includes('5 stars'))
+  assert(five.split('\\section{Open Source}')[0].includes('5 stars'))
   assert(tex.includes(String.raw`2 merged PRs: Correct <script> \& \$value`))
   assert(!tex.includes('resume custom description'))
   assert(tex.indexOf('org/new')<tex.indexOf('org/old'))
@@ -76,7 +78,7 @@ FOOTER-SENTINEL`
   assert.throws(()=>updateResume(source,r.rows,{}),/resume stars/)
 })
 test('resume recognizes escaped repository names and follows their README wording',()=>{
-  const source=String.raw`\section{Open Source Contributions}
+  const source=String.raw`\section{Open Source}
 \resumeSubHeadingListStart
 \resumeProjectHeading{\textbf{\href{https://github.com/org/curl\_cffi/pull/1}{curl\_cffi}} \textnormal{ -- keep this custom wording}}{}
 \resumeSubHeadingListEnd`
@@ -101,7 +103,7 @@ test('single-PR resume lines follow the README wording and keep the resume attri
   const pulls=rows.slice(0,3).map(([repo])=>pr(repo,1)).concat([pr('org/multi',1),pr('org/credit',1)])
   const r=updateReadme(readme(rows),pulls,stars,{author:'apoorvdarshan',pullRequests:pulls.map(p=>({repo:p.repository.nameWithOwner,number:p.number}))})
   const line=(repo,name,middle,desc)=>String.raw`\resumeProjectHeading{\textbf{\href{https://github.com/${repo}/pull/1}{${name}}}${middle} \textnormal{ -- ${desc}}}{}`
-  const source=String.raw`\section{Open Source Contributions}
+  const source=String.raw`\section{Open Source}
 \resumeSubHeadingListStart
 ${line('org/plain','plain',' $|$ {\\small $\\bigstar$ 10 stars}','fix: honor \\# isort: skip with old words')}
 ${line('org/byline','byline',' \\textnormal{(by Org)} $|$ {\\small $\\bigstar$ 9 stars}','old wording')}
@@ -112,7 +114,9 @@ ${line('org/credit','credit',' $|$ {\\small $\\bigstar$ 6 stars}','Fix connectio
   const tex=updateResume(source,r.rows,stars)
   assert(tex.includes(String.raw`\textnormal{ -- fix: honor \# isort: skip when a \_\_future\_\_ import is present}}{}`))
   // The resume's own "(by X)" before the stars stays, and README attribution is not duplicated.
-  assert(tex.includes(String.raw`{byline}} \textnormal{(by Org)} $|$ {\small $\bigstar$ 9 stars} \textnormal{ -- fix: new wording}}{}`))
+  // Old icon stars are rewritten in words; the résumé's own "(by X)" stays before them.
+  assert(tex.includes(String.raw`{byline}} \textnormal{(by Org)} $|$ {\small 9 stars} \textnormal{ -- fix: new wording}}{}`))
+  assert(!tex.includes('bigstar'))
   assert(tex.includes(String.raw`\textnormal{ -- add APP\_NAME fallback (merged by @someone, creator of Org)}}{}`))
   // Hand-kept multi-PR summaries with editorial counts are not rewritten.
   assert(tex.includes('3 merged PRs: resume summary'))
@@ -135,7 +139,7 @@ test('a renamed or transferred repository keeps its verified history and follows
   assert.deepEqual(moved.state.pullRequests.map(p=>p.repo),['new-owner/list','org/other'])
   assert(moved.changes.includes('Renamed old-owner/list to new-owner/list'))
   assert.equal(updateReadme(moved.readme,pulls,stars,moved.state).readme,moved.readme)
-  const source=String.raw`\section{Open Source Contributions}
+  const source=String.raw`\section{Open Source}
 \resumeSubHeadingListStart
 \resumeProjectHeading{\textbf{\href{https://github.com/old-owner/list/pull/1}{list}} \textnormal{ -- keep this wording}}{}
 \resumeProjectHeading{\textbf{\href{https://github.com/org/other/pull/1}{other}} \textnormal{ -- other wording}}{}

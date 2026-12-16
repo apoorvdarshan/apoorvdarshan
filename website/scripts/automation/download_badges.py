@@ -3,6 +3,38 @@ import re
 from urllib.parse import quote
 
 
+# A résumé download count is written in words ("{\small 20K+ downloads}", or "... stars $|$ 20K+ downloads}" after a
+# star count), in the heading before its description. The old icon form "$\downarrow$ 20K+" is still read, so a stale
+# copy is rewritten in words.
+DOWNLOAD_COUNT = re.compile(r'\$\\downarrow\$ [^}\s]+(?: users)?|(?<![^\s{])\d[\d.,]*[KkMm]?\+? (?:downloads|users)\b')
+
+
+class _ResumeDownloads:
+    """Find or replace the download count in a résumé heading, never inside its description."""
+
+    @staticmethod
+    def _split(row):
+        cut = row.find(r'\textnormal{ --')
+        cut = row.find(r'\textnormal{') if cut < 0 else cut
+        return (row, '') if cut < 0 else (row[:cut], row[cut:])
+
+    def search(self, row):
+        return DOWNLOAD_COUNT.search(self._split(row)[0])
+
+    def subn(self, replacement, row):
+        head, tail = self._split(row)
+        head, count = DOWNLOAD_COUNT.subn(replacement, head)
+        return head + tail, count
+
+
+RESUME_DOWNLOADS = _ResumeDownloads()
+
+
+def resume_count(label, unit='downloads'):
+    """The words a résumé heading shows for a download count."""
+    return f'{label} {unit}'
+
+
 def check(condition, message):
     if not condition:
         raise ValueError(message)
@@ -40,8 +72,7 @@ def update_download_copy(readme, resume, entries):
                    ('\\href{' + item['link'] + '}') in line]
         check(len(matched) == 1, f'Expected one resume entry for {item["name"]}')
         i = matched[0]
-        rows[i], count = re.subn(r'(\$\\downarrow\$ )[^}\s]+(?: users)?',
-                                 lambda m: m[1] + label, rows[i])
+        rows[i], count = RESUME_DOWNLOADS.subn(lambda _: resume_count(label), rows[i])
         check(count == 1, f'Missing/duplicate resume count for {item["name"]}')
         resume = ''.join(rows)
     return readme, resume
@@ -73,12 +104,11 @@ def upsert_download_copy(readme, resume, item, label):
     check(len(matched) <= 1, f'Duplicate resume entry for {item["name"]}')
     if matched:
         i = matched[0]
-        pattern = r'(\$\\downarrow\$ )[^}\s]+(?: users)?'
-        rows[i], count = re.subn(pattern, lambda m: m[1] + label, rows[i])
+        rows[i], count = RESUME_DOWNLOADS.subn(lambda _: resume_count(label), rows[i])
         check(count <= 1, f'Duplicate resume count for {item["name"]}')
         if not count:
             check(r' \textnormal{' in rows[i], f'Missing resume description boundary for {item["name"]}')
             # Résumé counts are plain black text (no colour), in their own small group.
-            rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small $\downarrow$ ' + label + r'} \textnormal{', 1)
+            rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small ' + resume_count(label) + r'} \textnormal{', 1)
     # A project the resume does not list keeps its README/site tile only.
     return readme, ''.join(rows)

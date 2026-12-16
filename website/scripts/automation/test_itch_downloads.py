@@ -141,7 +141,7 @@ class ItchDownloadsTest(unittest.TestCase):
             self.assertEqual(json.loads(snapshot.read_text())['pending'], {'123': 'no downloads yet'})
             self.run_main(root, listing(3))
             self.assertIn('<em>(closed source)</em> <img alt="Downloads: 3" src="https://apoorvdarshan.com/badges/downloads/v1/3.svg"> - Keep description', readme.read_text())
-            self.assertIn(r'{Example Game}} $|$ {\small $\downarrow$ 3} \textnormal{ (closed source) -- x}', resume.read_text())
+            self.assertIn(r'{Example Game}} $|$ {\small 3 downloads} \textnormal{ (closed source) -- x}', resume.read_text())
             saved = json.loads(snapshot.read_text())
             self.assertNotIn('pending', saved)
             self.assertEqual(saved['games']['123']['downloads'], 3)
@@ -161,7 +161,7 @@ class ItchDownloadsTest(unittest.TestCase):
             self.run_main(root, listing(128), TODAY + timedelta(days=1))
             self.assertIn('Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg">', readme.read_text())
             self.assertEqual(readme.read_text().count('Downloads:'), 1)
-            self.assertIn(r'$\downarrow$ 100+}', resume.read_text())
+            self.assertIn(r'{\small 100+ downloads}', resume.read_text())
             self.assertEqual(self.calls, ['secret-key'])
 
 

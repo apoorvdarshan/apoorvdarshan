@@ -47,9 +47,9 @@ def main():
             built = Path(temp) / pdf.name
             pages, text = inspect(built)
             assert pages <= old_pages + 1, 'Unexpected page-count jump'
-            assert 'Apoorv Darshan' in text and 'Open Source Contributions' in text, 'Missing required resume content'
+            assert all(word in text for word in ('Apoorv Darshan', 'Experience', 'Education', 'Projects', 'Open Source', 'Honors & Awards')), 'Missing required resume content'
             # Ensure each contribution survived compilation and character escaping.
-            section = source.read_text().split(r'\section{Open Source Contributions}', 1)[1].split(r'\resumeSubHeadingListEnd', 1)[0]
+            section = source.read_text().split(r'\section{Open Source}', 1)[1].split(r'\resumeSubHeadingListEnd', 1)[0]
             for name in re.findall(r'\\href\{[^}]+\}\{([^}]+)\}', section):
                 name = name.replace(r'\_', '_').replace(r'\&', '&')
                 assert name in text, f'Contribution missing from compiled PDF: {name}'

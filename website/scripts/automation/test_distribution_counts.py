@@ -133,7 +133,19 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(new_resume, resume)
         new_readme, new_resume = update_copy(readme, resume, item, '5')
         self.assertIn('Downloads: 5', new_readme)
-        self.assertIn('downarrow$ 5', new_resume)
+        self.assertIn(r'{app}} $|$ {\small 5 downloads} \textnormal{ -- An app}', new_resume)
+        self.assertNotIn('downarrow', new_resume)
+
+
+    def test_resume_count_is_words_and_never_touches_the_description(self):
+        item = {'name': 'app', 'repo': 'owner/app'}
+        readme = '<li>X <strong><a href="https://github.com/owner/app">app</a></strong> - An app</li>\n'
+        resume = ('    \\resumeProjectHeading{\\textbf{\\href{https://github.com/owner/app}{app}} $|$ {\\small 12 stars $|$ '
+                  '$\\downarrow$ 1K+} \\textnormal{ -- passed 100 downloads in a week}}{}\n')
+        _, new_resume = update_copy(readme, resume, item, '2K+')
+        self.assertIn(r'{\small 12 stars $|$ 2K+ downloads} \textnormal{ -- passed 100 downloads in a week}', new_resume)
+        _, again = update_copy(readme, new_resume, item, '3K+')
+        self.assertIn(r'{\small 12 stars $|$ 3K+ downloads} \textnormal{ -- passed 100 downloads in a week}', again)
 
 
 if __name__ == '__main__':
