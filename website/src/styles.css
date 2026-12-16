@@ -141,7 +141,7 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .org-list + .after-list { margin-left: 3.05em; }
 .entry-body { flex: 1; min-width: 0; }
 .item-icon { flex: none; display: block; width: 1.25em; height: 1.25em; margin-top: .175em; border-radius: 24%; object-fit: cover; }
-.item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin-top: .224em; font-size: .78em; line-height: 1; }
+.item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; margin-top: .175em; font-size: 1em; line-height: 1; }
 .org-list li { gap: .75em; }
 .org-logo { flex: none; display: block; width: 2.3em; height: 2.3em; margin-top: .2em; border-radius: 22%; object-fit: cover; }
 .org-logo-letter { display: flex; align-items: center; justify-content: center; color: var(--secondary); font-weight: 700; line-height: 1; background: color-mix(in srgb, var(--text) 7%, transparent); }
@@ -160,33 +160,25 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 :is(.icon-list, .book-list) li .entry-body > a:first-of-type::after, .featured-line strong > a::after { content: ''; position: absolute; inset: 0; }
 :is(.icon-list, .book-list) li .entry-body > a:not(:first-of-type) { position: relative; z-index: 1; }
 
-/* Icons, logos and covers stay grey until their entry is hovered. Touch screens
-   light them while the entry passes the middle of the screen or just after a tap
-   (src/logoLight.js). One-colour marks are masks painted in the text colour; dark
-   logos (icon-invert) are inverted in the dark theme and light ones
-   (icon-invert-light) in the light theme, so they stay visible. On hover they also
-   bounce up like the Connect and What I use icons, and dip when pressed. */
-.icon-mask { background: currentColor; color: var(--secondary); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
-:is(.item-icon, .org-logo, .book-cover, .heading-icon) { transition: filter .35s ease, opacity .35s ease, color .35s ease, transform .18s cubic-bezier(.34,1.56,.64,1); }
-img:is(.item-icon, .org-logo, .book-cover, .heading-icon), .item-icon-emoji { filter: grayscale(1); opacity: .8; }
-:root[data-theme="dark"] img.icon-invert, :root[data-theme="light"] img.icon-invert-light { filter: grayscale(1) invert(1); }
-:is(.icon-list, .org-list, .book-list) li:focus-within :is(.item-icon, .org-logo, .book-cover),
-.featured:focus-within .featured-logo,
-:is(.is-lit, .is-centred) :is(.item-icon, .org-logo, .book-cover, .heading-icon) { filter: none; opacity: 1; color: var(--text); }
-:root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:focus-within, .featured:focus-within, .is-lit, .is-centred) img.icon-invert,
-:root[data-theme="light"] :is(:is(.icon-list, .org-list, .book-list) li:focus-within, .featured:focus-within, .is-lit, .is-centred) img.icon-invert-light { filter: invert(1) hue-rotate(180deg); }
+/* Icons, logos and covers always show their real colours. One-colour marks are
+   masks painted in the ink colour; in the dark theme they, and dark logos
+   (icon-invert), sit on a small light paper chip instead of being inverted, and
+   light logos (icon-invert-light) get an ink chip in the light theme. Hovering an
+   entry lifts its icon a little; pressing dips it. */
+.icon-mask { background: currentColor; color: var(--text); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
+:root[data-theme="dark"] .icon-mask { -webkit-mask: none; mask: none; background: #f1ebdf var(--icon) center / 72% no-repeat; border-radius: 24%; }
+:root[data-theme="dark"] img.icon-invert { padding: .14em; background: #f1ebdf; object-fit: contain; }
+:root[data-theme="light"] img.icon-invert-light { padding: .14em; background: #2d2823; object-fit: contain; }
+:is(.item-icon, .org-logo, .book-cover, .heading-icon) { transition: transform .2s cubic-bezier(.34,1.4,.64,1); }
 :is(.icon-list, .org-list, .book-list) li:has(:focus-visible) :is(.item-icon, .org-logo, .book-cover),
-.featured:has(:focus-visible) .featured-logo { transform: translateY(-3px) scale(1.14); }
+.featured:has(:focus-visible) .featured-logo { transform: translateY(-2px) scale(1.06); }
 :is(.icon-list, .org-list, .book-list) li:active :is(.item-icon, .org-logo, .book-cover),
-.featured-line:active .featured-logo { transform: scale(.94); transition-duration: .06s; }
+.featured-line:active .featured-logo { transform: scale(.95); transition-duration: .06s; }
 @media (hover: hover) {
   :is(.icon-list, .org-list, .book-list) li:hover :is(.item-icon, .org-logo, .book-cover),
-  .featured:hover .featured-logo,
-  .page-heading:hover .heading-icon { filter: none; opacity: 1; color: var(--text); transform: translateY(-3px) scale(1.14); }
+  .featured:hover .featured-logo { transform: translateY(-2px) scale(1.06); }
   :is(.icon-list, .org-list, .book-list) li:hover:active :is(.item-icon, .org-logo, .book-cover),
-  .featured-line:hover:active .featured-logo { transform: scale(.94); }
-  :root[data-theme="dark"] :is(:is(.icon-list, .org-list, .book-list) li:hover, .featured:hover, .page-heading:hover) img.icon-invert,
-  :root[data-theme="light"] :is(:is(.icon-list, .org-list, .book-list) li:hover, .featured:hover, .page-heading:hover) img.icon-invert-light { filter: invert(1) hue-rotate(180deg); }
+  .featured-line:hover:active .featured-logo { transform: scale(.95); }
 }
 .last-section { margin-bottom: 3em; }
 .last-section p { margin-bottom: 0; }
@@ -203,13 +195,14 @@ img:is(.item-icon, .org-logo, .book-cover, .heading-icon), .item-icon-emoji { fi
 .link-columns { display: block; columns: 2; column-gap: 2em; }
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2em, 1fr)); gap: .9em .4em; margin: 0; padding: 0; list-style: none; }
 .brand-grid + h3 { margin-top: 1.2em; }
-.brand-tile { display: block; color: var(--secondary); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.brand-tile { display: block; color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .brand-tile-inner { display: flex; flex-direction: column; align-items: center; gap: .45em; padding: .35em .1em; transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
 .brand-icon-box { position: relative; flex: none; width: 2em; height: 2em; }
-.brand-icon { display: block; width: 100%; height: 100%; color: var(--secondary); transition: color .18s, filter .18s, opacity .18s; }
-.brand-icon-color { position: absolute; inset: 0; object-fit: contain; opacity: 0; }
+.brand-icon { display: block; width: 100%; height: 100%; color: var(--brand, var(--text)); }
+.brand-icon-color { position: absolute; inset: 0; object-fit: contain; }
+.has-color-logo > :first-child { opacity: 0; }
 .brand-icon-mask { display: block; background: currentColor; }
-.brand-icon-image { border-radius: .45em; object-fit: cover; filter: grayscale(1); opacity: .8; }
+.brand-icon-image { border-radius: .45em; object-fit: cover; }
 .brand-icon-letter { display: flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: .45em; font-weight: 700; line-height: 1; }
 .brand-label { font-size: .62em; line-height: 1.25; text-align: center; overflow-wrap: anywhere; transition: color .18s; }
 /* Lit state: real colours. Mouse and keyboard get it on hover/focus, touch gets it while pressed. */
@@ -220,6 +213,7 @@ img:is(.item-icon, .org-logo, .book-cover, .heading-icon), .item-icon-emoji { fi
 .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .has-color-logo > :first-child { opacity: 0; }
 .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .brand-icon-color { opacity: 1; }
 .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) .brand-label { color: var(--text); }
+:root[data-theme="dark"] [data-tone="dark"] .brand-icon, :root[data-theme="light"] [data-tone="light"] .brand-icon,
 :root[data-theme="dark"] .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) [data-tone="dark"] .brand-icon,
 :root[data-theme="light"] .brand-tile:is(:focus-visible, :active, .is-lit, .is-centred) [data-tone="light"] .brand-icon { color: var(--text); }
 @media (hover: hover) {
@@ -505,7 +499,7 @@ main article > section:has(> h2) > h2::before { content: counter(sec, decimal-le
   .item-icon { width: 1.5em; height: 1.5em; margin-top: .05em; }
   .metric, .item-status { font-size: .86em; }
   .row-hint { display: none !important; }
-  .item-icon-emoji { width: 1.92em; height: 1.92em; margin-top: 0; }
+  .item-icon-emoji { width: 1.5em; height: 1.5em; margin-top: .05em; font-size: 1em; }
   .nav-home { display: none; }
 
   /* Small UI buttons get full touch height. */
