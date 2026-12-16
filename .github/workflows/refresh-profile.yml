@@ -226,6 +226,35 @@ jobs:
           key: tectonic-0.17.0-${{ runner.os }}
       - name: Build and validate resume
         run: python3 scripts/automation/build-resume.py
+      - name: Draw the contribution snake
+        # Platane/snk redraws the snake from the public contribution calendar; the SVGs
+        # deploy with the site at /snake/ (README and website). On failure the last
+        # committed files stay and the rest of the refresh carries on.
+        id: snake
+        continue-on-error: true
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            website/public/snake/github-light.svg?palette=github-light
+            website/public/snake/github-dark.svg?palette=github-dark
+            website/public/snake/site-light.svg?color_snake=#a5482f&color_dots=#e6dfd2,#c9d3b8,#a3b78f,#7a9566,#56704a
+            website/public/snake/site-dark.svg?color_snake=#ec9a7d&color_dots=#1f1f1f,#34432d,#4f6a41,#7c9c66,#a9c993
+      - name: Freeze the snake for reduced motion, or keep the last one
+        working-directory: .
+        run: |
+          set -euo pipefail
+          if [[ "${{ steps.snake.outcome }}" == failure ]]; then
+            echo '::warning::Snake generation failed; the last committed snake is kept.'
+            git checkout -- website/public/snake 2>/dev/null || true
+            exit 0
+          fi
+          sudo chown -R "$(id -u)" website/public/snake
+          for name in site-light site-dark; do
+            # The same drawing with every animation stopped: a still frame for reduced motion.
+            sed 's#</svg>$#<style>*{animation:none!important}</style></svg>#' "website/public/snake/$name.svg" > "website/public/snake/$name-static.svg"
+          done
+          ls -la website/public/snake
       - name: Sync and build website from this exact README and star snapshot
         run: npm run build
       - name: Prepare commit signing
@@ -282,7 +311,7 @@ jobs:
               git -C "$repo" push origin HEAD:main
             fi
           }
-          commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json profile-automation/total-downloads.json profile-automation/total-followers.json profile-automation/total-stars.json profile-automation/visitor-counts.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json
+          commit_files . 'Refresh profile, website, resume and download history' README.md profile-automation/contributions.json profile-automation/npm-downloads.json profile-automation/pypi-downloads.json profile-automation/itch-downloads.json profile-automation/distribution-counts.json profile-automation/total-downloads.json profile-automation/total-followers.json profile-automation/total-stars.json profile-automation/visitor-counts.json website/src/profileData.generated.json website/public/Apoorv_Darshan_Resume.pdf resume/Apoorv_Darshan_Resume.tex resume/Apoorv_Darshan_Resume.pdf resume/build.json resume/ios-download-history.json resume/ios-downloads.json resume/android-downloads.json $( [[ -d website/public/snake ]] && echo website/public/snake )
       - name: Save the live sitemap for IndexNow
         continue-on-error: true
         run: node scripts/indexnow.mjs --snapshot

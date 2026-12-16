@@ -15,6 +15,11 @@
 /brand/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+# Redrawn every six hours by the profile refresh; short so GitHub's image proxy
+# picks up a new snake within the hour.
+/snake/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=21600
+
 /featured/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
