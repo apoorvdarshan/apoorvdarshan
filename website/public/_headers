@@ -17,3 +17,15 @@
 
 /featured/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Favicons, touch icons and the manifest change rarely and keep their names.
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/favicon-*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/android-chrome-*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/site.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
