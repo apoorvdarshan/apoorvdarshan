@@ -660,7 +660,8 @@ ${list(strings(service.includes).map(escapeHtml), 'bullet-list plain-list compac
       html: [
         crumbs(trail),
         heading('Reading', 'Books Apoorv is reading or has read, newest first.'),
-        `<section>\n${list(books.map((book) => `${external(safeUrl(book.url), book.name.replace(/(\w)'/g, '$1\u2019'))}${book.status ? ` <span class="item-status">(${escapeHtml(book.status)})</span>` : ''}${book.description ? ` — ${escapeHtml(book.description)}` : ''}`))}\n</section>`,
+        // A bookshelf, the same markup as the home page's Reading section.
+        `<section>\n${list(books.map((book) => `${book.cover ? `<img class="book-cover" src="${escapeHtml(book.cover)}" alt="" width="132" height="220" loading="lazy" decoding="async" />` : '<span class="book-cover book-cover-blank" aria-hidden="true"></span>'}<span class="entry-body">${external(safeUrl(book.url), book.name.replace(/(\w)'/g, '$1\u2019'))}${book.status ? `<span class="item-status">${escapeHtml(book.status)}</span>` : ''}${book.description ? `<span class="book-author">${escapeHtml(book.description)}</span>` : ''}</span>`), 'bullet-list book-list')}\n</section>`,
       ].join('\n'),
       lastmod: CONTENT_UPDATED,
       schema: [breadcrumbSchema(trail)],

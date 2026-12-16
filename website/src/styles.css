@@ -160,6 +160,9 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 :is(.icon-list, .book-list) li, .featured-line { position: relative; }
 :is(.icon-list, .book-list) li .entry-body > a:first-of-type::after, .featured-line strong > a::after { content: ''; position: absolute; inset: 0; }
 :is(.icon-list, .book-list) li .entry-body > a:not(:first-of-type) { position: relative; z-index: 1; }
+/* Counts and badges sit inside the row's stretched link: let clicks fall through to it
+   so the hand shows and the row opens, and keep them from being selected as text. */
+:is(.icon-list, .book-list) li .entry-metrics, .featured-line .entry-metrics, .heading-counts .badge { pointer-events: none; user-select: none; -webkit-user-select: none; }
 
 /* Icons, logos and covers always show their real colours, with nothing behind them.
    One-colour marks are masks painted in the ink colour, so they read on both papers;
@@ -243,7 +246,7 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 .random-facts .bullet-list { margin-top: .8em; }
 .page-enter { animation: page-enter .28s ease both; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.entry-out { margin-right: .3em; color: var(--secondary); font-size: .72em; text-decoration: none; }
+.entry-out { position: relative; z-index: 1; margin-right: .3em; color: var(--secondary); font-size: .72em; text-decoration: none; }
 
 /* Static content pages (scripts/content-pages.mjs) */
 .crumbs { margin-top: .4em; color: var(--secondary); font-family: var(--ui); font-size: .6em; letter-spacing: .01em; line-height: 1.5; }
@@ -660,4 +663,19 @@ main article > section:has(> h2) > h2::before { color: var(--sec); font-weight: 
 .heading-counts .badge { margin: 0; vertical-align: 0; font-size: 13px; }
 @media screen and (max-width: 600px) {
   .icon-list .metric.badge { font-size: 12.5px; }
+}
+
+/* Reading as a bookshelf: books side by side, wrapping onto new rows, each a cover with
+   its title, status and author under it. The whole book is the link; it lifts on hover. */
+.book-list { display: flex; flex-flow: row wrap; align-items: flex-start; gap: 1.6rem 1.5rem; margin: 0; padding: 0; }
+.book-list li { flex: none; flex-direction: column; align-items: stretch; width: 132px; margin: 0; padding: 0; gap: .6em; border-radius: 0; background: none !important; box-shadow: none !important; transition: transform .2s cubic-bezier(.34,1.4,.64,1); }
+.book-list li .book-cover { width: 100%; height: auto; aspect-ratio: 3 / 5; object-fit: cover; border-radius: 2px 5px 5px 2px; transform: none !important; }
+.book-list .entry-body { display: flex; flex-direction: column; gap: .2em; font-size: .9em; line-height: 1.3; overflow-wrap: anywhere; }
+.book-list .entry-body > a { font-weight: 600; }
+.book-list .item-status, .book-list .book-author { margin: 0; color: var(--secondary); font-size: .85em; white-space: normal; }
+.book-list li:has(:focus-visible), .book-list li:active { transform: translateY(-3px); }
+@media (hover: hover) and (pointer: fine) { .book-list li:hover { transform: translateY(-3px); } }
+@media screen and (max-width: 600px) {
+  .book-list { gap: 1.3rem 1.1rem; }
+  .book-list li { width: 112px; }
 }

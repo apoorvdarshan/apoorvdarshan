@@ -18,7 +18,7 @@ import sharp from 'sharp'
 const ROOT = new URL('../', import.meta.url)
 const REPO = new URL('../../', import.meta.url)
 const OUT = new URL('public/icons/', ROOT)
-const SIZES = { projects: [96, 96], oss: [96, 96], orgs: [128, 128], books: [120, 180] }
+const SIZES = { projects: [96, 96], oss: [96, 96], orgs: [128, 128], books: [300, 500] }
 const force = process.argv.includes('--force')
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).split(',')
 
@@ -440,7 +440,7 @@ async function main() {
   const profile = JSON.parse(await readFile(new URL('src/profileData.generated.json', ROOT), 'utf8'))
   const jobs = []
   for (const group of ['projects', 'orgs', 'books']) {
-    for (const [key, spec] of Object.entries(config[group] || {})) jobs.push([group, key, group === 'books' ? { clear: false, ...spec } : spec])
+    for (const [key, spec] of Object.entries(config[group] || {})) jobs.push([group, key, group === 'books' ? { clear: false, fit: 'cover', ...spec } : spec])
   }
   const owners = new Map()
   for (const item of profile.openSource || []) {
