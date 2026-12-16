@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "name": "opencode-image-gen",
+      "repo": "apoorvdarshan/opencode-image-gen",
+      "asset_pattern": "(?:apoorvdarshan-)?opencode-image-gen(?:-v?[0-9][0-9A-Za-z.-]*)?\\.(?:tgz|zip|tar\\.gz)",
+      "npm": "@apoorvdarshan/opencode-image-gen"
+    },
+    {
+      "name": "opencode-fallback-chains",
+      "repo": "apoorvdarshan/opencode-fallback-chains",
+      "asset_pattern": "(?:apoorvdarshan-)?opencode-fallback-chains(?:-v?[0-9][0-9A-Za-z.-]*)?\\.(?:tgz|zip|tar\\.gz)",
+      "npm": "@apoorvdarshan/opencode-fallback-chains"
+    },
+    {
       "name": "coincide",
       "repo": "apoorvdarshan/coincide",
       "asset_pattern": "Coincide(-[0-9]+\\.[0-9]+\\.[0-9]+)?\\.dmg$",
