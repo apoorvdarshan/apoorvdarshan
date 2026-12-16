@@ -4,9 +4,6 @@ import * as profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
 import { linkedinEducation } from './linkedinEducation'
 import contentIndex from './contentIndex.generated.json'
-// Real preview images per project (README name → files in public/previews), kept apart from the
-// README-generated data so the refresh job never touches it. Projects without one get an icon card.
-import projectImages from '../content/project-images.json'
 import { SEO_BY_PATH, SOCIAL_IMAGE, canonicalUrl, structuredData } from './seo'
 
 const ROUTES = new Set(['/', '/experience', '/education', '/projects', '/open-source'])
@@ -396,74 +393,6 @@ function IconImage({ src, kind, alt, className, size }) {
 }
 
 // App icon, avatar or logo beside an entry; entries without one show their README emoji.
-const GITHUB_URL = 'https://github.com/apoorvdarshan'
-
-// Project cards: a real preview (or a paper card with the large icon), the icon, name,
-// counts and description. The whole card is the link; an odd-sized group lets its first
-// card span both columns so the grid stays even.
-function ProjectCards({ items, limit, pages = {}, showSource = false, eager = 0 }) {
-  const visible = typeof limit === 'number' ? items.slice(0, limit) : items
-  return (
-    <ul className="card-grid">
-      {visible.map((item, index) => {
-        const page = pages[item.name]
-        const image = projectImages[item.name]
-        const wide = index === 0 && visible.length % 2 === 1
-        const sizes = wide ? '(max-width: 600px) calc(100vw - 36px), (max-width: 991px) 52vw, 430px' : '(max-width: 600px) calc(100vw - 36px), (max-width: 991px) 44vw, 360px'
-        const name = displayName(item.name)
-        return (
-          <li key={`${item.name}-${item.url}`} className={`card${wide ? ' card-wide' : ''}${image ? '' : ' card-plain'}`}>
-            <div className="card-media">
-              {image ? (
-                <picture>
-                  <source type="image/avif" srcSet={`${image.src}-480.avif 480w, ${image.src}-960.avif 960w`} sizes={sizes} />
-                  <img className={`card-image card-image-${image.fit}`} src={`${image.src}-480.webp`} srcSet={`${image.src}-480.webp 480w, ${image.src}-960.webp 960w`} sizes={sizes} alt="" width={image.width} height={image.height} loading={index < eager ? 'eager' : 'lazy'} decoding="async" />
-                </picture>
-              ) : item.logo ? <ItemIcon item={item} className="card-bigicon" /> : <span className="card-bigemoji" aria-hidden="true">{item.marker || name.charAt(0)}</span>}
-            </div>
-            <div className="card-body">
-              <p className="card-title">
-                <ItemIcon item={item} />
-                {page ? <a className="card-link" href={page}>{name}</a> : <ExternalLink className="card-link" href={item.url}>{name}</ExternalLink>}
-                {showSource && page && <ExternalLink className="entry-out card-source" href={item.url}><span aria-hidden="true">↗</span><span className="visually-hidden"> {name} source</span></ExternalLink>}
-                {item.status && <span className="item-status">({item.status})</span>}
-              </p>
-              <EntryMetrics item={item} />
-              {item.description && <p className="card-desc">{item.description}</p>}
-            </div>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
-function Hero() {
-  const kicker = profile.intro.tagline.replace(/[^\p{L}\p{N}\s|&.-]/gu, '').split('|').map((part) => part.trim()).filter(Boolean)
-  return (
-    <section className="hero">
-      {kicker.length > 0 && <p className="hero-kicker">{kicker.join(' · ')}</p>}
-      <h1 className="hero-name">Apoorv Darshan</h1>
-      <p className="hero-statement">{profile.intro.statement}</p>
-      {INTRO_TOTALS.length > 0 && (
-        <dl className="hero-stats">
-          {INTRO_TOTALS.map(({ key, icon, value, label }) => (
-            <div key={key} className="hero-stat">
-              <dt>{label}</dt>
-              <dd>{icon && <MetricIcon kind={icon} />}{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <p className="hero-actions">
-        <a className="action-button action-button-primary action-internal" href="/hire">Hire me</a>
-        <a className="action-button" href={RESUME_URL} target="_blank" rel="noreferrer">Résumé</a>
-        <a className="action-button" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>
-      </p>
-    </section>
-  )
-}
-
 function ItemIcon({ item, className = '' }) {
   if (item.logo) return <IconImage className={`item-icon ${className}`.trim()} src={item.logo} kind={item.logoKind} alt={item.logoAlt} size="24" />
   return <span className="item-icon item-icon-emoji" aria-hidden="true">{item.marker || displayName(item.name).charAt(0)}</span>
@@ -700,7 +629,18 @@ function EducationSection({ navigate }) {
 function HomePage({ navigate }) {
   return (
     <>
-      <Hero />
+      <section className="intro">
+        <h1 className="visually-hidden">Apoorv Darshan</h1>
+        <p className="intro-deck">{profile.intro.statement}</p>
+        {INTRO_TOTALS.length > 0 && (
+          <p className="intro-total">
+            {INTRO_TOTALS.flatMap(({ key, icon, value, label }, index) => [
+              index > 0 ? '\u00a0· ' : null,
+              <span key={key} className="intro-stat"><strong>{icon && <MetricIcon kind={icon} />}{value}</strong> {label}</span>,
+            ])}
+          </p>
+        )}
+      </section>
 
       <ExperienceSection navigate={navigate} />
 
@@ -708,36 +648,30 @@ function HomePage({ navigate }) {
 
       {profile.featured && (
         <section className="featured">
-          <a className="featured-image" href={profile.featured.url}>
-            <picture>
-              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 740px" type="image/webp" />}
-              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
-            </picture>
-          </a>
-          <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>
+          <EntryList items={[profile.featured]} pages={contentIndex.projects} />
         </section>
       )}
 
       <section>
         <h2>Mobile Apps</h2>
-        <ProjectCards items={profile.apps} pages={contentIndex.projects} />
+        <EntryList items={profile.apps} pages={contentIndex.projects} />
       </section>
 
       <section>
         <h2>Games</h2>
-        <ProjectCards items={profile.games} pages={contentIndex.projects} />
+        <EntryList items={profile.games} pages={contentIndex.projects} />
       </section>
 
 
       <section>
         <h2>Chrome extensions</h2>
-        <ProjectCards items={profile.extensions} pages={contentIndex.projects} />
+        <EntryList items={profile.extensions} pages={contentIndex.projects} />
       </section>
 
       {projectSectionGroups().map((projectSection) => (
         <section key={projectSection.name}>
           <h2>{projectSection.name}</h2>
-          <ProjectCards items={projectSection.items} limit={3} pages={contentIndex.projects} />
+          <EntryList items={projectSection.items} limit={3} pages={contentIndex.projects} />
           {projectSection.items.length > 3 && (
             <p className="after-list"><InternalLink to={`/projects#${sectionSlug(projectSection.name)}`} onNavigate={navigate}>View all {projectSection.items.length} →</InternalLink></p>
           )}
@@ -764,10 +698,10 @@ function ProjectsPage() {
   return (
     <>
       <PageHeading title="Projects">Every project listed in Apoorv’s GitHub profile README. A title opens its write-up where there is one; the arrow opens the project itself.</PageHeading>
-      {projectSectionGroups().map((projectSection, sectionIndex) => (
+      {projectSectionGroups().map((projectSection) => (
         <section className="detail-section" id={sectionSlug(projectSection.name)} key={projectSection.name}>
           <h2>{projectSection.name}</h2>
-          <ProjectCards items={projectSection.items} pages={contentIndex.projects} showSource eager={sectionIndex === 0 ? 3 : 0} />
+          <DetailList items={projectSection.items} pages={contentIndex.projects} />
         </section>
       ))}
     </>
