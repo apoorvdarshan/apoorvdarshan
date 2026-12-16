@@ -17,7 +17,7 @@
 <ul>
   <li>🥦 <strong><a href="https://github.com/apoorvdarshan/fud-ai">fud-ai</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&amp;v=4"> <img alt="Downloads: 20K+" src="https://apoorvdarshan.com/badges/downloads/v1/20K%2B.svg"> <img alt="Site visits: 4K+" src="https://apoorvdarshan.com/badges/site-visits/v1/4K%2B.svg"> - AI-powered calorie and nutrition tracker app</li>
   <li>📈 <strong><a href="https://github.com/apoorvdarshan/verceltics">verceltics</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&amp;v=4"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> <img alt="Site visits: 1K+" src="https://apoorvdarshan.com/badges/site-visits/v1/1K%2B.svg"> - Open-source iOS hub for hosting, domains, analytics, and uptime</li>
-  <li>🤖 <strong><a href="https://github.com/apoorvdarshan/scowld">scowld</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&amp;v=4"> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> <img alt="Site visits: 90+" src="https://apoorvdarshan.com/badges/site-visits/v1/90%2B.svg"> - iOS AI companion with a live VRM avatar that sees you</li>
+  <li>🤖 <strong><a href="https://github.com/apoorvdarshan/scowld">scowld</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&amp;v=4"> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> <img alt="Site visits: 100+" src="https://apoorvdarshan.com/badges/site-visits/v1/100%2B.svg"> - iOS AI companion with a live VRM avatar that sees you</li>
   <li>🚫 <strong><a href="https://github.com/apoorvdarshan/quit-all">quit-all</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> - iOS app to quit smoking, alcohol, social media, and more</li>
   <li>📚 <strong><a href="https://github.com/apoorvdarshan/pcm-notes">pcm-notes</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> <img alt="Site visits: 80+" src="https://apoorvdarshan.com/badges/site-visits/v1/80%2B.svg"> - Offline PCM notes for JEE Main/Advanced &amp; NEET (iPhone/iPad)</li>
 </ul>
@@ -38,10 +38,10 @@
 
 ## AI & Agents
 <ul>
-<li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
+<li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> <img alt="Downloads: 2" src="https://apoorvdarshan.com/badges/downloads/v1/2.svg"> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
 <li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Done and error status for Rex notifications and clean tab titles for OpenCode in Rex</li>
 <li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
-<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>
+<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> <img alt="Downloads: 2" src="https://apoorvdarshan.com/badges/downloads/v1/2.svg"> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>
 <li>🌙 <strong><a href="https://github.com/apoorvdarshan/macbook-24x7-agents">macbook-24x7-agents</a></strong> - Run agents with the lid closed and display off; reversible</li>
 <li>🤝 <strong><a href="https://github.com/apoorvdarshan/linkedin-connection-sender">linkedin-connection-sender</a></strong> - Send requests by country/role at a human pace</li>

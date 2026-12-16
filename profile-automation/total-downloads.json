@@ -1,9 +1,9 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 48076,
+  "total": 48080,
   "badge": "48K+",
-  "projects_counted": 19,
+  "projects_counted": 21,
   "updated_on": "2026-12-16",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
@@ -120,6 +120,18 @@
       "link": "https://github.com/apoorvdarshan/lithosai-bar",
       "downloads": 5,
       "source": "GitHub release downloads"
+    },
+    {
+      "name": "opencode-fallback-chains",
+      "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+      "downloads": 2,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "opencode-image-gen",
+      "link": "https://github.com/apoorvdarshan/opencode-image-gen",
+      "downloads": 2,
+      "source": "GitHub release downloads + npm downloads"
     }
   ]
 }

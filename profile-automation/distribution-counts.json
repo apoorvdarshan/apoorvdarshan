@@ -1448,6 +1448,52 @@
         "github_release_downloads": 30,
         "pypi_downloads": 2746
       }
+    },
+    "releases:apoorvdarshan/opencode-image-gen": {
+      "count": 2,
+      "assets": [
+        {
+          "id": 889862738,
+          "name": "apoorvdarshan-opencode-image-gen-0.2.0.tgz",
+          "tag": "v0.2.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/opencode-image-gen/releases/download/v0.2.0/apoorvdarshan-opencode-image-gen-0.2.0.tgz"
+        }
+      ],
+      "metric": "downloads of available stable release assets",
+      "url": "https://github.com/apoorvdarshan/opencode-image-gen/releases",
+      "checked_on": "2026-12-16",
+      "config_sha256": "f78460a675b599238dd1f688558f87c48967c04f90f7fbba5c43ce637f447c62",
+      "npm_as_of": "2026-12-14",
+      "display_total": 2,
+      "badge": "2",
+      "breakdown": {
+        "github_release_downloads": 2,
+        "npm_downloads": 0
+      }
+    },
+    "releases:apoorvdarshan/opencode-fallback-chains": {
+      "count": 2,
+      "assets": [
+        {
+          "id": 889862719,
+          "name": "apoorvdarshan-opencode-fallback-chains-0.1.0.tgz",
+          "tag": "v0.1.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/opencode-fallback-chains/releases/download/v0.1.0/apoorvdarshan-opencode-fallback-chains-0.1.0.tgz"
+        }
+      ],
+      "metric": "downloads of available stable release assets",
+      "url": "https://github.com/apoorvdarshan/opencode-fallback-chains/releases",
+      "checked_on": "2026-12-16",
+      "config_sha256": "fd09533df4fea752b8525953c8a25cfe93a7009b5004e30e16251afff1669ac1",
+      "npm_as_of": "2026-12-14",
+      "display_total": 2,
+      "badge": "2",
+      "breakdown": {
+        "github_release_downloads": 2,
+        "npm_downloads": 0
+      }
     }
   },
   "note": "Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted."

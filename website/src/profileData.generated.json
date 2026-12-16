@@ -51,7 +51,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
       "downloads": "900+",
       "metric": "downloads",
-      "siteVisits": "90+",
+      "siteVisits": "100+",
       "starCount": "42",
       "logo": "/icons/projects/scowld.webp?v=8852e370"
     },
@@ -164,7 +164,9 @@
       "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
       "status": "",
       "marker": "🪂",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "downloads": "2",
+      "metric": "downloads"
     },
     {
       "name": "opencode-rex",
@@ -191,7 +193,9 @@
       "description": "Generate and edit images with ChatGPT, SuperGrok, or Gemini",
       "status": "",
       "marker": "🖼️",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "downloads": "2",
+      "metric": "downloads"
     },
     {
       "name": "fud-mail",
@@ -750,7 +754,9 @@
           "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
           "status": "",
           "marker": "🪂",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "downloads": "2",
+          "metric": "downloads"
         },
         {
           "name": "opencode-rex",
@@ -777,7 +783,9 @@
           "description": "Generate and edit images with ChatGPT, SuperGrok, or Gemini",
           "status": "",
           "marker": "🖼️",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "downloads": "2",
+          "metric": "downloads"
         },
         {
           "name": "fud-mail",

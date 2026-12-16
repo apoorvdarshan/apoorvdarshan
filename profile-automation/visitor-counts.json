@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 15459,
+  "total": 15468,
   "badge": "15K+",
   "show_at": 50,
   "sites_counted": 46,
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 4309,
+      "visitors": 4311,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -75,7 +75,7 @@
       "id": "scowld",
       "name": "scowld",
       "url": "https://scowld.xyz",
-      "visitors": 99,
+      "visitors": 100,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -120,7 +120,7 @@
       "id": "last-bus-to-bellwick",
       "name": "Last Bus to Bellwick",
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com",
-      "visitors": 58,
+      "visitors": 59,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -129,7 +129,7 @@
       "id": "compilm",
       "name": "Compilm",
       "url": "https://compilm.com",
-      "visitors": 52,
+      "visitors": 57,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
