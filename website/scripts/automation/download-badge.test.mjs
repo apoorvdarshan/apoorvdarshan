@@ -209,7 +209,7 @@ test('each badge kind answers only the URL versions it has had, so a new version
 test('every count badge the README links is one the Worker answers', async () => {
   // A README version above the Worker's newest shows a broken image; raise the Worker's version first.
   const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8')
-  const paths = new Set([...readme.matchAll(/https:\/\/apoorvdarshan\.com(\/badges\/(?!scorecard\/)[^"\s)]+)/g)].map(match => match[1]))
+  const paths = new Set([...readme.matchAll(/https:\/\/apoorvdarshan\.com(\/badges\/[^"\s)]+)/g)].map(match => match[1]))
   assert.ok(paths.size > 10)
   for (const path of paths) {
     const response = await worker.fetch(new Request(`${origin}${path}`), noAssets)

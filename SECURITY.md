@@ -21,8 +21,8 @@ Use least privilege, validate external input, and review dependency advisories.
 Every major change needs automated tests and static analysis before publishing.
 Fix confirmed exploitable findings of medium or higher severity promptly; do not
 leave known medium/high vulnerabilities unresolved for 60 days. Document security
-fixes in CHANGELOG.md, including CVE identifiers when applicable. Dependencies
-are monitored with Dependabot and CI audits where a package manifest exists.
+fixes in CHANGELOG.md, including CVE identifiers when applicable. Run the manual CI workflow to
+audit website dependencies.
 
 Solo-maintainer policy: zero required approving reviews. Do not require code-owner
 approval or last-push approval. Force pushes/deletions are blocked where the GitHub

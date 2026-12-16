@@ -21,15 +21,15 @@ Use least privilege, validate external input, and review dependency advisories.
 Every major change needs automated tests and static analysis before publishing.
 Fix confirmed exploitable findings of medium or higher severity promptly; do not
 leave known medium/high vulnerabilities unresolved for 60 days. Document security
-fixes in CHANGELOG.md, including CVE identifiers when applicable. Dependencies
-are monitored with Dependabot and CI audits where a package manifest exists.
+fixes in CHANGELOG.md, including CVE identifiers when applicable. Run the manual CI workflow to
+audit website dependencies.
 
 Solo-maintainer policy: zero required approving reviews. Do not require code-owner
 approval or last-push approval. Force pushes/deletions are blocked where the GitHub
 plan supports protections. Automated profile commits must remain possible.
 
 ## Automated checks and dependency updates
-CI runs CodeQL, Bandit, dependency audits and generated-input tests. The fast-check
+Manual CI runs Bandit, dependency audits and generated-input tests. The fast-check
 properties exercise HTML text/attribute decoding and script/style exclusion; the
 badge/LaTeX regression suite also exercises hostile inputs. Run them with
 `node --test scripts/automation/*.test.*js`. Failures include a seed and shrink

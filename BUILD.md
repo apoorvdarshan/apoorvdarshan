@@ -21,5 +21,5 @@ Shields fallback). Unknown paths return 404. Counts are cached for an hour.
 Identifiers cannot supply a host, query or path traversal; credentials are sent
 only to GitHub. JSON is public, with permissive CORS for embedding.
 
-Tests include generated hostile identifiers and failure responses. CodeQL checks
-JavaScript; the profile validator checks managed content and file exposure.
+Tests include generated hostile identifiers and failure responses. The profile
+validator checks managed content and file exposure.

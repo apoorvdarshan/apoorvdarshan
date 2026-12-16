@@ -8,8 +8,7 @@
 
 ## 2026-10-12 — Security baseline
 
-- Added security reporting and contribution procedures, automated checks and
-  OpenSSF Scorecard analysis.
+- Added security reporting and contribution procedures and automated checks.
 - Added validation appropriate to this repository and preserved solo-maintainer
   operation without required approving reviews.
 - Updated the website toolchain and transitive dependencies to address the npm

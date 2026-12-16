@@ -394,8 +394,3 @@ PDF resume — view or download.
 [Build and interfaces](BUILD.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changes](CHANGELOG.md)
 
 Software is MIT-licensed; personal content and third-party assets are excluded. See [license scope](LICENSE-SCOPE.md).
-
-### Profile repository health
-
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15391/badge)](https://www.bestpractices.dev/projects/15391)
-[![OpenSSF Scorecard](https://apoorvdarshan.com/badges/scorecard/v1/apoorvdarshan.svg)](https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/apoorvdarshan)

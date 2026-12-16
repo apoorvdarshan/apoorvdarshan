@@ -13,7 +13,7 @@ npm run build
 ```
 
 The build produces `dist/`; `npm run dev` serves a local preview. No credentials
-are required for tests. CI never deploys pull requests. Build reads public profile
+are required for tests. CI runs manually. Pushes to main deploy separately. Build reads public profile
 metadata; a network failure may require a retry.
 
 ## Content pages
@@ -53,5 +53,5 @@ pull request shows.
   [automation operations](scripts/automation/README.md).
 
 The fuzz test exercises 2000 generated hostile badge/LaTeX inputs with assertions.
-Bandit and ESLint run in CI; CodeQL runs for JavaScript and Python. Review all
+Manual CI runs Bandit and ESLint. Review all
 findings and fix confirmed exploitable vulnerabilities before major releases.

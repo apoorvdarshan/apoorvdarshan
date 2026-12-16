@@ -18,7 +18,7 @@ test('Scorecard badges validate scores, constrain upstream and cache live values
   }
   const offline = await scorecardBadge(request, path, async () => { throw new Error('offline') })
   assert.match(await offline.text(), /unavailable/)
-  const rejected = await scorecardBadge(request, '/badges/scorecard/v1/evil.svg', () => {throw new Error('must not fetch')})
+  const rejected = await scorecardBadge(request, '/badges/scorecard/v1/apoorvdarshan.svg', () => {throw new Error('must not fetch')})
   assert.equal(rejected.status, 404)
   const head = await scorecardBadge(new Request(request, {method:'HEAD'}), path, async()=>Response.json({score:8}))
   assert.equal(await head.text(), '')

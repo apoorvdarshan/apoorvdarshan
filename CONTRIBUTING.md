@@ -9,7 +9,7 @@ Security reports follow [SECURITY.md](SECURITY.md), not public issues.
 Keep changes focused and follow the surrounding style. Add regression tests for
 bug fixes and automated tests for major functionality. Run the commands documented
 in [BUILD.md](BUILD.md), and update interface documentation and CHANGELOG.md when
-behavior changes. CI runs on pushes and pull requests. The maintainer can merge
+behavior changes. CI runs manually. The maintainer can merge
 with zero other-person approvals after checking applicable automated results.
 
 Software license and third-party notices must be preserved. The current main

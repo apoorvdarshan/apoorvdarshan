@@ -1,4 +1,5 @@
-const REPOS = new Set(['profile', 'apoorvdarshan', 'rekisei'])
+// Both archived READMEs still embed these badges.
+const REPOS = new Set(['profile', 'rekisei'])
 
 export async function scorecardBadge(request, pathname, fetcher = fetch) {
   if (!pathname.startsWith('/badges/scorecard/')) return null
