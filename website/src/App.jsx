@@ -381,14 +381,18 @@ function SiteVisitors() {
   )
 }
 
-// An image from scripts/fetch-icons.mjs. A one-colour mark (kind "mask") is painted in
-// the text colour; a dark logo (kind "invert") turns light in the dark theme, and a
-// light one (kind "invert-light") turns dark in the light theme.
-const INVERT_CLASSES = { invert: ' icon-invert', 'invert-light': ' icon-invert-light' }
-
-function IconImage({ src, kind, className, size }) {
+// An image from scripts/fetch-icons.mjs, always in its own colours and never on a backdrop.
+// mask: a one-colour mark drawn in the text colour. swap / swap-light: alt, a real light
+// (or dark) version of the logo, replaces it in the dark (or light) theme; the hidden one
+// is display: none, so a lazy image is never downloaded.
+function IconImage({ src, kind, alt, className, size }) {
   if (kind === 'mask') return <span className={`${className} icon-mask`} style={{ '--icon': `url("${src}")` }} aria-hidden="true" />
-  return <img className={`${className}${INVERT_CLASSES[kind] ?? ''}`} src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+  const image = (url, extra = '') => <img className={`${className}${extra}`} src={url} alt="" width={size} height={size} loading="lazy" decoding="async" />
+  if (alt && (kind === 'swap' || kind === 'swap-light')) {
+    const [base, other] = kind === 'swap' ? [' icon-light-only', ' icon-dark-only'] : [' icon-dark-only', ' icon-light-only']
+    return <>{image(src, base)}{image(alt, other)}</>
+  }
+  return image(src)
 }
 
 // App icon, avatar or logo beside an entry; entries without one show their README emoji.
@@ -461,7 +465,7 @@ function Hero() {
 }
 
 function ItemIcon({ item, className = '' }) {
-  if (item.logo) return <IconImage className={`item-icon ${className}`.trim()} src={item.logo} kind={item.logoKind} size="24" />
+  if (item.logo) return <IconImage className={`item-icon ${className}`.trim()} src={item.logo} kind={item.logoKind} alt={item.logoAlt} size="24" />
   return <span className="item-icon item-icon-emoji" aria-hidden="true">{item.marker || displayName(item.name).charAt(0)}</span>
 }
 
@@ -633,7 +637,7 @@ function ReadmeDetails() {
 // Company or school logo; institutions without one get their initial.
 function OrgLogo({ logo, name }) {
   const icon = logo && profile.orgIcons?.[logo]
-  if (icon?.src) return <IconImage className="org-logo" src={icon.src} kind={icon.kind} size="46" />
+  if (icon?.src) return <IconImage className="org-logo" src={icon.src} kind={icon.kind} alt={icon.alt} size="46" />
   return <span className="org-logo org-logo-letter" aria-hidden="true">{name.charAt(0)}</span>
 }
 

@@ -1,13 +1,12 @@
 {
-  "_comment": "Sources for the small images beside list entries on apoorvdarshan.com. scripts/fetch-icons.mjs turns each into public/icons/<group>/<key>.webp. Projects are keyed by repository name (lowercase) or by the slugified README name; open-source owners need no entry (their GitHub avatars are fetched automatically, and an entry under oss only adds options). Schemes: appstore:<id>, github:<owner>/<repo>/<path>, avatar:<github login>, repo:<path in this repository>, or an https URL. A plain ground (a full or rounded tile in one colour) is removed automatically when the logo reads on both page colours without it; otherwise the run prints the options to add. Options: fit (contain|cover), position (attention|centre), background (#hex or edge), padding (0-0.4), clean (checkerboard), crop ([left, top, width, height] of the source), clear (true: remove the ground even when the logo needs mono or tone to stay visible, or when it is a gradient; false: keep it), holes (true|false: also clear enclosed patches of the ground colour, like the inside of an O; on by default for dark and coloured grounds), inset (true: the tile has a bevel, glow or outline along its border; read the ground inside it), mono (dark|light: a one-colour mark, drawn in the text colour), tone (dark: a dark logo, shown inverted in the dark theme; light: a light logo, shown inverted in the light theme), skip (true: no image; the entry shows its README emoji).",
+  "_comment": "Sources for the small images beside list entries on apoorvdarshan.com. scripts/fetch-icons.mjs turns each into public/icons/<group>/<key>.webp. Projects are keyed by repository name (lowercase) or by the slugified README name; open-source owners need no entry (their GitHub avatars are fetched automatically, and an entry under oss only adds options). Schemes: appstore:<id>, github:<owner>/<repo>/<path>, avatar:<github login>, repo:<path in this repository>, or an https URL. A plain ground (a full or rounded tile in one colour) is removed automatically when the logo reads on both page colours without it; otherwise the run prints the options to add. Options: fit (contain|cover), position (attention|centre), background (#hex or edge), padding (0-0.4), clean (checkerboard), crop ([left, top, width, height] of the source), clear (true: remove the ground even when the logo needs mono or tone to stay visible, or when it is a gradient; false: keep it), holes (true|false: also clear enclosed patches of the ground colour, like the inside of an O; on by default for dark and coloured grounds), inset (true: the tile has a bevel, glow or outline along its border; read the ground inside it), mono (dark|light: a one-colour mark, drawn in the text colour), tone with alt (dark: a dark logo whose alt, a real light version such as the organisation's own white logo, replaces it in the dark theme; light: the reverse, alt replaces it in the light theme; alt is a spec like the logo's own, src plus options, saved as <key>.alt.webp; never invert, filter or put a backdrop behind a multi-colour logo, a one-colour mark uses mono instead), skip (true: no image; the entry shows its README emoji).",
   "projects": {
     "fud-ai": {
       "src": "appstore:6758935726"
     },
     "verceltics": {
       "src": "appstore:6761645656",
-      "clear": true,
-      "tone": "light"
+      "clear": false
     },
     "scowld": {
       "src": "appstore:6760672848",
@@ -29,8 +28,7 @@
     },
     "x-country-filter": {
       "src": "github:apoorvdarshan/x-country-filter/store-assets/icon-master-1.6.3.png",
-      "clear": true,
-      "tone": "light"
+      "clear": false
     },
     "streaming-autopause": {
       "src": "github:apoorvdarshan/streaming-autopause/icons/icon128.png"
@@ -60,8 +58,7 @@
     },
     "hash-harbor": {
       "src": "github:apoorvdarshan/hash-harbor/web/favicon.svg",
-      "clear": true,
-      "tone": "light"
+      "clear": true
     },
     "tethershot": {
       "src": "github:apoorvdarshan/TetherShot/Resources/AppIcon.png",
@@ -88,10 +85,8 @@
       "padding": 0.04
     },
     "crossposter": {
-      "src": "github:apoorvdarshan/crossposter/app/icon.png",
-      "clean": "checkerboard",
-      "clear": true,
-      "tone": "dark"
+      "src": "repo:website/content/icon-sources/crossposter.png",
+      "clear": false
     },
     "apoorvdarshan": {
       "src": "repo:website/public/android-chrome-512x512.png",
@@ -109,8 +104,7 @@
     },
     "xscore": {
       "src": "github:apoorvdarshan/Xscore/public/favicon.svg",
-      "clear": true,
-      "tone": "light"
+      "clear": false
     },
     "zyro": {
       "src": "github:apoorvdarshan/zyro/favicon.png"
@@ -122,21 +116,18 @@
     },
     "resume-codes": {
       "src": "github:apoorvdarshan/resume-codes/favicon.png",
-      "clear": true,
-      "tone": "dark"
+      "clear": true
     },
     "compress-image": {
       "src": "github:apoorvdarshan/compress-image/assets/logo.png"
     },
     "eclipse-toggle": {
       "src": "github:apoorvdarshan/eclipse-toggle/public/icon-512.png",
-      "clear": true,
-      "tone": "light"
+      "clear": false
     },
     "inkwind": {
       "src": "github:apoorvdarshan/inkwind/site/apple-touch-icon.png",
-      "clear": true,
-      "tone": "light"
+      "clear": false
     },
     "tesla-roadster-flying-car": {
       "src": "github:apoorvdarshan/tesla-roadster-flying-car/renders/roadster_hero.png",
@@ -235,9 +226,9 @@
       "padding": 0.04
     },
     "xircls": {
-      "src": "https://xircls.com/xircls_logo.jpeg",
+      "src": "https://xircls.com/assets/XIRCLS_logo-O_2PSYuC.png",
       "clear": true,
-      "tone": "dark"
+      "mono": "dark"
     },
     "soul-ai": {
       "src": "https://deccanexperts.ai/images/webclip.png",
@@ -245,9 +236,9 @@
       "mono": "light"
     },
     "outlier": {
-      "src": "https://framerusercontent.com/images/jmyE1tA0fo4HY3Y8PG7zYFmvNw.svg",
+      "src": "https://framerusercontent.com/images/RYmJm9nRxoYOjXKkptBkN5NxpmY.svg",
       "clear": true,
-      "tone": "dark"
+      "mono": "dark"
     },
     "youtube": {
       "src": "repo:website/public/brand/youtube.svg",
@@ -255,8 +246,7 @@
     },
     "uopeople": {
       "src": "https://www.uopeople.edu/wp-content/uploads/2024/05/Favicon.webp",
-      "clear": true,
-      "tone": "dark"
+      "clear": true
     },
     "dtu": {
       "src": "https://upload.wikimedia.org/wikipedia/en/b/b5/DTU%2C_Delhi_official_logo.png",
@@ -279,16 +269,14 @@
         102,
         21
       ],
-      "clear": true,
-      "tone": "dark"
+      "clear": true
     },
     "jyoti-school": {
       "src": "repo:website/content/icon-sources/jyoti-school.png",
       "clear": true
     },
     "fiitjee": {
-      "src": "https://www.fiitjee.com/favicon.ico",
-      "clear": true
+      "src": "repo:website/content/icon-sources/fiitjee.png"
     }
   },
   "books": {
@@ -321,8 +309,8 @@
       "holes": true
     },
     "djlint": {
-      "clear": true,
-      "tone": "light"
+      "src": "github:djlint/djLint/docs/public/static/img/logo.svg",
+      "clear": false
     },
     "dkhamsing": {
       "skip": true
@@ -340,8 +328,7 @@
       "mono": "light"
     },
     "fork-commit-merge": {
-      "clear": true,
-      "tone": "dark"
+      "clear": true
     },
     "freecodecamp": {
       "clear": true,
@@ -351,20 +338,16 @@
       "clear": true
     },
     "giselles-ai": {
-      "clear": true,
-      "tone": "light"
+      "clear": true
     },
     "gristlabs": {
-      "clear": true,
-      "tone": "light"
+      "src": "github:gristlabs/grist-core/static/ui-icons/Logo/GristLogo.svg"
     },
     "heapy": {
-      "clear": true,
-      "tone": "dark"
+      "clear": true
     },
     "jsonpickle": {
-      "clear": true,
-      "tone": "light"
+      "clear": true
     },
     "koordinates": {
       "clear": true,
@@ -377,7 +360,11 @@
     "langgenius": {
       "clear": true,
       "holes": true,
-      "tone": "dark"
+      "tone": "dark",
+      "alt": {
+        "src": "github:langgenius/dify/web/public/logo/logo-site-dark.png",
+        "clear": true
+      }
     },
     "laravel": {
       "clear": true,
@@ -388,8 +375,7 @@
       "mono": "light"
     },
     "openrouterteam": {
-      "clear": true,
-      "tone": "light"
+      "clear": true
     },
     "payloadcms": {
       "clear": true,
@@ -405,8 +391,7 @@
     },
     "pycqa": {
       "clear": true,
-      "holes": true,
-      "tone": "dark"
+      "holes": true
     },
     "python": {
       "clear": true
@@ -423,8 +408,7 @@
       "mono": "light"
     },
     "simplejson": {
-      "clear": true,
-      "tone": "light"
+      "clear": true
     },
     "styled-components": {
       "clear": true

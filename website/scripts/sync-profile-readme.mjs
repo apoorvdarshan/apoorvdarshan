@@ -69,9 +69,13 @@ const ICON_SPECS = JSON.parse(await readFile(new URL('../content/icons.json', im
 // How the site draws an icon: "mask" paints a one-colour mark in the text colour,
 // "invert" shows a dark logo inverted in the dark theme and "invert-light" a light
 // logo inverted in the light theme (see content/icons.json).
+// mask: a one-colour mark drawn in the text colour. swap / swap-light: the logo's alt
+// (a real light or dark version) replaces it in the dark / light theme.
 export function iconKind(group, key) {
   const spec = ICON_SPECS[group]?.[key]
-  return spec?.mono ? 'mask' : spec?.tone === 'dark' ? 'invert' : spec?.tone === 'light' ? 'invert-light' : undefined
+  if (spec?.mono) return 'mask'
+  if (!spec?.alt) return undefined
+  return spec.tone === 'light' ? 'swap-light' : 'swap'
 }
 
 export async function iconUrl(group, key) {
@@ -99,6 +103,7 @@ async function attachIcons(data) {
     const logo = await iconUrl('projects', key)
     if (logo) item.logo = logo
     if (logo && iconKind('projects', key)) item.logoKind = iconKind('projects', key)
+    if (logo && iconKind('projects', key)?.startsWith('swap')) item.logoAlt = await iconUrl('projects', `${key}.alt`)
   }
   for (const item of data.openSource) {
     const owner = item.url?.match(/^https:\/\/github\.com\/([^/]+)\//i)?.[1]
@@ -110,6 +115,7 @@ async function attachIcons(data) {
     const saved = await iconUrl('oss', key)
     item.logo = saved || `https://github.com/${owner}.png?size=96`
     if (saved && iconKind('oss', key)) item.logoKind = iconKind('oss', key)
+    if (saved && iconKind('oss', key)?.startsWith('swap')) item.logoAlt = await iconUrl('oss', `${key}.alt`)
   }
   for (const book of data.books) {
     const key = iconSlug(book.name)
@@ -119,9 +125,10 @@ async function attachIcons(data) {
   // Company and school logos, keyed by the logo field in src/linkedin*.js.
   data.orgIcons = {}
   const orgFiles = await readdir(new URL('orgs/', ICONS_URL)).catch(() => [])
-  for (const file of orgFiles.filter((name) => name.endsWith('.webp')).sort()) {
+  for (const file of orgFiles.filter((name) => name.endsWith('.webp') && !name.endsWith('.alt.webp')).sort()) {
     const key = file.slice(0, -5)
-    data.orgIcons[key] = { src: await iconUrl('orgs', key), ...(iconKind('orgs', key) && { kind: iconKind('orgs', key) }) }
+    const kind = iconKind('orgs', key)
+    data.orgIcons[key] = { src: await iconUrl('orgs', key), ...(kind && { kind }), ...(kind?.startsWith('swap') && { alt: await iconUrl('orgs', `${key}.alt`) }) }
   }
 }
 

@@ -144,7 +144,7 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; margin-top: .175em; font-size: 1em; line-height: 1; }
 .org-list li { gap: .75em; }
 .org-logo { flex: none; display: block; width: 2.3em; height: 2.3em; margin-top: .2em; border-radius: 22%; object-fit: cover; }
-.org-logo-letter { display: flex; align-items: center; justify-content: center; color: var(--secondary); font-weight: 700; line-height: 1; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.org-logo-letter { display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1.3em; font-weight: 700; line-height: 1; }
 .book-list li { align-items: center; gap: .7em; }
 .book-cover { flex: none; display: block; width: 2em; height: 3em; border-radius: 2px 4px 4px 2px; object-fit: cover; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
 .book-cover-blank { background: color-mix(in srgb, var(--text) 10%, transparent); box-shadow: none; }
@@ -160,15 +160,13 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 :is(.icon-list, .book-list) li .entry-body > a:first-of-type::after, .featured-line strong > a::after { content: ''; position: absolute; inset: 0; }
 :is(.icon-list, .book-list) li .entry-body > a:not(:first-of-type) { position: relative; z-index: 1; }
 
-/* Icons, logos and covers always show their real colours. One-colour marks are
-   masks painted in the ink colour; in the dark theme they, and dark logos
-   (icon-invert), sit on a small light paper chip instead of being inverted, and
-   light logos (icon-invert-light) get an ink chip in the light theme. Hovering an
-   entry lifts its icon a little; pressing dips it. */
+/* Icons, logos and covers always show their real colours, with nothing behind them.
+   One-colour marks are masks painted in the ink colour, so they read on both papers;
+   a logo with a real version for the other theme swaps to it (icon-light-only and
+   icon-dark-only follow the theme switch). Hovering an entry lifts its icon a little;
+   pressing dips it. */
 .icon-mask { background: currentColor; color: var(--text); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
-:root[data-theme="dark"] .icon-mask { -webkit-mask: none; mask: none; background: #f1ebdf var(--icon) center / 72% no-repeat; border-radius: 24%; }
-:root[data-theme="dark"] img.icon-invert { padding: .14em; background: #f1ebdf; object-fit: contain; }
-:root[data-theme="light"] img.icon-invert-light { padding: .14em; background: #2d2823; object-fit: contain; }
+:root[data-theme="dark"] .icon-light-only, :root:not([data-theme="dark"]) .icon-dark-only { display: none; }
 :is(.item-icon, .org-logo, .book-cover, .heading-icon) { transition: transform .2s cubic-bezier(.34,1.4,.64,1); }
 :is(.icon-list, .org-list, .book-list) li:has(:focus-visible) :is(.item-icon, .org-logo, .book-cover),
 .featured:has(:focus-visible) .featured-logo { transform: translateY(-2px) scale(1.06); }

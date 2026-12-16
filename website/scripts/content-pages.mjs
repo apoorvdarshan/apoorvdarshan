@@ -214,14 +214,16 @@ function crumbs(trail) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([href, text], index) => (index === trail.length - 1 || !href ? `<span aria-current="page">${escapeHtml(text)}</span>` : link(href, text))).join('<span aria-hidden="true"> / </span>')}</nav>`
 }
 
-// kind comes from content/icons.json: "mask" (a one-colour mark in the text colour),
-// "invert" (a dark logo, inverted in the dark theme) or "invert-light" (a light logo,
-// inverted in the light theme).
-function heading(title, lede, icon, kind) {
-  const invert = kind === 'invert' ? ' icon-invert' : kind === 'invert-light' ? ' icon-invert-light' : ''
+// kind comes from content/icons.json: "mask" (a one-colour mark in the text colour), or
+// "swap" / "swap-light" (alt, a real light or dark version, replaces the logo in the
+// dark / light theme).
+function heading(title, lede, icon, kind, alt) {
+  const img = (src, extra = '') => `<img class="heading-icon${extra}" src="${escapeHtml(src)}" alt="" width="56" height="56" decoding="async">\n`
+  const swap = alt && (kind === 'swap' || kind === 'swap-light')
   const image = !icon ? ''
     : kind === 'mask' ? `<span class="heading-icon icon-mask" style="--icon: url(${escapeHtml(icon)})" aria-hidden="true"></span>\n`
-      : `<img class="heading-icon${invert}" src="${escapeHtml(icon)}" alt="" width="56" height="56" decoding="async">\n`
+      : swap ? img(icon, kind === 'swap' ? ' icon-light-only' : ' icon-dark-only') + img(alt, kind === 'swap' ? ' icon-dark-only' : ' icon-light-only')
+        : img(icon)
   return `<section class="page-heading content-heading">\n${image}<h1>${escapeHtml(title)}</h1>\n${lede ? `<p>${escapeHtml(lede)}</p>` : ''}\n</section>`
 }
 
@@ -234,9 +236,13 @@ function ownerIcon(repo) {
   const file = new URL(`public/icons/oss/${owner}.webp`, ROOT)
   if (!owner || !existsSync(file)) return {}
   const spec = ICON_SPECS.oss?.[owner]
+  const url = (path) => `/icons/oss/${path}?v=${createHash('sha256').update(readFileSync(new URL(`public/icons/oss/${path}`, ROOT))).digest('hex').slice(0, 8)}`
+  const altFile = new URL(`public/icons/oss/${owner}.alt.webp`, ROOT)
+  const hasAlt = Boolean(spec?.alt) && existsSync(altFile)
   return {
-    src: `/icons/oss/${owner}.webp?v=${createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8)}`,
-    kind: spec?.mono ? 'mask' : spec?.tone === 'dark' ? 'invert' : spec?.tone === 'light' ? 'invert-light' : undefined,
+    src: url(`${owner}.webp`),
+    kind: spec?.mono ? 'mask' : hasAlt ? (spec.tone === 'light' ? 'swap-light' : 'swap') : undefined,
+    alt: hasAlt ? url(`${owner}.alt.webp`) : undefined,
   }
 }
 
@@ -315,7 +321,7 @@ function buildProjectPages(content, pages) {
 
     const html = [
       crumbs(trail),
-      heading(page.title, page.tagline, item.logo, item.logoKind).replace('</section>', `${headingCounts(item, stars)}\n<p class="heading-actions">${links.map((entry, index) => external(entry.url, entry.label).replace('<a ', `<a class="action-button${index === 0 ? ' action-button-primary' : ''}" `)).join('\n')}</p>\n</section>`),
+      heading(page.title, page.tagline, item.logo, item.logoKind, item.logoAlt).replace('</section>', `${headingCounts(item, stars)}\n<p class="heading-actions">${links.map((entry, index) => external(entry.url, entry.label).replace('<a ', `<a class="action-button${index === 0 ? ' action-button-primary' : ''}" `)).join('\n')}</p>\n</section>`),
       `<section class="prose">\n${paragraphs(page.summary)}\n</section>`,
       section('What it does', list(strings(page.features).map(escapeHtml))),
       section('Details', list(facts)),
@@ -401,7 +407,7 @@ function buildOpenSourcePages(content, pages) {
       description: clip(`${page.tagline ?? ''} ${strings(page.problem)[0] ?? ''}`, 158),
       html: [
         crumbs(trail),
-        heading(page.title, page.tagline, ownerIcon(page.repo).src, ownerIcon(page.repo).kind),
+        heading(page.title, page.tagline, ownerIcon(page.repo).src, ownerIcon(page.repo).kind, ownerIcon(page.repo).alt),
         section('The problem', paragraphs(page.problem)),
         section('What changed', paragraphs(page.change)),
         section(page.prs.length > 1 ? 'Pull requests' : 'Pull request', list(page.prs.map(prLine))),

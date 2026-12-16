@@ -448,6 +448,8 @@ async function main() {
     if (owner) owners.set(owner.toLowerCase(), owner)
   }
   for (const [key, owner] of owners) jobs.push(['oss', key, { src: `avatar:${owner}`, fit: 'cover', ...config.oss?.[key] }])
+  // A logo's alt (a real version for the other theme) is saved beside it as <key>.alt.webp.
+  for (const [group, key, spec] of [...jobs]) if (spec.alt && !spec.skip) jobs.push([group, `${key}.alt`, spec.alt])
   if (only) jobs.splice(0, jobs.length, ...jobs.filter(([group]) => only.includes(group)))
 
   for (const group of Object.keys(SIZES)) await mkdir(new URL(`${group}/`, OUT), { recursive: true })
