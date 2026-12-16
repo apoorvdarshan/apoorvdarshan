@@ -648,7 +648,13 @@ function HomePage({ navigate }) {
 
       {profile.featured && (
         <section className="featured">
-          <EntryList items={[profile.featured]} pages={contentIndex.projects} />
+          <a className="featured-image" href={profile.featured.url}>
+            <picture>
+              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 580px" type="image/webp" />}
+              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
+            </picture>
+          </a>
+          <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>
         </section>
       )}
 
