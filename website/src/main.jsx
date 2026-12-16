@@ -11,3 +11,5 @@ const app = <StrictMode><App /></StrictMode>
 if (root.firstElementChild) hydrateRoot(root, app)
 else createRoot(root).render(app)
 installLogoLight()
+// iOS Safari only applies :active (the rows' pressed state) once a touch listener exists.
+document.addEventListener('touchstart', () => {}, { passive: true })

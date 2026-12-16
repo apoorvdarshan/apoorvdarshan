@@ -463,3 +463,69 @@ main article > section:has(> h2) > h2::before { content: counter(sec, decimal-le
   main article > section:has(> h2) { padding-top: 1.4rem; border-top: 1px solid var(--rule); }
   main article > section:has(> h2) > h2::before { display: inline-block; margin: 0 .7em 0 0; vertical-align: .3em; }
 }
+/* ======================================================================
+   Phones (≤600px). Desktop is untouched. Every control has a 44px touch
+   target, rows show a pressed state instead of the hover label, and the
+   page respects notch and home-indicator insets.
+   ====================================================================== */
+@media screen and (max-width: 600px) {
+  body { font-size: 1.125rem; line-height: 1.55; -webkit-tap-highlight-color: transparent; }
+  .container { width: 100%; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+
+  /* Header: one compact row. */
+  .header { margin-bottom: 1.6rem; padding: max(.5rem, env(safe-area-inset-top)) 0 .5rem; }
+  .header-container { gap: .5rem; }
+  .header-name { font-size: 1.12em; }
+  .header-actions { gap: .4rem; }
+  .home-link { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 .95em; font-size: .74em; }
+  .home-link::after, .toggle-switch::after { content: ''; position: absolute; inset: -4px -3px; }
+  /* Theme switch: a round button showing the current mode. */
+  .toggle-switch { position: relative; width: 36px; height: 36px; border-radius: 50%; }
+  .toggle-knob { display: none; }
+  .toggle-glyph, .toggle-sun, .toggle-moon { top: 50%; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; color: var(--text); }
+  :root[data-theme='dark'] .toggle-sun, :root:not([data-theme='dark']) .toggle-moon { display: none; }
+  :root[data-theme='dark'] .toggle-moon { color: var(--text); }
+
+  /* Intro and type. */
+  .intro-deck { font-size: 1.05em; line-height: 1.45; }
+  .intro-total { line-height: 1.7; }
+  .intro { margin-bottom: .4rem; }
+
+  /* Sections: the number sits above the name, the list below. */
+  main section + section { margin-top: 2.2rem; }
+  main article > section:has(> h2) { padding-top: 1.3rem; }
+  main article > section:has(> h2) > h2 { margin-bottom: .8em; font-size: 1.32em; line-height: 1.2; }
+  main article > section:has(> h2) > h2::before { display: block; margin: 0 0 .55em; vertical-align: 0; font-size: .5em; }
+
+  /* Rows: comfortable for thumbs, with a pressed state. */
+  .icon-list, .detail-list { gap: .2em; }
+  .icon-list li, .book-list li { margin-inline: -.65em; padding: .65em; gap: .7em; border-radius: 12px; transition: background-color .12s ease, box-shadow .12s ease, transform .12s ease; }
+  :is(.icon-list, .book-list) li:active { background: var(--paper-hi); box-shadow: 0 0 0 1px var(--rule); transform: scale(.99); }
+  .icon-list .entry-summary { margin-top: .25em; font-size: .94em; line-height: 1.45; }
+  .item-icon { width: 1.5em; height: 1.5em; margin-top: .05em; }
+  .metric, .item-status { font-size: .86em; }
+  .row-hint { display: none !important; }
+  .item-icon-emoji { width: 1.92em; height: 1.92em; margin-top: 0; }
+  .nav-home { display: none; }
+
+  /* Small UI buttons get full touch height. */
+  .after-list a, .resume-link { min-height: 44px; padding: 0 1.2em; font-size: .74em; }
+  .crumbs { font-size: .74em; }
+  .crumbs a { display: inline-block; padding: .55em 0; }
+  .random-facts summary { padding: .3em 0; }
+
+  /* Footer: a two-column list of links, each a full-height row. */
+  .site-footer { padding: 2rem 0 calc(2.2rem + env(safe-area-inset-bottom)); font-size: .82em; }
+  .site-footer .container { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .site-footer .footer-name { grid-column: 1 / -1; margin-bottom: .4rem; font-size: 1.75em; }
+  .site-footer a:not(.footer-name) { display: flex; align-items: center; min-height: 44px; border-top: 1px solid color-mix(in srgb, var(--footer-fg) 14%, transparent); }
+  .site-footer .site-visitors { grid-column: 1 / -1; margin: .8rem 0 0; }
+  .page-main { padding-bottom: 3rem; }
+}
+/* Wide phones have room for the résumé label; narrow ones show a page icon. */
+@media screen and (max-width: 419px) {
+  .header-actions a.home-link:not(.home-link-primary, .nav-home) { justify-content: center; width: 36px; padding: 0; font-size: 0; }
+  .header-actions a.home-link:not(.home-link-primary, .nav-home)::before { content: ''; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--doc-icon) center / contain no-repeat; mask: var(--doc-icon) center / contain no-repeat; }
+  .header-name { font-size: 1.06em; }
+}
+:root { --doc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E"); }

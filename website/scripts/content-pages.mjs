@@ -797,7 +797,7 @@ ${page.html}
 </div></footer>
 </div></div>
 <script>${THEME_SCRIPT}</script>
-<script>(${installLogoLight})()</script>`
+<script>(${installLogoLight})();document.addEventListener('touchstart',()=>{},{passive:true})</script>`
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
