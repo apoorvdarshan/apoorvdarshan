@@ -57,7 +57,7 @@ function activityUrl(background) {
 
 function prepareActivitySvg(svg, theme) {
   const colors = theme === 'dark'
-    ? { text: '#e7e0d3', empty: '#302d28', originalText: '#c9d1d9', originalEmpty: '#161b22' }
+    ? { text: '#e6e6e4', empty: '#262626', originalText: '#c9d1d9', originalEmpty: '#161b22' }
     : { text: '#2d2823', empty: '#e3dccd', originalText: '#24292f', originalEmpty: '#ebedf0' }
 
   const camouflaged = svg
@@ -760,7 +760,7 @@ function App({ initialPath }) {
     const theme = next ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
     localStorage.setItem('apoorv-theme-v2', theme)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#22201c' : '#f4efe5')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#0f0f0f' : '#f4efe5')
   }
 
   useEffect(() => {

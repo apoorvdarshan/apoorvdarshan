@@ -764,7 +764,7 @@ const THEME_SCRIPT = `(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     button.setAttribute('aria-pressed', String(dark))
     button.setAttribute('aria-label', 'Use ' + (dark ? 'light' : 'dark') + ' color mode')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#22201c' : '#f4efe5')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f0f0f' : '#f4efe5')
   }
   apply(document.documentElement.dataset.theme === 'dark')
   button.addEventListener('click', () => {
