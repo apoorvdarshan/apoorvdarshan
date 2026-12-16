@@ -255,6 +255,12 @@ jobs:
             sed 's#</svg>$#<style>*{animation:none!important}</style></svg>#' "website/public/snake/$name.svg" > "website/public/snake/$name-static.svg"
           done
           ls -la website/public/snake
+      - name: Let eaten squares grow back
+        # Each eaten square returns about 2 s later, so the graph never drains. A file that
+        # fails to process keeps the snk output.
+        if: steps.snake.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/automation/snake-regrow.mjs public/snake/github-dark.svg public/snake/github-light.svg public/snake/site-light.svg public/snake/site-dark.svg
       - name: Sync and build website from this exact README and star snapshot
         run: npm run build
       - name: Prepare commit signing
