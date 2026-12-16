@@ -94,7 +94,7 @@ function holdSplash(promise) {
   if (typeof window !== 'undefined') window.__splashHold?.(promise)
   return promise
 }
-const splashShowing = () => typeof document !== 'undefined' && document.documentElement.classList.contains('splash-on')
+const splashShowing = () => typeof document !== 'undefined' && document.documentElement.classList.contains('page-progressing')
 
 // Network work that is not needed for the first paint (live star and download
 // counts, the activity graph) starts only when its element nears the viewport.
