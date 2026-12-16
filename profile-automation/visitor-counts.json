@@ -1,12 +1,12 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 15333,
+  "total": 15395,
   "badge": "15K+",
   "show_at": 50,
   "sites_counted": 46,
   "updated_on": "2026-12-16",
-  "note": "Sum of the latest visitor count of every site listed here, read from each site's own visit counter: every site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counters built into eclipse-toggle and billionaire-smash. The README header shows it as Total site visits. Each counter started from the visits its site had before it (Cloudflare Web Analytics and Google Search data) and counts a browser at most once a day. A project shows its count once it reaches 50 visitors; a site without a profile entry is counted but never shown, and its url is its counter. A counter that cannot be read, or reads lower than before, keeps its last count.",
+  "note": "Sum of the latest visitor count of every site listed here, read from each site's own visit counter: every site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counters built into eclipse-toggle and billionaire-smash. The README header, the site intro and the r\u00e9sum\u00e9 show it as total site visits. Each counter started from the visits its site had before it (Cloudflare Web Analytics and Google Search data) and counts a browser at most once a day. A project shows its count once it reaches 50 visitors; a site without a profile entry is counted but never shown, and its url is its counter. A counter that cannot be read, or reads lower than before, keeps its last count.",
   "sites": [
     {
       "id": "billionaire-smash",
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 4258,
+      "visitors": 4284,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -30,7 +30,7 @@
       "id": "verceltics",
       "name": "verceltics",
       "url": "https://verceltics.com",
-      "visitors": 1482,
+      "visitors": 1492,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -39,7 +39,7 @@
       "id": "apoorvdarshan",
       "name": "apoorvdarshan",
       "url": "https://apoorvdarshan.com",
-      "visitors": 941,
+      "visitors": 949,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -48,7 +48,7 @@
       "id": "coincide",
       "name": "coincide",
       "url": "https://coincide.dev",
-      "visitors": 875,
+      "visitors": 878,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -57,7 +57,7 @@
       "id": "tethershot",
       "name": "TetherShot",
       "url": "https://tethershot.apoorvdarshan.com",
-      "visitors": 218,
+      "visitors": 219,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -75,7 +75,16 @@
       "id": "scowld",
       "name": "scowld",
       "url": "https://scowld.xyz",
-      "visitors": 93,
+      "visitors": 97,
+      "shown": true,
+      "checked_on": "2026-12-16",
+      "counter": "shared counter"
+    },
+    {
+      "id": "abysm",
+      "name": "abysm",
+      "url": "https://abysm.apoorvdarshan.com",
+      "visitors": 84,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -90,19 +99,10 @@
       "counter": "shared counter"
     },
     {
-      "id": "abysm",
-      "name": "abysm",
-      "url": "https://abysm.apoorvdarshan.com",
-      "visitors": 82,
-      "shown": true,
-      "checked_on": "2026-12-16",
-      "counter": "shared counter"
-    },
-    {
       "id": "eclipse-toggle",
       "name": "eclipse-toggle",
       "url": "https://eclipse.apoorvdarshan.com",
-      "visitors": 63,
+      "visitors": 64,
       "shown": true,
       "checked_on": "2026-12-16",
       "counter": "the site's own counter"
@@ -126,19 +126,19 @@
       "counter": "shared counter"
     },
     {
-      "id": "opengraph-studio",
-      "name": "opengraph-studio",
-      "url": "https://opengraph.apoorvdarshan.com",
-      "visitors": 42,
+      "id": "compilm",
+      "name": "Compilm",
+      "url": "https://compilm.com",
+      "visitors": 44,
       "shown": false,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
     },
     {
-      "id": "compilm",
-      "name": "Compilm",
-      "url": "https://compilm.com",
-      "visitors": 39,
+      "id": "opengraph-studio",
+      "name": "opengraph-studio",
+      "url": "https://opengraph.apoorvdarshan.com",
+      "visitors": 42,
       "shown": false,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -165,7 +165,7 @@
       "id": "quit-all",
       "name": "quit-all",
       "url": "https://quit-all.com",
-      "visitors": 28,
+      "visitors": 29,
       "shown": false,
       "checked_on": "2026-12-16",
       "counter": "shared counter"
@@ -207,6 +207,15 @@
       "counter": "shared counter"
     },
     {
+      "id": "gesture-keyboard",
+      "name": "gesture-keyboard",
+      "url": "https://gesture-keyboard.apoorvdarshan.com",
+      "visitors": 3,
+      "shown": false,
+      "checked_on": "2026-12-16",
+      "counter": "shared counter"
+    },
+    {
       "id": "zombie-game",
       "name": "zombie-game",
       "url": "https://zombie-game.apoorvdarshan.com",
@@ -228,15 +237,6 @@
       "id": "dtu-clone",
       "name": "dtu-clone",
       "url": "https://dtu-clone.apoorvdarshan.com",
-      "visitors": 2,
-      "shown": false,
-      "checked_on": "2026-12-16",
-      "counter": "shared counter"
-    },
-    {
-      "id": "gesture-keyboard",
-      "name": "gesture-keyboard",
-      "url": "https://gesture-keyboard.apoorvdarshan.com",
       "visitors": 2,
       "shown": false,
       "checked_on": "2026-12-16",
