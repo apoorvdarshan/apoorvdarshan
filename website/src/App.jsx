@@ -88,6 +88,14 @@ function loadActivitySvgs() {
   return activitySvgPromise
 }
 
+// While the first-visit loader shows, work that fills the page in registers with it,
+// so the loader stays until it has settled (see index.html).
+function holdSplash(promise) {
+  if (typeof window !== 'undefined') window.__splashHold?.(promise)
+  return promise
+}
+const splashShowing = () => typeof document !== 'undefined' && document.documentElement.classList.contains('splash-on')
+
 // Network work that is not needed for the first paint (live star and download
 // counts, the activity graph) starts only when its element nears the viewport.
 const visibilityCallbacks = new WeakMap()
@@ -242,7 +250,7 @@ function StarBadge({ item }) {
     const liveCountUrl = new URL(item.starBadgeUrl)
     liveCountUrl.searchParams.set('format', 'json')
 
-    fetch(liveCountUrl, { signal: controller.signal })
+    holdSplash(fetch(liveCountUrl, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`Star count request failed with ${response.status}`)
         return response.json()
@@ -254,7 +262,7 @@ function StarBadge({ item }) {
       })
       .catch((error) => {
         if (error.name !== 'AbortError') setLiveUnavailable(true)
-      })
+      }))
 
     return () => controller.abort()
   }, [item.starBadgeUrl, near])
@@ -286,7 +294,7 @@ function DownloadBadge({ item }) {
     if (!item.downloadsLiveUrl || !near) return undefined
 
     const controller = new AbortController()
-    fetch(item.downloadsLiveUrl, { signal: controller.signal })
+    holdSplash(fetch(item.downloadsLiveUrl, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`Download count request failed with ${response.status}`)
         return response.json()
@@ -295,7 +303,7 @@ function DownloadBadge({ item }) {
         const message = typeof data.message === 'string' ? data.message.trim() : ''
         if (/^\d[\d.,]*[kKmM]?\+?$/.test(message)) setLiveCount(message)
       })
-      .catch(() => {})
+      .catch(() => {}))
 
     return () => controller.abort()
   }, [item.downloadsLiveUrl, near])
@@ -353,7 +361,7 @@ function SiteVisitors() {
       counted = window.localStorage.getItem(VISIT_KEY) === today
     } catch { /* keep the read-only request */ }
     const controller = new AbortController()
-    fetch(VISIT_API, { method: counted ? 'GET' : 'POST', headers: { Accept: 'application/json' }, signal: controller.signal })
+    holdSplash(fetch(VISIT_API, { method: counted ? 'GET' : 'POST', headers: { Accept: 'application/json' }, signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
         if (!data || !Number.isInteger(data.visits) || data.visits <= 0) return
@@ -362,7 +370,7 @@ function SiteVisitors() {
         } catch { /* ignore */ }
         setVisits(data.visits)
       })
-      .catch(() => {})
+      .catch(() => {}))
     return () => controller.abort()
   }, [])
 
@@ -372,7 +380,9 @@ function SiteVisitors() {
       <div className="container">
         <a className="footer-name" href="/">Apoorv Darshan</a>
         {FOOTER_LINKS.map(([href, text]) => <a key={href} href={href}>{text}</a>)}
-        {visits !== null && <p className="site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>}
+        {visits !== null
+          ? <p className="site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>
+          : <p className="site-visitors site-visitors-pending" aria-hidden="true">0,000 visitors</p>}
       </div>
     </footer>
   )
@@ -474,12 +484,16 @@ function PageHeading({ title, children }) {
 
 function GitHubActivity() {
   const [graphs, setGraphs] = useState(null)
-  const [ref, near] = useNearViewport()
+  const [ref, nearViewport] = useNearViewport()
+  // Under the first-visit loader the graph loads straight away, so it is in place
+  // before the loader lifts.
+  const [eager] = useState(splashShowing)
+  const near = nearViewport || eager
 
   useEffect(() => {
     if (!near) return undefined
     let active = true
-    loadActivitySvgs()
+    holdSplash(loadActivitySvgs())
       .then((result) => { if (active) setGraphs(result) })
       .catch(() => { if (active) setGraphs({ light: activityUrl('light'), dark: activityUrl('dark') }) })
     return () => { active = false }
@@ -626,6 +640,20 @@ function EducationSection({ navigate }) {
   )
 }
 
+// The Compilm banner. It loads eagerly so the first-visit loader can wait for it.
+function FeaturedImage({ src, alt }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const image = ref.current
+    if (!image || image.complete || !splashShowing()) return
+    holdSplash(new Promise((resolve) => {
+      image.addEventListener('load', resolve, { once: true })
+      image.addEventListener('error', resolve, { once: true })
+    }))
+  }, [])
+  return <img ref={ref} src={src} alt={alt} width="1500" height="500" loading="eager" fetchPriority="low" decoding="async" />
+}
+
 function HomePage({ navigate }) {
   return (
     <>
@@ -650,8 +678,9 @@ function HomePage({ navigate }) {
         <section className="featured">
           <a className="featured-image" href={profile.featured.url}>
             <picture>
-              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 580px" type="image/webp" />}
-              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
+              {/\.jpe?g$/i.test(profile.featured.image) && profile.featured.imageSet && <source srcSet={profile.featured.imageSet.replaceAll('.webp', '.avif')} sizes="(max-width: 620px) calc(100vw - 40px), 740px" type="image/avif" />}
+              {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 740px" type="image/webp" />}
+              <FeaturedImage src={profile.featured.image} alt={profile.featured.imageAlt} />
             </picture>
           </a>
           <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>

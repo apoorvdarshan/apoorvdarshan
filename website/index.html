@@ -29,11 +29,11 @@
       })()
     </script>
     <style>
-      /* First-visit loader: shown once per browser session while the page and its
-         fonts arrive (script at the top of <body>). The failsafe animation hides it
+      /* First-visit loader: shown once per browser session until the page is fully
+         ready (script at the top of <body>). The failsafe animation hides it
          even if that script never runs. */
       #splash { display: none; }
-      .splash-on #splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; background: #f4efe5; color: #22201c; animation: splash-failsafe .4s ease 3.2s forwards; }
+      .splash-on #splash { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; background: #f4efe5; color: #22201c; animation: splash-failsafe .4s ease 8.4s forwards; }
       [data-theme='dark'].splash-on #splash { background: #0f0f0f; color: #e6e6e4; }
       .splash-on body { overflow: hidden; }
       .splash-out #splash { opacity: 0; transition: opacity .45s ease; }
@@ -47,6 +47,10 @@
       @keyframes splash-bar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
       @keyframes splash-failsafe { to { opacity: 0; visibility: hidden; } }
     </style>
+    <!-- APIs the page calls on load: live star counts, the visitor count and the activity graph. -->
+    <link rel="preconnect" href="https://github-star-badge.apoorvdarshan.com" crossorigin />
+    <link rel="preconnect" href="https://visits.apoorvdarshan.com" crossorigin />
+    <link rel="preconnect" href="https://github-contribution-merger.apoorvdarshan.com" crossorigin />
     <link rel="preload" href="/fonts/newsreader-24-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-24-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-24-bold.woff2" as="font" type="font/woff2" crossorigin />
@@ -69,19 +73,42 @@
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
         root.classList.add('splash-on')
         const started = performance.now()
+        // Everything the page still fills in after its HTML (live counts, the activity
+        // graph, the visitor count, the Compilm banner) registers here, and the bar stays
+        // until all of it has settled, the fonts are in and the images on screen have
+        // decoded. A slow API can hold it for at most 8 seconds.
+        const holds = []
+        let appReady
+        const appMounted = new Promise((resolve) => { appReady = resolve })
+        window.__splashHold = (promise) => { holds.push(Promise.resolve(promise).catch(() => {})) }
+        window.__splashAppReady = () => appReady()
         let hidden = false
         const hide = () => {
           if (hidden) return
           hidden = true
+          window.__splashHold = null
           setTimeout(() => {
             root.classList.add('splash-out')
             setTimeout(() => root.classList.remove('splash-on', 'splash-out'), 450)
           }, Math.max(0, 850 - (performance.now() - started)))
         }
-        const afterFonts = () => requestAnimationFrame(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(hide, hide))
-        if (document.readyState === 'loading') document.addEventListener('readystatechange', afterFonts, { once: true })
-        else afterFonts()
-        setTimeout(hide, 2600)
+        const settle = async () => {
+          let seen = -1
+          while (seen !== holds.length) {
+            seen = holds.length
+            await Promise.allSettled(holds)
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+          }
+        }
+        const onScreenImages = () => Promise.allSettled([...document.images].filter((image) => {
+          const box = image.getBoundingClientRect()
+          return box.width > 0 && box.bottom > 0 && box.top < innerHeight && getComputedStyle(image).display !== 'none'
+        }).map((image) => (image.complete ? image.decode?.() : new Promise((resolve) => { image.addEventListener('load', resolve, { once: true }); image.addEventListener('error', resolve, { once: true }) }))))
+        const loaded = new Promise((resolve) => (document.readyState === 'complete' ? resolve() : addEventListener('load', resolve, { once: true })))
+        Promise.all([loaded, appMounted, document.fonts ? document.fonts.ready : null])
+          .then(settle).then(onScreenImages).then(settle)
+          .then(hide, hide)
+        setTimeout(hide, 8000)
       })()
     </script>
     <div id="root"></div>

@@ -17,6 +17,9 @@ else {
   createRoot(root).render(app)
 }
 installLogoLight()
+// Tell the first-visit loader the app is mounted, once its effects (which register
+// what they still load) have run.
+requestAnimationFrame(() => requestAnimationFrame(() => window.__splashAppReady?.()))
 // iOS Safari only applies :active (the rows' pressed state) once a touch listener exists.
 document.addEventListener('touchstart', () => {}, { passive: true })
 // The paper texture loads after the page has painted, so it never delays first paint.

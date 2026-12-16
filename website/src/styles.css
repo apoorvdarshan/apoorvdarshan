@@ -185,6 +185,7 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .detail-section { margin-top: 0; scroll-margin-top: 90px; }
 .detail-list { gap: 1em; }
 .activity-link { display: block; text-decoration: none; }
+.site-visitors-pending { visibility: hidden; }
 .activity-graph { display: block; width: 100%; height: auto; }
 .activity-graph-dark { display: none; }
 .activity-placeholder { display: block; width: 100%; aspect-ratio: 751 / 173; border-radius: 6px; background: rgba(31, 30, 29, .07); }
