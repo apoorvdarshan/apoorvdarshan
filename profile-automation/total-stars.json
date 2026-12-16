@@ -1,16 +1,16 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 883,
+  "total": 885,
   "badge": "800+",
   "repositories_counted": 91,
-  "updated_on": "2026-12-15",
+  "updated_on": "2026-12-16",
   "note": "Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are not counted: their stars belong to the projects they copy. Repositories without stars are counted but not listed. Refreshed on every profile refresh run; a failed or implausible reading keeps the last total.",
   "repositories": [
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "stars": 599
+      "stars": 600
     },
     {
       "name": "verceltics",
@@ -55,6 +55,11 @@
       "stars": 9
     },
     {
+      "name": "coincide",
+      "url": "https://github.com/apoorvdarshan/coincide",
+      "stars": 6
+    },
+    {
       "name": "compilm",
       "url": "https://github.com/apoorvdarshan/compilm",
       "stars": 6
@@ -69,11 +74,6 @@
       "url": "https://github.com/apoorvdarshan/claw-c",
       "stars": 5,
       "archived": true
-    },
-    {
-      "name": "coincide",
-      "url": "https://github.com/apoorvdarshan/coincide",
-      "stars": 5
     },
     {
       "name": "newest-youtube-search",

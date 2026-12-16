@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "📍 Delhi | 🤖 Agentic engineering | 🚀 Building web, apps, bots, APIs, and everything in between",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "47K+",
+    "totalDownloads": "48K+",
     "totalFollowers": "15K+",
     "totalStars": "800+"
   },
@@ -25,7 +25,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "4K+",
-      "starCount": "599",
+      "starCount": "600",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -51,7 +51,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
       "downloads": "900+",
       "metric": "downloads",
-      "siteVisits": "80+",
+      "siteVisits": "90+",
       "starCount": "42",
       "logo": "/icons/projects/scowld.webp?v=8852e370"
     },
@@ -87,7 +87,7 @@
       "status": "closed source",
       "marker": "🚌",
       "starBadgeUrl": "",
-      "downloads": "4",
+      "downloads": "9",
       "metric": "downloads",
       "siteVisits": "50+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
@@ -253,7 +253,7 @@
       "downloads": "1K+",
       "metric": "downloads",
       "siteVisits": "800+",
-      "starCount": "5",
+      "starCount": "6",
       "logo": "/icons/projects/coincide.webp?v=cb3650a9"
     },
     {
@@ -397,7 +397,7 @@
       "status": "",
       "marker": "📣",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
-      "downloads": "4K+",
+      "downloads": "5K+",
       "metric": "downloads",
       "starCount": "39",
       "logo": "/icons/projects/crossposter.webp?v=a36f04f9",
@@ -507,7 +507,7 @@
       "status": "",
       "marker": "🌘",
       "starBadgeUrl": "",
-      "visitors": "50+",
+      "visitors": "60+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=3acbcf1d",
       "logoKind": "invert-light"
     },
@@ -842,7 +842,7 @@
           "downloads": "1K+",
           "metric": "downloads",
           "siteVisits": "800+",
-          "starCount": "5",
+          "starCount": "6",
           "logo": "/icons/projects/coincide.webp?v=cb3650a9"
         },
         {
@@ -991,7 +991,7 @@
           "status": "",
           "marker": "📣",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
-          "downloads": "4K+",
+          "downloads": "5K+",
           "metric": "downloads",
           "starCount": "39",
           "logo": "/icons/projects/crossposter.webp?v=a36f04f9",
@@ -1106,7 +1106,7 @@
           "status": "",
           "marker": "🌘",
           "starBadgeUrl": "",
-          "visitors": "50+",
+          "visitors": "60+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=3acbcf1d",
           "logoKind": "invert-light"
         },
@@ -1588,7 +1588,7 @@
       "status": "",
       "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=4",
-      "starCount": "18k",
+      "starCount": "19k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
     },
@@ -1909,6 +1909,16 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=akkadotnet/akka.net&v=4",
       "starCount": "5.1k",
       "logo": "/icons/oss/akkadotnet.webp?v=bcaa7b8d"
+    },
+    {
+      "name": "python-qrcode",
+      "url": "https://github.com/lincolnloop/python-qrcode/pull/430",
+      "description": "Honor --ascii when writing to a file (#428)",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lincolnloop/python-qrcode&v=4",
+      "starCount": "5k",
+      "logo": "https://github.com/lincolnloop.png?size=96"
     },
     {
       "name": "agent-client-protocol",
@@ -2315,7 +2325,7 @@
       "status": "",
       "marker": "🏷️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=WhyNotHugo/python-barcode&v=4",
-      "starCount": "656"
+      "starCount": "655"
     },
     {
       "name": "styled-components-website",

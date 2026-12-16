@@ -1,34 +1,34 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 47227,
-  "badge": "47K+",
+  "total": 48019,
+  "badge": "48K+",
   "projects_counted": 19,
-  "updated_on": "2026-12-15",
+  "updated_on": "2026-12-16",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 20191,
+      "downloads": 20282,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 5597,
+      "downloads": 5714,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "crossposter",
       "link": "https://github.com/apoorvdarshan/crossposter",
-      "downloads": 4909,
+      "downloads": 5020,
       "source": "npm downloads"
     },
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 4467,
+      "downloads": 4772,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -40,49 +40,49 @@
     {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
-      "downloads": 1671,
+      "downloads": 1674,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 1502,
+      "downloads": 1556,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1472,
+      "downloads": 1503,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "streaming-autopause",
       "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1329,
+      "downloads": 1359,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 955,
+      "downloads": 976,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "scowld",
       "link": "https://github.com/apoorvdarshan/scowld",
-      "downloads": 954,
+      "downloads": 960,
       "source": "App Store first-time downloads"
     },
     {
       "name": "Xscore",
       "link": "https://github.com/apoorvdarshan/Xscore",
-      "downloads": 527,
+      "downloads": 531,
       "source": "npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 474,
+      "downloads": 487,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -100,8 +100,14 @@
     {
       "name": "abysm",
       "link": "https://github.com/apoorvdarshan/abysm",
-      "downloads": 107,
+      "downloads": 108,
       "source": "App Store first-time downloads"
+    },
+    {
+      "name": "Last Bus to Bellwick",
+      "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
+      "downloads": 9,
+      "source": "itch.io downloads + Google Play first-time downloads"
     },
     {
       "name": "DesktopWorm",
@@ -114,12 +120,6 @@
       "link": "https://github.com/apoorvdarshan/lithosai-bar",
       "downloads": 5,
       "source": "GitHub release downloads"
-    },
-    {
-      "name": "Last Bus to Bellwick",
-      "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 4,
-      "source": "itch.io downloads + Google Play first-time downloads"
     }
   ]
 }
