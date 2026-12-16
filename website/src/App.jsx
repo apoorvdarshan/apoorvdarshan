@@ -345,6 +345,7 @@ function SiteVisitors() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <a className="footer-name" href="/">Apoorv Darshan</a>
         {FOOTER_LINKS.map(([href, text]) => <a key={href} href={href}>{text}</a>)}
         {visits !== null && <p className="site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>}
       </div>
@@ -368,6 +369,14 @@ function ItemIcon({ item, className = '' }) {
   return <span className="item-icon item-icon-emoji" aria-hidden="true">{item.marker || displayName(item.name).charAt(0)}</span>
 }
 
+// What clicking a row opens, shown at the row's end on hover.
+function rowHint(item, hasPage) {
+  if (hasPage) return 'Read'
+  if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/pulls?(\/|\?|$)/.test(item.url || '')) return 'View PR'
+  if (/^https:\/\/github\.com\//.test(item.url || '')) return 'View repo'
+  return 'Visit'
+}
+
 function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
   const visible = typeof limit === 'number' ? items.slice(0, limit) : items
   return (
@@ -383,6 +392,7 @@ function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
             <EntryMetrics item={item} />
             {item.description && <span className="entry-summary"><span className="entry-dash"> — </span>{item.description}</span>}
           </span>
+          <span className="row-hint" aria-hidden="true">{rowHint(item, Boolean(pages[item[pageKey]]))}</span>
         </li>
       ))}
     </ul>
@@ -409,6 +419,7 @@ function DetailList({ items, pages = {}, pageKey = 'name' }) {
           <EntryMetrics item={item} />
           {item.description && <span className="entry-summary"><span className="entry-dash"> — </span>{item.description}</span>}
           </span>
+          <span className="row-hint" aria-hidden="true">{rowHint(item, Boolean(pages[item[pageKey]]))}</span>
         </li>
       ))}
     </ul>
@@ -800,10 +811,12 @@ function App({ initialPath }) {
           <InternalLink className="header-name" to="/" onNavigate={navigate}>Apoorv Darshan</InternalLink>
           <div className="header-actions">
             {path !== '/' && <InternalLink className="home-link nav-home" to="/" onNavigate={navigate}>Home</InternalLink>}
-            <a className="home-link" href="/hire">Hire me</a>
+            <a className="home-link home-link-primary" href="/hire">Hire me</a>
             <a className="home-link" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
             <button className="toggle-switch" type="button" onClick={() => setDark(!dark)} aria-label={`Use ${dark ? 'light' : 'dark'} color mode`} aria-pressed={dark}>
               <span className="toggle-knob"></span>
+              <svg className="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+              <svg className="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" /></svg>
             </button>
           </div>
         </div>

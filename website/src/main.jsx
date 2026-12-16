@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { installInk } from './inkCursor.js'
 import { installLogoLight } from './logoLight.js'
 import './styles.css'
 
@@ -12,4 +11,3 @@ const app = <StrictMode><App /></StrictMode>
 if (root.firstElementChild) hydrateRoot(root, app)
 else createRoot(root).render(app)
 installLogoLight()
-installInk()

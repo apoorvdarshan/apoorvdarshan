@@ -106,14 +106,7 @@ button { font: inherit; }
 .intro-stat { white-space: nowrap; }
 section + section { margin-top: 1.3em; }
 h1 { margin: 0; font-weight: 600; }
-/* Section headings carry a short pen stroke underneath, drawn in once as they scroll
-   into view (src/inkCursor.js adds .ink-reveal and .is-drawn). */
-h2 { position: relative; width: fit-content; margin: 0 0 .85em; padding-bottom: .16em; font-size: 1.2em; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; }
-main h2::after { content: ''; position: absolute; left: -.06em; bottom: -.12em; width: min(100%, 4.2em); height: .34em; background: currentColor; opacity: .5; pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7.6C21 4.3 40 9.8 61 6.4S100 4.5 117 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7.6C21 4.3 40 9.8 61 6.4S100 4.5 117 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  transition: clip-path .9s cubic-bezier(.65, 0, .35, 1) .1s; }
-.ink-reveal main h2:not(.is-drawn)::after { clip-path: inset(0 100% 0 0); }
+h2 { margin: 0 0 .85em; font-size: 1.2em; font-weight: 600; line-height: 1.2; }
 h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .page-heading { margin-top: 2.6em; margin-bottom: 2.4em; }
 .page-heading h1 { max-width: 10ch; font-size: 3.15em; line-height: 1.02; letter-spacing: -.025em; }
@@ -340,17 +333,149 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 .featured-image img { display: block; width: 100%; height: auto; }
 .featured-line { width: fit-content; margin: 0.6em auto 0; }
 
-/* Ink cursor (src/inkCursor.js): replaces the system pointer once the mouse moves.
-   Fields keep their text cursor. Only transforms and opacity change. */
-html.ink-on, html.ink-on *:not(input, textarea, select, [contenteditable='true']) { cursor: none !important; }
-.ink-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; }
-.ink-dot-pos, .ink-tag-pos { position: absolute; top: 0; left: 0; will-change: transform; }
-.ink-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--text); opacity: 0; transform: scale(.4); transition: transform .22s cubic-bezier(.34, 1.4, .64, 1), opacity .2s ease, border-radius .2s ease; }
-.ink-cursor.is-shown .ink-dot { opacity: 1; transform: scale(1); }
-.ink-cursor.is-shown[data-state='text'] .ink-dot { border-radius: 2px; transform: scale(.28, 2.5); }
-.ink-cursor.is-shown[data-state='link'] .ink-dot { transform: scale(.6); }
-.ink-cursor.is-shown[data-state='field'] .ink-dot { opacity: 0; }
-.ink-cursor.is-shown.is-pressed .ink-dot { transform: scale(.45); }
-.ink-tag { display: block; padding: .32em .62em .36em; border-radius: 3px; background: var(--text); color: var(--background); font-family: var(--ui); font-size: 11px; font-weight: 500; letter-spacing: .02em; line-height: 1; white-space: nowrap; opacity: 0; transform: rotate(-3deg) scale(.6); transform-origin: 0 0; transition: transform .25s cubic-bezier(.34, 1.4, .64, 1), opacity .15s ease; }
-.ink-cursor.is-shown.has-tag[data-state='link'] .ink-tag { opacity: 1; transform: rotate(-3deg) scale(1); }
-.ink-cursor.is-pressed .ink-tag { transform: rotate(-1deg) scale(.92) !important; }
+
+/* ======================================================================
+   Notebook layout (Dec 2026). Paper and ink: section names sit in the left
+   margin like notes in a bound notebook, list entries are paper slips that
+   lift when pointed at, and the footer is a solid ink band. Earlier look:
+   commit 1805f3c.
+   ====================================================================== */
+:root {
+  --paper-hi: #f9f7f1;
+  --footer-bg: #1f1e1d;
+  --footer-fg: #f0eee6;
+  --gutter: 11rem;
+  --gap: 2.75rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] {
+  --paper-hi: #2a2826;
+  --footer-bg: #2a2826;
+  --footer-fg: #f0eee6;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.page-wrapper { display: flex; flex-direction: column; }
+/* Paper grain over the whole viewport (one fixed layer, so the sticky header
+   and the page share it without a seam). */
+body::after { content: ''; position: fixed; inset: 0; z-index: 100; background: var(--grain); pointer-events: none; }
+
+/* Links: no underlines. Names are set heavier, and a click target shows the
+   pointing hand plus a soft ink highlight on hover. Running prose keeps a
+   thin underline so links inside sentences stay findable. */
+a { text-decoration: none; }
+a:hover { color: var(--text); }
+button, summary, label, .toggle-switch { cursor: pointer; }
+.prose p a, .content-page p a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-decoration-thickness: .07em; text-underline-offset: .15em; }
+.bullet-list a, .featured-line a, .after-list a { font-weight: 600; }
+:is(.bullet-list, .featured-line) a:not(.brand-tile, .resume-link) { border-radius: 3px; transition: background-color .15s ease, box-shadow .15s ease; }
+@media (hover: hover) {
+  :is(.bullet-list:not(.icon-list), .featured-line) a:not(.brand-tile, .resume-link):hover { background: color-mix(in srgb, var(--text) 9%, transparent); box-shadow: 0 0 0 .14em color-mix(in srgb, var(--text) 9%, transparent); }
+}
+
+/* Header: sticky on every width, nav as small UI buttons, "Hire me" filled. */
+.header { position: sticky; top: 0; margin: 0 0 2.4rem; padding: .95rem 0 .85rem; background: var(--background); border-bottom: 1px solid var(--rule); }
+.header-name { font-size: 1.3em; letter-spacing: -.01em; }
+.header-actions { gap: .55em; }
+.home-link { padding: .42em .95em .44em; border-color: var(--rule); font-size: .6em; font-weight: 600; }
+.home-link:hover { border-color: var(--text); background: transparent; color: var(--text); }
+.home-link-primary { border-color: var(--text); background: var(--text); color: var(--background); }
+.home-link-primary:hover { background: transparent; color: var(--text); }
+
+/* Theme switch: an ink disc slides between a sun and a moon. */
+.toggle-switch { width: 52px; height: 26px; border: 1px solid var(--rule); transform: none; }
+.toggle-switch:hover { border-color: var(--text); }
+.toggle-knob { left: 2px; top: 2px; width: 20px; height: 20px; background: var(--text); box-shadow: none; transition: transform .35s cubic-bezier(.65, 0, .35, 1); }
+:root[data-theme='dark'] .toggle-knob { transform: translateX(26px); box-shadow: none; }
+.toggle-glyph { position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; color: var(--secondary); transition: color .3s ease; }
+.toggle-sun { left: 5px; color: var(--background); }
+.toggle-moon { left: 31px; fill: currentColor; stroke: none; }
+:root[data-theme='dark'] .toggle-sun { color: var(--secondary); }
+:root[data-theme='dark'] .toggle-moon { color: var(--background); }
+
+/* Intro: the first sentence is the headline of the page. */
+.intro p:first-child { max-width: 21em; margin-bottom: .55em; font-size: 1.9em; line-height: 1.16; letter-spacing: -.018em; text-wrap: balance; }
+.intro-deck { color: var(--secondary); font-size: 1.05em; }
+.intro-total { margin-top: 1.1em; }
+main section + section { margin-top: 3rem; }
+h2 { margin-bottom: .75em; font-size: 1.3em; letter-spacing: -.01em; }
+
+/* Entry rows: paper slips. The whole row is the link; pointing at it lifts the
+   slip and shows what a click opens. */
+.icon-list { gap: .1em; }
+.detail-list { gap: .1em; }
+.icon-list li, .book-list li { margin-inline: -.75em; padding: .5em .75em; border-radius: 10px; transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.icon-list .entry-body > a:first-of-type { font-weight: 600; }
+.row-hint { display: none; }
+@media (hover: hover) {
+  :is(.icon-list, .book-list) li:hover { background: var(--paper-hi); box-shadow: 0 0 0 1px var(--rule), 0 2px 0 color-mix(in srgb, var(--text) 10%, transparent); transform: translateY(-1px); }
+  .icon-list li:active { transform: translateY(0); box-shadow: 0 0 0 1px var(--rule); }
+  .row-hint { display: block; position: absolute; top: 50%; right: .75em; z-index: 2; padding: .38em .8em .4em; border-radius: 2rem; background: var(--text); color: var(--background); font-family: var(--ui); font-size: .56em; font-weight: 600; letter-spacing: .01em; line-height: 1; white-space: nowrap; opacity: 0; transform: translate(6px, -50%); pointer-events: none; transition: opacity .16s ease, transform .2s ease; }
+  .icon-list li:hover .row-hint { opacity: 1; transform: translate(0, -50%); }
+  .icon-list li:hover .entry-body { padding-right: 4.6em; }
+}
+.icon-list li:has(.entry-body > a:first-of-type:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.icon-list + .after-list, .org-list + .after-list { margin-left: 0; }
+
+/* "View all" links and the résumé links as small outlined UI buttons. */
+.after-list { margin-top: 1em; }
+.after-list a, .resume-link { display: inline-flex; align-items: center; gap: .4em; padding: .45em 1em .47em; border: 1px solid var(--rule); border-radius: 2rem; font-family: var(--ui); font-size: .6em; font-weight: 600; letter-spacing: .01em; line-height: 1.2; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+.after-list a:hover, .resume-link:hover { border-color: var(--text); background: var(--text); color: var(--background); }
+.resume-links { gap: .6em; }
+.resume-icon { width: 1.25em; height: 1.25em; }
+
+/* Footer: a solid ink band with the name set large. */
+.site-footer { margin-top: auto; padding: 2.6rem 0 3rem; background: var(--footer-bg); color: var(--footer-fg); font-size: .62em; }
+.site-footer .container { gap: .6em 1.6em; padding-top: 0; border-top: 0; }
+.site-footer a { color: color-mix(in srgb, var(--footer-fg) 72%, transparent); }
+.site-footer a:hover { color: var(--footer-fg); text-decoration: none; }
+.site-footer .footer-name { flex-basis: 100%; margin-bottom: .5em; color: var(--footer-fg); font-family: 'Newsreader 24 Pt', 'Times New Roman', serif; font-size: 2.3em; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
+.site-footer .site-visitors { color: color-mix(in srgb, var(--footer-fg) 72%, transparent); }
+.page-main { padding-bottom: 4.5em; }
+
+/* Desktop: a wider page with section names in the left margin. */
+@media screen and (min-width: 992px) {
+  .container { max-width: 62rem; }
+  main section:has(> h2) { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+  main section:has(> h2) > h2 { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: 5.2rem; margin: 0; padding-top: .42em; font-size: 1.12em; line-height: 1.25; }
+  main section:has(> h2) > :not(h2) { grid-column: 2; }
+  main article > section:not(:has(> h2)):not(.intro, .page-heading, .content-heading),
+  main article > .crumbs { padding-left: calc(var(--gutter) + var(--gap)); }
+  .intro p:first-child { font-size: 2.35em; }
+  .intro { margin-bottom: 1.2rem; }
+  .page-heading, .content-page .content-heading { padding-left: calc(var(--gutter) + var(--gap)); }
+  main section + section { margin-top: 3.6rem; }
+  .featured { text-align: left; }
+  .featured-line { margin-left: 0; }
+}
+
+@media screen and (max-width: 991px) {
+  .container { width: 88%; }
+  .intro p:first-child { font-size: 1.55em; }
+}
+@media screen and (max-width: 479px) {
+  .container { width: 100%; padding-inline: 18px; }
+  .header { margin-bottom: 1.8rem; }
+  .header-name { font-size: 1.12em; }
+  .home-link { padding: .38em .7em .4em; font-size: .56em; }
+  .intro p:first-child { font-size: 1.42em; }
+  main section + section { margin-top: 2.4rem; }
+}
+@media screen and (max-width: 399px) {
+  .header-name { font-size: 1.02em; }
+  .header-actions { gap: .35em; }
+  .toggle-switch { width: 46px; height: 24px; }
+  .toggle-knob { width: 18px; height: 18px; }
+  :root[data-theme='dark'] .toggle-knob { transform: translateX(22px); }
+  .toggle-glyph { width: 12px; height: 12px; margin-top: -6px; }
+  .toggle-sun { left: 5px; }
+  .toggle-moon { left: 27px; }
+}
+/* Section numbers: small sans figures above each section name, like a
+   notebook's numbered entries. */
+main article { counter-reset: sec; }
+main article > section:has(> h2) { counter-increment: sec; }
+main article > section:has(> h2) > h2::before { content: counter(sec, decimal-leading-zero); content: counter(sec, decimal-leading-zero) / ''; display: block; margin-bottom: .45em; color: var(--secondary); font-family: var(--ui); font-size: .5em; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+@media screen and (max-width: 991px) {
+  main article > section:has(> h2) { padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+  main article > section:has(> h2) > h2::before { display: inline-block; margin: 0 .7em 0 0; vertical-align: .3em; }
+}

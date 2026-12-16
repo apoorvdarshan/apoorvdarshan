@@ -14,7 +14,6 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { installInk } from '../src/inkCursor.js'
 import { installLogoLight } from '../src/logoLight.js'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
 import {
@@ -732,6 +731,9 @@ function personSchema() {
   }
 }
 
+// The theme switch's inside: a sliding ink disc behind a sun and a moon (styles.css). Same markup as App.jsx.
+const TOGGLE_INNER = '<span class="toggle-knob"></span><svg class="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>'
+
 const THEME_SCRIPT = `(() => {
   const button = document.querySelector('.toggle-switch')
   if (!button) return
@@ -782,20 +784,20 @@ export function renderPage(template, page) {
 <a class="header-name" href="/">Apoorv Darshan</a>
 <div class="header-actions">
 <a class="home-link nav-home" href="/">Home</a>
-<a class="home-link" href="/hire">Hire me</a>
+<a class="home-link home-link-primary" href="/hire">Hire me</a>
 <a class="home-link" href="/resume" target="_blank" rel="noreferrer">Resume</a>
-<button class="toggle-switch" type="button" aria-label="Use dark color mode" aria-pressed="false"><span class="toggle-knob"></span></button>
+<button class="toggle-switch" type="button" aria-label="Use dark color mode" aria-pressed="false">${TOGGLE_INNER}</button>
 </div>
 </div></header>
 <main class="page-main" id="content"><article class="container content-page">
 ${page.html}
 </article></main>
 <footer class="site-footer"><div class="container">
-<a href="/">Home</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
+<a class="footer-name" href="/">Apoorv Darshan</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
 </div></footer>
 </div></div>
 <script>${THEME_SCRIPT}</script>
-<script>(${installLogoLight})();(${installInk})()</script>`
+<script>(${installLogoLight})()</script>`
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
