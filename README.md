@@ -52,6 +52,7 @@
 
 ## Apps & Utilities
 <ul>
+<li>🗝️ <strong><a href="https://github.com/apoorvdarshan/cipher-hunt">cipher-hunt</a></strong> - Rust solver and tools for reading unsolved historical ciphers</li>
 <li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&amp;v=4"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> <img alt="Site visits: 800+" src="https://apoorvdarshan.com/badges/site-visits/v1/800%2B.svg"> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
 <li>🦊 <strong><a href="https://github.com/apoorvdarshan/job-calendar">job-calendar</a></strong> - Local calendar of job applications, founder messages and follow-ups</li>
 <li>🗓️ <strong><a href="https://github.com/apoorvdarshan/marketing-calendar">marketing-calendar</a></strong> - Local calendar of scheduled marketing posts with previews and status</li>
@@ -61,7 +62,15 @@
 <li>🪱 <strong><a href="https://github.com/apoorvdarshan/DesktopWorm">DesktopWorm</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - macOS C. elegans simulation using the OpenWorm c302 connectome</li>
 <li>🍪 <strong><a href="https://github.com/apoorvdarshan/browser-cookie-bridge">browser-cookie-bridge</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&amp;v=4"> <img alt="Downloads: 4K+" src="https://apoorvdarshan.com/badges/downloads/v1/4K%2B.svg"> <img alt="Site visits: 60+" src="https://apoorvdarshan.com/badges/site-visits/v1/60%2B.svg"> - Transfer local Chromium sessions to Codex on macOS</li>
 <li>⚓ <strong><a href="https://github.com/apoorvdarshan/hash-harbor">hash-harbor</a></strong> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> - Local torrent streamer/downloader with a browser UI</li>
-<li>📸 <strong><a href="https://github.com/apoorvdarshan/TetherShot">TetherShot</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&amp;v=4"> <img alt="Downloads: 5K+" src="https://apoorvdarshan.com/badges/downloads/v1/5K%2B.svg"> <img alt="Site visits: 200+" src="https://apoorvdarshan.com/badges/site-visits/v1/200%2B.svg"> - macOS menu-bar iPhone screenshots to a folder you choose</li>
+
+<li>
+  <details>
+    <summary>Show More</summary>
+    <div>
+    <div>&bull; 📸 <strong><a href="https://github.com/apoorvdarshan/TetherShot">TetherShot</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&amp;v=4"> <img alt="Downloads: 5K+" src="https://apoorvdarshan.com/badges/downloads/v1/5K%2B.svg"> <img alt="Site visits: 200+" src="https://apoorvdarshan.com/badges/site-visits/v1/200%2B.svg"> - macOS menu-bar iPhone screenshots to a folder you choose</div>
+    </div>
+  </details>
+</li>
 </ul>
 
 ## Web Apps & Tools

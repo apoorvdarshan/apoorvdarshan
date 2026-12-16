@@ -245,6 +245,14 @@
       "starCount": "5"
     },
     {
+      "name": "cipher-hunt",
+      "url": "https://github.com/apoorvdarshan/cipher-hunt",
+      "description": "Rust solver and tools for reading unsolved historical ciphers",
+      "status": "",
+      "marker": "🗝️",
+      "starBadgeUrl": ""
+    },
+    {
       "name": "coincide",
       "url": "https://github.com/apoorvdarshan/coincide",
       "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
@@ -833,6 +841,14 @@
     {
       "name": "Apps & Utilities",
       "items": [
+        {
+          "name": "cipher-hunt",
+          "url": "https://github.com/apoorvdarshan/cipher-hunt",
+          "description": "Rust solver and tools for reading unsolved historical ciphers",
+          "status": "",
+          "marker": "🗝️",
+          "starBadgeUrl": ""
+        },
         {
           "name": "coincide",
           "url": "https://github.com/apoorvdarshan/coincide",
