@@ -191,10 +191,8 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .site-visitors-pending { visibility: hidden; }
 .activity-graph { display: block; width: 100%; height: auto; }
 .activity-graph-dark { display: none; }
-.activity-placeholder { display: block; width: 100%; aspect-ratio: 751 / 173; border-radius: 6px; background: rgba(31, 30, 29, .07); }
 :root[data-theme='dark'] .activity-graph-light { display: none; }
 :root[data-theme='dark'] .activity-graph-dark { display: block; }
-:root[data-theme='dark'] .activity-placeholder { background: rgba(255, 255, 255, .07); }
 .link-columns { display: block; columns: 2; column-gap: 2em; }
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2em, 1fr)); gap: .9em .4em; margin: 0; padding: 0; list-style: none; }
 .brand-grid + h3 { margin-top: 1.2em; }

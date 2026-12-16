@@ -282,7 +282,12 @@
 
 ## GitHub Activity
 
-<img src="https://github-contribution-merger.apoorvdarshan.com/api/merge?users=apoorvdarshan&mode=sum&colors=39d353%2C58a6ff&v=20260824" alt="Apoorv Darshan’s GitHub contributions" />
+<a href="https://github.com/apoorvdarshan">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+  </picture>
+</a>
 
 ## What I Use
 

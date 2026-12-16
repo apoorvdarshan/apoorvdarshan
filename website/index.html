@@ -40,10 +40,9 @@
       @media (prefers-reduced-motion: reduce) { #page-progress, .img-gate img { transition: none !important; } }
       @keyframes progress-show { from { opacity: 0; } to { opacity: 1; } }
     </style>
-    <!-- APIs the page calls on load: live star counts, the visitor count and the activity graph. -->
+    <!-- APIs the page calls on load: live star counts and the visitor count. -->
     <link rel="preconnect" href="https://github-star-badge.apoorvdarshan.com" crossorigin />
     <link rel="preconnect" href="https://visits.apoorvdarshan.com" crossorigin />
-    <link rel="preconnect" href="https://github-contribution-merger.apoorvdarshan.com" crossorigin />
     <link rel="preload" href="/fonts/newsreader-24-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-24-semibold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-24-bold.woff2" as="font" type="font/woff2" crossorigin />
@@ -54,8 +53,8 @@
     <script>
       // Page progress. A thin bar at the top fills by how many tracked items have
       // finished: the fonts, the images being shown (each must decode), and whatever
-      // the app registers with window.__splashHold (live counts, the activity graph,
-      // the visitor count). It only moves forward, appears only after 150 ms (so a
+      // the app registers with window.__splashHold (live counts and
+      // the visitor count; the snake is tracked as an image). It only moves forward, appears only after 150 ms (so a
       // ready page never flashes it) and fades at 100% or after 8 s. In-app page
       // changes call window.__pageProgress(). Images stay transparent until they have
       // decoded and then fade in whole (the img-gate class, so without JavaScript

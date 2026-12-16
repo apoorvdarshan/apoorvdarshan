@@ -45,48 +45,6 @@ const WORD_FORMS = {
   os: 'OS', pr: 'PR', readme: 'README', sql: 'SQL', ui: 'UI', url: 'URL',
 }
 
-const ACTIVITY_COLORS = '9b7548,718a69'
-let activitySvgPromise
-
-function activityUrl(background) {
-  const url = new URL(profile.activityImage)
-  url.searchParams.set('colors', ACTIVITY_COLORS)
-  url.searchParams.set('bg', background)
-  return url.toString()
-}
-
-function prepareActivitySvg(svg, theme) {
-  const colors = theme === 'dark'
-    ? { text: '#e6e6e4', empty: '#262626', originalText: '#c9d1d9', originalEmpty: '#161b22' }
-    : { text: '#2d2823', empty: '#e3dccd', originalText: '#24292f', originalEmpty: '#ebedf0' }
-
-  const camouflaged = svg
-    .replace(/<rect width="[^"]+" height="[^"]+" fill="#[0-9a-fA-F]{6}" rx="6" ry="6"\s*\/>/, '')
-    .replaceAll(colors.originalText, colors.text)
-    .replaceAll(colors.originalEmpty, colors.empty)
-
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(camouflaged)}`
-}
-
-function loadActivitySvgs() {
-  if (!activitySvgPromise) {
-    activitySvgPromise = Promise.all([
-      fetch(activityUrl('light')).then((response) => {
-        if (!response.ok) throw new Error(`Activity graph returned ${response.status}`)
-        return response.text()
-      }),
-      fetch(activityUrl('dark')).then((response) => {
-        if (!response.ok) throw new Error(`Activity graph returned ${response.status}`)
-        return response.text()
-      }),
-    ]).then(([light, dark]) => ({
-      light: prepareActivitySvg(light, 'light'),
-      dark: prepareActivitySvg(dark, 'dark'),
-    }))
-  }
-
-  return activitySvgPromise
-}
 
 // While the first-visit loader shows, work that fills the page in registers with it,
 // so the loader stays until it has settled (see index.html).
@@ -488,34 +446,20 @@ function PageHeading({ title, children }) {
   )
 }
 
+// The contribution snake (Platane/snk), redrawn every six hours by the profile refresh
+// in the site's colours and served from /snake/. One drawing per theme follows the theme
+// switch; with reduced motion a still frame is shown instead.
+const SNAKE_ALT = 'A snake eating Apoorv Darshan’s GitHub contribution squares'
 function GitHubActivity() {
-  const [graphs, setGraphs] = useState(null)
-  const [ref, nearViewport] = useNearViewport()
-  // Under the first-visit loader the graph loads straight away, so it is in place
-  // before the loader lifts.
-  const [eager] = useState(splashShowing)
-  const near = nearViewport || eager
-
-  useEffect(() => {
-    if (!near) return undefined
-    let active = true
-    holdSplash(loadActivitySvgs())
-      .then((result) => { if (active) setGraphs(result) })
-      .catch(() => { if (active) setGraphs({ light: activityUrl('light'), dark: activityUrl('dark') }) })
-    return () => { active = false }
-  }, [near])
-
   return (
-    <div ref={ref}>
-    <ExternalLink className="activity-link" href={activityUrl('light')}>
-      {graphs ? (
-        <>
-          <img className="activity-graph activity-graph-light" src={graphs.light} alt="Apoorv Darshan's GitHub contribution graph" />
-          <img className="activity-graph activity-graph-dark" src={graphs.dark} alt="Apoorv Darshan's GitHub contribution graph" />
-        </>
-      ) : <span className="activity-placeholder" aria-label="Loading Apoorv Darshan's GitHub contribution graph" role="img" />}
+    <ExternalLink className="activity-link" href="https://github.com/apoorvdarshan">
+      {['light', 'dark'].map((theme) => (
+        <picture key={theme}>
+          <source media="(prefers-reduced-motion: reduce)" srcSet={`/snake/site-${theme}-static.svg`} />
+          <img className={`activity-graph activity-graph-${theme}`} src={`/snake/site-${theme}.svg`} alt={SNAKE_ALT} width="880" height="192" loading="eager" fetchPriority="low" decoding="async" />
+        </picture>
+      ))}
     </ExternalLink>
-    </div>
   )
 }
 
