@@ -639,3 +639,25 @@ main article > section:has(> h2) > h2::before { color: var(--sec); font-weight: 
 .action-internal::after { content: none; }
 
 
+
+/* Count badges: label | value pills in the site's UI font, the value half coloured like
+   the README's tiles (stars yellow, downloads maroon, visits green, followers blue). */
+:root { --badge-label-bg: #e6dfd2; --badge-label-fg: #4a433c; }
+:root[data-theme='dark'] { --badge-label-bg: #2a2a2a; --badge-label-fg: #c9c9c7; }
+.badge { display: inline-flex; align-items: stretch; height: 1.7em; font-style: normal; margin: 0 .35em .2em 0; overflow: hidden; border-radius: 5px; font-family: var(--ui); font-size: 12px; font-weight: 600; letter-spacing: .01em; line-height: 1; vertical-align: middle; position: relative; top: -.1em; white-space: nowrap; }
+.metric.badge ~ .metric.badge::before { content: none; }
+.badge-label, .badge-value { display: inline-flex; align-items: center; padding: 0 .5em; }
+.badge-label { background: var(--badge-label-bg); color: var(--badge-label-fg); }
+.badge-label .metric-icon { width: 1em; height: 1em; margin-right: .25em; vertical-align: 0; }
+.badge-value { color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+.badge-stars .badge-value { background: #e3b341; color: #1c1a17; }
+.badge-downloads .badge-value { background: #8b1a1a; }
+.badge-visits .badge-value { background: #0d7c37; }
+.badge-followers .badge-value { background: #1f6feb; }
+.icon-list .metric.badge, .heading-counts .metric.badge { font-size: 12px; color: inherit; }
+.entry-metrics:has(.badge) { margin-right: 0; font-size: 1em; }
+.heading-counts:has(.badge) { display: flex; flex-wrap: wrap; gap: .4em; }
+.heading-counts .badge { margin: 0; vertical-align: 0; font-size: 13px; }
+@media screen and (max-width: 600px) {
+  .icon-list .metric.badge { font-size: 12.5px; }
+}

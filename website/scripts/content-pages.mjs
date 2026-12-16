@@ -270,12 +270,14 @@ const METRIC_SVG = {
   download: '<svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v15M6 13l6 6 6-6"/></svg>',
 }
 
+// The counts as two-part badges (label | value), the same markup as the home page rows.
 function headingCounts(item, stars) {
+  const badge = (kind, icon, label, value, spoken) => `<span class="metric badge badge-${kind}"><span class="badge-label" aria-hidden="true">${icon}${label}</span><span class="badge-value" aria-hidden="true">${escapeHtml(value)}</span><span class="visually-hidden">${escapeHtml(value)} ${spoken}</span></span>`
   const parts = [
-    stars && `<span class="metric">${METRIC_SVG.star}${escapeHtml(stars)}</span>`,
-    item.downloads && `<span class="metric">${METRIC_SVG.download}${escapeHtml(item.downloads)}${item.metric === 'users' ? ' users' : ''}</span>`,
-    item.siteVisits && `<span class="metric">${escapeHtml(item.siteVisits)} site visits</span>`,
-    item.visitors && `<span class="metric">${escapeHtml(item.visitors)} visitors</span>`,
+    stars && badge('stars', METRIC_SVG.star, 'stars', stars, 'GitHub stars'),
+    item.downloads && badge('downloads', METRIC_SVG.download, item.metric === 'users' ? 'users' : 'downloads', item.downloads, item.metric || 'downloads'),
+    item.siteVisits && badge('visits', '', 'site visits', item.siteVisits, 'site visits'),
+    item.visitors && badge('visits', '', 'visitors', item.visitors, 'visitors'),
   ].filter(Boolean)
   return parts.length ? `<p class="heading-counts">${parts.join(' ')}</p>` : ''
 }

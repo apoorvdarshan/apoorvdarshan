@@ -276,8 +276,9 @@ function StarBadge({ item }) {
   if (!displayCount || (ownProject && /^\d+$/.test(displayCount) && Number(displayCount) < 5)) return <span ref={ref} />
 
   return (
-    <span ref={ref} className="metric star-count">
-      <span aria-hidden="true"><MetricIcon kind="star" />{displayCount}</span>
+    <span ref={ref} className="metric badge badge-stars star-count">
+      <span className="badge-label" aria-hidden="true"><MetricIcon kind="star" />stars</span>
+      <span className="badge-value" aria-hidden="true">{displayCount}</span>
       <span className="visually-hidden">{displayCount} GitHub stars</span>
     </span>
   )
@@ -312,8 +313,9 @@ function DownloadBadge({ item }) {
   if (!downloads) return item.downloadsLiveUrl ? <span ref={ref} /> : null
 
   return (
-    <span ref={ref} className="metric download-count">
-      <span aria-hidden="true"><MetricIcon kind="download" />{downloads}{item.metric === 'users' ? ' users' : ''}</span>
+    <span ref={ref} className="metric badge badge-downloads download-count">
+      <span className="badge-label" aria-hidden="true"><MetricIcon kind="download" />{item.metric === 'users' ? 'users' : 'downloads'}</span>
+      <span className="badge-value" aria-hidden="true">{downloads}</span>
       <span className="visually-hidden">{downloads} {item.metric || 'downloads'}</span>
     </span>
   )
@@ -326,12 +328,16 @@ function VisitorBadge({ item }) {
   if (!count) return null
   const unit = item.siteVisits ? 'site visits' : 'visitors'
   return (
-    <span className="metric visit-count">{count} {unit}</span>
+    <span className="metric badge badge-visits visit-count">
+      <span className="badge-label" aria-hidden="true">{unit}</span>
+      <span className="badge-value" aria-hidden="true">{count}</span>
+      <span className="visually-hidden">{count} {unit}</span>
+    </span>
   )
 }
 
-// Stars, downloads and website visits as one quiet group after the name, separated by
-// middle dots (the README shows them as tiles). Each count stays on one line.
+// Stars, downloads and website visits as small two-part badges after the name (label |
+// value), coloured like the README's tiles. Each badge stays on one line.
 function EntryMetrics({ item }) {
   if (!item.starBadgeUrl && !item.downloads && !item.downloadsLiveUrl && !item.siteVisits && !item.visitors) return null
   return (
