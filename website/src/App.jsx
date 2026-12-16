@@ -657,7 +657,7 @@ function FeaturedImage({ src, alt }) {
       image.addEventListener('error', resolve, { once: true })
     }))
   }, [])
-  return <img ref={ref} src={src} alt={alt} width="1500" height="500" loading="eager" fetchPriority="low" decoding="async" />
+  return <img ref={ref} src={src} alt={alt} width="1500" height="500" loading="eager" fetchPriority="high" decoding="async" />
 }
 
 function HomePage({ navigate }) {
@@ -856,6 +856,13 @@ function App({ initialPath }) {
 
   useEffect(() => {
     scrollToHash()
+  }, [path])
+
+  // In-app page changes: a thin bar until the new page's images have decoded.
+  const firstPath = useRef(true)
+  useEffect(() => {
+    if (firstPath.current) { firstPath.current = false; return }
+    window.__pageProgress?.()
   }, [path])
 
   const navigate = (to) => {
