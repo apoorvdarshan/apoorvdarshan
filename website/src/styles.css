@@ -335,7 +335,7 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 
 
 /* ======================================================================
-   Notebook layout (Dec 2026). Paper and ink: section names sit in the left
+   Notebook layout (Dec 2026). Section names sit in the left
    margin like notes in a bound notebook, list entries are paper slips that
    lift when pointed at, and the footer is a solid ink band. Earlier look:
    commit 1805f3c.
@@ -346,18 +346,13 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
   --footer-fg: #f0eee6;
   --gutter: 11rem;
   --gap: 2.75rem;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 :root[data-theme='dark'] {
   --paper-hi: #2a2826;
   --footer-bg: #2a2826;
   --footer-fg: #f0eee6;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .page-wrapper { display: flex; flex-direction: column; }
-/* Paper grain over the whole viewport (one fixed layer, so the sticky header
-   and the page share it without a seam). */
-body::after { content: ''; position: fixed; inset: 0; z-index: 100; background: var(--grain); pointer-events: none; }
 
 /* Links: no underlines. Names are set heavier, and a click target shows the
    pointing hand plus a soft ink highlight on hover. Running prose keeps a
