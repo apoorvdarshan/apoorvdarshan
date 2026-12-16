@@ -448,7 +448,8 @@ function PageHeading({ title, children }) {
 
 // The contribution snake (Platane/snk), redrawn every six hours by the profile refresh
 // in the site's colours and served from /snake/. One drawing per theme follows the theme
-// switch; with reduced motion a still frame is shown instead.
+// switch; with reduced motion a still frame is shown instead. Loaded lazily, so it
+// never competes with the top of the page; it fades in whole once decoded.
 const SNAKE_ALT = 'A snake eating Apoorv Darshan’s GitHub contribution squares'
 function GitHubActivity() {
   return (
@@ -456,7 +457,7 @@ function GitHubActivity() {
       {['light', 'dark'].map((theme) => (
         <picture key={theme}>
           <source media="(prefers-reduced-motion: reduce)" srcSet={`/snake/site-${theme}-static.svg`} />
-          <img className={`activity-graph activity-graph-${theme}`} src={`/snake/site-${theme}.svg`} alt={SNAKE_ALT} width="880" height="192" loading="eager" fetchPriority="low" decoding="async" />
+          <img className={`activity-graph activity-graph-${theme}`} src={`/snake/site-${theme}.svg`} alt={SNAKE_ALT} width="880" height="192" loading="lazy" fetchPriority="low" decoding="async" />
         </picture>
       ))}
     </ExternalLink>
