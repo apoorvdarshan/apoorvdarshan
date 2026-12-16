@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { installLaserCursor } from '../src/laserCursor.js'
+import { installInk } from '../src/inkCursor.js'
 import { installLogoLight } from '../src/logoLight.js'
 import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
 import {
@@ -795,7 +795,7 @@ ${page.html}
 </div></footer>
 </div></div>
 <script>${THEME_SCRIPT}</script>
-<script>(${installLogoLight})();(${installLaserCursor})()</script>`
+<script>(${installLogoLight})();(${installInk})()</script>`
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)

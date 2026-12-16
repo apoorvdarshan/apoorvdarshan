@@ -315,6 +315,8 @@ function EntryMetrics({ item }) {
 const VISIT_API = 'https://visits.apoorvdarshan.com/v1/apoorvdarshan'
 const VISIT_KEY = 'visit-day'
 
+const FOOTER_LINKS = [['/projects', 'Projects'], ['/open-source', 'Open source'], ['/hire', 'Hire'], ['/services', 'Services'], ['/about', 'About'], ['/contact', 'Contact']]
+
 function SiteVisitors() {
   const [visits, setVisits] = useState(null)
 
@@ -339,10 +341,13 @@ function SiteVisitors() {
     return () => controller.abort()
   }, [])
 
-  if (visits === null) return null
+  // The same links as the static pages' footer; the count joins them once it loads.
   return (
     <footer className="site-footer">
-      <p className="container site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>
+      <div className="container">
+        {FOOTER_LINKS.map(([href, text]) => <a key={href} href={href}>{text}</a>)}
+        {visits !== null && <p className="site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>}
+      </div>
     </footer>
   )
 }

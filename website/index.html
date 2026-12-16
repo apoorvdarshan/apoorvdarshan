@@ -39,9 +39,9 @@
       .splash-out #splash { opacity: 0; transition: opacity .45s ease; }
       .splash-name { margin: 0; font: 600 clamp(2rem, 7vw, 3rem)/1 'Newsreader 24 Pt', 'Times New Roman', serif; white-space: nowrap; }
       .splash-name span { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(4px); animation: splash-in .5s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 30ms + 60ms); }
-      .splash-name .splash-dot { width: .17em; height: .17em; margin-left: .07em; border-radius: 50%; background: #ff2d2d; box-shadow: 0 0 .35em #ff2d2d, 0 0 .9em rgba(255, 45, 45, .6); animation: splash-in .4s ease .55s forwards, splash-pulse 1.2s ease-in-out .95s infinite; }
+      .splash-name .splash-dot { width: .17em; height: .17em; margin-left: .07em; border-radius: 50%; background: currentColor; animation: splash-in .4s ease .55s forwards, splash-pulse 1.2s ease-in-out .95s infinite; }
       .splash-bar { width: 7.5rem; height: 2px; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, currentColor 12%, transparent); }
-      .splash-bar span { display: block; width: 40%; height: 100%; border-radius: inherit; background: #ff2d2d; box-shadow: 0 0 8px #ff2d2d; animation: splash-bar 1.1s cubic-bezier(.45, 0, .55, 1) infinite; }
+      .splash-bar span { display: block; width: 40%; height: 100%; border-radius: inherit; background: currentColor; animation: splash-bar 1.1s cubic-bezier(.45, 0, .55, 1) infinite; }
       @keyframes splash-in { to { opacity: 1; transform: none; filter: none; } }
       @keyframes splash-pulse { 50% { transform: scale(1.35); } }
       @keyframes splash-bar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
