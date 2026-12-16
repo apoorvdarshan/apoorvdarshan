@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
 </p>
-<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - My film studio: short films made entirely in code</p>
+<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 70+" src="https://apoorvdarshan.com/badges/visitors/v2/70%2B.svg"> - My film studio: short films made entirely in code</p>
 <!-- featured:end -->
 
 ## Mobile Apps
@@ -282,8 +282,8 @@
 
 <a href="https://github.com/apoorvdarshan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=bbc05b2a9b" />
-    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=bbc05b2a9b" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=9b79bef977" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=9b79bef977" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
   </picture>
 </a>
 
