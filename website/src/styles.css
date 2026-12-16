@@ -76,7 +76,7 @@ button { font: inherit; }
 
 .header { z-index: 5; position: relative; margin-top: 15px; margin-bottom: 25px; padding-top: 15px; padding-bottom: 10px; background: var(--background); transition: background-color .2s, transform .3s cubic-bezier(.165,.84,.44,1); }
 .header-container { display: flex; align-items: center; justify-content: space-between; gap: .75em; }
-.header-name { margin: 0; color: var(--text); font-size: 1.44em; font-weight: 600; line-height: 1; text-decoration: none; }
+.header-name { margin: 0; color: var(--text); font-size: 1.44em; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
 .header-name:hover { color: var(--text); }
 .header-actions { display: flex; flex-shrink: 0; align-items: center; gap: .7em; }
 .home-link { white-space: nowrap; padding: .1em .55em; border: 1px solid currentColor; border-radius: 2rem; font-size: .7em; line-height: 1.25; text-decoration: none; }
@@ -94,7 +94,7 @@ section + section { margin-top: 1.3em; }
 h1 { margin: 0; font-weight: 600; }
 h2 { margin: 0 0 .7em; font-size: 1.2em; font-weight: 600; line-height: 1.2; }
 h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
-.page-heading { margin-top: 2.6em; margin-bottom: 3em; }
+.page-heading { margin-top: 2.6em; margin-bottom: 2.4em; }
 .page-heading h1 { max-width: 10ch; font-size: 3.15em; line-height: 1.02; letter-spacing: -.025em; }
 .page-heading p { max-width: 30rem; margin: 1em 0 0; color: var(--text); font-size: 1.06em; font-style: italic; line-height: 1.4; }
 
@@ -102,9 +102,15 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .bullet-list li { padding-left: 1em; }
 .bullet-list li::before { content: '•'; display: inline-block; margin-left: -.7em; margin-right: .3em; font-size: 1em; }
 .bullet-list a { margin-right: .25em; }
-.star-count { display: inline-block; margin-right: .3em; color: var(--secondary); font-size: .72em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.download-count { display: inline-block; margin-right: .3em; color: var(--secondary); font-size: .72em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.item-status { margin-left: .25em; font-size: .85em; white-space: nowrap; }
+/* Stars, downloads and site visits after an entry's name (EntryMetrics): small, quiet,
+   one dot between counts, and a count never splits across lines. */
+.entry-metrics { margin-right: .2em; color: var(--secondary); font-size: .72em; font-variant-numeric: tabular-nums; }
+.entry-metrics:not(:has(.metric)) { display: none; }
+.metric { display: inline-block; white-space: nowrap; }
+.metric ~ .metric::before { content: '·'; margin-inline: .4em; }
+.metric-icon { display: inline-block; width: .9em; height: .9em; margin-right: .18em; vertical-align: -.08em; }
+.item-status { margin-left: .25em; color: var(--secondary); font-size: .85em; white-space: nowrap; }
+.icon-list .item-status { margin: 0 .3em 0 0; }
 .site-footer { padding-bottom: 2.5em; }
 .site-visitors { margin-block: 0; color: var(--secondary); font-size: .8em; font-variant-numeric: tabular-nums; }
 .entry-summary { color: var(--secondary); }
@@ -237,6 +243,7 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 .content-page section[id] { scroll-margin-top: 90px; }
 .content-page code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78em; overflow-wrap: anywhere; }
 .plain-list li { overflow-wrap: anywhere; }
+.content-page a { overflow-wrap: anywhere; }
 .compact-list { gap: .45em; font-size: .9em; }
 .inline-list { flex-flow: row wrap; gap: .35em 1.2em; }
 .inline-list li { padding-left: 0; }
@@ -266,6 +273,9 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 
 @media screen and (max-width: 991px) {
   .container { width: 80%; max-width: none; padding-inline: 10px; }
+  /* Rows wrap here, so the description starts its own line under the name and counts. */
+  .icon-list .entry-summary { display: block; margin-top: .1em; }
+  .icon-list .entry-dash { display: none; }
   .header { position: sticky; top: 0; }
 }
 
@@ -276,12 +286,22 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
   .page-heading { margin-top: 1.5em; margin-bottom: 2.25em; }
   .page-heading h1 { font-size: 2.35em; }
   .content-page .content-heading h1 { font-size: 1.8em; }
-  .header-actions { gap: .45em; }
-  .header-name { font-size: 1.2em; }
+  .header-actions { gap: .4em; }
+  .header-name { font-size: 1.15em; }
   .home-link { padding: .1em .45em; font-size: .62em; }
+  /* The name already links home, and four controls do not fit a phone header. */
+  .nav-home { display: none; }
 }
 
-@media screen and (max-width: 359px) {
+@media screen and (max-width: 399px) {
+  .header-container { gap: .5em; }
+  .header-name { font-size: 1.05em; }
+  .header-actions { gap: .35em; }
+  .toggle-switch { width: 36px; }
+  :root[data-theme='dark'] .toggle-knob { transform: translateX(16px); }
+}
+
+@media screen and (max-width: 339px) {
   .header-container { flex-wrap: wrap; row-gap: .5em; }
 }
 

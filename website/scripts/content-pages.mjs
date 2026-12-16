@@ -280,10 +280,10 @@ function buildProjectPages(content, pages) {
       item.category && `Category: ${link(`/categories/${item.category.slug}`, item.category.title)}`,
       strings(page.platforms).length && `Platforms: ${escapeHtml(strings(page.platforms).join(', '))}`,
       strings(page.stack).length && `Built with: ${escapeHtml(strings(page.stack).join(', '))}`,
-      item.downloads && `${item.metric === 'users' ? 'Users' : 'Downloads'}: ${escapeHtml(item.downloads)}`,
-      item.visitors && `Website visitors: ${escapeHtml(item.visitors)}`,
-      item.siteVisits && `Site visits: ${escapeHtml(item.siteVisits)}`,
       stars && `GitHub stars: ${escapeHtml(stars)}`,
+      item.downloads && `${item.metric === 'users' ? 'Users' : 'Downloads'}: ${escapeHtml(item.downloads)}`,
+      item.siteVisits && `Site visits: ${escapeHtml(item.siteVisits)}`,
+      item.visitors && `Website visitors: ${escapeHtml(item.visitors)}`,
       item.status && `Status: ${escapeHtml(item.status)}`,
       typeof page.license === 'string' && page.license && page.license !== 'NOASSERTION' && `License: ${escapeHtml(page.license)}`,
     ].filter(Boolean)
@@ -781,7 +781,7 @@ export function renderPage(template, page) {
 <header class="header"><div class="container header-container">
 <a class="header-name" href="/">Apoorv Darshan</a>
 <div class="header-actions">
-<a class="home-link" href="/">Home</a>
+<a class="home-link nav-home" href="/">Home</a>
 <a class="home-link" href="/hire">Hire me</a>
 <a class="home-link" href="/resume" target="_blank" rel="noreferrer">Resume</a>
 <button class="toggle-switch" type="button" aria-label="Use dark color mode" aria-pressed="false"><span class="toggle-knob"></span></button>

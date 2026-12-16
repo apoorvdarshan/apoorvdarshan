@@ -350,8 +350,8 @@ export function parseReadme(readme) {
     games: htmlEntries(readme, '## Games', '## Chrome Extensions'),
     featured: featuredEntry(readme),
     extensions: htmlEntries(readme, '## Chrome Extensions', '## AI & Agents'),
-    projects: projectSections(readme).flatMap((section) => section.items),
-    projectSections: projectSections(readme),
+    // One parse, so projects and projectSections share item objects and both get star counts and icons.
+    ...((sections) => ({ projects: sections.flatMap((section) => section.items), projectSections: sections }))(projectSections(readme)),
     openSource: htmlEntries(readme, '### Open Source Contributions', '## GitHub Activity'),
     activityImage,
     uses: (() => {

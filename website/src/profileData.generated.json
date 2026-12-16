@@ -824,7 +824,8 @@
           "description": "Claude Code reimplemented in pure C",
           "status": "",
           "marker": "🦀",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4"
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
+          "starCount": "5"
         }
       ]
     },
@@ -841,6 +842,7 @@
           "downloads": "1K+",
           "metric": "downloads",
           "siteVisits": "800+",
+          "starCount": "5",
           "logo": "/icons/projects/coincide.webp?v=cb3650a9"
         },
         {
@@ -911,6 +913,7 @@
           "downloads": "4K+",
           "metric": "downloads",
           "siteVisits": "60+",
+          "starCount": "16",
           "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
         },
         {
@@ -935,6 +938,7 @@
           "downloads": "5K+",
           "metric": "downloads",
           "siteVisits": "200+",
+          "starCount": "30",
           "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
         }
       ]
@@ -989,6 +993,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
           "downloads": "4K+",
           "metric": "downloads",
+          "starCount": "39",
           "logo": "/icons/projects/crossposter.webp?v=a36f04f9",
           "logoKind": "invert"
         },
@@ -1028,7 +1033,8 @@
           "description": "Combine contribution graphs into one SVG",
           "status": "",
           "marker": "📊",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4"
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
+          "starCount": "16"
         },
         {
           "name": "Xscore",
@@ -1184,6 +1190,7 @@
           "status": "",
           "marker": "🎯",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
+          "starCount": "6",
           "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
         }
       ]
@@ -1233,6 +1240,7 @@
           "status": "",
           "marker": "🌍",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
+          "starCount": "9",
           "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
         },
         {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import profile from './profileData.generated.json'
+// A namespace import lets the bundler leave out the README data the page never reads.
+import * as profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
 import { linkedinEducation } from './linkedinEducation'
 import contentIndex from './contentIndex.generated.json'
@@ -12,9 +13,9 @@ const RESUME_FILENAME = 'Apoorv_Darshan_Resume.pdf'
 
 // The README header totals, kept short on one line in the intro.
 const INTRO_TOTALS = [
-  { key: 'downloads', icon: '↓', value: profile.intro.totalDownloads, label: 'downloads' },
+  { key: 'downloads', icon: 'download', value: profile.intro.totalDownloads, label: 'downloads' },
   { key: 'followers', icon: '', value: profile.intro.totalFollowers, label: 'followers' },
-  { key: 'stars', icon: '★', value: profile.intro.totalStars, label: 'GitHub stars' },
+  { key: 'stars', icon: 'star', value: profile.intro.totalStars, label: 'GitHub stars' },
 ].filter(total => total.value)
 
 const NAME_OVERRIDES = {
@@ -192,6 +193,17 @@ function BrandGrid({ items }) {
   )
 }
 
+// Drawn icons instead of the ★ and ↓ characters, which the subset web font lacks and
+// the fallback font draws too big and on a different baseline.
+const METRIC_ICONS = {
+  star: <path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z" />,
+  download: <path fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" d="M12 3.5v15M6 13l6 6 6-6" />,
+}
+
+function MetricIcon({ kind }) {
+  return <svg className="metric-icon" viewBox="0 0 24 24" aria-hidden="true">{METRIC_ICONS[kind]}</svg>
+}
+
 function StarBadge({ item }) {
   const [liveCount, setLiveCount] = useState(null)
   const [liveUnavailable, setLiveUnavailable] = useState(false)
@@ -223,14 +235,16 @@ function StarBadge({ item }) {
 
   if (!item.starBadgeUrl) return null
 
-  const displayCount = liveUnavailable ? (item.starCount || '—') : (liveCount ?? item.starCount ?? '—')
+  const displayCount = liveUnavailable ? item.starCount : (liveCount ?? item.starCount)
 
+  // Nothing until a count is known, so a row never shows a bare star or a dash.
   const ownProject = /^https:\/\/github\.com\/apoorvdarshan\//i.test(item.url || '')
-  if (ownProject && /^\d+$/.test(displayCount) && Number(displayCount) < 5) return <span ref={ref} />
+  if (!displayCount || (ownProject && /^\d+$/.test(displayCount) && Number(displayCount) < 5)) return <span ref={ref} />
 
   return (
-    <span ref={ref} className="star-count" aria-label={`${displayName(item.name)} has ${displayCount} GitHub stars`}>
-      <span aria-hidden="true">★ {displayCount}</span>
+    <span ref={ref} className="metric star-count">
+      <span aria-hidden="true"><MetricIcon kind="star" />{displayCount}</span>
+      <span className="visually-hidden">{displayCount} GitHub stars</span>
     </span>
   )
 }
@@ -264,8 +278,9 @@ function DownloadBadge({ item }) {
   if (!downloads) return item.downloadsLiveUrl ? <span ref={ref} /> : null
 
   return (
-    <span ref={ref} className="download-count" aria-label={`${displayName(item.name)} has ${downloads} ${item.metric || 'downloads'}`}>
-      <span aria-hidden="true">↓ {downloads}{item.metric === 'users' ? ' users' : ''}</span>
+    <span ref={ref} className="metric download-count">
+      <span aria-hidden="true"><MetricIcon kind="download" />{downloads}{item.metric === 'users' ? ' users' : ''}</span>
+      <span className="visually-hidden">{downloads} {item.metric || 'downloads'}</span>
     </span>
   )
 }
@@ -277,8 +292,19 @@ function VisitorBadge({ item }) {
   if (!count) return null
   const unit = item.siteVisits ? 'site visits' : 'visitors'
   return (
-    <span className="download-count" aria-label={`${displayName(item.name)} has ${count} website ${item.siteVisits ? 'visits' : 'visitors'}`}>
-      <span aria-hidden="true">{count} {unit}</span>
+    <span className="metric visit-count">{count} {unit}</span>
+  )
+}
+
+// Stars, downloads and website visits as one quiet group after the name, separated by
+// middle dots (the README shows them as tiles). Each count stays on one line.
+function EntryMetrics({ item }) {
+  if (!item.starBadgeUrl && !item.downloads && !item.downloadsLiveUrl && !item.siteVisits && !item.visitors) return null
+  return (
+    <span className="entry-metrics">
+      <StarBadge item={item} />
+      <DownloadBadge item={item} />
+      <VisitorBadge item={item} />
     </span>
   )
 }
@@ -347,11 +373,9 @@ function EntryList({ items, limit, pages = {}, pageKey = 'name' }) {
             {pages[item[pageKey]]
               ? <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
               : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
-            <StarBadge item={item} />
-            <DownloadBadge item={item} />
-            <VisitorBadge item={item} />
             {item.status && <span className="item-status">({item.status})</span>}
-            {item.description && <span className="entry-summary"> — {item.description}</span>}
+            <EntryMetrics item={item} />
+            {item.description && <span className="entry-summary"><span className="entry-dash"> — </span>{item.description}</span>}
           </span>
         </li>
       ))}
@@ -375,11 +399,9 @@ function DetailList({ items, pages = {}, pageKey = 'name' }) {
               <ExternalLink className="entry-out" href={item.url}><span aria-hidden="true">↗</span><span className="visually-hidden"> {displayName(item.name)} source</span></ExternalLink>
             </>
           ) : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
-          <StarBadge item={item} />
-          <DownloadBadge item={item} />
-          <VisitorBadge item={item} />
           {item.status && <span className="item-status">({item.status})</span>}
-          {item.description && <span className="entry-summary"> — {item.description}</span>}
+          <EntryMetrics item={item} />
+          {item.description && <span className="entry-summary"><span className="entry-dash"> — </span>{item.description}</span>}
           </span>
         </li>
       ))}
@@ -392,9 +414,7 @@ function sectionSlug(name) {
 }
 
 function projectSectionGroups() {
-  return profile.projectSections?.length
-    ? profile.projectSections
-    : [{ name: 'Projects', items: profile.projects }]
+  return profile.projectSections ?? []
 }
 
 function PageHeading({ title, children }) {
@@ -456,7 +476,7 @@ function ReadmeDetails() {
                 <span className="entry-body">
                   <ExternalLink href={url}>{name}</ExternalLink>
                   {status && <span className="item-status">({status})</span>}
-                  {description && <> — {description}</>}
+                  {description && <span className="entry-summary"> — {description}</span>}
                 </span>
               </li>
             ))}
@@ -570,7 +590,7 @@ function HomePage({ navigate }) {
           <p className="intro-total">
             {INTRO_TOTALS.flatMap(({ key, icon, value, label }, index) => [
               index > 0 ? '\u00a0· ' : null,
-              <span key={key} className="intro-stat"><strong>{icon && <span aria-hidden="true">{icon} </span>}{value}</strong> {label}</span>,
+              <span key={key} className="intro-stat"><strong>{icon && <MetricIcon kind={icon} />}{value}</strong> {label}</span>,
             ])}
           </p>
         )}
@@ -585,10 +605,10 @@ function HomePage({ navigate }) {
           <a className="featured-image" href={profile.featured.url}>
             <picture>
               {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 580px" type="image/webp" />}
-              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" fetchPriority="high" decoding="async" />
+              <img src={profile.featured.image} alt={profile.featured.imageAlt} width="1500" height="500" loading="lazy" decoding="async" />
             </picture>
           </a>
-          <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <StarBadge item={profile.featured} /> – {profile.featured.description}</p>
+          <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>
         </section>
       )}
 
@@ -773,7 +793,7 @@ function App({ initialPath }) {
         <div className="container header-container">
           <InternalLink className="header-name" to="/" onNavigate={navigate}>Apoorv Darshan</InternalLink>
           <div className="header-actions">
-            {path !== '/' && <InternalLink className="home-link" to="/" onNavigate={navigate}>Home</InternalLink>}
+            {path !== '/' && <InternalLink className="home-link nav-home" to="/" onNavigate={navigate}>Home</InternalLink>}
             <a className="home-link" href="/hire">Hire me</a>
             <a className="home-link" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
             <button className="toggle-switch" type="button" onClick={() => setDark(!dark)} aria-label={`Use ${dark ? 'light' : 'dark'} color mode`} aria-pressed={dark}>
