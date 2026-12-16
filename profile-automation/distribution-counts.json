@@ -2,13 +2,13 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2414,
+      "count": 2424,
       "assets": [
         {
           "id": 845190141,
           "name": "fudai-v9.2.0.apk",
           "tag": "android-v9.2.0",
-          "downloads": 216,
+          "downloads": 226,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.2.0/fudai-v9.2.0.apk"
         },
         {
@@ -261,10 +261,10 @@
       "url": "https://github.com/apoorvdarshan/fud-ai/releases",
       "checked_on": "2026-12-16",
       "config_sha256": "1a8f5da41d26b7b0aa4d62ebd10af85f0fc090e2e8d88d8173eda4c4245109a1",
-      "display_total": 20282,
+      "display_total": 20292,
       "badge": "20K+",
       "breakdown": {
-        "github_release_downloads": 2414,
+        "github_release_downloads": 2424,
         "store_first_time_downloads": 17868
       }
     },
@@ -311,7 +311,7 @@
       }
     },
     "releases:apoorvdarshan/browser-cookie-bridge": {
-      "count": 442,
+      "count": 447,
       "assets": [
         {
           "id": 880869912,
@@ -324,7 +324,7 @@
           "id": 880869913,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.6.0",
-          "downloads": 2,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.6.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
@@ -338,14 +338,14 @@
           "id": 567067483,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.10",
-          "downloads": 125,
+          "downloads": 126,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 567067480,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.10",
-          "downloads": 22,
+          "downloads": 23,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-x64.dmg"
         },
         {
@@ -744,10 +744,10 @@
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 4772,
+      "display_total": 4777,
       "badge": "4K+",
       "breakdown": {
-        "github_release_downloads": 442,
+        "github_release_downloads": 447,
         "npm_downloads": 4330
       }
     },
@@ -978,13 +978,13 @@
       }
     },
     "releases:apoorvdarshan/TetherShot": {
-      "count": 311,
+      "count": 315,
       "assets": [
         {
           "id": 708967691,
           "name": "TetherShot-1.0.22-universal.dmg",
           "tag": "v1.0.22",
-          "downloads": 74,
+          "downloads": 78,
           "url": "https://github.com/apoorvdarshan/TetherShot/releases/download/v1.0.22/TetherShot-1.0.22-universal.dmg"
         },
         {
@@ -1110,10 +1110,10 @@
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 5714,
+      "display_total": 5718,
       "badge": "5K+",
       "breakdown": {
-        "github_release_downloads": 311,
+        "github_release_downloads": 315,
         "npm_downloads": 5403
       }
     },
@@ -1146,7 +1146,7 @@
       }
     },
     "releases:apoorvdarshan/dot-bridge": {
-      "count": 14,
+      "count": 17,
       "assets": [
         {
           "id": 798386727,
@@ -1159,7 +1159,7 @@
           "id": 798382249,
           "name": "dot-bridge-macos.zip",
           "tag": "v0.1.0",
-          "downloads": 12,
+          "downloads": 15,
           "url": "https://github.com/apoorvdarshan/dot-bridge/releases/download/v0.1.0/dot-bridge-macos.zip"
         }
       ],
@@ -1173,16 +1173,44 @@
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 487,
+      "display_total": 490,
       "badge": "400+",
       "breakdown": {
-        "github_release_downloads": 14,
+        "github_release_downloads": 17,
         "npm_downloads": 473
       }
     },
     "releases:apoorvdarshan/coincide": {
-      "count": 111,
+      "count": 130,
       "assets": [
+        {
+          "id": 888640776,
+          "name": "Coincide-0.1.8.dmg",
+          "tag": "v0.1.8",
+          "downloads": 13,
+          "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.8/Coincide-0.1.8.dmg"
+        },
+        {
+          "id": 888640778,
+          "name": "Coincide.dmg",
+          "tag": "v0.1.8",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.8/Coincide.dmg"
+        },
+        {
+          "id": 888564173,
+          "name": "Coincide-0.1.7.dmg",
+          "tag": "v0.1.7",
+          "downloads": 6,
+          "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.7/Coincide-0.1.7.dmg"
+        },
+        {
+          "id": 888564176,
+          "name": "Coincide.dmg",
+          "tag": "v0.1.7",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.1.7/Coincide.dmg"
+        },
         {
           "id": 868670495,
           "name": "Coincide-0.1.6.dmg",
@@ -1292,10 +1320,10 @@
         "counted_via": "github_release_downloads",
         "note": "Cask fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 1556,
+      "display_total": 1575,
       "badge": "1K+",
       "breakdown": {
-        "github_release_downloads": 111,
+        "github_release_downloads": 130,
         "npm_downloads": 1445
       }
     },
@@ -1414,11 +1442,11 @@
       "checked_on": "2026-12-16",
       "config_sha256": "89a91e37a3a32a3cb4a46865017a5c635c31828149573eeb7f54a4c5e5628958",
       "pypi_as_of": "2026-12-16",
-      "display_total": 2760,
+      "display_total": 2776,
       "badge": "2K+",
       "breakdown": {
         "github_release_downloads": 30,
-        "pypi_downloads": 2730
+        "pypi_downloads": 2746
       }
     }
   },

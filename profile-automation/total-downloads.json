@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 48019,
+  "total": 48076,
   "badge": "48K+",
   "projects_counted": 19,
   "updated_on": "2026-12-16",
@@ -10,13 +10,13 @@
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 20282,
+      "downloads": 20292,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 5714,
+      "downloads": 5718,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -28,13 +28,13 @@
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 4772,
+      "downloads": 4777,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "store-release",
       "link": "https://github.com/apoorvdarshan/store-release",
-      "downloads": 2760,
+      "downloads": 2776,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
@@ -46,7 +46,7 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 1556,
+      "downloads": 1575,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -82,7 +82,7 @@
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 487,
+      "downloads": 490,
       "source": "GitHub release downloads + npm downloads"
     },
     {

@@ -2,7 +2,7 @@
 
 📍 **Delhi** | 🤖 **Agentic engineering**
 
-<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 48K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/48K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v3/800%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 15K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/15K%2B.svg"></a>
+<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 48K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/48K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 900+" src="https://apoorvdarshan.com/badges/total-stars/v3/900%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 15K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/15K%2B.svg"></a>
 
 > I build things people actually use: apps, tools, and open-source fixes.
 
@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
 </p>
-<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> - My film studio: short films made entirely in code</p>
+<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - My film studio: short films made entirely in code</p>
 <!-- featured:end -->
 
 ## Mobile Apps

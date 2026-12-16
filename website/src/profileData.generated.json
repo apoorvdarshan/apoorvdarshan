@@ -11,7 +11,7 @@
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
     "totalDownloads": "48K+",
     "totalFollowers": "15K+",
-    "totalStars": "800+",
+    "totalStars": "900+",
     "totalSiteVisits": "15K+"
   },
   "technologies": [],
@@ -26,7 +26,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "4K+",
-      "starCount": "600",
+      "starCount": "601",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -240,7 +240,7 @@
       "status": "",
       "marker": "🦀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
-      "starCount": "5"
+      "starCount": "6"
     },
     {
       "name": "cipher-hunt",
@@ -405,7 +405,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
       "downloads": "5K+",
       "metric": "downloads",
-      "starCount": "39",
+      "starCount": "40",
       "logo": "/icons/projects/crossposter.webp?v=9bc4edd1"
     },
     {
@@ -445,7 +445,7 @@
       "status": "",
       "marker": "📊",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-      "starCount": "16"
+      "starCount": "17"
     },
     {
       "name": "Xscore",
@@ -592,7 +592,7 @@
       "status": "",
       "marker": "🎯",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
-      "starCount": "6",
+      "starCount": "7",
       "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
     },
     {
@@ -637,7 +637,7 @@
       "status": "",
       "marker": "🌍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
-      "starCount": "9",
+      "starCount": "10",
       "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
     },
     {
@@ -826,7 +826,7 @@
           "status": "",
           "marker": "🦀",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
-          "starCount": "5"
+          "starCount": "6"
         }
       ]
     },
@@ -1001,7 +1001,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
           "downloads": "5K+",
           "metric": "downloads",
-          "starCount": "39",
+          "starCount": "40",
           "logo": "/icons/projects/crossposter.webp?v=9bc4edd1"
         },
         {
@@ -1041,7 +1041,7 @@
           "status": "",
           "marker": "📊",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-          "starCount": "16"
+          "starCount": "17"
         },
         {
           "name": "Xscore",
@@ -1193,7 +1193,7 @@
           "status": "",
           "marker": "🎯",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
-          "starCount": "6",
+          "starCount": "7",
           "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
         }
       ]
@@ -1243,7 +1243,7 @@
           "status": "",
           "marker": "🌍",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
-          "starCount": "9",
+          "starCount": "10",
           "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
         },
         {

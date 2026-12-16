@@ -1,8 +1,8 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 885,
-  "badge": "800+",
+  "total": 970,
+  "badge": "900+",
   "repositories_counted": 92,
   "updated_on": "2026-12-16",
   "note": "Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are not counted: their stars belong to the projects they copy. Repositories without stars are counted but not listed. Refreshed on every profile refresh run; a failed or implausible reading keeps the last total.",
@@ -10,7 +10,7 @@
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "stars": 600
+      "stars": 601
     },
     {
       "name": "verceltics",
@@ -25,7 +25,7 @@
     {
       "name": "crossposter",
       "url": "https://github.com/apoorvdarshan/crossposter",
-      "stars": 39,
+      "stars": 40,
       "archived": true
     },
     {
@@ -40,19 +40,30 @@
       "archived": true
     },
     {
+      "name": "github-readme-contribution-merger",
+      "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
+      "stars": 17
+    },
+    {
       "name": "browser-cookie-bridge",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
       "stars": 16
     },
     {
-      "name": "github-readme-contribution-merger",
-      "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "stars": 16
-    },
-    {
       "name": "dob-selector",
       "url": "https://github.com/apoorvdarshan/dob-selector",
-      "stars": 9
+      "stars": 10
+    },
+    {
+      "name": "headshot-tracker",
+      "url": "https://github.com/apoorvdarshan/headshot-tracker",
+      "stars": 7
+    },
+    {
+      "name": "claw-c",
+      "url": "https://github.com/apoorvdarshan/claw-c",
+      "stars": 6,
+      "archived": true
     },
     {
       "name": "coincide",
@@ -65,178 +76,417 @@
       "stars": 6
     },
     {
-      "name": "headshot-tracker",
-      "url": "https://github.com/apoorvdarshan/headshot-tracker",
-      "stars": 6
-    },
-    {
-      "name": "claw-c",
-      "url": "https://github.com/apoorvdarshan/claw-c",
-      "stars": 5,
-      "archived": true
-    },
-    {
       "name": "newest-youtube-search",
       "url": "https://github.com/apoorvdarshan/newest-youtube-search",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "spotify-clone",
       "url": "https://github.com/apoorvdarshan/spotify-clone",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "zombie-game",
       "url": "https://github.com/apoorvdarshan/zombie-game",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "delts",
       "url": "https://github.com/apoorvdarshan/delts",
-      "stars": 2,
+      "stars": 3,
       "archived": true
     },
     {
       "name": "dtu-clone",
       "url": "https://github.com/apoorvdarshan/dtu-clone",
-      "stars": 2
+      "stars": 3
     },
     {
       "name": "peek-a-pupil",
       "url": "https://github.com/apoorvdarshan/peek-a-pupil",
-      "stars": 2
+      "stars": 3
     },
     {
       "name": "simon-says",
       "url": "https://github.com/apoorvdarshan/simon-says",
-      "stars": 2
+      "stars": 3
     },
     {
       "name": "slot-machine-date-picker",
       "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
-      "stars": 2
+      "stars": 3
     },
     {
       "name": "toggle-button",
       "url": "https://github.com/apoorvdarshan/toggle-button",
-      "stars": 2
+      "stars": 3
     },
     {
       "name": "x-country-filter",
       "url": "https://github.com/apoorvdarshan/x-country-filter",
-      "stars": 2
+      "stars": 3
     },
     {
       "name": "apoorvdarshan",
       "url": "https://github.com/apoorvdarshan/apoorvdarshan",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "bmw",
       "url": "https://github.com/apoorvdarshan/bmw",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "chatcraft-frontend",
       "url": "https://github.com/apoorvdarshan/chatcraft-frontend",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "compress-image",
       "url": "https://github.com/apoorvdarshan/compress-image",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "DesktopWorm",
       "url": "https://github.com/apoorvdarshan/DesktopWorm",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "doodle-beats",
       "url": "https://github.com/apoorvdarshan/doodle-beats",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "drawtica",
       "url": "https://github.com/apoorvdarshan/drawtica",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "gesture-keyboard",
       "url": "https://github.com/apoorvdarshan/gesture-keyboard",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "healthcare-dashboard",
       "url": "https://github.com/apoorvdarshan/healthcare-dashboard",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "helios-01",
       "url": "https://github.com/apoorvdarshan/helios-01",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "karasufumi",
       "url": "https://github.com/apoorvdarshan/karasufumi",
-      "stars": 1,
+      "stars": 2,
       "archived": true
     },
     {
       "name": "linkedin-connection-sender",
       "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
-      "stars": 1,
+      "stars": 2,
       "archived": true
     },
     {
       "name": "macbook-24x7-agents",
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "monster-energy",
       "url": "https://github.com/apoorvdarshan/monster-energy",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "pcm-notes",
       "url": "https://github.com/apoorvdarshan/pcm-notes",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "random-cat-facts",
       "url": "https://github.com/apoorvdarshan/random-cat-facts",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "random-dog-images",
       "url": "https://github.com/apoorvdarshan/random-dog-images",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "re7-mac-controller-fix",
       "url": "https://github.com/apoorvdarshan/re7-mac-controller-fix",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "redbull",
       "url": "https://github.com/apoorvdarshan/redbull",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "sidebar-menu-panel",
       "url": "https://github.com/apoorvdarshan/sidebar-menu-panel",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "todo-app",
       "url": "https://github.com/apoorvdarshan/todo-app",
-      "stars": 1
+      "stars": 2
     },
     {
       "name": "zyro",
       "url": "https://github.com/apoorvdarshan/zyro",
+      "stars": 2
+    },
+    {
+      "name": "abysm",
+      "url": "https://github.com/apoorvdarshan/abysm",
       "stars": 1
+    },
+    {
+      "name": "agent-fork",
+      "url": "https://github.com/apoorvdarshan/agent-fork",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "billionaire-smash",
+      "url": "https://github.com/apoorvdarshan/billionaire-smash",
+      "stars": 1
+    },
+    {
+      "name": "blog",
+      "url": "https://github.com/apoorvdarshan/blog",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "cipher-hunt",
+      "url": "https://github.com/apoorvdarshan/cipher-hunt",
+      "stars": 1
+    },
+    {
+      "name": "dax-in-rust",
+      "url": "https://github.com/apoorvdarshan/dax-in-rust",
+      "stars": 1
+    },
+    {
+      "name": "daxerly",
+      "url": "https://github.com/apoorvdarshan/daxerly",
+      "stars": 1
+    },
+    {
+      "name": "dot-bridge",
+      "url": "https://github.com/apoorvdarshan/dot-bridge",
+      "stars": 1
+    },
+    {
+      "name": "eclipse-toggle",
+      "url": "https://github.com/apoorvdarshan/eclipse-toggle",
+      "stars": 1
+    },
+    {
+      "name": "fud-ai-web",
+      "url": "https://github.com/apoorvdarshan/fud-ai-web",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "fud-mail",
+      "url": "https://github.com/apoorvdarshan/fud-mail",
+      "stars": 1
+    },
+    {
+      "name": "github-backup",
+      "url": "https://github.com/apoorvdarshan/github-backup",
+      "stars": 1
+    },
+    {
+      "name": "github-star-badge",
+      "url": "https://github.com/apoorvdarshan/github-star-badge",
+      "stars": 1
+    },
+    {
+      "name": "glow-agent",
+      "url": "https://github.com/apoorvdarshan/glow-agent",
+      "stars": 1
+    },
+    {
+      "name": "hash-harbor",
+      "url": "https://github.com/apoorvdarshan/hash-harbor",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "homebrew-tap",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap",
+      "stars": 1
+    },
+    {
+      "name": "how-rich-are-you",
+      "url": "https://github.com/apoorvdarshan/how-rich-are-you",
+      "stars": 1
+    },
+    {
+      "name": "inkwind",
+      "url": "https://github.com/apoorvdarshan/inkwind",
+      "stars": 1
+    },
+    {
+      "name": "job-calendar",
+      "url": "https://github.com/apoorvdarshan/job-calendar",
+      "stars": 1
+    },
+    {
+      "name": "lithosai-bar",
+      "url": "https://github.com/apoorvdarshan/lithosai-bar",
+      "stars": 1
+    },
+    {
+      "name": "machina-cordis",
+      "url": "https://github.com/apoorvdarshan/machina-cordis",
+      "stars": 1
+    },
+    {
+      "name": "marketing-calendar",
+      "url": "https://github.com/apoorvdarshan/marketing-calendar",
+      "stars": 1
+    },
+    {
+      "name": "nornlore",
+      "url": "https://github.com/apoorvdarshan/nornlore",
+      "stars": 1
+    },
+    {
+      "name": "omi-leaderboard",
+      "url": "https://github.com/apoorvdarshan/omi-leaderboard",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "opencode-fallback-chains",
+      "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+      "stars": 1
+    },
+    {
+      "name": "opencode-gemini-imagegen-plugin",
+      "url": "https://github.com/apoorvdarshan/opencode-gemini-imagegen-plugin",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "opencode-image-gen",
+      "url": "https://github.com/apoorvdarshan/opencode-image-gen",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "opencode-rex",
+      "url": "https://github.com/apoorvdarshan/opencode-rex",
+      "stars": 1
+    },
+    {
+      "name": "opengraph-studio",
+      "url": "https://github.com/apoorvdarshan/opengraph-studio",
+      "stars": 1
+    },
+    {
+      "name": "profile",
+      "url": "https://github.com/apoorvdarshan/profile",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "profile-resume-private",
+      "url": "https://github.com/apoorvdarshan/profile-resume-private",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "quit-all",
+      "url": "https://github.com/apoorvdarshan/quit-all",
+      "stars": 1
+    },
+    {
+      "name": "quit-all-web",
+      "url": "https://github.com/apoorvdarshan/quit-all-web",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "rekisei",
+      "url": "https://github.com/apoorvdarshan/rekisei",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "resume-codes",
+      "url": "https://github.com/apoorvdarshan/resume-codes",
+      "stars": 1
+    },
+    {
+      "name": "ringtone-cropper",
+      "url": "https://github.com/apoorvdarshan/ringtone-cropper",
+      "stars": 1
+    },
+    {
+      "name": "scowld-web",
+      "url": "https://github.com/apoorvdarshan/scowld-web",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "store-release",
+      "url": "https://github.com/apoorvdarshan/store-release",
+      "stars": 1
+    },
+    {
+      "name": "streaming-autopause",
+      "url": "https://github.com/apoorvdarshan/streaming-autopause",
+      "stars": 1
+    },
+    {
+      "name": "streaming-indian-filter",
+      "url": "https://github.com/apoorvdarshan/streaming-indian-filter",
+      "stars": 1
+    },
+    {
+      "name": "tesla-roadster-flying-car",
+      "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car",
+      "stars": 1
+    },
+    {
+      "name": "uopeople-journey",
+      "url": "https://github.com/apoorvdarshan/uopeople-journey",
+      "stars": 1
+    },
+    {
+      "name": "verceltics-test-one",
+      "url": "https://github.com/apoorvdarshan/verceltics-test-one",
+      "stars": 1
+    },
+    {
+      "name": "verceltics-test-two",
+      "url": "https://github.com/apoorvdarshan/verceltics-test-two",
+      "stars": 1
+    },
+    {
+      "name": "verceltics-web",
+      "url": "https://github.com/apoorvdarshan/verceltics-web",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "wellfound-bot",
+      "url": "https://github.com/apoorvdarshan/wellfound-bot",
+      "stars": 1,
+      "archived": true
+    },
+    {
+      "name": "Xscore",
+      "url": "https://github.com/apoorvdarshan/Xscore",
+      "stars": 1,
+      "archived": true
     }
   ]
 }
