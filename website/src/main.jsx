@@ -8,8 +8,14 @@ const root = document.getElementById('root')
 const app = <StrictMode><App /></StrictMode>
 // Built pages carry the route pre-rendered (scripts/prerender.mjs), so the app
 // hydrates it; the dev server serves an empty root and renders from scratch.
-if (root.firstElementChild) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// An unknown address gets the prerendered home page from the server, so the 404
+// page renders fresh instead of hydrating markup that doesn't match.
+const known = ['/', '/experience', '/education', '/projects', '/open-source'].includes(window.location.pathname.replace(/\/$/, '') || '/')
+if (root.firstElementChild && known) hydrateRoot(root, app)
+else {
+  root.replaceChildren()
+  createRoot(root).render(app)
+}
 installLogoLight()
 // iOS Safari only applies :active (the rows' pressed state) once a touch listener exists.
 document.addEventListener('touchstart', () => {}, { passive: true })

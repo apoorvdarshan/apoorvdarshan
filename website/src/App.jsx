@@ -132,11 +132,36 @@ function displayName(name) {
     .join(' ')
 }
 
+// An address the app doesn't know renders the 404 page (NOT_FOUND) instead of home.
+const NOT_FOUND = '#not-found'
+
 function currentPath() {
   const path = window.location.pathname.replace(/\/$/, '') || '/'
-  if (ROUTES.has(path)) return path
-  window.history.replaceState({}, '', '/')
-  return '/'
+  return ROUTES.has(path) ? path : NOT_FOUND
+}
+
+// Typographic quotes and dashes for display: "a" → “a”, it's → it’s, " - " → " – ".
+function typeset(text) {
+  return String(text)
+    .replace(/(^|[\s(])"/g, '$1\u201c').replace(/"/g, '\u201d')
+    .replace(/(\w)'/g, '$1\u2019').replace(/(^|[\s(])'/g, '$1\u2018').replace(/'/g, '\u2019')
+    .replace(/ - /g, ' \u2013 ')
+}
+
+function NotFoundPage({ navigate }) {
+  return (
+    <section className="page-heading not-found">
+      <p className="not-found-code" aria-hidden="true">404</p>
+      <h1>This page isn’t here</h1>
+      <p>The link may be old, or the page may have moved. Everything on the site is reachable from these:</p>
+      <p className="after-list not-found-links">
+        <InternalLink to="/" onNavigate={navigate}>Home</InternalLink>
+        <InternalLink to="/projects" onNavigate={navigate}>Projects</InternalLink>
+        <InternalLink to="/open-source" onNavigate={navigate}>Open source</InternalLink>
+        <a href="/contact">Contact</a>
+      </p>
+    </section>
+  )
 }
 
 function ExternalLink({ href, children, className = '' }) {
@@ -491,7 +516,7 @@ function ReadmeDetails() {
                   ? <img className="book-cover" src={cover} alt="" width="40" height="60" loading="lazy" decoding="async" />
                   : <span className="book-cover book-cover-blank" aria-hidden="true" />}
                 <span className="entry-body">
-                  <ExternalLink href={url}>{name}</ExternalLink>
+                  <ExternalLink href={url}>{typeset(name)}</ExternalLink>
                   {status && <span className="item-status">({status})</span>}
                   {description && <span className="entry-summary"> — {description}</span>}
                 </span>
@@ -516,18 +541,18 @@ function ReadmeDetails() {
 
       <section>
         <h2>Recognition</h2>
-        <ul className="bullet-list">{profile.recognition.map((item) => <li key={item}>{item}</li>)}</ul>
+        <ul className="bullet-list">{profile.recognition.map((item) => <li key={item}>{typeset(item)}</li>)}</ul>
       </section>
 
       <section>
         <h2>Philosophy</h2>
-        <blockquote>{profile.philosophy}</blockquote>
+        <blockquote>{typeset(profile.philosophy)}</blockquote>
       </section>
 
       <section className="random-facts">
         <details>
           <summary>Random facts</summary>
-          <ul className="bullet-list">{profile.randomFacts.map((item) => <li key={item}>{item}</li>)}</ul>
+          <ul className="bullet-list">{profile.randomFacts.map((item) => <li key={item}>{typeset(item)}</li>)}</ul>
         </details>
       </section>
     </>
@@ -747,6 +772,18 @@ function App({ initialPath }) {
   }, [])
 
   useEffect(() => {
+    let robots = document.head.querySelector('meta[name="robots"]')
+    if (path === NOT_FOUND) {
+      document.title = 'Page not found — Apoorv Darshan'
+      if (!robots) {
+        robots = document.createElement('meta')
+        robots.name = 'robots'
+        document.head.append(robots)
+      }
+      robots.content = 'noindex'
+      return
+    }
+    robots?.remove()
     const seo = SEO_BY_PATH[path] || SEO_BY_PATH['/']
     const canonical = canonicalUrl(path)
     document.title = seo.title
@@ -796,7 +833,8 @@ function App({ initialPath }) {
   }
 
   let page
-  if (path === '/experience') page = <ExperiencePage />
+  if (path === NOT_FOUND) page = <NotFoundPage navigate={navigate} />
+  else if (path === '/experience') page = <ExperiencePage />
   else if (path === '/education') page = <EducationPage />
   else if (path === '/projects') page = <ProjectsPage />
   else if (path === '/open-source') page = <OpenSourcePage />
