@@ -23,13 +23,13 @@
 }
 
 :root {
-  --background: #f0eee6;
-  --text: #1f1e1d;
-  --link-hover: #5e5d59;
-  --secondary: #5e5d59;
+  --background: #f4efe5;
+  --text: #2d2823;
+  --link-hover: #685f55;
+  --secondary: #685f55;
   /* Fountain-pen blue, only for selection and keyboard focus. */
   --accent: #2f4f86;
-  --rule: color-mix(in srgb, var(--text) 16%, transparent);
+  --rule: color-mix(in srgb, var(--text) 11%, transparent);
   --ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   color: var(--text);
   background: var(--background);
@@ -39,10 +39,10 @@
 }
 
 :root[data-theme='dark'] {
-  --background: #1f1e1d;
-  --text: #f0eee6;
-  --link-hover: #b0aea5;
-  --secondary: #b0aea5;
+  --background: #22201c;
+  --text: #e7e0d3;
+  --link-hover: #aaa192;
+  --secondary: #aaa192;
   --accent: #a9bde6;
 }
 
@@ -333,16 +333,16 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
    commit 1805f3c.
    ====================================================================== */
 :root {
-  --paper-hi: #f9f7f1;
-  --footer-bg: #1f1e1d;
-  --footer-fg: #f0eee6;
+  --paper-hi: #fbf8f1;
+  --footer-bg: #2d2823;
+  --footer-fg: #f1ebdf;
   --gutter: 11rem;
   --gap: 2.75rem;
 }
 :root[data-theme='dark'] {
-  --paper-hi: #2a2826;
-  --footer-bg: #2a2826;
-  --footer-fg: #f0eee6;
+  --paper-hi: #2b2823;
+  --footer-bg: #1b1916;
+  --footer-fg: #e7e0d3;
 }
 .page-wrapper { display: flex; flex-direction: column; }
 
@@ -552,8 +552,8 @@ main article > section:has(> h2) > h2::before { content: counter(sec, decimal-le
 /* Project pages: icon, name, counts and links in one header block. */
 .content-heading .heading-icon { width: 3.2rem; height: 3.2rem; margin-bottom: 1rem; border-radius: 22%; }
 .content-heading > p:not(.heading-counts, .heading-actions) { max-width: 34em; color: var(--secondary); font-size: 1.08em; line-height: 1.45; }
-.heading-counts { margin: 1.1rem 0 0; color: var(--secondary); font-size: .9em; }
-.heading-counts .metric { color: var(--text); }
+.heading-counts { margin: 1.1rem 0 0; color: var(--secondary); font-size: .82em; }
+.heading-counts .metric { color: var(--secondary); }
 .heading-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 0; }
 .action-button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1em; border: 1px solid var(--rule); border-radius: 2rem; color: var(--text); font-family: var(--ui); font-size: .64em; font-weight: 600; letter-spacing: .01em; line-height: 1.2; text-decoration: none !important; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
 .action-button::after { content: '↗'; margin-left: .45em; font-weight: 400; opacity: .7; }
@@ -583,3 +583,46 @@ blockquote { padding-left: 1rem; border-left: 2px solid var(--rule); }
 .back-link .after-list { margin-left: 0; }
 .after-list a, .action-button { font-style: normal; text-decoration: none !important; }
 .heading-counts { font-style: normal; }
+/* ======================================================================
+   Reading comfort (paper pass). Warm paper and ink instead of screen
+   black and white, a measure of about 65 characters, lighter rules and
+   quieter counts. The fibre texture fades in after first paint.
+   ====================================================================== */
+h1 { font-weight: 600; }
+.prose p, .content-page section > p, .content-page .bullet-list,
+.content-heading > p:not(.heading-counts, .heading-actions), blockquote, .intro-deck,
+main section > .bullet-list:not(.icon-list, .book-list, .brand-grid, .resume-links) { max-width: 31em; }
+.entry-summary { max-width: 36em; }
+.icon-list .entry-summary { color: color-mix(in srgb, var(--text) 78%, var(--background)); }
+:root[data-theme='dark'] .icon-list .entry-summary { color: color-mix(in srgb, var(--text) 80%, var(--background)); }
+.icon-list .metric, .icon-list .item-status, .entry-body .metric ~ .metric::before { color: var(--secondary); }
+.icon-list .metric { font-size: .78em; letter-spacing: .01em; }
+.icon-list .entry-body > a:first-of-type, .bullet-list a, .featured-line a, .after-list a { font-weight: 600; }
+.intro-total strong { font-weight: 600; }
+main section + section { margin-top: 3.4rem; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; font-kerning: normal; }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* Paper fibres: a 5 KB tile, applied once the page has painted. Fixed to the
+   viewport on both the page and the sticky header so they line up. */
+html.paper, html.paper .header { background-image: url(/paper-light.png); background-attachment: fixed; }
+:root[data-theme='dark'].paper, :root[data-theme='dark'].paper .header { background-image: url(/paper-dark.png); }
+html.paper body { background-color: transparent; }
+
+@media screen and (min-width: 992px) {
+  main section + section { margin-top: 4.4rem; }
+  /* A faint margin rule between the section names and the text, like a
+     ruled notebook. */
+  main section:has(> h2) { position: relative; }
+  main section:has(> h2)::before { content: ''; position: absolute; top: .2rem; bottom: -5rem; left: calc(var(--gutter) + var(--gap) / 2); border-left: 1px solid color-mix(in srgb, #b0563c 20%, transparent); pointer-events: none; }
+  main section:has(> h2):last-of-type::before { bottom: 0; }
+  :root[data-theme='dark'] main section:has(> h2)::before { border-left-color: color-mix(in srgb, #d08a6c 16%, transparent); }
+}
+@media screen and (max-width: 600px) {
+  body { line-height: 1.6; }
+  main section + section { margin-top: 2.8rem; }
+  .icon-list .metric { font-size: .8em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
