@@ -21,7 +21,7 @@ HEADER = ('<a href="https://example.com/audit"><img alt="Total downloads: 1K+" '
           'src="https://apoorvdarshan.com/badges/total-downloads/v1/1K%2B.svg"></a>')
 RESUME = ('\\section{Highlights}\n    \\resumeProjectHeading{\\textbf{1K+ total downloads} \\textnormal{ -- across my apps}}{}'
           '\n\\resumeProjectHeading{\\textbf{\\href{https://github.com/o/app}{app}} $|$ '
-          '{\\small \\textcolor{Maroon}{$\\downarrow$ 1K+}} \\textnormal{ -- App}}{}\n')
+          '{\\small $\\downarrow$ 1K+} \\textnormal{ -- App}}{}\n')
 
 
 class TotalDownloadsTest(unittest.TestCase):
@@ -102,7 +102,7 @@ class TotalDownloadsTest(unittest.TestCase):
         self.assertIn(tile('1K+'), readme)  # Project tiles are left to their own steps.
         resume = self.resume.read_text()
         self.assertIn('\\textbf{2K+ total downloads} \\textnormal{ -- across my apps}', resume)
-        self.assertIn('{\\small \\textcolor{Maroon}{$\\downarrow$ 1K+}}', resume)
+        self.assertIn('{\\small $\\downarrow$ 1K+}', resume)
 
     def test_unchanged_counts_keep_the_update_date(self):
         self.run_main('2026-12-15')

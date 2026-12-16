@@ -79,7 +79,7 @@ class VisitorCountsTest(unittest.TestCase):
         resume = self.resume.read_text()
         self.assertNotIn('total website visitors', resume)
         self.assertNotIn('total site visits', resume)
-        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}} \textnormal{ -- Voting}', resume)
+        self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
         self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal{ -- Scrolls}', resume)
         saved = json.loads(self.snapshot.read_text())
         self.assertEqual((saved['total'], saved['show_at'], saved['updated_on']), (6537, 50, '2026-12-15'))
@@ -102,7 +102,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.readme.write_text(README.replace(
             'inkwind</a></strong> - Scrolls', 'inkwind</a></strong> <img alt="Visitors: 50+" '
             'src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Scrolls'))
-        self.resume.write_text(RESUME.replace(r'{inkwind}} $|$', r'{inkwind}} $|$ {\small \textcolor{Maroon}{50+ visitors}} $|$'))
+        self.resume.write_text(RESUME.replace(r'{inkwind}} $|$', r'{inkwind}} $|$ {\small 50+ visitors} $|$'))
         self.update(counters())
         self.assertIn('inkwind</a></strong> - Scrolls', self.readme.read_text())
         self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal', self.resume.read_text())
@@ -116,7 +116,7 @@ class VisitorCountsTest(unittest.TestCase):
                           'inkwind': (13, '2026-12-15')})
         self.assertEqual(len(problems), 3, problems)
         self.assertEqual((missing, stale), ([], []))
-        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}}', self.resume.read_text())
+        self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors}', self.resume.read_text())
 
     def test_a_counter_never_read_is_missing_and_one_unread_for_a_week_is_stale(self):
         result, problems, missing, stale = self.update(counters(fail={vc.SHARED}))
@@ -159,7 +159,7 @@ class VisitorCountsTest(unittest.TestCase):
             ' <em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/4.svg">'
             ' - Night bus horror</li>\n</ul>')))
         self.resume.write_text(RESUME + r'\resumeProjectHeading{\textbf{\href{https://last-bus-to-bellwick.apoorvdarshan.com/}'
-                               r'{Last Bus to Bellwick}} $|$ {\small \textcolor{Maroon}{$\downarrow$ 4}} \textnormal{ (closed '
+                               r'{Last Bus to Bellwick}} $|$ {\small $\downarrow$ 4} \textnormal{ (closed '
                                r'source) -- night bus horror}}{}' '\n')
         result, problems, missing, stale = self.update(counters(shared={'inkwind': 13, 'last-bus-to-bellwick': 57}),
                                                        config=config)
@@ -167,7 +167,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('<em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/'
                       '4.svg"> <img alt="Site visits: 50+" src="https://apoorvdarshan.com/badges/site-visits/v1/50%2B.svg"> - '
                       'Night bus horror', self.readme.read_text())
-        self.assertIn(r'{$\downarrow$ 4}} $|$ {\small \textcolor{Maroon}{50+ site visits}} \textnormal{ (closed source)',
+        self.assertIn(r'{\small $\downarrow$ 4} $|$ {\small 50+ site visits} \textnormal{ (closed source)',
                       self.resume.read_text())
         # Only Apoorv's own sites can stand in for a repository link.
         for link in ('https://evil.example/', 'https://apoorvdarshan.com.evil.example/',
@@ -187,7 +187,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn(download + ' <img alt="Site visits: 6K+" src="https://apoorvdarshan.com/badges/site-visits/v1/6K%2B.svg">'
                       ' - Voting', readme)
         self.assertNotIn('alt="Visitors: 6K+"', readme)
-        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ site visits}} \textnormal{ -- Voting}', resume)
+        self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ site visits} \textnormal{ -- Voting}', resume)
         self.assertNotIn('6K+ visitors', resume)
         # A website without a download tile keeps its Visitors tile.
         self.assertIn('<img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Toggle', readme)
@@ -198,7 +198,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
                       'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
         self.assertNotIn('Site visits', readme)
-        self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}} \textnormal{ -- Voting}', resume)
+        self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
         self.assertNotIn('site visits', resume)
 
     def test_every_shared_counter_site_counts_toward_the_header_total(self):
@@ -246,6 +246,14 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertEqual(len(sites), 44)
         self.assertEqual(sorted(key for key, site in sites.items() if site['counter'] != 'shared'),
                          ['billionaire-smash', 'eclipse-toggle'])
+
+
+    def test_a_maroon_resume_count_from_before_is_rewritten_in_plain_black(self):
+        site = CONFIG['sites'][0]
+        old = RESUME.replace(r'{billionaire-smash}}', r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{5K+ visitors}}')
+        new = vc.set_resume_count(old, site, '6K+')
+        self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', new)
+        self.assertNotIn('textcolor', new)
 
 
 if __name__ == '__main__':

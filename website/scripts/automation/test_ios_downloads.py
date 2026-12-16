@@ -101,7 +101,7 @@ class DownloadTests(unittest.TestCase):
     def test_configured_copy_only_and_exactly_one_match(self):
         app = {'id':'123','name':'example','link':'https://example.com'}
         readme = 'Header\n<li><strong><a href="https://example.com">example</a></strong> <img alt="Downloads: 1K+" src="old"> - Leave prose</li>\nOther row\n'
-        resume = 'Header\n' + r'\resumeProjectHeading{\textbf{\href{https://example.com}{example}} \textcolor{Maroon}{$\downarrow$ 1K+} -- Leave prose}{}' + '\nFooter\n'
+        resume = 'Header\n' + r'\resumeProjectHeading{\textbf{\href{https://example.com}{example}} $\downarrow$ 1K+ -- Leave prose}{}' + '\nFooter\n'
         new, tex = ios.update_copy(readme, resume, [app], {'apps':{'123':{'badge':'2K+'}}})
         self.assertIn('Downloads: 2K+', new)
         self.assertIn('https://apoorvdarshan.com/badges/downloads/v1/2K%2B.svg', new)

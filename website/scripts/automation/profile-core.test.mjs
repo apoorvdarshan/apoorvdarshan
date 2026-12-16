@@ -47,7 +47,7 @@ test('manual authored-commit credits and higher editorial counts survive',()=>{
 test('resume reorders contributions without moving projects or altering header',()=>{
   const source=String.raw`HEADER-SENTINEL
 \section{Apps}
-\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/app}{app}} $|$ {\small $\bigstar$ 1 star $|$ \textcolor{Maroon}{$\downarrow$ 9K+}} \textnormal{ -- my app}}{}
+\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/app}{app}} $|$ {\small $\bigstar$ 1 star $|$ $\downarrow$ 9K+} \textnormal{ -- my app}}{}
 \section{Open Source Contributions}
 \resumeSubHeadingListStart
 \resumeProjectHeading{\textbf{\href{https://github.com/org/old/pull/1}{old}} $|$ {\small $\bigstar$ 1 star} \textnormal{ -- resume custom description}}{}

@@ -31,7 +31,8 @@ ID = re.compile(r'[a-z0-9-]{1,64}')
 LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/)')
 TILE = re.compile(r' <img alt="(?:Visitors|Site visits): [^"]*" '
                   r'src="https://apoorvdarshan\.com/badges/(?:visitors|site-visits)/v[0-9]+/[^"]*\.svg">')
-RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ (?:visitors|site visits)\}\}')
+# Plain black text; the old maroon form is still matched so a stale copy is cleaned up.
+RESUME_COUNT = re.compile(r' \$\|\$ \{\\small (?:\\textcolor\{Maroon\}\{[^{}$]+ (?:visitors|site visits)\}|[^{}$]+ (?:visitors|site visits))\}')
 # The README header total. Its URL version changes only with the badge's look, so GitHub's image cache refetches it.
 HEADER = re.compile(r'<img alt="Total site visits: [^"]*" '
                     r'src="https://apoorvdarshan\.com/badges/total-site-visits/v[0-9]+/[^"]*\.svg">')
@@ -186,7 +187,7 @@ def set_resume_count(resume, site, label, unit='visitors'):
     check(found <= 1, f'Duplicate resume visitor count for {site["name"]}')
     if label is not None:
         check(r' \textnormal{' in line, f'Missing resume description boundary for {site["name"]}')
-        line = line.replace(r' \textnormal{', r' $|$ {\small \textcolor{Maroon}{' + label + ' ' + unit + r'}} \textnormal{', 1)
+        line = line.replace(r' \textnormal{', r' $|$ {\small ' + label + ' ' + unit + r'} \textnormal{', 1)
     rows[i] = line
     return ''.join(rows)
 

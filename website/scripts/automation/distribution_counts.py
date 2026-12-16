@@ -148,7 +148,7 @@ def update_copy(readme, resume, item, label, users=False):
     check(len(indices) == 1, 'Expected one resume project: ' + item['name'])
     i = indices[0]
     display = label + (' users' if users else '')
-    pattern = r'(\\textcolor\{Maroon\}\{\$\\downarrow\$ )[^}]+'
+    pattern = r'(\$\\downarrow\$ )[^}\s]+(?: users)?'
     if re.search(pattern, rows[i]):
         rows[i], count = re.subn(pattern, lambda m: m[1] + display, rows[i])
         check(count == 1, 'Duplicate resume metric')
@@ -157,7 +157,7 @@ def update_copy(readme, resume, item, label, users=False):
         pass
     else:
         check(r' \textnormal{' in rows[i], 'Missing resume description boundary')
-        rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small \textcolor{Maroon}{$\downarrow$ ' + display + r'}} \textnormal{', 1)
+        rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small $\downarrow$ ' + display + r'} \textnormal{', 1)
     return readme, ''.join(rows)
 
 

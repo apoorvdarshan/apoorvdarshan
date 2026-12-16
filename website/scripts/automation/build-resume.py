@@ -34,6 +34,8 @@ def main():
     manifest_path = source.parent / 'build.json'
     pdf = source.with_suffix('.pdf')
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    # The résumé is black and white: no coloured text may come back through an edit or the automation.
+    assert not re.search(r'\\textcolor|\\color\{(?!black\})', source.read_text()), 'Resume source must not use coloured text'
     source_hash = sha(source)
     if manifest.get('sourceSha256') != source_hash or not pdf.exists() or manifest.get('pdfSha256') != sha(pdf):
         old_pages = inspect(pdf)[0] if pdf.exists() else 4

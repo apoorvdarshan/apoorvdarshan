@@ -155,7 +155,7 @@ class PypiDownloadTests(unittest.TestCase):
         self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '20+')[0].count('Downloads: 20+'), 1)
         listed = resume + '\n' + r'\resumeProjectHeading{\textbf{\href{' + ITEM['link'] + r'}{example-tool}} \textnormal{ -- Ship}}{}'
         changed = pypi.upsert_download_copy(readme, listed, ITEM, '10+')[1]
-        self.assertIn(r'{example-tool}} $|$ {\small \textcolor{Maroon}{$\downarrow$ 10+}} \textnormal{ -- Ship}', changed)
+        self.assertIn(r'{example-tool}} $|$ {\small $\downarrow$ 10+} \textnormal{ -- Ship}', changed)
         self.assertIn(r'$\downarrow$ 20+}', pypi.upsert_download_copy(readme, changed, ITEM, '20+')[1])
         for text, other in [(readme + readme, resume), (readme, listed + '\n' + listed),
                             (readme.replace(' - Ship - apps', ' Ship apps'), resume)]:

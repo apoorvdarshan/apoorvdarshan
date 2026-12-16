@@ -154,7 +154,7 @@ class NpmDownloadTests(unittest.TestCase):
         readme = root / 'README.md'
         resume = root / 'resume.tex'
         readme.write_text('\n'.join(f'<li><strong><a href="{p["link"]}">{p["name"]}</a></strong> <img alt="Downloads: 1K+" src="old"> - Keep description</li>' for p in config['packages']))
-        resume.write_text('\n'.join(r'\resumeProjectHeading{\textbf{\href{' + p['link'] + r'}{example}} \textcolor{Maroon}{$\downarrow$ 1K+} -- Keep description}{}' for p in config['packages']))
+        resume.write_text('\n'.join(r'\resumeProjectHeading{\textbf{\href{' + p['link'] + r'}{example}} $\downarrow$ 1K+ -- Keep description}{}' for p in config['packages']))
         return readme, resume
 
     def test_main_daily_cache_updates_only_configured_copy_and_failure_is_atomic(self):

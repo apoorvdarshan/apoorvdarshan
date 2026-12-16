@@ -40,7 +40,7 @@ def update_download_copy(readme, resume, entries):
                    ('\\href{' + item['link'] + '}') in line]
         check(len(matched) == 1, f'Expected one resume entry for {item["name"]}')
         i = matched[0]
-        rows[i], count = re.subn(r'(\\textcolor\{Maroon\}\{\$\\downarrow\$ )[^}]+',
+        rows[i], count = re.subn(r'(\$\\downarrow\$ )[^}\s]+(?: users)?',
                                  lambda m: m[1] + label, rows[i])
         check(count == 1, f'Missing/duplicate resume count for {item["name"]}')
         resume = ''.join(rows)
@@ -73,12 +73,12 @@ def upsert_download_copy(readme, resume, item, label):
     check(len(matched) <= 1, f'Duplicate resume entry for {item["name"]}')
     if matched:
         i = matched[0]
-        pattern = r'(\\textcolor\{Maroon\}\{\$\\downarrow\$ )[^}]+'
+        pattern = r'(\$\\downarrow\$ )[^}\s]+(?: users)?'
         rows[i], count = re.subn(pattern, lambda m: m[1] + label, rows[i])
         check(count <= 1, f'Duplicate resume count for {item["name"]}')
         if not count:
             check(r' \textnormal{' in rows[i], f'Missing resume description boundary for {item["name"]}')
-            rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small \textcolor{Maroon}{$\downarrow$ ' + label +
-                                      r'}} \textnormal{', 1)
+            # Résumé counts are plain black text (no colour), in their own small group.
+            rows[i] = rows[i].replace(r' \textnormal{', r' $|$ {\small $\downarrow$ ' + label + r'} \textnormal{', 1)
     # A project the resume does not list keeps its README/site tile only.
     return readme, ''.join(rows)
