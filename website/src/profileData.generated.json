@@ -7,7 +7,7 @@
   "intro": {
     "title": "Hi, I'm Apoorv 👋",
     "location": "Delhi",
-    "tagline": "📍 Delhi | 🤖 Agentic engineering",
+    "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
     "totalDownloads": "48K+",
     "totalFollowers": "15K+",
@@ -89,7 +89,7 @@
       "starBadgeUrl": "",
       "downloads": "9",
       "metric": "downloads",
-      "siteVisits": "50+",
+      "siteVisits": "60+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     },
     {

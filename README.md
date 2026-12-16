@@ -22,7 +22,7 @@
 
 ## Games
 <ul>
-  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 9" src="https://apoorvdarshan.com/badges/downloads/v1/9.svg"> <img alt="Site visits: 50+" src="https://apoorvdarshan.com/badges/site-visits/v1/50%2B.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
+  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 9" src="https://apoorvdarshan.com/badges/downloads/v1/9.svg"> <img alt="Site visits: 60+" src="https://apoorvdarshan.com/badges/site-visits/v1/60%2B.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
   <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> <img alt="Site visits: 80+" src="https://apoorvdarshan.com/badges/site-visits/v1/80%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
 </ul>
 
