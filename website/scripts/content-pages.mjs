@@ -257,6 +257,23 @@ function breadcrumbSchema(trail) {
   }
 }
 
+// The counts under a project page's title, in the same format as the home page rows
+// (★ stars · ↓ downloads · site visits).
+const METRIC_SVG = {
+  star: '<svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>',
+  download: '<svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v15M6 13l6 6 6-6"/></svg>',
+}
+
+function headingCounts(item, stars) {
+  const parts = [
+    stars && `<span class="metric">${METRIC_SVG.star}${escapeHtml(stars)}</span>`,
+    item.downloads && `<span class="metric">${METRIC_SVG.download}${escapeHtml(item.downloads)}${item.metric === 'users' ? ' users' : ''}</span>`,
+    item.siteVisits && `<span class="metric">${escapeHtml(item.siteVisits)} site visits</span>`,
+    item.visitors && `<span class="metric">${escapeHtml(item.visitors)} visitors</span>`,
+  ].filter(Boolean)
+  return parts.length ? `<p class="heading-counts">${parts.join(' ')}</p>` : ''
+}
+
 function projectLine(page) {
   return `${link(page.path, page.title)} <span class="entry-summary">— ${escapeHtml(page.tagline)}</span>`
 }
@@ -298,13 +315,13 @@ function buildProjectPages(content, pages) {
 
     const html = [
       crumbs(trail),
-      heading(page.title, page.tagline, item.logo, item.logoKind),
+      heading(page.title, page.tagline, item.logo, item.logoKind).replace('</section>', `${headingCounts(item, stars)}\n<p class="heading-actions">${links.map((entry, index) => external(entry.url, entry.label).replace('<a ', `<a class="action-button${index === 0 ? ' action-button-primary' : ''}" `)).join('\n')}</p>\n</section>`),
       `<section class="prose">\n${paragraphs(page.summary)}\n</section>`,
       section('What it does', list(strings(page.features).map(escapeHtml))),
       section('Details', list(facts)),
-      section('Links', list(links.map((entry) => external(entry.url, entry.label)))),
       related.length ? section(`More ${item.category ? item.category.title.toLowerCase() : 'projects'}`, list(related.map(projectLine))) : '',
       hires.length ? section('Need something like this built?', `<p>Apoorv takes contract and long-term work.</p>\n${list(hires.map((hire) => link(`/hire/${hire.slug}`, `Hire Apoorv as ${article(hire.title)} ${hire.title}`)))}`) : '',
+      `<section class="back-link"><p class="after-list">${link(trail.at(-2)[0], `← All ${trail.at(-2)[1].toLowerCase()}`)}</p></section>`,
     ].filter(Boolean).join('\n')
 
     const game = item.section === 'Games'
@@ -635,7 +652,7 @@ ${list(strings(service.includes).map(escapeHtml), 'bullet-list plain-list compac
       html: [
         crumbs(trail),
         heading('Reading', 'Books Apoorv is reading or has read, newest first.'),
-        `<section>\n${list(books.map((book) => `${external(safeUrl(book.url), book.name)}${book.status ? ` <span class="item-status">(${escapeHtml(book.status)})</span>` : ''}${book.description ? ` — ${escapeHtml(book.description)}` : ''}`))}\n</section>`,
+        `<section>\n${list(books.map((book) => `${external(safeUrl(book.url), book.name.replace(/(\w)'/g, '$1\u2019'))}${book.status ? ` <span class="item-status">(${escapeHtml(book.status)})</span>` : ''}${book.description ? ` — ${escapeHtml(book.description)}` : ''}`))}\n</section>`,
       ].join('\n'),
       lastmod: CONTENT_UPDATED,
       schema: [breadcrumbSchema(trail)],
