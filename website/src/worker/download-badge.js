@@ -10,14 +10,18 @@ const KINDS = {
   // visits, and GitHub blue for followers, which have no tile. A new look needs a new version in the badge URL, or
   // GitHub's image cache keeps showing the old one.
   'total-downloads': { title: 'Total downloads', left: 'total downloads', leftWidth: 97, leftTextWidth: 87 },
-  'total-followers': { title: 'Total followers', left: 'total followers', leftWidth: 97, leftTextWidth: 87, color: '#1F6FEB' },
-  'total-stars': { title: 'Total stars', left: 'total stars', leftWidth: 74, leftTextWidth: 64, color: '#e3b341', valueColor: '#333' },
+  'total-followers': { title: 'Total followers', left: 'total followers', leftWidth: 97, leftTextWidth: 87, color: '#1F6FEB', version: 3 },
+  'total-stars': { title: 'Total stars', left: 'total stars', leftWidth: 74, leftTextWidth: 64, color: '#e3b341', valueColor: '#333', version: 3 },
   'total-site-visits': { title: 'Total site visits', left: 'total site visits', leftWidth: 100, leftTextWidth: 90, color: '#0D7C37' },
 }
 const PREFIXES = Object.keys(KINDS).map(kind => `/badges/${kind}/`)
 // Each kind's path must also be in run_worker_first in wrangler.jsonc, or the static site answers it with HTML.
 export const BADGE_KINDS = Object.keys(KINDS)
-const BADGE_PATH = new RegExp(`^/badges/(${BADGE_KINDS.join('|')})/v[12]/(\\d{1,6}[KM]?\\+?)\\.svg$`)
+// version is the newest URL version a kind answers (default 2: every kind answered v1 and v2 before versions were
+// tracked). Older versions render the current look too; newer ones get a 404. Give a new look version + 1 and deploy it
+// before anything links the new URL, so GitHub's image cache, which keeps the first image it gets for a URL, can never
+// store the old look under it.
+const BADGE_PATH = new RegExp(`^/badges/(${BADGE_KINDS.join('|')})/v([1-9])/(\\d{1,6}[KM]?\\+?)\\.svg$`)
 
 export function downloadBadge(request, pathname) {
   if (!PREFIXES.some(prefix => pathname.startsWith(prefix))) return null
@@ -29,11 +33,11 @@ export function downloadBadge(request, pathname) {
   try {
     match = decodeURIComponent(pathname).match(BADGE_PATH)
   } catch { /* Malformed paths return 404 instead of the SPA. */ }
-  if (!match) return new Response('Badge not found', { status: 404 })
+  if (!match || Number(match[2]) > (KINDS[match[1]].version ?? 2)) return new Response('Badge not found', { status: 404 })
 
   // Only a bounded numeric milestone reaches the SVG. No upstream requests or credentials.
   const { title: kind, left, leftWidth, leftTextWidth, color = '#8B1A1A', valueColor } = KINDS[match[1]]
-  const label = match[2]
+  const label = match[3]
   const textWidth = Math.ceil(label.length * 7.2)
   const rightWidth = textWidth + 10
   const width = leftWidth + rightWidth

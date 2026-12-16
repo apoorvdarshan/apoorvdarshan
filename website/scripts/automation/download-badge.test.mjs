@@ -189,3 +189,31 @@ test('the README header totals wear their tiles\' colors at their current URL ve
     assert.equal((await worker.fetch(new Request(`${origin}/badges/total-site-visits/${value}.svg`), noAssets)).status, 404, value)
   }
 })
+
+test('each badge kind answers only the URL versions it has had, so a new version never caches an old look', async () => {
+  // Every kind answered v1 and v2 before versions were tracked; the follower and star totals moved to v3 for their
+  // new colors, after GitHub's image cache had kept their old maroon look under v2.
+  const fetchStatus = async (path) => (await worker.fetch(new Request(`${origin}/badges/${path}/15K%2B.svg`), noAssets)).status
+  const newest = { 'total-followers': 3, 'total-stars': 3 }
+  for (const kind of BADGE_KINDS) {
+    const version = newest[kind] ?? 2
+    for (let v = 1; v <= version; v++) assert.equal(await fetchStatus(`${kind}/v${v}`), 200, `${kind}/v${v}`)
+    for (const v of [0, version + 1]) assert.equal(await fetchStatus(`${kind}/v${v}`), 404, `${kind}/v${v}`)
+  }
+  const stars = await (await worker.fetch(new Request(`${origin}/badges/total-stars/v3/800%2B.svg`), noAssets)).text()
+  assert.ok(stars.includes('<path fill="#e3b341"') && stars.includes(' fill="#333" textLength='))
+  const followers = await (await worker.fetch(new Request(`${origin}/badges/total-followers/v3/15K%2B.svg`), noAssets)).text()
+  assert.ok(followers.includes('<path fill="#1F6FEB"'))
+})
+
+test('every count badge the README links is one the Worker answers', async () => {
+  // A README version above the Worker's newest shows a broken image; raise the Worker's version first.
+  const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8')
+  const paths = new Set([...readme.matchAll(/https:\/\/apoorvdarshan\.com(\/badges\/(?!scorecard\/)[^"\s)]+)/g)].map(match => match[1]))
+  assert.ok(paths.size > 10)
+  for (const path of paths) {
+    const response = await worker.fetch(new Request(`${origin}${path}`), noAssets)
+    assert.equal(response.status, 200, path)
+    assert.match(response.headers.get('Content-Type'), /^image\/svg\+xml/, path)
+  }
+})
