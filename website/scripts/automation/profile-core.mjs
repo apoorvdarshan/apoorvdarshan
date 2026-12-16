@@ -160,6 +160,13 @@ export function formatStars(n) {
   return n >= 10000 ? `${Math.round(n/1000)}k` : n >= 1000 ? `${Number((n/1000).toFixed(1))}k` : String(n)
 }
 export const texEscape = (s) => s.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}'}[c]))
+// The README description of a contribution row, without its trailing "(by …)" attribution.
+export function readmeDescription(html) {
+  const separator = html.indexOf(' - ')
+  assert(separator >= 0, 'Contribution description missing')
+  const text = html.slice(separator + 3).replace(/\s+\((?:by|merged by)\s+<a\b[\s\S]*\)$/, '')
+  return plain(text).trim()
+}
 export function updateResume(source, rows, stars, renames = {}) {
   const heading = '\\section{Open Source Contributions}'
   assert.equal(source.split(heading).length, 2, 'Resume OSS heading must be unique')
@@ -192,11 +199,16 @@ export function updateResume(source, rows, stars, renames = {}) {
       line = `\\resumeProjectHeading{\\textbf{\\href{${texEscape(plain(link[1]))}}{${texEscape(name)}}} \\textnormal{ -- ${texEscape(description)}}}{}`
     } else {
       line = line.replace(/\\href\{[^}]+\}/, () => `\\href{${texEscape(plain(link[1]))}}`)
-      if (row.autoDescription) {
-        const description = /(\\textnormal\{ -- )[\s\S]*(\}\}\{\})$/
+      const description = /(\\textnormal\{ -- )[\s\S]*(\}\}\{\})$/
+      // Generated multi-PR summaries and single-PR lines follow the README wording;
+      // the resume keeps its own "(by X)" placement before the star count.
+      const text = row.autoDescription ?? (count ? undefined : readmeDescription(row.html))
+      if (text !== undefined) {
         assert(description.test(line), `Resume description structure missing for ${row.repo}`)
-        line = line.replace(description, (_,prefix,suffix) => prefix + texEscape(row.autoDescription) + suffix)
-      } else if (count) line = / -- \d+ merged PRs?: /.test(line) ? line.replace(/ -- \d+ merged PRs?: /, ` -- ${count} merged PRs: `) : line.replace(' -- ', ` -- ${count} merged PRs: `)
+        // A resume line that carries its attribution inside the description keeps it there.
+        const kept = row.autoDescription === undefined ? line.match(/(\s+\((?:by|merged by) [^()]*\))\}\}\{\}$/)?.[1] ?? '' : ''
+        line = line.replace(description, (_,prefix,suffix) => prefix + texEscape(text) + kept + suffix)
+      } else line = / -- \d+ merged PRs?: /.test(line) ? line.replace(/ -- \d+ merged PRs?: /, ` -- ${count} merged PRs: `) : line.replace(' -- ', ` -- ${count} merged PRs: `)
     }
     return '      ' + updateStar(line, stars[row.repo.toLowerCase()])
   }).join('\n')

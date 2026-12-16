@@ -75,7 +75,7 @@ FOOTER-SENTINEL`
   assert.throws(()=>updateResume(source.replace('\\resumeSubHeadingListStart',''),r.rows,stars),/list start missing/)
   assert.throws(()=>updateResume(source,r.rows,{}),/resume stars/)
 })
-test('resume recognizes escaped repository names and preserves their prose',()=>{
+test('resume recognizes escaped repository names and follows their README wording',()=>{
   const source=String.raw`\section{Open Source Contributions}
 \resumeSubHeadingListStart
 \resumeProjectHeading{\textbf{\href{https://github.com/org/curl\_cffi/pull/1}{curl\_cffi}} \textnormal{ -- keep this custom wording}}{}
@@ -83,8 +83,41 @@ test('resume recognizes escaped repository names and preserves their prose',()=>
   const stars={'apoorvdarshan/app':0,'org/curl_cffi':20000}
   const r=updateReadme(readme([['org/curl_cffi']]),[pr('org/curl_cffi',1)],stars)
   const tex=updateResume(source,r.rows,stars)
-  assert(tex.includes('keep this custom wording'))
+  assert(!tex.includes('keep this custom wording'))
+  assert(tex.includes(String.raw`\textnormal{ -- my custom fix}}{}`))
   assert(tex.includes('20k stars'))
+  assert.equal(updateResume(tex,r.rows,stars),tex)
+})
+test('single-PR resume lines follow the README wording and keep the resume attribution layout',()=>{
+  const by='(by <a href="https://github.com/org"><img alt="Org" src="https://img.shields.io/badge/Org-000"></a>)'
+  const rows=[
+    ['org/plain','fix: honor # isort: skip when a __future__ import is present'],
+    ['org/byline',`fix: new wording ${by}`],
+    ['org/merged','add APP_NAME fallback (merged by <a href="https://github.com/someone">@someone</a>, creator of Org)'],
+    ['org/multi','3 merged PRs: hand-written summary'],
+    ['org/credit','Fix connection count (authored commit)'],
+  ]
+  const stars={'apoorvdarshan/app':0,'org/plain':10,'org/byline':9,'org/merged':8,'org/multi':7,'org/credit':6}
+  const pulls=rows.slice(0,3).map(([repo])=>pr(repo,1)).concat([pr('org/multi',1),pr('org/credit',1)])
+  const r=updateReadme(readme(rows),pulls,stars,{author:'apoorvdarshan',pullRequests:pulls.map(p=>({repo:p.repository.nameWithOwner,number:p.number}))})
+  const line=(repo,name,middle,desc)=>String.raw`\resumeProjectHeading{\textbf{\href{https://github.com/${repo}/pull/1}{${name}}}${middle} \textnormal{ -- ${desc}}}{}`
+  const source=String.raw`\section{Open Source Contributions}
+\resumeSubHeadingListStart
+${line('org/plain','plain',' $|$ {\\small $\\bigstar$ 10 stars}','fix: honor \\# isort: skip with old words')}
+${line('org/byline','byline',' \\textnormal{(by Org)} $|$ {\\small $\\bigstar$ 9 stars}','old wording')}
+${line('org/merged','merged',' $|$ {\\small $\\bigstar$ 8 stars}','old fallback (merged by @someone, creator of Org)')}
+${line('org/multi','multi',' $|$ {\\small $\\bigstar$ 7 stars}','3 merged PRs: resume summary')}
+${line('org/credit','credit',' $|$ {\\small $\\bigstar$ 6 stars}','Fix connection count (authored commit)')}
+\resumeSubHeadingListEnd`
+  const tex=updateResume(source,r.rows,stars)
+  assert(tex.includes(String.raw`\textnormal{ -- fix: honor \# isort: skip when a \_\_future\_\_ import is present}}{}`))
+  // The resume's own "(by X)" before the stars stays, and README attribution is not duplicated.
+  assert(tex.includes(String.raw`{byline}} \textnormal{(by Org)} $|$ {\small $\bigstar$ 9 stars} \textnormal{ -- fix: new wording}}{}`))
+  assert(tex.includes(String.raw`\textnormal{ -- add APP\_NAME fallback (merged by @someone, creator of Org)}}{}`))
+  // Hand-kept multi-PR summaries with editorial counts are not rewritten.
+  assert(tex.includes('3 merged PRs: resume summary'))
+  assert(tex.includes('Fix connection count (authored commit)'))
+  assert(!tex.includes('old wording') && !tex.includes('old words'))
   assert.equal(updateResume(tex,r.rows,stars),tex)
 })
 test('a renamed or transferred repository keeps its verified history and follows the new name',()=>{
@@ -110,7 +143,7 @@ test('a renamed or transferred repository keeps its verified history and follows
   assert.throws(()=>updateResume(source,moved.rows,stars),/Resume-only contribution old-owner\/list/)
   const tex=updateResume(source,moved.rows,stars,renames)
   assert(tex.includes(String.raw`\href{https://github.com/new-owner/list/pull/1}{list}`))
-  assert(tex.includes('keep this wording'))
+  assert(tex.includes('Add my app'))
   assert(!tex.includes('old-owner'))
   assert.equal(updateResume(tex,moved.rows,stars),tex)
   assert.throws(()=>updateReadme(readme([['old-owner/list'],['new-owner/list']]),pulls,stars,null,renames),/Duplicate repository entry after rename/)
