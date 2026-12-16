@@ -4,8 +4,6 @@
 
 > I build things people actually use: apps, tools, and open-source fixes.
 
-[Mobile apps](#mobile-apps) · [Games](#games) · [Chrome extensions](#chrome-extensions) · [Open source contributions](#open-source-contributions) · [What I use](#what-i-use) · [Résumé](#resume) · [Connect](#connect)
-
 <!-- featured:start -->
 <p align="center">
   <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
