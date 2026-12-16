@@ -221,12 +221,15 @@ This avoids silently green stale-source runs. No source count is clamped upwards
 The README header's four totals are drawn by the site's Worker in the colors of
 their tiles: **Total downloads** maroon (`/badges/total-downloads/v2/`), **Total
 stars** the star badge's GitHub yellow with a dark count
-(`/badges/total-stars/v2/`), **Total site visits** green
+(`/badges/total-stars/v3/`), **Total site visits** green
 (`/badges/total-site-visits/v1/`) and **Total followers** GitHub blue
-(`/badges/total-followers/v2/`), since no tile matches it. A new look gets a new
-URL version so GitHub's image cache fetches it; each script replaces older
-versions with its current one. The site intro and the résumé show the first
-three totals, not the site visits.
+(`/badges/total-followers/v3/`), since no tile matches it. A new look gets a new
+URL version so GitHub's image cache fetches it. That cache keeps the first image
+it gets for a URL, so raise the kind's `version` in
+`website/src/worker/download-badge.js` and deploy it before a script or the
+README links the new version; each script replaces older versions with its
+current one. The site intro and the résumé show the first three totals, not the
+site visits.
 
 ## Total downloads
 
@@ -247,7 +250,7 @@ run incomplete.
 `total_followers.py` adds the latest follower count of every account in
 `total-followers.json` (Apoorv's social accounts and those of Fud AI, Verceltics
 and Compilm) into the README header **Total followers** badge, served by the
-Worker at `/badges/total-followers/v2/<label>.svg`, and, through the README, the
+Worker at `/badges/total-followers/v3/<label>.svg`, and, through the README, the
 site intro and the résumé Highlights line. Public accounts (GitHub, Bluesky, Mastodon,
 YouTube, daily.dev, and Twitch through decapi.me) are read from public APIs once
 per UTC day; YouTube uses the `YOUTUBE_API_KEY` secret, sent only in the
@@ -273,7 +276,7 @@ run incomplete while the badge still publishes. Run the workflow with
 `total_stars.py` adds up the stars of every public repository the GitHub account
 owns on every refresh run, archived ones included and forks excluded (their stars
 belong to the projects they copy). It updates the README header **Total stars**
-badge (`/badges/total-stars/v2/<label>.svg`), through the README the site intro,
+badge (`/badges/total-stars/v3/<label>.svg`), through the README the site intro,
 and the résumé Highlights line. The audit snapshot
 `profile-automation/total-stars.json` lists every repository with stars;
 `updated_on` changes only when a count does. A failed read, or half the stars

@@ -152,8 +152,8 @@ class TotalFollowersTest(unittest.TestCase):
             result, *_ = tf.update(readme, resume, CONFIG, env, NOW, api())
             text = readme.read_text()
             self.assertIn('<img alt="Total followers: 15K+" '
-                          'src="https://apoorvdarshan.com/badges/total-followers/v2/15K%2B.svg">', text)
-            self.assertNotIn('/badges/total-followers/v1/', text)
+                          'src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg">', text)
+            self.assertNotRegex(text, r'/badges/total-followers/v[12]/')
             self.assertIn('Total downloads: 47K+', text)
             tex = resume.read_text()
             self.assertIn(r'\textbf{15K+ total followers} \textnormal{ -- across LinkedIn}', tex)

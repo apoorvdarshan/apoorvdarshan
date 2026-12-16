@@ -219,7 +219,7 @@ def update(readme_path, resume_path, config, env, now, request=fetch):
     check(result['accounts_counted'] > 0, 'No follower counts available')
     result['config_sha256'] = fingerprint
     label = result['badge']
-    image = (f'<img alt="Total followers: {label}" src="https://apoorvdarshan.com/badges/total-followers/v2/'
+    image = (f'<img alt="Total followers: {label}" src="https://apoorvdarshan.com/badges/total-followers/v3/'
              f'{quote(label, safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme_path.read_text())
     check(found == 1, 'Expected one total followers badge in the README header')

@@ -83,7 +83,7 @@ test('user badges preserve the metric and reject invalid input', async () => {
 
 test('the README header follower total renders its own labelled, cacheable badge', async () => {
   for (const label of ['9', '15K+', '1M+']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v2/${encodeURIComponent(label)}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v3/${encodeURIComponent(label)}.svg`), noAssets)
     assert.equal(response.status, 200)
     assert.match(response.headers.get('Cache-Control'), /immutable/)
     const svg = await response.text()
@@ -91,21 +91,21 @@ test('the README header follower total renders its own labelled, cacheable badge
     assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total followers</text>'))
   }
   for (const value of ['bad', '%3Cscript%3E', '1234567890']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v2/${value}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v3/${value}.svg`), noAssets)
     assert.equal(response.status, 404)
   }
 })
 
 test('the README header star total renders its own labelled, cacheable badge', async () => {
   for (const label of ['0', '800+', '1K+']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v2/${encodeURIComponent(label)}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v3/${encodeURIComponent(label)}.svg`), noAssets)
     assert.equal(response.status, 200)
     assert.match(response.headers.get('Cache-Control'), /immutable/)
     const svg = await response.text()
     assert.ok(svg.includes(`<title>Total stars: ${label}</title>`))
     assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total stars</text>'))
   }
-  const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v2/%3Cb%3E.svg`), noAssets)
+  const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v3/%3Cb%3E.svg`), noAssets)
   assert.equal(response.status, 404)
 })
 
@@ -162,8 +162,8 @@ test('the README header totals wear their tiles\' colors at their current URL ve
   // tiles, and GitHub blue for followers, which have no tile.
   const expected = {
     'total-downloads/v2': ['Total downloads', '#8B1A1A', null],
-    'total-followers/v2': ['Total followers', '#1F6FEB', null],
-    'total-stars/v2': ['Total stars', '#e3b341', '#333'],
+    'total-followers/v3': ['Total followers', '#1F6FEB', null],
+    'total-stars/v3': ['Total stars', '#e3b341', '#333'],
     'total-site-visits/v1': ['Total site visits', '#0D7C37', null],
   }
   for (const [path, [title, color, valueColor]] of Object.entries(expected)) {

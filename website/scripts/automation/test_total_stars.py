@@ -75,9 +75,9 @@ class TotalStarsTest(unittest.TestCase):
             {'name': 'crossposter', 'url': 'https://github.com/apoorvdarshan/crossposter', 'stars': 39,
              'archived': True}])
         readme = self.readme.read_text()
-        self.assertIn('<img alt="Total stars: 600+" src="https://apoorvdarshan.com/badges/total-stars/v2/600%2B.svg">',
+        self.assertIn('<img alt="Total stars: 600+" src="https://apoorvdarshan.com/badges/total-stars/v3/600%2B.svg">',
                       readme)
-        self.assertNotIn('/badges/total-stars/v1/', readme)
+        self.assertNotRegex(readme, r'/badges/total-stars/v[12]/')
         self.assertIn('Total downloads: 47K+', readme)
         resume = self.resume.read_text()
         self.assertIn(r'\textbf{600+ total GitHub stars} \textnormal{ -- across my repositories}', resume)
