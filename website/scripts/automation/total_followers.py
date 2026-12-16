@@ -23,7 +23,7 @@ from download_badges import badge, check
 HOSTS = {'api.github.com', 'public.api.bsky.app', 'mastodon.social', 'www.googleapis.com', 'api.daily.dev',
          'decapi.me'}
 HEADER = re.compile(r'<img alt="Total followers: [^"]*" '
-                    r'src="https://apoorvdarshan\.com/badges/total-followers/v1/[^"]*\.svg">')
+                    r'src="https://apoorvdarshan\.com/badges/total-followers/v[0-9]+/[^"]*\.svg">')
 RESUME = re.compile(r'(\\textbf\{)[^{}$\\]+( total followers\})')
 STALE_DAYS = 7
 NOTE = ("Sum of the latest follower count of every account listed here: Apoorv Darshan's social accounts and "
@@ -219,7 +219,7 @@ def update(readme_path, resume_path, config, env, now, request=fetch):
     check(result['accounts_counted'] > 0, 'No follower counts available')
     result['config_sha256'] = fingerprint
     label = result['badge']
-    image = (f'<img alt="Total followers: {label}" src="https://apoorvdarshan.com/badges/total-followers/v1/'
+    image = (f'<img alt="Total followers: {label}" src="https://apoorvdarshan.com/badges/total-followers/v2/'
              f'{quote(label, safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme_path.read_text())
     check(found == 1, 'Expected one total followers badge in the README header')

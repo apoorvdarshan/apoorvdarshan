@@ -19,7 +19,8 @@ from download_badges import badge, check
 USER = 'apoorvdarshan'
 PER_PAGE = 100
 MAX_PAGES = 50
-HEADER = re.compile(r'<img alt="Total stars: [^"]*" src="https://apoorvdarshan\.com/badges/total-stars/v1/[^"]*\.svg">')
+HEADER = re.compile(r'<img alt="Total stars: [^"]*" '
+                    r'src="https://apoorvdarshan\.com/badges/total-stars/v[0-9]+/[^"]*\.svg">')
 RESUME = re.compile(r'(\\textbf\{)[^{}$\\]+( total GitHub stars\})')
 NAME = re.compile(r'[A-Za-z0-9._-]{1,100}')
 NOTE = ("Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are "
@@ -113,7 +114,7 @@ def update(readme_path, resume_path, env, now, request=fetch):
                         f'{account.get("public_repos")}; a repository may have changed during the read')
     result = summarize(rows, saved, now.date().isoformat())
     label = result['badge']
-    image = (f'<img alt="Total stars: {label}" src="https://apoorvdarshan.com/badges/total-stars/v1/'
+    image = (f'<img alt="Total stars: {label}" src="https://apoorvdarshan.com/badges/total-stars/v2/'
              f'{quote(label, safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme_path.read_text())
     check(found == 1, 'Expected one total stars badge in the README header')

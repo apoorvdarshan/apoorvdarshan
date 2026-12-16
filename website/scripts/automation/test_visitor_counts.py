@@ -10,6 +10,7 @@ NOW = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
 BSMASH = 'https://bsmash.apoorvdarshan.com/api/visitors'
 ECLIPSE = 'https://eclipse.apoorvdarshan.com/api/visits'
 README = ('# Hi\n\n<a href="x"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg">'
+          '</a> <a href="y"><img alt="Total site visits: 1" src="https://apoorvdarshan.com/badges/total-site-visits/v1/1.svg">'
           '</a>\n\n## Projects\n<ul>\n'
           '  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong>'
           ' - Voting</li>\n'
@@ -67,7 +68,8 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertEqual([(row['id'], row['visitors'], row['shown']) for row in result['sites']],
                          [('billionaire-smash', 6466, True), ('eclipse-toggle', 58, True), ('inkwind', 13, False)])
         readme = self.readme.read_text()
-        self.assertNotIn('Total visitors', readme)
+        self.assertIn('<a href="y"><img alt="Total site visits: 6K+" '
+                      'src="https://apoorvdarshan.com/badges/total-site-visits/v1/6K%2B.svg"></a>', readme)
         self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
                       'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
         self.assertIn('&amp;v=4"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg">'
@@ -76,6 +78,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('Total stars: 800+', readme)
         resume = self.resume.read_text()
         self.assertNotIn('total website visitors', resume)
+        self.assertNotIn('total site visits', resume)
         self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}} \textnormal{ -- Voting}', resume)
         self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal{ -- Scrolls}', resume)
         saved = json.loads(self.snapshot.read_text())
@@ -197,6 +200,46 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertNotIn('Site visits', readme)
         self.assertIn(r'{billionaire-smash}} $|$ {\small \textcolor{Maroon}{6K+ visitors}} \textnormal{ -- Voting}', resume)
         self.assertNotIn('site visits', resume)
+
+    def test_every_shared_counter_site_counts_toward_the_header_total(self):
+        # healthcare-dashboard has no profile entry: it adds to the total, never gets a tile or résumé count, and a
+        # site with a counter of its own (eclipse-toggle) counts once, from that counter.
+        shared = {'inkwind': 13, 'healthcare-dashboard': 1000, 'eclipse-toggle': 999}
+        result, problems, missing, stale = self.update(counters(shared=shared))
+        self.assertEqual((problems, missing, stale), ([], [], []))
+        self.assertEqual((result['total'], result['badge'], result['sites_counted']), (7537, '7K+', 4))
+        self.assertIn({'id': 'healthcare-dashboard', 'name': 'healthcare-dashboard',
+                       'url': 'https://visits.apoorvdarshan.com/v1/healthcare-dashboard', 'visitors': 1000,
+                       'shown': False, 'checked_on': '2026-12-15', 'counter': 'shared counter'}, result['sites'])
+        readme = self.readme.read_text()
+        self.assertIn('<a href="y"><img alt="Total site visits: 7K+" '
+                      'src="https://apoorvdarshan.com/badges/total-site-visits/v1/7K%2B.svg"></a>', readme)
+        self.assertNotIn('healthcare', readme + self.resume.read_text())
+        # A failed shared counter keeps all its sites at their last counts, profile entry or not.
+        result, problems, missing, stale = self.update(counters(shared=shared, fail={vc.SHARED}), NOW + timedelta(days=1))
+        self.assertEqual((result['total'], missing), (7537, []))
+        self.assertEqual(problems, ['shared counter: OSError: counter down'])
+        # A site taken off the shared counter leaves the total.
+        result, problems, missing, stale = self.update(counters(), NOW + timedelta(days=2))
+        self.assertEqual((result['total'], result['sites_counted'], problems, missing), (6537, 3, [], []))
+        self.assertIn('alt="Total site visits: 6K+"', self.readme.read_text())
+
+    def test_the_header_needs_exactly_one_total_site_visits_badge(self):
+        badge = '<img alt="Total site visits: 1" src="https://apoorvdarshan.com/badges/total-site-visits/v1/1.svg">'
+        for readme in (README.replace(badge, ''), README.replace(badge, badge + ' ' + badge)):
+            self.readme.write_text(readme)
+            with self.assertRaises(ValueError):
+                self.update(counters())
+            self.assertEqual((self.readme.read_text(), self.resume.read_text()), (readme, RESUME))
+            self.assertFalse(self.snapshot.exists())
+
+    def test_the_real_readme_shows_one_visit_total_and_the_resume_none(self):
+        root = Path(vc.__file__).resolve().parents[3]
+        self.assertEqual(len(vc.HEADER.findall((root / 'README.md').read_text())), 1)
+        resume = (root / 'resume/Apoorv_Darshan_Resume.tex').read_text().lower()
+        self.assertNotIn('total site visits', resume)
+        self.assertNotIn('total visitors', resume)
+        self.assertNotIn('total website visitors', resume)
 
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))

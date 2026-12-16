@@ -30,11 +30,14 @@ test('the README header star total reaches the site intro beside the other total
   assert.equal(parseReadme(readme('')).intro.totalStars, '')
 })
 
-test('a project visitor tile reaches the site, and the intro shows no visitor total', () => {
-  const badges = '<a href="z"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg"></a>\n\n'
+test('a project visitor tile reaches the site, and the intro leaves out the header visit total', () => {
+  // Only the README header shows Total site visits; Apoorv keeps it off the site intro.
+  const badges = '<a href="z"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v2/800%2B.svg"></a> <a href="v"><img alt="Total site visits: 15K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/15K%2B.svg"></a>\n\n'
   const entry = '<ul>\n  <li>💰 <strong><a href="https://github.com/apoorvdarshan/billionaire-smash">billionaire-smash</a></strong> <img alt="Visitors: 6K+" src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Head-to-head voting</li>\n</ul>'
   const page = parseReadme(readme(badges).replace('<ul>\n</ul>', entry))
-  assert.equal(page.intro.totalVisitors, undefined)
+  assert.equal(page.intro.totalStars, '800+')
+  assert.deepEqual([page.intro.totalVisitors, page.intro.totalSiteVisits], [undefined, undefined])
+  assert.ok(!JSON.stringify(page.intro).includes('15K'))
   assert.ok(!page.intro.tagline.includes('6K'))
   assert.deepEqual([page.apps[0].visitors, page.apps[0].description, page.apps[0].downloads], ['6K+', 'Head-to-head voting', undefined])
 })

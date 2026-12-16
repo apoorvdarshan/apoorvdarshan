@@ -19,7 +19,7 @@ from download_badges import badge, check
 TILE = re.compile(r'<img\b[^>]*alt="Downloads: ([^"]*)"[^>]*>')
 ENTRY = re.compile(r'<strong><a href="([^"]+)">')
 HEADER = re.compile(r'<img alt="Total downloads: [^"]*" '
-                    r'src="https://apoorvdarshan\.com/badges/total-downloads/v1/[^"]*\.svg">')
+                    r'src="https://apoorvdarshan\.com/badges/total-downloads/v[0-9]+/[^"]*\.svg">')
 RESUME = re.compile(r'(\\textbf\{)[^{}$\\]+( total downloads\})')
 BREAKDOWN = {
     'github_release_downloads': 'GitHub release downloads',
@@ -110,7 +110,7 @@ def main():
                       key=lambda row: (-row['downloads'], row['name'].lower()))
     total = sum(row['downloads'] for row in projects)
     label = badge(total)
-    image = (f'<img alt="Total downloads: {label}" src="https://apoorvdarshan.com/badges/total-downloads/v1/'
+    image = (f'<img alt="Total downloads: {label}" src="https://apoorvdarshan.com/badges/total-downloads/v2/'
              f'{quote(label, safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme)
     check(found == 1, 'Expected one total downloads badge in the README header')

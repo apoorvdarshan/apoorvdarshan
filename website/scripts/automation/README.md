@@ -216,6 +216,18 @@ and let other sources publish. A first-time failure leaves that project's badge
 alone. The workflow publishes valid changes, then fails its final health check.
 This avoids silently green stale-source runs. No source count is clamped upwards.
 
+## Header totals
+
+The README header's four totals are drawn by the site's Worker in the colors of
+their tiles: **Total downloads** maroon (`/badges/total-downloads/v2/`), **Total
+stars** the star badge's GitHub yellow with a dark count
+(`/badges/total-stars/v2/`), **Total site visits** green
+(`/badges/total-site-visits/v1/`) and **Total followers** GitHub blue
+(`/badges/total-followers/v2/`), since no tile matches it. A new look gets a new
+URL version so GitHub's image cache fetches it; each script replaces older
+versions with its current one. The site intro and the résumé show the first
+three totals, not the site visits.
+
 ## Total downloads
 
 `total_downloads.py` runs after the release and Chrome step. It reads the verified
@@ -224,7 +236,7 @@ in the order those steps write README tiles, so a combined count replaces the
 subtotal it already includes and every project counts once. Before writing, it
 checks that each visible `Downloads:` tile shows the label of its exact count and
 that no tile lacks a verified source. It then updates the README header badge
-(served by the Worker at `/badges/total-downloads/v1/<label>.svg`), the résumé
+(served by the Worker at `/badges/total-downloads/v2/<label>.svg`), the résumé
 Highlights line, and `profile-automation/total-downloads.json` (per-project counts;
 `updated_on` changes only when a count does). The site intro reads the badge from
 the README. Any mismatch fails the step, keeps the previous total, and marks the
@@ -235,7 +247,7 @@ run incomplete.
 `total_followers.py` adds the latest follower count of every account in
 `total-followers.json` (Apoorv's social accounts and those of Fud AI, Verceltics
 and Compilm) into the README header **Total followers** badge, served by the
-Worker at `/badges/total-followers/v1/<label>.svg`, and, through the README, the
+Worker at `/badges/total-followers/v2/<label>.svg`, and, through the README, the
 site intro and the résumé Highlights line. Public accounts (GitHub, Bluesky, Mastodon,
 YouTube, daily.dev, and Twitch through decapi.me) are read from public APIs once
 per UTC day; YouTube uses the `YOUTUBE_API_KEY` secret, sent only in the
@@ -261,7 +273,7 @@ run incomplete while the badge still publishes. Run the workflow with
 `total_stars.py` adds up the stars of every public repository the GitHub account
 owns on every refresh run, archived ones included and forks excluded (their stars
 belong to the projects they copy). It updates the README header **Total stars**
-badge (`/badges/total-stars/v1/<label>.svg`), through the README the site intro,
+badge (`/badges/total-stars/v2/<label>.svg`), through the README the site intro,
 and the résumé Highlights line. The audit snapshot
 `profile-automation/total-stars.json` lists every repository with stars;
 `updated_on` changes only when a count does. A failed read, or half the stars
@@ -291,10 +303,13 @@ and go away below that. An app project, whose README entry has a download tile,
 shows the same count as **Site visits** (`/badges/site-visits/v1/<label>.svg`,
 `N site visits` on the site and résumé) so it is never read as app users; the
 kind follows the entry, so a project that gains or loses a download tile switches
-on the next run. No visitor total is shown in the README header, the
-site intro or the résumé: Apoorv removed it because, beside the site's own
-footer count, it read as that site's count. The audit snapshot, which keeps the
-sum, is
+on the next run. The README header's green **Total site visits** badge
+(`/badges/total-site-visits/v1/<label>.svg`) adds up every site on the shared
+counter, healthcare-dashboard and sidebar-menu-panel included, plus the two
+built-in counters. Only the README header shows that total: Apoorv removed it
+from the site intro and the résumé because, beside the site's own footer count,
+it read as that site's count. The audit snapshot, which lists every counted site
+(one without a profile entry links its counter) and the sum, is
 `profile-automation/visitor-counts.json`; `updated_on` changes only when a count
 does. A counter that cannot be read, or reads lower than before, keeps its last
 count; one never read, or not read for 7 days, fails the step and marks the run

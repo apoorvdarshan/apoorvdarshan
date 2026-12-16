@@ -52,7 +52,7 @@ test('badge routing preserves normal assets and the resume PDF response', async 
 
 test('the README header total renders its own labelled, cacheable badge', async () => {
   for (const label of ['9', '40K+', '1M+']) {
-    const url = `${origin}/badges/total-downloads/v1/${encodeURIComponent(label)}.svg`
+    const url = `${origin}/badges/total-downloads/v2/${encodeURIComponent(label)}.svg`
     const response = await worker.fetch(new Request(url), noAssets)
     assert.equal(response.status, 200)
     assert.match(response.headers.get('Content-Type'), /^image\/svg\+xml/)
@@ -63,7 +63,7 @@ test('the README header total renders its own labelled, cacheable badge', async 
     assert.ok(svg.includes('fill="#8B1A1A"'))
   }
   for (const value of ['bad', '%3Cscript%3E', '1234567890']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-downloads/v1/${value}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-downloads/v2/${value}.svg`), noAssets)
     assert.equal(response.status, 404)
   }
   // Project tiles keep their arrow-only left side.
@@ -83,7 +83,7 @@ test('user badges preserve the metric and reject invalid input', async () => {
 
 test('the README header follower total renders its own labelled, cacheable badge', async () => {
   for (const label of ['9', '15K+', '1M+']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v1/${encodeURIComponent(label)}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v2/${encodeURIComponent(label)}.svg`), noAssets)
     assert.equal(response.status, 200)
     assert.match(response.headers.get('Cache-Control'), /immutable/)
     const svg = await response.text()
@@ -91,21 +91,21 @@ test('the README header follower total renders its own labelled, cacheable badge
     assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total followers</text>'))
   }
   for (const value of ['bad', '%3Cscript%3E', '1234567890']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v1/${value}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-followers/v2/${value}.svg`), noAssets)
     assert.equal(response.status, 404)
   }
 })
 
 test('the README header star total renders its own labelled, cacheable badge', async () => {
   for (const label of ['0', '800+', '1K+']) {
-    const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v1/${encodeURIComponent(label)}.svg`), noAssets)
+    const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v2/${encodeURIComponent(label)}.svg`), noAssets)
     assert.equal(response.status, 200)
     assert.match(response.headers.get('Cache-Control'), /immutable/)
     const svg = await response.text()
     assert.ok(svg.includes(`<title>Total stars: ${label}</title>`))
     assert.ok(svg.includes('lengthAdjust="spacingAndGlyphs">total stars</text>'))
   }
-  const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v1/%3Cb%3E.svg`), noAssets)
+  const response = await worker.fetch(new Request(`${origin}/badges/total-stars/v2/%3Cb%3E.svg`), noAssets)
   assert.equal(response.status, 404)
 })
 
@@ -153,6 +153,39 @@ test('every badge kind reaches the Worker before the static site', () => {
   // Without a run_worker_first entry, Cloudflare serves the single-page app's HTML for the badge URL.
   const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8')
   const runWorkerFirst = JSON.parse(config.match(/"run_worker_first":\s*(\[[^\]]*\])/)[1])
-  assert.ok(BADGE_KINDS.includes('site-visits') && BADGE_KINDS.includes('visitors'))
+  assert.ok(['site-visits', 'visitors', 'total-site-visits'].every(kind => BADGE_KINDS.includes(kind)))
   for (const kind of BADGE_KINDS) assert.ok(runWorkerFirst.includes(`/badges/${kind}/*`), kind)
+})
+
+test('the README header totals wear their tiles\' colors at their current URL versions', async () => {
+  // Maroon like the download tiles, GitHub yellow with a dark count like the star tiles, green like the visitor
+  // tiles, and GitHub blue for followers, which have no tile.
+  const expected = {
+    'total-downloads/v2': ['Total downloads', '#8B1A1A', null],
+    'total-followers/v2': ['Total followers', '#1F6FEB', null],
+    'total-stars/v2': ['Total stars', '#e3b341', '#333'],
+    'total-site-visits/v1': ['Total site visits', '#0D7C37', null],
+  }
+  for (const [path, [title, color, valueColor]] of Object.entries(expected)) {
+    const response = await worker.fetch(new Request(`${origin}/badges/${path}/15K%2B.svg`), noAssets)
+    assert.equal(response.status, 200, path)
+    assert.match(response.headers.get('Content-Type'), /^image\/svg\+xml/)
+    assert.match(response.headers.get('Cache-Control'), /immutable/)
+    const svg = await response.text()
+    assert.ok(svg.includes(`<title>${title}: 15K+</title>`), path)
+    assert.ok(svg.includes('<path fill="#555"') && svg.includes(`<path fill="${color}"`), path)
+    assert.ok(svg.includes('<g fill="#fff"'), path)
+    const count = svg.match(/<text [^>]*>15K\+<\/text>/)[0]
+    if (valueColor) assert.ok(count.includes(` fill="${valueColor}"`), path)
+    else assert.ok(!count.includes('fill='), path)
+  }
+  const visits = await (await worker.fetch(new Request(`${origin}/badges/total-site-visits/v1/15K%2B.svg`), noAssets)).text()
+  assert.ok(visits.includes('lengthAdjust="spacingAndGlyphs">total site visits</text>'))
+  // The old v1 URLs of the first three totals keep working; bad labels and unknown versions never render.
+  for (const kind of ['total-downloads', 'total-followers', 'total-stars']) {
+    assert.equal((await worker.fetch(new Request(`${origin}/badges/${kind}/v1/15K%2B.svg`), noAssets)).status, 200, kind)
+  }
+  for (const value of ['v1/bad', 'v1/%3Cb%3E', 'v1/1234567890', 'v3/15K%2B']) {
+    assert.equal((await worker.fetch(new Request(`${origin}/badges/total-site-visits/${value}.svg`), noAssets)).status, 404, value)
+  }
 })

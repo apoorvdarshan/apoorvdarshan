@@ -1,13 +1,14 @@
-"""Visitors of Apoorv's websites, for the README tiles, the site and the résumé.
+"""Visitors of Apoorv's websites, for the README tiles and header total, the site and the résumé.
 
 Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
 (visit-counter/ in this repository) for the sites without one of their own, and the counters built into
 eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
 A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors: as site
 visits for an app project (its README entry has a download tile), so it is never read as app users, and as visitors
-for everything else. No visitor total is shown anywhere (Apoorv's choice); the snapshot keeps the sum for the audit. A counter that
-cannot be read, or that reads lower than before (a reset), keeps its last count, so a failure never shows a
-lower number.
+for everything else. The README header's Total site visits badge adds up every site on the shared counter (those
+without a profile entry too) and the two built-in counters; Apoorv keeps that total off the site intro and the
+résumé, where it read as the site's own count. A counter that cannot be read, or that reads lower than before (a
+reset), keeps its last count, so a failure never shows a lower number.
 """
 import json
 import os
@@ -31,12 +32,17 @@ LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(
 TILE = re.compile(r' <img alt="(?:Visitors|Site visits): [^"]*" '
                   r'src="https://apoorvdarshan\.com/badges/(?:visitors|site-visits)/v[0-9]+/[^"]*\.svg">')
 RESUME_COUNT = re.compile(r' \$\|\$ \{\\small \\textcolor\{Maroon\}\{[^{}]+ (?:visitors|site visits)\}\}')
+# The README header total. Its URL version changes only with the badge's look, so GitHub's image cache refetches it.
+HEADER = re.compile(r'<img alt="Total site visits: [^"]*" '
+                    r'src="https://apoorvdarshan\.com/badges/total-site-visits/v[0-9]+/[^"]*\.svg">')
 # An app project's README entry has a download tile.
 DOWNLOADS = re.compile(r'<img alt="Downloads: [^"]*"')
-NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: the "
-        'shared counter at visits.apoorvdarshan.com or the counter built into the site. Each counter started from '
-        'the visits its site had before it (Cloudflare Web Analytics and Google Search data) and counts a browser '
-        f'at most once a day. A project shows its count once it reaches {SHOW_AT} visitors. A counter that cannot '
+NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: every "
+        'site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counters '
+        'built into eclipse-toggle and billionaire-smash. The README header shows it as Total site visits. Each '
+        'counter started from the visits its site had before it (Cloudflare Web Analytics and Google Search data) '
+        f'and counts a browser at most once a day. A project shows its count once it reaches {SHOW_AT} visitors; a '
+        'site without a profile entry is counted but never shown, and its url is its counter. A counter that cannot '
         'be read, or reads lower than before, keeps its last count.')
 
 
@@ -85,29 +91,40 @@ def validate(config):
 
 
 def read(sites, request):
-    """Fresh counts by site id, and a problem for every counter that failed."""
-    counts, problems = {}, []
-    shared = [key for key, site in sites.items() if site['counter'] == 'shared']
-    if shared:
-        try:
-            listed = json.loads(request(SHARED)).get('sites')
-            check(isinstance(listed, dict), 'The shared counter listed no sites')
-        except Exception as error:  # Any failure keeps the last counts.
-            problems.append(f'shared counter: {type(error).__name__}: {error}')
-        else:
-            for key in shared:
-                try:
-                    check(key in listed, 'not on the shared counter')
-                    counts[key] = whole(listed[key], key)
-                except ValueError as error:
-                    problems.append(f'{key}: {error}')
+    """Fresh counts by site id, the shared-counter sites without a profile entry, and a problem for every counter
+    that failed.
+
+    The shared counter is always read, since every site on it counts toward the header total. The extra ids are None
+    when it could not be read.
+    """
+    counts, extra, problems = {}, None, []
+    try:
+        listed = json.loads(request(SHARED)).get('sites')
+        check(isinstance(listed, dict), 'The shared counter listed no sites')
+    except Exception as error:  # Any failure keeps the last counts.
+        problems.append(f'shared counter: {type(error).__name__}: {error}')
+    else:
+        extra = []
+        problems += [f'{key}: not on the shared counter' for key, site in sites.items()
+                     if site['counter'] == 'shared' and key not in listed]
+        for key, value in listed.items():
+            if key in sites and sites[key]['counter'] != 'shared':
+                continue  # A site with a counter of its own counts once, from that counter.
+            try:
+                check(ID.fullmatch(key), f'Invalid site id on the shared counter: {key!r}')
+                counts[key] = whole(value, key)
+            except ValueError as error:
+                problems.append(f'{key}: {error}')
+            else:
+                if key not in sites:
+                    extra.append(key)
     for key, site in sites.items():
         if site['counter'] != 'shared':
             try:
                 counts[key] = whole(json.loads(request(site['counter'])).get(site['field']), key)
             except Exception as error:  # Any failure keeps the last count.
                 problems.append(f'{key}: {type(error).__name__}: {error}')
-    return counts, problems
+    return counts, extra, problems
 
 
 def merge(sites, saved, counts, problems, today):
@@ -180,24 +197,34 @@ def update(readme_path, resume_path, config, now, request=fetch):
     snapshot_path = readme_path.parent / 'profile-automation/visitor-counts.json'
     saved = json.loads(snapshot_path.read_text()) if snapshot_path.exists() else {}
     today = now.date().isoformat()
-    counts, problems = read(sites, request)
-    rows = merge(sites, saved, counts, problems, today)
+    counts, extra, problems = read(sites, request)
+    if extra is None:
+        # The shared counter could not be read: its sites without a profile entry keep their last counts too.
+        extra = [row['id'] for row in saved.get('sites', [])
+                 if isinstance(row, dict) and isinstance(row.get('id'), str) and ID.fullmatch(row['id'])
+                 and row['id'] not in sites and row.get('counter') == 'shared counter']
+    keys = [*sites, *extra]
+    rows = merge(keys, saved, counts, problems, today)
     check(rows, 'No visitor counts available')
     ordered = sorted(
         ({'id': key, 'name': sites[key]['name'], 'url': sites[key]['site'], 'visitors': rows[key]['visitors'],
           'shown': rows[key]['visitors'] >= SHOW_AT, 'checked_on': rows[key]['checked_on'],
           'counter': 'shared counter' if sites[key]['counter'] == 'shared' else "the site's own counter"}
-         for key in sites if key in rows),
+         if key in sites else
+         # A shared-counter site without a profile entry counts toward the total but never gets a tile.
+         {'id': key, 'name': key, 'url': f'{SHARED}/{key}', 'visitors': rows[key]['visitors'], 'shown': False,
+          'checked_on': rows[key]['checked_on'], 'counter': 'shared counter'}
+         for key in keys if key in rows),
         key=lambda row: (-row['visitors'], row['name'].lower()))
     total = sum(row['visitors'] for row in ordered)
-    missing = [key for key in sites if key not in rows]
+    missing = [key for key in keys if key not in rows]
     oldest = (now.date() - timedelta(days=STALE_DAYS)).isoformat()
     stale = [row['id'] for row in ordered if row['checked_on'] < oldest]
     unchanged = ({row.get('id'): row.get('visitors') for row in saved.get('sites', []) if isinstance(row, dict)}
                  == {row['id']: row['visitors'] for row in ordered})
     result = {
         'version': 1,
-        'metric': "visitors of Apoorv Darshan's websites, from each site's own visit counter",
+        'metric': "site visits across Apoorv Darshan's websites, from each site's own visit counter",
         'total': total,
         'badge': badge(total),
         'show_at': SHOW_AT,
@@ -208,7 +235,13 @@ def update(readme_path, resume_path, config, now, request=fetch):
         'sites': ordered,
     }
     readme, resume = readme_path.read_text(), resume_path.read_text()
+    image = (f'<img alt="Total site visits: {result["badge"]}" src="https://apoorvdarshan.com/badges/'
+             f'total-site-visits/v1/{quote(result["badge"], safe="")}.svg">')
+    readme, found = HEADER.subn(lambda _: image, readme)
+    check(found == 1, 'Expected one total site visits badge in the README header')
     for row in ordered:
+        if row['id'] not in sites:
+            continue  # No profile entry, so no tile.
         label = badge(row['visitors']) if row['shown'] else None
         readme, unit = set_tile(readme, sites[row['id']], label)
         resume = set_resume_count(resume, sites[row['id']], label, unit)
@@ -228,7 +261,7 @@ def main():
     readme_path = Path(os.environ.get('PROFILE_README_PATH', '../README.md'))
     resume_path = Path(os.environ.get('PROFILE_RESUME_PATH', '../resume/Apoorv_Darshan_Resume.tex'))
     result, problems, missing, stale = update(readme_path, resume_path, config, datetime.now(timezone.utc))
-    lines = [f'## Total website visitors: {result["total"]:,} ({result["badge"]})', '',
+    lines = [f'## Total site visits: {result["total"]:,} ({result["badge"]})', '',
              f'A project shows its count from {SHOW_AT} visitors.', '',
              '| Site | Visitors | Shown | Counter | Last read |', '| --- | ---: | --- | --- | --- |']
     lines += [f'| [{row["name"]}]({row["url"]}) | {row["visitors"]:,} | {"yes" if row["shown"] else "no"} | '

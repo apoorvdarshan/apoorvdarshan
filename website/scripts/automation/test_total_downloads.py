@@ -97,7 +97,8 @@ class TotalDownloadsTest(unittest.TestCase):
         self.assertEqual(result['projects'][-1]['source'], 'itch.io downloads + Google Play first-time downloads')
         readme = self.readme.read_text()
         self.assertIn('<a href="https://example.com/audit"><img alt="Total downloads: 2K+" '
-                      'src="https://apoorvdarshan.com/badges/total-downloads/v1/2K%2B.svg"></a>', readme)
+                      'src="https://apoorvdarshan.com/badges/total-downloads/v2/2K%2B.svg"></a>', readme)
+        self.assertNotIn('/badges/total-downloads/v1/', readme)
         self.assertIn(tile('1K+'), readme)  # Project tiles are left to their own steps.
         resume = self.resume.read_text()
         self.assertIn('\\textbf{2K+ total downloads} \\textnormal{ -- across my apps}', resume)
