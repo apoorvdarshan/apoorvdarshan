@@ -70,6 +70,7 @@
           .then(() => image.setAttribute('data-ready', ''))
         const gates = new WeakMap()
         const gate = (image) => {
+          if (!image.getAttribute('src') && !image.getAttribute('srcset')) return
           const key = image.getAttribute('src') + '|' + image.getAttribute('srcset')
           if (gates.get(image) === key) return
           gates.set(image, key)
@@ -108,6 +109,7 @@
         const scan = () => {
           for (const image of document.images) {
             if (tracked.has(image) || image.hasAttribute('data-ready')) continue
+            if (!image.getAttribute('src') && !image.getAttribute('srcset')) continue
             if (image.loading === 'lazy') {
               const box = image.getBoundingClientRect()
               if (!box.width || box.bottom < 0 || box.top > innerHeight) continue

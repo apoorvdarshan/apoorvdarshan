@@ -448,16 +448,39 @@ function PageHeading({ title, children }) {
 
 // The contribution snake (Platane/snk), redrawn every six hours by the profile refresh
 // in the site's colours and served from /snake/. One drawing per theme follows the theme
-// switch; with reduced motion a still frame is shown instead. Loaded lazily, so it
-// never competes with the top of the page; it fades in whole once decoded.
+// switch; with reduced motion a still frame is shown instead. It starts loading only
+// after the page's load event, at the first idle moment, so it stays off the critical
+// path; the progress bar waits for it until it has decoded, then it fades in whole.
 const SNAKE_ALT = 'A snake eating Apoorv Darshan’s GitHub contribution squares'
 function GitHubActivity() {
+  const [go, setGo] = useState(false)
+  const images = useRef([])
+  const finished = useRef(null)
+
+  useEffect(() => {
+    holdSplash(new Promise((resolve) => { finished.current = resolve }))
+    let cancelled = false
+    const idle = window.requestIdleCallback || ((callback) => setTimeout(callback, 1))
+    const start = () => idle(() => { if (!cancelled) setGo(true) }, { timeout: 1500 })
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => { cancelled = true; window.removeEventListener('load', start); finished.current?.() }
+  }, [])
+
+  useEffect(() => {
+    if (!go) return
+    Promise.all(images.current.filter(Boolean).map((image) => (image.complete ? Promise.resolve() : new Promise((resolve) => {
+      image.addEventListener('load', resolve, { once: true })
+      image.addEventListener('error', resolve, { once: true })
+    })).then(() => image.decode?.().catch(() => {})))).then(() => finished.current?.())
+  }, [go])
+
   return (
     <ExternalLink className="activity-link" href="https://github.com/apoorvdarshan">
-      {['light', 'dark'].map((theme) => (
+      {['light', 'dark'].map((theme, index) => (
         <picture key={theme}>
-          <source media="(prefers-reduced-motion: reduce)" srcSet={`/snake/site-${theme}-static.svg`} />
-          <img className={`activity-graph activity-graph-${theme}`} src={`/snake/site-${theme}.svg`} alt={SNAKE_ALT} width="880" height="192" loading="lazy" fetchPriority="low" decoding="async" />
+          {go && <source media="(prefers-reduced-motion: reduce)" srcSet={`/snake/site-${theme}-static.svg`} />}
+          <img ref={(image) => { images.current[index] = image }} className={`activity-graph activity-graph-${theme}`} src={go ? `/snake/site-${theme}.svg` : undefined} alt={SNAKE_ALT} width="880" height="192" fetchPriority="low" decoding="async" />
         </picture>
       ))}
     </ExternalLink>
