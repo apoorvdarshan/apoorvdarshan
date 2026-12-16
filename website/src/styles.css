@@ -276,18 +276,10 @@ blockquote { margin: 0; padding: 0; font-style: italic; }
 }
 
 
-/* Desktop: keep Apps/Games/Extensions/Projects/Open-source rows to one line */
-@media screen and (min-width: 992px) {
-  .entry-list li .entry-body,
-  .detail-list li .entry-body {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .entry-summary {
-    /* stay inline with the title on one line */
-  }
-}
+/* Descriptions start their own line under the name and counts at every width,
+   so nothing is cut off. */
+.icon-list .entry-summary { display: block; margin-top: .1em; }
+.icon-list .entry-dash { display: none; }
 
 @media screen and (max-width: 991px) {
   .container { width: 80%; max-width: none; padding-inline: 10px; }
@@ -406,7 +398,8 @@ h2 { margin-bottom: .75em; font-size: 1.3em; letter-spacing: -.01em; }
   .icon-list li:active { transform: translateY(0); box-shadow: 0 0 0 1px var(--rule); }
   .row-hint { display: block; position: absolute; top: 50%; right: .75em; z-index: 2; padding: .38em .8em .4em; border-radius: 2rem; background: var(--text); color: var(--background); font-family: var(--ui); font-size: .56em; font-weight: 600; letter-spacing: .01em; line-height: 1; white-space: nowrap; opacity: 0; transform: translate(6px, -50%); pointer-events: none; transition: opacity .16s ease, transform .2s ease; }
   .icon-list li:hover .row-hint { opacity: 1; transform: translate(0, -50%); }
-  .icon-list li:hover .entry-body { padding-right: 4.6em; }
+  /* Room for the click label, kept always so text never reflows on hover. */
+  .icon-list li .entry-body { padding-right: 5.2em; }
 }
 .icon-list li:has(.entry-body > a:first-of-type:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .icon-list + .after-list, .org-list + .after-list { margin-left: 0; }
