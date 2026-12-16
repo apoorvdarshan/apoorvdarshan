@@ -309,9 +309,10 @@ kind follows the entry, so a project that gains or loses a download tile switche
 on the next run. The README header's green **Total site visits** badge
 (`/badges/total-site-visits/v1/<label>.svg`) adds up every site on the shared
 counter, healthcare-dashboard and sidebar-menu-panel included, plus the two
-built-in counters. Only the README header shows that total: Apoorv removed it
-from the site intro and the résumé because, beside the site's own footer count,
-it read as that site's count. The audit snapshot, which lists every counted site
+built-in counters. The same run writes that total to the résumé's Highlights
+line, and the site intro reads it from the README beside the downloads,
+followers and stars totals, so all three always match (Apoorv asked for it back
+on 2026-12-16). The audit snapshot, which lists every counted site
 (one without a profile entry links its counter) and the sum, is
 `profile-automation/visitor-counts.json`; `updated_on` changes only when a count
 does. A counter that cannot be read, or reads lower than before, keeps its last

@@ -1,13 +1,13 @@
-"""Visitors of Apoorv's websites, for the README tiles and header total, the site and the résumé.
+"""Visitors of Apoorv's websites, for the README tiles and the site visits total, the site and the résumé.
 
 Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
 (visit-counter/ in this repository) for the sites without one of their own, and the counters built into
 eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
 A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors: as site
 visits for an app project (its README entry has a download tile), so it is never read as app users, and as visitors
-for everything else. The README header's Total site visits badge adds up every site on the shared counter (those
-without a profile entry too) and the two built-in counters; Apoorv keeps that total off the site intro and the
-résumé, where it read as the site's own count. A counter that cannot be read, or that reads lower than before (a
+for everything else. The Total site visits figure adds up every site on the shared counter (those without a profile
+entry too) and the two built-in counters. It is written to the README header badge and the résumé's Highlights
+line in the same run, and the site intro reads it from the README, so all three always agree. A counter that cannot be read, or that reads lower than before (a
 reset), keeps its last count, so a failure never shows a lower number.
 """
 import json
@@ -36,11 +36,14 @@ RESUME_COUNT = re.compile(r' \$\|\$ \{\\small (?:\\textcolor\{Maroon\}\{[^{}$]+ 
 # The README header total. Its URL version changes only with the badge's look, so GitHub's image cache refetches it.
 HEADER = re.compile(r'<img alt="Total site visits: [^"]*" '
                     r'src="https://apoorvdarshan\.com/badges/total-site-visits/v[0-9]+/[^"]*\.svg">')
+# The résumé's Highlights line for the same total.
+RESUME_TOTAL = re.compile(r'(\\textbf\{)[^{}$\\]+( total site visits\})')
 # An app project's README entry has a download tile.
 DOWNLOADS = re.compile(r'<img alt="Downloads: [^"]*"')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: every "
         'site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counters '
-        'built into eclipse-toggle and billionaire-smash. The README header shows it as Total site visits. Each '
+        'built into eclipse-toggle and billionaire-smash. The README header, the site intro and the résumé show it as '
+        'total site visits. Each '
         'counter started from the visits its site had before it (Cloudflare Web Analytics and Google Search data) '
         f'and counts a browser at most once a day. A project shows its count once it reaches {SHOW_AT} visitors; a '
         'site without a profile entry is counted but never shown, and its url is its counter. A counter that cannot '
@@ -240,6 +243,8 @@ def update(readme_path, resume_path, config, now, request=fetch):
              f'total-site-visits/v1/{quote(result["badge"], safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme)
     check(found == 1, 'Expected one total site visits badge in the README header')
+    resume, found = RESUME_TOTAL.subn(lambda match: match[1] + result['badge'] + match[2], resume)
+    check(found == 1, 'Expected one total site visits line in the resume')
     for row in ordered:
         if row['id'] not in sites:
             continue  # No profile entry, so no tile.

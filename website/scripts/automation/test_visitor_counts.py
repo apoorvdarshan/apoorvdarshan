@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -19,7 +20,8 @@ README = ('# Hi\n\n<a href="x"><img alt="Total stars: 800+" src="https://apoorvd
           ' - Toggle</li>\n'
           '  <li>🖋 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Scrolls</li>\n'
           '</ul>\n')
-RESUME = (r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/billionaire-smash}{billionaire-smash}}'
+RESUME = (r'\resumeProjectHeading{\textbf{1 total site visits} \textnormal{ -- across my websites}}{}' '\n'
+          r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/billionaire-smash}{billionaire-smash}}'
           r' \textnormal{ -- Voting}}{}' '\n'
           r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/inkwind}{inkwind}} $|$ {\small '
           r'$\bigstar$ 3 stars} \textnormal{ -- Scrolls}}{}' '\n')
@@ -77,8 +79,8 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('inkwind</a></strong> - Scrolls', readme)
         self.assertIn('Total stars: 800+', readme)
         resume = self.resume.read_text()
+        self.assertIn(r'\textbf{6K+ total site visits}', resume)
         self.assertNotIn('total website visitors', resume)
-        self.assertNotIn('total site visits', resume)
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
         self.assertIn(r'{inkwind}} $|$ {\small $\bigstar$ 3 stars} \textnormal{ -- Scrolls}', resume)
         saved = json.loads(self.snapshot.read_text())
@@ -199,7 +201,7 @@ class VisitorCountsTest(unittest.TestCase):
                       'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
         self.assertNotIn('Site visits', readme)
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
-        self.assertNotIn('site visits', resume)
+        self.assertNotIn('site visits}', resume.replace('total site visits}', ''))
 
     def test_every_shared_counter_site_counts_toward_the_header_total(self):
         # healthcare-dashboard has no profile entry: it adds to the total, never gets a tile or résumé count, and a
@@ -223,6 +225,7 @@ class VisitorCountsTest(unittest.TestCase):
         result, problems, missing, stale = self.update(counters(), NOW + timedelta(days=2))
         self.assertEqual((result['total'], result['sites_counted'], problems, missing), (6537, 3, [], []))
         self.assertIn('alt="Total site visits: 6K+"', self.readme.read_text())
+        self.assertIn(r'\textbf{6K+ total site visits}', self.resume.read_text())
 
     def test_the_header_needs_exactly_one_total_site_visits_badge(self):
         badge = '<img alt="Total site visits: 1" src="https://apoorvdarshan.com/badges/total-site-visits/v1/1.svg">'
@@ -233,13 +236,24 @@ class VisitorCountsTest(unittest.TestCase):
             self.assertEqual((self.readme.read_text(), self.resume.read_text()), (readme, RESUME))
             self.assertFalse(self.snapshot.exists())
 
-    def test_the_real_readme_shows_one_visit_total_and_the_resume_none(self):
+    def test_the_resume_needs_exactly_one_total_site_visits_line(self):
+        line = r'\resumeProjectHeading{\textbf{1 total site visits} \textnormal{ -- across my websites}}{}' '\n'
+        for resume in (RESUME.replace(line, ''), RESUME.replace(line, line + line)):
+            self.resume.write_text(resume)
+            with self.assertRaises(ValueError):
+                self.update(counters())
+            # Nothing is written when the résumé check fails, so the README badge and résumé never disagree.
+            self.assertEqual((self.readme.read_text(), self.resume.read_text()), (README, resume))
+            self.assertFalse(self.snapshot.exists())
+
+    def test_the_real_readme_and_resume_show_the_same_visit_total(self):
         root = Path(vc.__file__).resolve().parents[3]
-        self.assertEqual(len(vc.HEADER.findall((root / 'README.md').read_text())), 1)
-        resume = (root / 'resume/Apoorv_Darshan_Resume.tex').read_text().lower()
-        self.assertNotIn('total site visits', resume)
-        self.assertNotIn('total visitors', resume)
-        self.assertNotIn('total website visitors', resume)
+        readme = (root / 'README.md').read_text()
+        self.assertEqual(len(vc.HEADER.findall(readme)), 1)
+        label = re.search(r'<img alt="Total site visits: ([^"]+)"', readme)[1]
+        totals = vc.RESUME_TOTAL.findall((root / 'resume/Apoorv_Darshan_Resume.tex').read_text())
+        self.assertEqual(len(totals), 1)
+        self.assertIn(rf'\textbf{{{label} total site visits}}', (root / 'resume/Apoorv_Darshan_Resume.tex').read_text())
 
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
