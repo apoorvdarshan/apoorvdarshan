@@ -635,10 +635,3 @@ main article > section:has(> h2) > h2::before { color: var(--sec); font-weight: 
 .action-internal::after { content: none; }
 
 
-@media screen and (max-width: 600px) {
-  .hero { padding-top: .4rem; }
-  .hero-name { font-size: 2.7em; }
-  .hero-statement { font-size: 1.12em; }
-  .hero-stat dd { font-size: 1.75em; }
-  .hero-actions .action-button { font-size: .78em; }
-}
