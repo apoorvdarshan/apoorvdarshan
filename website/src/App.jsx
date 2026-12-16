@@ -601,7 +601,7 @@ function HomePage({ navigate }) {
   return (
     <>
       <section className="intro">
-        <p>Apoorv Darshan is an AI-powered builder in Delhi, building web apps, mobile apps, bots, APIs, and everything in between.</p>
+        <h1 className="visually-hidden">Apoorv Darshan</h1>
         <p className="intro-deck">{profile.intro.statement}</p>
         {INTRO_TOTALS.length > 0 && (
           <p className="intro-total">

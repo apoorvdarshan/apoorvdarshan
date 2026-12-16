@@ -380,7 +380,6 @@ button, summary, label, .toggle-switch { cursor: pointer; }
 :root[data-theme='dark'] .toggle-moon { color: var(--background); }
 
 /* Intro: the first sentence is the headline of the page. */
-.intro p:first-child { max-width: 21em; margin-bottom: .55em; font-size: 1.9em; line-height: 1.16; letter-spacing: -.018em; text-wrap: balance; }
 .intro-deck { color: var(--secondary); font-size: 1.05em; }
 .intro-total { margin-top: 1.1em; }
 main section + section { margin-top: 3rem; }
@@ -428,7 +427,6 @@ h2 { margin-bottom: .75em; font-size: 1.3em; letter-spacing: -.01em; }
   main section:has(> h2) > :not(h2) { grid-column: 2; }
   main article > section:not(:has(> h2)):not(.intro, .page-heading, .content-heading),
   main article > .crumbs { padding-left: calc(var(--gutter) + var(--gap)); }
-  .intro p:first-child { font-size: 2.35em; }
   .intro { margin-bottom: 1.2rem; }
   .page-heading, .content-page .content-heading { padding-left: calc(var(--gutter) + var(--gap)); }
   main section + section { margin-top: 3.6rem; }
@@ -438,14 +436,12 @@ h2 { margin-bottom: .75em; font-size: 1.3em; letter-spacing: -.01em; }
 
 @media screen and (max-width: 991px) {
   .container { width: 88%; }
-  .intro p:first-child { font-size: 1.55em; }
 }
 @media screen and (max-width: 479px) {
   .container { width: 100%; padding-inline: 18px; }
   .header { margin-bottom: 1.8rem; }
   .header-name { font-size: 1.12em; }
   .home-link { padding: .38em .7em .4em; font-size: .56em; }
-  .intro p:first-child { font-size: 1.42em; }
   main section + section { margin-top: 2.4rem; }
 }
 @media screen and (max-width: 399px) {
