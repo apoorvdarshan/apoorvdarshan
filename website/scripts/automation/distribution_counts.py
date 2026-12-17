@@ -160,6 +160,15 @@ def update_copy(readme, resume, item, label, users=False):
     return readme, ''.join(rows)
 
 
+def npm_total(names, packages):
+    if isinstance(names, str):
+        names = [names]
+    check(len(names) == len(set(names)), 'Duplicate npm package')
+    counts = [packages[name]['downloads'] for name in names]
+    check(all(type(n) is int and n >= 0 for n in counts), 'Invalid saved npm count')
+    return sum(counts)
+
+
 def main():
     config = json.loads(Path(__file__).with_name('distribution-counts.json').read_text())
     readme_path = Path(os.environ.get('PROFILE_README_PATH', '../README.md'))
@@ -199,8 +208,7 @@ def main():
             total = result['count']
             breakdown = {'github_release_downloads': total} if kind == 'releases' else {'chrome_installs': total}
             if item.get('npm'):
-                number = npm['packages'][item['npm']]['downloads']
-                check(type(number) is int and number >= 0, 'Invalid saved npm count')
+                number = npm_total(item['npm'], npm['packages'])
                 total += number
                 breakdown['npm_downloads'] = number
                 result['npm_as_of'] = npm['as_of']

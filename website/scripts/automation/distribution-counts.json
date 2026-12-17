@@ -3,8 +3,8 @@
     {
       "name": "opencode-extension",
       "repo": "apoorvdarshan/opencode-extension",
-      "asset_pattern": "(?:apoorvdarshan-)?opencode-image-gen(?:-v?[0-9][0-9A-Za-z.-]*)?\\.(?:tgz|zip|tar\\.gz)",
-      "npm": "@apoorvdarshan/opencode-image-gen"
+      "asset_pattern": "(?:apoorvdarshan-)?opencode-(?:extension|image-gen)(?:-v?[0-9][0-9A-Za-z.-]*)?\\.(?:tgz|zip|tar\\.gz)",
+      "npm": ["@apoorvdarshan/opencode-extension", "@apoorvdarshan/opencode-image-gen"]
     },
     {
       "name": "opencode-fallback-chains",

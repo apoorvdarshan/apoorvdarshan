@@ -9,6 +9,15 @@ from distribution_counts import chrome_installs, release_count, update_copy
 
 
 class DistributionTests(unittest.TestCase):
+    def test_npm_package_migration_preserves_history_once(self):
+        packages = {'old': {'downloads': 12}, 'new': {'downloads': 3}, 'archived': {'downloads': 8}}
+        self.assertEqual(d.npm_total(['new', 'old'], packages), 15)
+        self.assertEqual(d.npm_total('archived', packages), 8)
+        with self.assertRaises(ValueError):
+            d.npm_total(['old', 'old'], packages)
+        with self.assertRaises(ValueError):
+            d.npm_total(['old', 'new'], {**packages, 'new': {'downloads': -1}})
+
     def test_chrome_installs_sum_pages_and_validate(self):
         item = {'id': 'a' * 32, 'slug': 'app'}
         publisher = 'f362fbdc-fc09-4a49-a6a1-ce7201ff9c1a'

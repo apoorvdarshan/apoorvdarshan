@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "48K+",
+    "totalDownloads": "49K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
     "totalSiteVisits": "15K+"
@@ -165,7 +165,7 @@
       "status": "",
       "marker": "🪂",
       "starBadgeUrl": "",
-      "downloads": "2",
+      "downloads": "200+",
       "metric": "downloads"
     },
     {
@@ -190,11 +190,11 @@
     {
       "name": "OpenCode Extension",
       "url": "https://github.com/apoorvdarshan/opencode-extension",
-      "description": "Plugins for image generation, editing and automatic model fallback",
+      "description": "Generate and edit images or switch models automatically on rate limits",
       "status": "",
       "marker": "🖼️",
       "starBadgeUrl": "",
-      "downloads": "5",
+      "downloads": "400+",
       "metric": "downloads"
     },
     {
@@ -755,7 +755,7 @@
           "status": "",
           "marker": "🪂",
           "starBadgeUrl": "",
-          "downloads": "2",
+          "downloads": "200+",
           "metric": "downloads"
         },
         {
@@ -780,11 +780,11 @@
         {
           "name": "OpenCode Extension",
           "url": "https://github.com/apoorvdarshan/opencode-extension",
-          "description": "Plugins for image generation, editing and automatic model fallback",
+          "description": "Generate and edit images or switch models automatically on rate limits",
           "status": "",
           "marker": "🖼️",
           "starBadgeUrl": "",
-          "downloads": "5",
+          "downloads": "400+",
           "metric": "downloads"
         },
         {

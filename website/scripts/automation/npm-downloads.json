@@ -1,7 +1,8 @@
 {
   "maintainer": "apoorvdarshan",
   "packages": [
-    {"name": "opencode-extension", "package": "@apoorvdarshan/opencode-image-gen", "created": "2026-12-16", "link": "https://github.com/apoorvdarshan/opencode-extension", "distribution_only": true},
+    {"name": "opencode-extension", "package": "@apoorvdarshan/opencode-extension", "created": "2026-12-17", "link": "https://github.com/apoorvdarshan/opencode-extension", "distribution_only": true},
+    {"name": "opencode-extension", "package": "@apoorvdarshan/opencode-image-gen", "created": "2026-12-16", "link": "https://github.com/apoorvdarshan/opencode-image-gen", "distribution_only": true},
     {"name": "opencode-fallback-chains", "package": "@apoorvdarshan/opencode-fallback-chains", "created": "2026-12-16", "link": "https://github.com/apoorvdarshan/opencode-fallback-chains", "distribution_only": true},
     {"name": "coincide", "package": "coincide-mail", "created": "2026-12-05", "link": "https://github.com/apoorvdarshan/coincide", "distribution_only": true},
     {"name": "dot-bridge", "package": "dot-bridge", "created": "2026-11-27", "link": "https://github.com/apoorvdarshan/dot-bridge", "distribution_only": true},

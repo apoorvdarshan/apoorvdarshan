@@ -1,8 +1,8 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 48362,
-  "badge": "48K+",
+  "total": 49534,
+  "badge": "49K+",
   "projects_counted": 21,
   "updated_on": "2026-12-17",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
@@ -16,19 +16,19 @@
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 5733,
+      "downloads": 5774,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "crossposter",
       "link": "https://github.com/apoorvdarshan/crossposter",
-      "downloads": 5043,
+      "downloads": 5079,
       "source": "npm downloads"
     },
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 4806,
+      "downloads": 4848,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -38,16 +38,16 @@
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
+      "name": "coincide",
+      "link": "https://github.com/apoorvdarshan/coincide",
+      "downloads": 1993,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
       "downloads": 1680,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
-    },
-    {
-      "name": "coincide",
-      "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 1609,
-      "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "x-country-filter",
@@ -64,7 +64,7 @@
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 977,
+      "downloads": 984,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -76,13 +76,25 @@
     {
       "name": "Xscore",
       "link": "https://github.com/apoorvdarshan/Xscore",
-      "downloads": 533,
+      "downloads": 542,
       "source": "npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 491,
+      "downloads": 499,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "opencode-extension",
+      "link": "https://github.com/apoorvdarshan/opencode-extension",
+      "downloads": 423,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "opencode-fallback-chains",
+      "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+      "downloads": 229,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -120,18 +132,6 @@
       "link": "https://github.com/apoorvdarshan/lithosai-bar",
       "downloads": 5,
       "source": "GitHub release downloads"
-    },
-    {
-      "name": "opencode-extension",
-      "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 5,
-      "source": "GitHub release downloads + npm downloads"
-    },
-    {
-      "name": "opencode-fallback-chains",
-      "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 2,
-      "source": "GitHub release downloads + npm downloads"
     }
   ]
 }

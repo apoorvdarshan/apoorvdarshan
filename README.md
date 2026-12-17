@@ -1,6 +1,6 @@
 # Hi, I'm Apoorv 👋
 
-<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 48K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/48K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 900+" src="https://apoorvdarshan.com/badges/total-stars/v3/900%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 15K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/15K%2B.svg"></a>
+<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 49K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/49K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 900+" src="https://apoorvdarshan.com/badges/total-stars/v3/900%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 15K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/15K%2B.svg"></a>
 
 > I build things people actually use: apps, tools, and open-source fixes.
 
@@ -36,10 +36,10 @@
 
 ## AI & Agents
 <ul>
-<li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> <img alt="Downloads: 2" src="https://apoorvdarshan.com/badges/downloads/v1/2.svg"> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
+<li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> <img alt="Downloads: 200+" src="https://apoorvdarshan.com/badges/downloads/v1/200%2B.svg"> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
 <li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Done and error status for Rex notifications and clean tab titles for OpenCode in Rex</li>
 <li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
-<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-extension">OpenCode Extension</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - Plugins for image generation, editing and automatic model fallback</li>
+<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-extension">OpenCode Extension</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Generate and edit images or switch models automatically on rate limits</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>
 <li>🌙 <strong><a href="https://github.com/apoorvdarshan/macbook-24x7-agents">macbook-24x7-agents</a></strong> - Run agents with the lid closed and display off; reversible</li>
 <li>🤝 <strong><a href="https://github.com/apoorvdarshan/linkedin-connection-sender">linkedin-connection-sender</a></strong> - Send requests by country/role at a human pace</li>
