@@ -188,9 +188,9 @@
       "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
     },
     {
-      "name": "OpenCode Image Gen",
-      "url": "https://github.com/apoorvdarshan/opencode-image-gen",
-      "description": "Generate and edit images with ChatGPT, SuperGrok, or Gemini",
+      "name": "OpenCode Extension",
+      "url": "https://github.com/apoorvdarshan/opencode-extension",
+      "description": "Plugins for image generation, editing and automatic model fallback",
       "status": "",
       "marker": "🖼️",
       "starBadgeUrl": "",
@@ -778,9 +778,9 @@
           "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
         },
         {
-          "name": "OpenCode Image Gen",
-          "url": "https://github.com/apoorvdarshan/opencode-image-gen",
-          "description": "Generate and edit images with ChatGPT, SuperGrok, or Gemini",
+          "name": "OpenCode Extension",
+          "url": "https://github.com/apoorvdarshan/opencode-extension",
+          "description": "Plugins for image generation, editing and automatic model fallback",
           "status": "",
           "marker": "🖼️",
           "starBadgeUrl": "",

@@ -5,7 +5,7 @@
   "as_of": "2026-12-15",
   "packages": {
     "@apoorvdarshan/opencode-image-gen": {
-      "name": "opencode-image-gen",
+      "name": "opencode-extension",
       "created": "2026-12-16",
       "downloads": 0,
       "badge": "0",

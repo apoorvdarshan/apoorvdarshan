@@ -143,7 +143,7 @@ export const HIRE_PAGES = [
       'Review-and-correct flows so users can trust the output',
       'Backends for AI features on Cloudflare Workers',
     ],
-    proof: ['fud-ai', 'scowld', 'coincide', 'glow-agent', 'OpenCode Image Gen'],
+    proof: ['fud-ai', 'scowld', 'coincide', 'glow-agent', 'OpenCode Extension'],
     packages: ['ai-feature', 'app'],
   },
   {
@@ -164,7 +164,7 @@ export const HIRE_PAGES = [
       'Local and hosted deployment, including Cloudflare Workers',
       'Tests and documentation for each tool',
     ],
-    proof: ['fud-mail', 'dot-bridge', 'OpenCode Image Gen', 'opencode-rex', 'macbook-24x7-agents'],
+    proof: ['fud-mail', 'dot-bridge', 'OpenCode Extension', 'opencode-rex', 'macbook-24x7-agents'],
   },
   {
     slug: 'chrome-extension-developer',

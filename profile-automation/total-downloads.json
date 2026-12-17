@@ -122,8 +122,8 @@
       "source": "GitHub release downloads"
     },
     {
-      "name": "opencode-image-gen",
-      "link": "https://github.com/apoorvdarshan/opencode-image-gen",
+      "name": "opencode-extension",
+      "link": "https://github.com/apoorvdarshan/opencode-extension",
       "downloads": 5,
       "source": "GitHub release downloads + npm downloads"
     },

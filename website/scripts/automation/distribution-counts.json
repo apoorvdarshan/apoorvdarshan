@@ -1,8 +1,8 @@
 {
   "releases": [
     {
-      "name": "opencode-image-gen",
-      "repo": "apoorvdarshan/opencode-image-gen",
+      "name": "opencode-extension",
+      "repo": "apoorvdarshan/opencode-extension",
       "asset_pattern": "(?:apoorvdarshan-)?opencode-image-gen(?:-v?[0-9][0-9A-Za-z.-]*)?\\.(?:tgz|zip|tar\\.gz)",
       "npm": "@apoorvdarshan/opencode-image-gen"
     },

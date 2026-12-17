@@ -1,0 +1,45 @@
+{
+  "slug": "opencode-extension",
+  "name": "OpenCode Extension",
+  "title": "OpenCode Extension",
+  "updated": "2026-12-17",
+  "tagline": "Generate and edit images in OpenCode or switch models automatically when a provider hits a limit.",
+  "summary": [
+    "OpenCode Extension brings two independently installable plugins together in one repository. Image Gen adds image tools to a coding session. Fallback Chains keeps the conversation going when a model runs out of quota or goes offline.",
+    "Image Gen uses the accounts connected through OpenCode. It supports GPT Image through ChatGPT or the OpenAI API, Grok Imagine through SuperGrok or the xAI API, and Gemini through the Google API. Edits send reference images to the selected provider and save the result in a new file.",
+    "Fallback Chains retries a failed request on the next model in a list you define for each provider. The session stays on the model that answered. If the chain crosses providers, the next provider receives the request and its context.",
+    "Image Gen builds on Marcio Costa Silva’s opencode-image-gen. Fallback Chains adapts the retry approach and parts of the model parser from vimtor’s opencode-fallback-model."
+  ],
+  "features": [
+    "Create images from text or edit up to five reference images",
+    "List available image models and their supported settings",
+    "Choose a preferred image provider independently of the chat model",
+    "Set a fallback order and reasoning effort for each chat provider",
+    "Skip unavailable models and avoid retry loops with a session cooldown"
+  ],
+  "stack": [
+    "TypeScript",
+    "JavaScript",
+    "Bun",
+    "OpenCode plugin API",
+    "Sharp"
+  ],
+  "platforms": [
+    "OpenCode"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/opencode-extension"
+    },
+    {
+      "label": "Image Gen on npm",
+      "url": "https://www.npmjs.com/package/@apoorvdarshan/opencode-image-gen"
+    },
+    {
+      "label": "Fallback Chains on npm",
+      "url": "https://www.npmjs.com/package/@apoorvdarshan/opencode-fallback-chains"
+    }
+  ],
+  "license": "MIT"
+}

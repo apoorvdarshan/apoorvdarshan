@@ -1449,7 +1449,7 @@
         "pypi_downloads": 2746
       }
     },
-    "releases:apoorvdarshan/opencode-image-gen": {
+    "releases:apoorvdarshan/opencode-extension": {
       "count": 5,
       "assets": [
         {
@@ -1457,11 +1457,11 @@
           "name": "apoorvdarshan-opencode-image-gen-0.2.0.tgz",
           "tag": "v0.2.0",
           "downloads": 5,
-          "url": "https://github.com/apoorvdarshan/opencode-image-gen/releases/download/v0.2.0/apoorvdarshan-opencode-image-gen-0.2.0.tgz"
+          "url": "https://github.com/apoorvdarshan/opencode-extension/releases/download/v0.2.0/apoorvdarshan-opencode-image-gen-0.2.0.tgz"
         }
       ],
       "metric": "downloads of available stable release assets",
-      "url": "https://github.com/apoorvdarshan/opencode-image-gen/releases",
+      "url": "https://github.com/apoorvdarshan/opencode-extension/releases",
       "checked_on": "2026-12-17",
       "config_sha256": "f78460a675b599238dd1f688558f87c48967c04f90f7fbba5c43ce637f447c62",
       "npm_as_of": "2026-12-15",
