@@ -26,7 +26,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "4K+",
-      "starCount": "601",
+      "starCount": "602",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -87,7 +87,7 @@
       "status": "closed source",
       "marker": "🚌",
       "starBadgeUrl": "",
-      "downloads": "9",
+      "downloads": "10+",
       "metric": "downloads",
       "siteVisits": "60+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
@@ -194,7 +194,7 @@
       "status": "",
       "marker": "🖼️",
       "starBadgeUrl": "",
-      "downloads": "2",
+      "downloads": "5",
       "metric": "downloads"
     },
     {
@@ -514,7 +514,7 @@
       "status": "",
       "marker": "🌘",
       "starBadgeUrl": "",
-      "visitors": "60+",
+      "visitors": "70+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
     },
     {
@@ -784,7 +784,7 @@
           "status": "",
           "marker": "🖼️",
           "starBadgeUrl": "",
-          "downloads": "2",
+          "downloads": "5",
           "metric": "downloads"
         },
         {
@@ -1119,7 +1119,7 @@
           "status": "",
           "marker": "🌘",
           "starBadgeUrl": "",
-          "visitors": "60+",
+          "visitors": "70+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
         },
         {
@@ -1744,7 +1744,7 @@
       "status": "",
       "marker": "📄",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Kozea/WeasyPrint&v=4",
-      "starCount": "9.8k",
+      "starCount": "9.9k",
       "logo": "/icons/oss/kozea.webp?v=435e5ad8"
     },
     {
@@ -1856,7 +1856,7 @@
       "status": "",
       "marker": "🆙",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=4",
-      "starCount": "6.1k",
+      "starCount": "6k",
       "logo": "/icons/oss/up-for-grabs.webp?v=4602e3fd"
     },
     {
@@ -2321,7 +2321,7 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=4",
-      "starCount": "692",
+      "starCount": "693",
       "logo": "/icons/oss/koordinates.webp?v=33782b68",
       "logoKind": "mask"
     },
@@ -2341,7 +2341,7 @@
       "status": "",
       "marker": "💅",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=styled-components/styled-components-website&v=4",
-      "starCount": "619",
+      "starCount": "618",
       "logo": "/icons/oss/styled-components.webp?v=b75ec30d"
     },
     {
@@ -2595,7 +2595,7 @@
       "status": "",
       "marker": "🍎",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
-      "starCount": "48",
+      "starCount": "49",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
     {
@@ -2629,7 +2629,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=9b79bef977",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=c9035234d7",
   "uses": {
     "hardware": [
       {
@@ -3191,7 +3191,7 @@
     }
   },
   "snake": {
-    "version": "9b79bef977",
+    "version": "c9035234d7",
     "width": 880,
     "height": 176
   }

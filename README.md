@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
 </p>
-<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 70+" src="https://apoorvdarshan.com/badges/visitors/v2/70%2B.svg"> - My film studio: short films made entirely in code</p>
+<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 90+" src="https://apoorvdarshan.com/badges/visitors/v2/90%2B.svg"> - My film studio: short films made entirely in code</p>
 <!-- featured:end -->
 
 ## Mobile Apps
@@ -22,7 +22,7 @@
 
 ## Games
 <ul>
-  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 9" src="https://apoorvdarshan.com/badges/downloads/v1/9.svg"> <img alt="Site visits: 60+" src="https://apoorvdarshan.com/badges/site-visits/v1/60%2B.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
+  <li>🚌 <strong><a href="https://last-bus-to-bellwick.apoorvdarshan.com/">Last Bus to Bellwick</a></strong> <em>(closed source)</em> <img alt="Downloads: 10+" src="https://apoorvdarshan.com/badges/downloads/v1/10%2B.svg"> <img alt="Site visits: 60+" src="https://apoorvdarshan.com/badges/site-visits/v1/60%2B.svg"> - First-person horror on a night bus. Decide who gets aboard.</li>
   <li>🌊 <strong><a href="https://github.com/apoorvdarshan/abysm">abysm</a></strong> <img alt="Downloads: 100+" src="https://apoorvdarshan.com/badges/downloads/v1/100%2B.svg"> <img alt="Site visits: 80+" src="https://apoorvdarshan.com/badges/site-visits/v1/80%2B.svg"> - Calm pixel-art dive past 75 real sea creatures to Challenger Deep</li>
 </ul>
 
@@ -39,7 +39,7 @@
 <li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> <img alt="Downloads: 2" src="https://apoorvdarshan.com/badges/downloads/v1/2.svg"> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
 <li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Done and error status for Rex notifications and clean tab titles for OpenCode in Rex</li>
 <li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
-<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> <img alt="Downloads: 2" src="https://apoorvdarshan.com/badges/downloads/v1/2.svg"> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>
+<li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-image-gen">OpenCode Image Gen</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - Generate and edit images with ChatGPT, SuperGrok, or Gemini</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>
 <li>🌙 <strong><a href="https://github.com/apoorvdarshan/macbook-24x7-agents">macbook-24x7-agents</a></strong> - Run agents with the lid closed and display off; reversible</li>
 <li>🤝 <strong><a href="https://github.com/apoorvdarshan/linkedin-connection-sender">linkedin-connection-sender</a></strong> - Send requests by country/role at a human pace</li>
@@ -100,7 +100,7 @@
 
 ## Creative, 3D & Vision
 <ul>
-<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> <img alt="Visitors: 60+" src="https://apoorvdarshan.com/badges/visitors/v2/60%2B.svg"> - Three.js dark mode toggle with a real-time solar eclipse</li>
+<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> <img alt="Visitors: 70+" src="https://apoorvdarshan.com/badges/visitors/v2/70%2B.svg"> - Three.js dark mode toggle with a real-time solar eclipse</li>
 <li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>
@@ -282,8 +282,8 @@
 
 <a href="https://github.com/apoorvdarshan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=9b79bef977" />
-    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=9b79bef977" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=c9035234d7" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=c9035234d7" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
   </picture>
 </a>
 

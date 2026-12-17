@@ -9,14 +9,14 @@
       "page": "https://apoorvdarshan.itch.io/last-bus-to-bellwick",
       "game_id": 5487611,
       "downloads": 3,
-      "badge": "9",
+      "badge": "10+",
       "checked_on": "2026-12-16",
       "source": "https://itch.io/api/1/key/my-games",
       "config_sha256": "898313cdfef4a52b775ff7fd9d7b8e5f582c551fb4aa87dc2831cae43f29e3e0",
       "android_package": "com.apoorvdarshan.lastbustobellwick",
-      "android_first_time": 6,
-      "android_as_of": "2026-12-11",
-      "display_total": 9
+      "android_first_time": 7,
+      "android_as_of": "2026-12-12",
+      "display_total": 10
     }
   }
 }

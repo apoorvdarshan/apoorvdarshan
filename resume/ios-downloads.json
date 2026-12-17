@@ -1,40 +1,40 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-12-14",
-  "checked_on": "2026-12-16",
+  "target_as_of": "2026-12-15",
+  "checked_on": "2026-12-17",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
-      "as_of": "2026-12-13",
-      "first_time": 11963,
-      "redownload": 620,
-      "ios_total_downloads": 12583,
-      "other_platform_downloads": 5905,
-      "display_total": 17868,
+      "as_of": "2026-12-14",
+      "first_time": 12025,
+      "redownload": 622,
+      "ios_total_downloads": 12647,
+      "other_platform_downloads": 5948,
+      "display_total": 17973,
       "badge": "17K+",
-      "android_as_of": "2026-12-11",
+      "android_as_of": "2026-12-12",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
       "name": "verceltics",
-      "as_of": "2026-12-13",
-      "first_time": 1568,
-      "redownload": 61,
-      "ios_total_downloads": 1629,
-      "other_platform_downloads": 90,
-      "display_total": 1658,
+      "as_of": "2026-12-14",
+      "first_time": 1572,
+      "redownload": 62,
+      "ios_total_downloads": 1634,
+      "other_platform_downloads": 92,
+      "display_total": 1664,
       "badge": "1K+",
-      "android_as_of": "2026-12-11",
+      "android_as_of": "2026-12-12",
       "android_package": "com.apoorvdarshan.verceltics"
     },
     "6760672848": {
       "name": "scowld",
-      "as_of": "2026-12-13",
-      "first_time": 960,
+      "as_of": "2026-12-14",
+      "first_time": 964,
       "redownload": 71,
-      "ios_total_downloads": 1031,
+      "ios_total_downloads": 1035,
       "other_platform_downloads": 0,
-      "display_total": 960,
+      "display_total": 964,
       "badge": "900+"
     },
     "6760978934": {
@@ -49,12 +49,12 @@
     },
     "6792598227": {
       "name": "pcm-notes",
-      "as_of": "2026-12-13",
-      "first_time": 134,
-      "redownload": 9,
-      "ios_total_downloads": 143,
+      "as_of": "2026-12-14",
+      "first_time": 135,
+      "redownload": 10,
+      "ios_total_downloads": 145,
       "other_platform_downloads": 0,
-      "display_total": 134,
+      "display_total": 135,
       "badge": "100+"
     },
     "6783505799": {
@@ -69,5 +69,5 @@
     }
   },
   "as_of": "2026-12-11",
-  "latest_as_of": "2026-12-13"
+  "latest_as_of": "2026-12-14"
 }
