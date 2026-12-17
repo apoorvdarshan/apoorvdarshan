@@ -26,7 +26,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "4K+",
-      "starCount": "602",
+      "starCount": "604",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -263,7 +263,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
       "downloads": "1K+",
       "metric": "downloads",
-      "siteVisits": "800+",
+      "siteVisits": "900+",
       "starCount": "6",
       "logo": "/icons/projects/coincide.webp?v=cb3650a9"
     },
@@ -514,7 +514,7 @@
       "status": "",
       "marker": "🌘",
       "starBadgeUrl": "",
-      "visitors": "70+",
+      "visitors": "80+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
     },
     {
@@ -858,7 +858,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
           "downloads": "1K+",
           "metric": "downloads",
-          "siteVisits": "800+",
+          "siteVisits": "900+",
           "starCount": "6",
           "logo": "/icons/projects/coincide.webp?v=cb3650a9"
         },
@@ -1119,7 +1119,7 @@
           "status": "",
           "marker": "🌘",
           "starBadgeUrl": "",
-          "visitors": "70+",
+          "visitors": "80+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
         },
         {
@@ -1542,6 +1542,16 @@
       "logo": "/icons/oss/soxoj.webp?v=6b7cfebd"
     },
     {
+      "name": "openapi-generator",
+      "url": "https://github.com/OpenAPITools/openapi-generator/pull/26053",
+      "description": "[rust] Fix compile errors for required nullable params and model form fields",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenAPITools/openapi-generator&v=4",
+      "starCount": "27k",
+      "logo": "https://github.com/OpenAPITools.png?size=96"
+    },
+    {
       "name": "Cap",
       "url": "https://github.com/CapSoftware/Cap/pull/2499",
       "description": "stop scanning every cursor event on each rendered frame",
@@ -1856,7 +1866,7 @@
       "status": "",
       "marker": "🆙",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=4",
-      "starCount": "6k",
+      "starCount": "6.1k",
       "logo": "/icons/oss/up-for-grabs.webp?v=4602e3fd"
     },
     {
@@ -2291,7 +2301,7 @@
       "status": "",
       "marker": "🕸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=4",
-      "starCount": "847",
+      "starCount": "848",
       "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
     },
     {
@@ -2321,7 +2331,7 @@
       "status": "",
       "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=4",
-      "starCount": "693",
+      "starCount": "694",
       "logo": "/icons/oss/koordinates.webp?v=33782b68",
       "logoKind": "mask"
     },
@@ -2351,7 +2361,7 @@
       "status": "",
       "marker": "📏",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&v=4",
-      "starCount": "601",
+      "starCount": "602",
       "logo": "/icons/oss/pycqa.webp?v=cd936677"
     },
     {
@@ -2442,7 +2452,7 @@
       "status": "",
       "marker": "✉️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=4",
-      "starCount": "462",
+      "starCount": "461",
       "logo": "/icons/oss/spamscope.webp?v=6e5e400e"
     },
     {
@@ -2482,7 +2492,7 @@
       "status": "",
       "marker": "🧪",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
-      "starCount": "369",
+      "starCount": "370",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
       "logoKind": "mask"
     },
@@ -2629,7 +2639,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=c9035234d7",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=efd9419654",
   "uses": {
     "hardware": [
       {
@@ -3191,7 +3201,7 @@
     }
   },
   "snake": {
-    "version": "c9035234d7",
+    "version": "efd9419654",
     "width": 880,
     "height": 176
   }

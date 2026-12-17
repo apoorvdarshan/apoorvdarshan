@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" width="100%"></a>
 </p>
-<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 90+" src="https://apoorvdarshan.com/badges/visitors/v2/90%2B.svg"> - My film studio: short films made entirely in code</p>
+<p align="center">🎬 <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 100+" src="https://apoorvdarshan.com/badges/visitors/v2/100%2B.svg"> - My film studio: short films made entirely in code</p>
 <!-- featured:end -->
 
 ## Mobile Apps
@@ -51,7 +51,7 @@
 ## Apps & Utilities
 <ul>
 <li>🗝️ <strong><a href="https://github.com/apoorvdarshan/cipher-hunt">cipher-hunt</a></strong> - Rust solver and tools for reading unsolved historical ciphers</li>
-<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&amp;v=4"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> <img alt="Site visits: 800+" src="https://apoorvdarshan.com/badges/site-visits/v1/800%2B.svg"> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
+<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&amp;v=4"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> <img alt="Site visits: 900+" src="https://apoorvdarshan.com/badges/site-visits/v1/900%2B.svg"> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
 <li>🦊 <strong><a href="https://github.com/apoorvdarshan/job-calendar">job-calendar</a></strong> - Local calendar of job applications, founder messages and follow-ups</li>
 <li>🗓️ <strong><a href="https://github.com/apoorvdarshan/marketing-calendar">marketing-calendar</a></strong> - Local calendar of scheduled marketing posts with previews and status</li>
 <li>🚀 <strong><a href="https://github.com/apoorvdarshan/store-release">store-release</a></strong> <img alt="Downloads: 2K+" src="https://apoorvdarshan.com/badges/downloads/v1/2K%2B.svg"> - Ship iOS and Android apps to the stores with GitHub Actions</li>
@@ -100,7 +100,7 @@
 
 ## Creative, 3D & Vision
 <ul>
-<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> <img alt="Visitors: 70+" src="https://apoorvdarshan.com/badges/visitors/v2/70%2B.svg"> - Three.js dark mode toggle with a real-time solar eclipse</li>
+<li>🌘 <strong><a href="https://github.com/apoorvdarshan/eclipse-toggle">eclipse-toggle</a></strong> <img alt="Visitors: 80+" src="https://apoorvdarshan.com/badges/visitors/v2/80%2B.svg"> - Three.js dark mode toggle with a real-time solar eclipse</li>
 <li>📜 <strong><a href="https://github.com/apoorvdarshan/inkwind">inkwind</a></strong> - Herculaneum scroll text lines as unrolling guides</li>
 <li>🚗 <strong><a href="https://github.com/apoorvdarshan/tesla-roadster-flying-car">tesla-roadster-flying-car</a></strong> - Blender flying-car demo, fully scripted</li>
 <li>🫀 <strong><a href="https://github.com/apoorvdarshan/machina-cordis">machina-cordis</a></strong> - Editable animated mechanical heart reactor in Blender</li>
@@ -166,6 +166,7 @@
       <div>&bull; 🧱 <strong><a href="https://github.com/payloadcms/payload/pull/18057">payload</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=payloadcms/payload&amp;v=4"> - fix: return 404 for version operations when versions are disabled</div>
       <div>&bull; 🐚 <strong><a href="https://github.com/google/zx/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan">zx</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=google/zx&amp;v=4"> - 2 merged PRs: improve error handling for…; provide clear error when cwd… (by <a href="https://github.com/google"><img alt="Google" src="https://img.shields.io/badge/Google-4285F4?style=flat-square&amp;logo=google&amp;logoColor=white"></a>)</div>
       <div>&bull; 🔍 <strong><a href="https://github.com/soxoj/maigret/pull/3046">maigret</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&amp;v=4"> - fix graph reports for non-string identity values</div>
+      <div>&bull; 🔧 <strong><a href="https://github.com/OpenAPITools/openapi-generator/pull/26053">openapi-generator</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenAPITools/openapi-generator&amp;v=4"> - [rust] Fix compile errors for required nullable params and model form fields</div>
       <div>&bull; 🔧 <strong><a href="https://github.com/CapSoftware/Cap/pull/2499">Cap</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&amp;v=4"> - stop scanning every cursor event on each rendered frame</div>
       <div>&bull; 🛠️ <strong><a href="https://github.com/steipete/CodexBar/pull/344/commits">CodexBar</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=steipete/CodexBar&amp;v=4"> - fix: region-specific API endpoint for MiniMax (by <a href="https://github.com/steipete">@steipete</a>, 🦞 <a href="https://github.com/anthropics/openclaw">OpenClaw</a>)</div>
       <div>&bull; 🔷 <strong><a href="https://github.com/dotnet/core/pull/10349">core</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/core&amp;v=4"> - add F# release notes for .NET 11 Preview 3 (by <a href="https://github.com/dotnet"><img alt=".NET" src="https://img.shields.io/badge/.NET-512BD4?style=flat-square&amp;logo=dotnet&amp;logoColor=white"></a>)</div>
@@ -282,8 +283,8 @@
 
 <a href="https://github.com/apoorvdarshan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=c9035234d7" />
-    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=c9035234d7" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=efd9419654" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=efd9419654" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
   </picture>
 </a>
 
