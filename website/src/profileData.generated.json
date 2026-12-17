@@ -12,7 +12,7 @@
     "totalDownloads": "49K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
-    "totalSiteVisits": "15K+"
+    "totalSiteVisits": "16K+"
   },
   "technologies": [],
   "apps": [
@@ -419,7 +419,7 @@
       "status": "",
       "marker": "👤",
       "starBadgeUrl": "",
-      "visitors": "900+",
+      "visitors": "1K+",
       "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
     },
     {
@@ -514,7 +514,7 @@
       "status": "",
       "marker": "🌘",
       "starBadgeUrl": "",
-      "visitors": "80+",
+      "visitors": "90+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
     },
     {
@@ -1019,7 +1019,7 @@
           "status": "",
           "marker": "👤",
           "starBadgeUrl": "",
-          "visitors": "900+",
+          "visitors": "1K+",
           "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
         },
         {
@@ -1119,7 +1119,7 @@
           "status": "",
           "marker": "🌘",
           "starBadgeUrl": "",
-          "visitors": "80+",
+          "visitors": "90+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
         },
         {
@@ -1437,7 +1437,7 @@
       "status": "",
       "marker": "🔴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=4",
-      "starCount": "85k",
+      "starCount": "86k",
       "logo": "/icons/oss/laravel.webp?v=5033009f",
       "logoKind": "mask"
     },
@@ -1774,7 +1774,7 @@
       "status": "",
       "marker": "🔁",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jd/tenacity&v=4",
-      "starCount": "8.8k",
+      "starCount": "8.9k",
       "logo": "/icons/oss/jd.webp?v=3752ae59"
     },
     {
@@ -1899,6 +1899,16 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=4",
       "starCount": "5.6k",
       "logo": "/icons/oss/tortoise.webp?v=ca9bd00c"
+    },
+    {
+      "name": "graphql-ruby",
+      "url": "https://github.com/rmosolgo/graphql-ruby/pull/5935",
+      "description": "Execution::Next: don't crash on context errors without a path",
+      "status": "",
+      "marker": "🔧",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=rmosolgo/graphql-ruby&v=4",
+      "starCount": "5.4k",
+      "logo": "https://github.com/rmosolgo.png?size=96"
     },
     {
       "name": "typeshed",
@@ -2301,7 +2311,7 @@
       "status": "",
       "marker": "🕸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=4",
-      "starCount": "848",
+      "starCount": "849",
       "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
     },
     {
@@ -2595,7 +2605,7 @@
       "status": "",
       "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=4",
-      "starCount": "67",
+      "starCount": "68",
       "logo": "/icons/oss/tomasz-buczek.webp?v=4dd4f733"
     },
     {
@@ -2605,7 +2615,7 @@
       "status": "",
       "marker": "🍎",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
-      "starCount": "49",
+      "starCount": "50",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
     {

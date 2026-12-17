@@ -376,7 +376,8 @@
     {
       "name": "opencode-fallback-chains",
       "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "opencode-gemini-imagegen-plugin",
