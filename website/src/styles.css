@@ -59,7 +59,7 @@ html {
   font: 100%/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-html.paper[data-theme='light'], html.paper[data-theme='light'] :is(.header, .intro) {
+html.paper[data-theme='light'], html.paper[data-theme='light'] .header {
   background-image: url(/paper-light.png);
 }
 /* Keep the centre of the star chart clear for long lists on every route. */
@@ -89,7 +89,7 @@ ul { list-style: none; padding: 0; }
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
-.page-main { flex: 1; padding-bottom: var(--space); overflow-x: clip; }
+.page-main { flex: 1; padding-bottom: var(--space); }
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 10; background: var(--text); color: var(--background); transform: translateY(-160%); padding: .5rem; }
 .skip-link:focus { transform: none; }
 
@@ -126,30 +126,36 @@ ul { list-style: none; padding: 0; }
 [data-theme='dark'] .toggle-sun { display: none; }
 .toggle-switch:hover { color: var(--accent); }
 
-/* Only the selected theme's illustration is downloaded. */
 .intro {
   display: grid; grid-template-columns: 53% 47%; align-items: center;
-  padding-block: clamp(2rem, 3.5vw, 3.4rem); row-gap: clamp(1.6rem, 3vw, 3rem);
-  background-color: var(--background); isolation: isolate;
+  padding-block: 2rem; row-gap: clamp(1.6rem, 3vw, 3rem);
 }
 .intro-deck {
   font: 600 clamp(2.5rem, 4.6vw, 3.65rem)/1.05 var(--serif);
   letter-spacing: -.044em; align-self: end; text-wrap: balance;
 }
 .intro-deck em { color: var(--accent); }
-.orbit {
-  grid-column: 2; grid-row: 1 / span 2; width: 100%; aspect-ratio: 1280 / 699;
-  background: url('/orbit.webp') center / contain no-repeat; mix-blend-mode: multiply;
-  pointer-events: none; z-index: -1;
+/* Keep the telescope image and its credit together at all sizes. */
+.observation {
+  grid-column: 2; grid-row: 1 / span 2; justify-self: center;
+  width: min(94%, 27rem); margin: 0;
 }
-[data-theme='dark'] .intro { background: transparent; padding-block: 0; }
-[data-theme='dark'] .orbit {
-  background-image: url('/horizon.webp'); mix-blend-mode: screen;
-  width: 184%; justify-self: center; aspect-ratio: 1536 / 704;
-  --edge-fade: linear-gradient(to right, transparent 9%, black 21%, black 90%, transparent);
-  mask-image: var(--edge-fade), linear-gradient(transparent, black 12%, black 89%, transparent);
-  mask-composite: intersect;
+.observation img {
+  display: block; width: 100%; height: auto; aspect-ratio: 5 / 4;
+  object-fit: contain; background: #050303;
 }
+[data-theme='dark'] .observation img {
+  mask-image: radial-gradient(ellipse 50% 58%, black 70%, transparent);
+}
+.observation figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+  color: var(--secondary); font: .75rem/1.5 ui-monospace, Menlo, monospace;
+  padding-top: .75rem;
+}
+.observation strong { color: var(--text); font-size: .9rem; letter-spacing: .04em; }
+.observation a { text-decoration: underline; text-decoration-color: var(--rule); }
+.observation a:hover { text-decoration-color: currentColor; }
+.observation a[rel~='license'] { white-space: nowrap; }
 .intro-total { display: flex; flex-wrap: wrap; row-gap: 1rem; align-self: start; margin: 0; color: var(--secondary); width: 94%; }
 .intro-stat { flex: auto; font-size: .91rem; line-height: 1.15; white-space: nowrap; }
 .intro-stat + .intro-stat { padding-left: 5%; border-left: 1px solid var(--rule); }
@@ -362,12 +368,10 @@ blockquote { padding-left: 1.25rem; border-left: 2px solid var(--rule); }
   .header-name { font-size: 1.38rem; gap: .5rem; }
   .header-actions { gap: .48rem; }
   .home-link-primary { font-size: .87rem; padding: .4rem .85rem; min-height: 44px; }
-  .intro { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem; }
   .intro-deck { font-size: clamp(2rem, 8.75vw, 3rem); }
-  .orbit { grid-area: auto; width: min(90%, 24rem); justify-self: center; }
+  .observation { grid-area: auto; width: min(100%, 23rem); }
   [data-theme='dark'] body::before { background-size: auto 100%; background-position: left center; opacity: .38; }
-  [data-theme='dark'] .intro { padding-block: 2.2rem; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
-  [data-theme='dark'] .orbit { width: min(135%, 39rem); --edge-fade: linear-gradient(to right, transparent, black 12%, black 88%, transparent); }
   .connect-group .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .connect-group .brand-label { font-size: .88rem; }
   .connect-group .brand-tile-inner { gap: .55rem; }

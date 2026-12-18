@@ -646,7 +646,16 @@ function HomePage({ navigate }) {
             i % 2 ? <em key={i}>{part}</em> : part
           )}
         </p>
-        <div className="orbit" aria-hidden="true" />
+        <figure className="observation">
+          <img src="/m87-eht.webp" width="1000" height="1009" fetchPriority="high"
+            alt="M87* in polarized light. Fine lines trace polarization around the black hole’s shadow." />
+          <figcaption>
+            <a href="https://www.eso.org/public/images/eso2105a/" target="_blank" rel="noreferrer">
+              <strong>M87*</strong> · EHT Collaboration
+            </a>
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer" target="_blank">CC BY 4.0</a>
+          </figcaption>
+        </figure>
         {INTRO_TOTALS.length > 0 && (
           <p className="intro-total">
             {INTRO_TOTALS.map(({ value, label }) => (
