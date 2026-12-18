@@ -4,7 +4,9 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 
 ## Resume public download
 
-- Canonical share URL: `https://apoorvdarshan.com/resume` (serves the PDF; downloads/views as `Apoorv_Darshan_Resume.pdf`).
+- Canonical share URL: https://apoorvdarshan.com/resume opens the PDF inline.
+  Keep https://apoorvdarshan.com/resume?download=1 serving the same file as
+  an attachment named `Apoorv_Darshan_Resume.pdf` for the README download button.
 - Source file in this repo: `public/Apoorv_Darshan_Resume.pdf` (fallback also at `/Apoorv_Darshan_Resume.pdf` after build).
 - After every manual resume rebuild: copy the compiled PDF into `public/Apoorv_Darshan_Resume.pdf`, commit, push, and `npm run deploy` so GitHub + site View/Download stay current.
 - Keep site header / Resume section links pointing at `/resume`. Do **not** put a Resume badge in Connect (Resume has its own section).
@@ -13,12 +15,30 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 
 - Automatic profile refresh runs every six hours from `apoorvdarshan/apoorvdarshan/.github/workflows/refresh-profile.yml`, using this repo's `scripts/automation/`. It updates verified merges/stars for `apoorvdarshan` only, commits directly, rebuilds the resume, syncs this site, and deploys to Cloudflare. No review PR or AI service. See `scripts/automation/README.md` for operations.
 - For manual resume edits, commit the verified source, PDF and `build.json` in the root `resume/` folder together with `public/Apoorv_Darshan_Resume.pdf`. Local Documents links follow `~/apoorvdarshan/resume/`, which the sync job fast-forwards at login and every six hours while the Mac is awake (only when the checkout is clean and on `main`).
-- Preserve curated project order, personal-project descriptions, and the resume header. Configured iOS counts update daily from ASC, Android counts from authenticated Google Play reports, and npm counts from the public npm API; configured Chrome Web Store install counts refresh daily from the publisher metrics API. Only OSS entries sort by stars automatically. Multi-PR OSS descriptions refresh from the newest 2–3 distinct merged PR titles within the one-line limit, retaining cumulative counts and linked attribution; mirror generated descriptions into the resume.
+- Preserve curated project order, personal-project descriptions, and the resume header. Configured iOS counts update daily from ASC, Android counts from authenticated Google Play reports, and npm counts from the public npm API; configured Chrome Web Store install counts refresh daily from the publisher metrics API. Only OSS entries sort by stars automatically. Multi-PR OSS descriptions refresh from the newest 2–3 distinct merged PR titles within the one-line limit, retaining cumulative counts and authored-commit notes. Omit trailing linked credits. Mirror generated descriptions into the resume.
 - Preserve the Documents resume symlinks to `~/apoorvdarshan/resume/`. Background sync updates that checkout; backups live in `~/.local/share/profile-automation/resume-backups` (linked from Documents). Do not make background Python access the protected Documents folder.
 
 - GitHub profile README syncs into `src/profileData.generated.json` via `scripts/sync-profile-readme.mjs` on build/dev. Cloudflare Workers `prebuild` re-runs that sync so a redeploy picks up the current README.
-- `## What I Use` `### Hardware` / `### Software` shields.io logo tiles on GitHub README; sync → `uses.hardware` / `uses.software` (`name`, `badgeUrl`, `url`). **Site renders text links like Connect** (not badge images). Never the resume.
 - LinkedIn experience/education are hand-maintained in `src/linkedinExperience.js` and `src/linkedinEducation.js`.
+
+## Profile artwork
+
+- Follow the root `AGENTS.md` for artwork selection, badges and layout.
+  Register project and contribution artwork in `content/icons.json`. Run
+  `node scripts/fetch-icons.mjs --only=projects,oss,books` from `website/`
+  to fill missing files. Reuse the saved `public/icons/` assets in the README.
+  Keep theme variants aligned with `readmeIcon` in `scripts/automation/profile-core.mjs`.
+- Keep project and contribution rows compact and bullet-free. Put the logo
+  immediately before the name, including the featured project. Preserve the
+  site's bookshelf, real covers, author and reading status. Keep Philosophy
+  and Random Facts out of the sync and UI unless explicitly requested.
+- Connect and What I Use (Hardware and Software) use `BrandGrid` with verified
+  logos and matching destinations. Check the mappings in `scripts/sync-profile-readme.mjs`
+  and `public/brand/` whenever a badge changes. Keep these sections and Reading
+  out of the résumé. GitHub profile views stay exclusive to the README.
+- Run `npm run sync-profile` from the repo root. Inspect the generated diff
+  for lost entries, artwork, links or metrics. Verify the affected GitHub and
+  website layouts in both themes at desktop and mobile sizes.
 
 ## Download counts (ASC)
 
@@ -28,65 +48,7 @@ Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdars
 - GitHub README uses maroon download tiles (`alt="Downloads: N"`); managed iOS and npm badges are served directly by the Cloudflare Worker at `/badges/downloads/v1/<encoded-label>.svg`, without Shields/API calls on image load. Preserve that URL in the updater. The site sync parses the alt text (fallback: trailing `(Nk+ downloads)`) into a `downloads` field and renders plain `↓ {count}` text beside ★ — same `.star-count` look (secondary color), **not** a maroon pill/tile.
 - Website projects get green (`0D7C37`) **`Visitors: N`** tiles from the same Worker (`/badges/visitors/v2/<encoded-label>.svg`). App projects, whose README entry has a download tile, get green **`Site visits: N`** tiles instead (`/badges/site-visits/v1/<encoded-label>.svg`), so their website count is never read as app users. Both are written only by `visitor_counts.py`, which picks the kind from the entry (a project that gains or loses a download tile switches), and shown only from **50**; the site renders plain `{count} visitors` or `{count} site visits` text in the same quiet group as ★ and ↓ (one middle dot between counts) and the résumé heading gets `$|$ {\small N visitors}` (or `N site visits`). Never hand-edit them.
 - The résumé is black and white: no `\textcolor` or coloured text anywhere. `build-resume.py` refuses a source with colour.
-- The résumé is ATS-friendly: one column in reading order, no layout tables, and counts in words, not icons (`{\small 600 stars $|$ 20K+ downloads}`, `{\small 4K+ site visits}`). The updaters still read the old `$\bigstar# Profile site — AGENTS.md
-
-Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdarshan.com): a Vite React SPA on Cloudflare Workers static assets, with a small Worker for `/resume`.
-
-## Resume public download
-
-- Canonical share URL: `https://apoorvdarshan.com/resume` (serves the PDF; downloads/views as `Apoorv_Darshan_Resume.pdf`).
-- Source file in this repo: `public/Apoorv_Darshan_Resume.pdf` (fallback also at `/Apoorv_Darshan_Resume.pdf` after build).
-- After every manual resume rebuild: copy the compiled PDF into `public/Apoorv_Darshan_Resume.pdf`, commit, push, and `npm run deploy` so GitHub + site View/Download stay current.
-- Keep site header / Resume section links pointing at `/resume`. Do **not** put a Resume badge in Connect (Resume has its own section).
-
-## Other content
-
-- Automatic profile refresh runs every six hours from `apoorvdarshan/apoorvdarshan/.github/workflows/refresh-profile.yml`, using this repo's `scripts/automation/`. It updates verified merges/stars for `apoorvdarshan` only, commits directly, rebuilds the resume, syncs this site, and deploys to Cloudflare. No review PR or AI service. See `scripts/automation/README.md` for operations.
-- For manual resume edits, commit the verified source, PDF and `build.json` in the root `resume/` folder together with `public/Apoorv_Darshan_Resume.pdf`. Local Documents links follow `~/apoorvdarshan/resume/`, which the sync job fast-forwards at login and every six hours while the Mac is awake (only when the checkout is clean and on `main`).
-- Preserve curated project order, personal-project descriptions, and the resume header. Configured iOS counts update daily from ASC, Android counts from authenticated Google Play reports, and npm counts from the public npm API; configured Chrome Web Store install counts refresh daily from the publisher metrics API. Only OSS entries sort by stars automatically. Multi-PR OSS descriptions refresh from the newest 2–3 distinct merged PR titles within the one-line limit, retaining cumulative counts and linked attribution; mirror generated descriptions into the resume.
-- Preserve the Documents resume symlinks to `~/apoorvdarshan/resume/`. Background sync updates that checkout; backups live in `~/.local/share/profile-automation/resume-backups` (linked from Documents). Do not make background Python access the protected Documents folder.
-
-- GitHub profile README syncs into `src/profileData.generated.json` via `scripts/sync-profile-readme.mjs` on build/dev. Cloudflare Workers `prebuild` re-runs that sync so a redeploy picks up the current README.
-- `## What I Use` `### Hardware` / `### Software` shields.io logo tiles on GitHub README; sync → `uses.hardware` / `uses.software` (`name`, `badgeUrl`, `url`). **Site renders text links like Connect** (not badge images). Never the resume.
-- LinkedIn experience/education are hand-maintained in `src/linkedinExperience.js` and `src/linkedinEducation.js`.
-
-## Download counts (ASC)
-
-- Current snapshot: `~/apoorvdarshan/resume/ios-downloads.json`, linked from `~/Documents/asc_downloads.json`. `scripts/automation/ios_downloads.py` refreshes the six configured iOS apps once per UTC day, then updates the README/resume before site/PDF builds. See the automation README for the reporting key, historical baseline, deduplication and recovery rules.
-- For badges/copy use **first-time** downloads, never the all-events `total` (updates inflate all-events totals).
-- Site/resume **Fud AI** and **Verceltics** = ASC lifetime first-time downloads + the latest verified Android first-time installs from `resume/android-downloads.json`, refreshed daily from Google Play reports (`android_package` in `ios-downloads.json`). Round badges down; do not use the ASC all-events total.
-- GitHub README uses maroon download tiles (`alt="Downloads: N"`); managed iOS and npm badges are served directly by the Cloudflare Worker at `/badges/downloads/v1/<encoded-label>.svg`, without Shields/API calls on image load. Preserve that URL in the updater. The site sync parses the alt text (fallback: trailing `(Nk+ downloads)`) into a `downloads` field and renders plain `↓ {count}` text beside ★ — same `.star-count` look (secondary color), **not** a maroon pill/tile.
-- Website projects get green (`0D7C37`) **`Visitors: N`** tiles from the same Worker (`/badges/visitors/v2/<encoded-label>.svg`). App projects, whose README entry has a download tile, get green **`Site visits: N`** tiles instead (`/badges/site-visits/v1/<encoded-label>.svg`), so their website count is never read as app users. Both are written only by `visitor_counts.py`, which picks the kind from the entry (a project that gains or loses a download tile switches), and shown only from **50**; the site renders plain `{count} visitors` or `{count} site visits` text in the same quiet group as ★ and ↓ (one middle dot between counts) and the résumé heading gets `$|$ {\small N visitors}` (or `N site visits`). Never hand-edit them.
-/`$\downarrow# Profile site — AGENTS.md
-
-Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdarshan.com): a Vite React SPA on Cloudflare Workers static assets, with a small Worker for `/resume`.
-
-## Resume public download
-
-- Canonical share URL: `https://apoorvdarshan.com/resume` (serves the PDF; downloads/views as `Apoorv_Darshan_Resume.pdf`).
-- Source file in this repo: `public/Apoorv_Darshan_Resume.pdf` (fallback also at `/Apoorv_Darshan_Resume.pdf` after build).
-- After every manual resume rebuild: copy the compiled PDF into `public/Apoorv_Darshan_Resume.pdf`, commit, push, and `npm run deploy` so GitHub + site View/Download stay current.
-- Keep site header / Resume section links pointing at `/resume`. Do **not** put a Resume badge in Connect (Resume has its own section).
-
-## Other content
-
-- Automatic profile refresh runs every six hours from `apoorvdarshan/apoorvdarshan/.github/workflows/refresh-profile.yml`, using this repo's `scripts/automation/`. It updates verified merges/stars for `apoorvdarshan` only, commits directly, rebuilds the resume, syncs this site, and deploys to Cloudflare. No review PR or AI service. See `scripts/automation/README.md` for operations.
-- For manual resume edits, commit the verified source, PDF and `build.json` in the root `resume/` folder together with `public/Apoorv_Darshan_Resume.pdf`. Local Documents links follow `~/apoorvdarshan/resume/`, which the sync job fast-forwards at login and every six hours while the Mac is awake (only when the checkout is clean and on `main`).
-- Preserve curated project order, personal-project descriptions, and the resume header. Configured iOS counts update daily from ASC, Android counts from authenticated Google Play reports, and npm counts from the public npm API; configured Chrome Web Store install counts refresh daily from the publisher metrics API. Only OSS entries sort by stars automatically. Multi-PR OSS descriptions refresh from the newest 2–3 distinct merged PR titles within the one-line limit, retaining cumulative counts and linked attribution; mirror generated descriptions into the resume.
-- Preserve the Documents resume symlinks to `~/apoorvdarshan/resume/`. Background sync updates that checkout; backups live in `~/.local/share/profile-automation/resume-backups` (linked from Documents). Do not make background Python access the protected Documents folder.
-
-- GitHub profile README syncs into `src/profileData.generated.json` via `scripts/sync-profile-readme.mjs` on build/dev. Cloudflare Workers `prebuild` re-runs that sync so a redeploy picks up the current README.
-- `## What I Use` `### Hardware` / `### Software` shields.io logo tiles on GitHub README; sync → `uses.hardware` / `uses.software` (`name`, `badgeUrl`, `url`). **Site renders text links like Connect** (not badge images). Never the resume.
-- LinkedIn experience/education are hand-maintained in `src/linkedinExperience.js` and `src/linkedinEducation.js`.
-
-## Download counts (ASC)
-
-- Current snapshot: `~/apoorvdarshan/resume/ios-downloads.json`, linked from `~/Documents/asc_downloads.json`. `scripts/automation/ios_downloads.py` refreshes the six configured iOS apps once per UTC day, then updates the README/resume before site/PDF builds. See the automation README for the reporting key, historical baseline, deduplication and recovery rules.
-- For badges/copy use **first-time** downloads, never the all-events `total` (updates inflate all-events totals).
-- Site/resume **Fud AI** and **Verceltics** = ASC lifetime first-time downloads + the latest verified Android first-time installs from `resume/android-downloads.json`, refreshed daily from Google Play reports (`android_package` in `ios-downloads.json`). Round badges down; do not use the ASC all-events total.
-- GitHub README uses maroon download tiles (`alt="Downloads: N"`); managed iOS and npm badges are served directly by the Cloudflare Worker at `/badges/downloads/v1/<encoded-label>.svg`, without Shields/API calls on image load. Preserve that URL in the updater. The site sync parses the alt text (fallback: trailing `(Nk+ downloads)`) into a `downloads` field and renders plain `↓ {count}` text beside ★ — same `.star-count` look (secondary color), **not** a maroon pill/tile.
-- Website projects get green (`0D7C37`) **`Visitors: N`** tiles from the same Worker (`/badges/visitors/v2/<encoded-label>.svg`). App projects, whose README entry has a download tile, get green **`Site visits: N`** tiles instead (`/badges/site-visits/v1/<encoded-label>.svg`), so their website count is never read as app users. Both are written only by `visitor_counts.py`, which picks the kind from the entry (a project that gains or loses a download tile switches), and shown only from **50**; the site renders plain `{count} visitors` or `{count} site visits` text in the same quiet group as ★ and ↓ (one middle dot between counts) and the résumé heading gets `$|$ {\small N visitors}` (or `N site visits`). Never hand-edit them.
- forms and rewrite them in words. Sections are Education, Experience, Summary, Projects (category groups via `\resumeCategory`), Open Source and Honors & Awards; the contact line shows each link as visible text. It builds with XeTeX (Tectonic) and an OpenType font with f-ligatures off, so `pdftotext` gives plain Unicode.
+- The résumé is ATS-friendly: one column in reading order, no layout tables, and counts in words, not icons (`{\small 600 stars $|$ 20K+ downloads}`, `{\small 4K+ site visits}`). The updaters still read the old `$\bigstar$`/`$\downarrow$` forms and rewrite them in words. Sections are Education, Experience, Summary, Projects (category groups via `\resumeCategory`), Open Source and Honors & Awards; the contact line shows each link as visible text. It builds with XeTeX (Tectonic) and an OpenType font with f-ligatures off, so `pdftotext` gives plain Unicode.
 - The README header totals come from the same Worker and wear their tiles' colors: **Total downloads** maroon (`8B1A1A`, `/badges/total-downloads/v2/`), **Total stars** the star badge's GitHub yellow (`e3b341`, dark `333` count, `/badges/total-stars/v3/`), **Total site visits** green (`0D7C37`, `/badges/total-site-visits/v1/`) and **Total followers** GitHub blue (`1F6FEB`, white text, `/badges/total-followers/v3/`), as no tile matches it. Each updater script writes its current URL and replaces older versions. When a badge's look changes, raise the kind's `version` in `website/src/worker/download-badge.js` and deploy it first (an older Worker answers the new version with 404, so GitHub's image cache never stores the old look under it), then move the script, its tests and the README to the new version. Every badge kind needs a `run_worker_first` entry in `website/wrangler.jsonc`, or the static site answers its URL with HTML; `download-badge.test.mjs` checks this.
 
 - Chrome Web Store extensions use the same maroon **`Downloads: N`** tiles, showing lifetime store installs from the publisher-only Chrome Web Store metrics API (`queryMetrics`, sum of daily `installs`, uninstalls not subtracted, automated installs included). The refresh workflow reads it through the `profile-automation` workload identity pool impersonating `chrome-store-publisher@apoorv-chrome-store-publisher` with the read-only `chromewebstore.readonly` scope. Public user counts are no longer shown (the owner's choice, 2026-12-15).
