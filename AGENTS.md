@@ -42,6 +42,8 @@ local-edit protection. Follow repository protections.
 Keep the responsive banner, tagline, automated totals (downloads, followers,
 stars and site visits), navigation and featured project. GitHub profile views
 belong only on the README and never count toward total site visits.
+Keep navigation labels together with `&nbsp;` between words. Balance the
+rows on mobile and avoid separators at the start or end of a line.
 
 Keep these sections in order:
 
@@ -133,6 +135,9 @@ label and destination in the mirrored portfolio and applicable résumé entry.
   20 × 20 icon immediately before `<strong><a href="URL">name</a></strong>`,
   then the applicable badges and description. Link the icon to the same URL.
   In the featured block put the logo beside the name, leaving the label plain.
+- Keep inline metric badges in project and contribution rows 18px tall and
+  vertically centered with the text (`height="18" align="absmiddle"`).
+  Preserve both attributes whenever automation adds or replaces badges.
 - For multiple PRs link to the author's merged PR list and say “N merged PRs: …”.
   Keep authored-commit notes. Omit trailing “(by …)” and “(merged by …)”
   credits. Keep automatic refreshes consistent with this layout.
