@@ -147,6 +147,9 @@ function InternalLink({ to, onNavigate, children, className = '' }) {
 
 function BrandMark({ item }) {
   const icon = item.icon
+  if (icon?.kind === 'logo' || icon?.kind === 'swap') {
+    return <IconImage {...icon} className="brand-icon brand-icon-color" size="40" />
+  }
   if (icon?.kind === 'path') {
     return <svg className="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icon.d} /></svg>
   }

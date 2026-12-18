@@ -12,16 +12,20 @@ const ICON_SLUG_OVERRIDES = { 'Google Chrome': 'googlechrome' }
 
 // Official full-colour logos in public/brand, shown on hover over the one-colour mark.
 const COLOR_LOGOS = {
-  'Google Chrome': 'chrome.svg', Cloudflare: 'cloudflare.svg', Obsidian: 'obsidian.svg', Raycast: 'raycast.svg',
+  'Google Chrome': 'chrome.svg', Obsidian: 'obsidian.svg',
   Bitwarden: 'bitwarden.svg', 'OBS Studio': 'obs.svg', LinkedIn: 'linkedin.svg', 'Product Hunt': 'producthunt.svg',
   YouTube: 'youtube.svg', Twitch: 'twitch.svg', Instagram: 'instagram-icon.svg', GitLab: 'gitlab.svg',
   'Email 1': 'gmail.svg', 'Email 2': 'gmail.svg', 'Email 3': 'gmail.svg', 'Schedule a Meeting': 'google-meet.svg',
   Bluesky: 'bluesky.svg', Mastodon: 'mastodon.svg', Pinterest: 'pinterest.svg', Spotify: 'spotify.svg',
 }
-// App icons and pictures with no one-colour mark: greyscale at rest, full colour on hover.
+// Square app icons and pictures use rounded corners. Standalone marks keep their full bounds.
 const APP_ICONS = {
-  OpenCode: 'opencode.png', Browse: 'browse.png', Darkline: 'darkline.png', TryCua: 'trycua.png', CodexBar: 'codexbar.png',
-  Muse: 'muse.png', Hex: 'hex.png', TrustMRR: 'trustmrr.png', 'ViewSonic VX2779-HD-PRO': 'viewsonic.png', Profile: 'profile.jpg',
+  OpenCode: 'opencode.png', Browse: 'browse-extension.png', Darkline: 'darkline-small.png', CodexBar: 'codexbar.png',
+  Hex: 'hex.svg', TrustMRR: 'trustmrr.png', Profile: 'profile.jpg',
+}
+const BRAND_MARKS = {
+  'ViewSonic VX2779-HD-PRO': 'viewsonic-birds.png', Muse: 'muse.svg',
+  Raycast: 'raycast-mark.svg', Cloudflare: 'cloudflare-mark.png',
 }
 
 // Website-only icon for a README badge: a one-colour path (drawn in the text
@@ -36,6 +40,8 @@ function brandColor(hex) {
 
 function badgeIcon(name, badgeUrl) {
   if (APP_ICONS[name]) return { kind: 'image', src: `/brand/${APP_ICONS[name]}` }
+  if (BRAND_MARKS[name]) return { kind: 'logo', src: `/brand/${BRAND_MARKS[name]}` }
+  if (name === 'TryCua') return { kind: 'swap', src: '/brand/cua-black.svg', alt: '/brand/cua-white.svg' }
   const icon = monoBadgeIcon(name, badgeUrl)
   return icon && COLOR_LOGOS[name] ? { ...icon, colorSrc: `/brand/${COLOR_LOGOS[name]}` } : icon
 }
