@@ -19,7 +19,7 @@ const COLOR_LOGOS = {
 // Square app icons and pictures use rounded corners. Standalone marks keep their full bounds.
 const APP_ICONS = {
   OpenCode: 'opencode.png', Browse: 'browse-extension.png', Darkline: 'darkline-small.png', CodexBar: 'codexbar.png',
-  Hex: 'hex.svg', TrustMRR: 'trustmrr.png', Profile: 'profile.jpg',
+  Hex: 'hex.svg', TrustMRR: 'trustmrr.png',
   Upwork: 'upwork.png', Contra: 'contra.png', Credly: 'credly.png',
   'Schedule a Meeting': 'cal.png', 'daily.dev': 'daily-dev.png',
 }
@@ -46,6 +46,7 @@ function brandColor(hex) {
 }
 
 function badgeIcon(name, badgeUrl) {
+  if (name === 'Profile') return { kind: 'image', src: '/android-chrome-192x192.png?v=m87' }
   if (APP_ICONS[name]) return { kind: 'image', src: `/brand/${APP_ICONS[name]}` }
   if (BRAND_MARKS[name]) return { kind: 'logo', src: `/brand/${BRAND_MARKS[name]}` }
   const mark = THEMED_MARKS[name]

@@ -112,7 +112,7 @@
     },
     "apoorvdarshan": {
       "src": "repo:website/public/android-chrome-512x512.png",
-      "clear": true
+      "clear": false
     },
     "opengraph-studio": {
       "src": "github:apoorvdarshan/opengraph-studio/favicon.svg",

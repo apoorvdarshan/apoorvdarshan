@@ -14,3 +14,8 @@ or imply endorsement. The deployable software can be reused with your own conten
 The homepage uses [M87* in polarized light](https://www.eso.org/public/images/eso2105a/),
 credit: EHT Collaboration, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The archive image was resized and converted to WebP.
+
+The favicon, Profile icons and social preview use the [first image of M87*](https://www.eso.org/public/images/eso1907a/)
+by the EHT Collaboration, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The image was cropped and resized, with edge fades on the badge and social preview.
+The social preview adds text and framing.

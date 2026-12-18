@@ -15,7 +15,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { installLogoLight } from '../src/logoLight.js'
-import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_PROFILES } from '../src/seo.js'
+import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, SOCIAL_PROFILES } from '../src/seo.js'
 import {
   ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES, PRIVACY_PAGE,
   SERVICES, SERVICES_PAGE, SITE_PAGES_UPDATED,
@@ -746,7 +746,7 @@ function personSchema() {
     givenName: 'Apoorv',
     familyName: 'Darshan',
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/android-chrome-512x512.png`,
+    image: `${SITE_URL}/android-chrome-512x512.png?v=m87`,
     jobTitle: 'Software Developer',
     address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
     sameAs: SOCIAL_PROFILES,
@@ -771,6 +771,7 @@ export function renderPage(template, page) {
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${SOCIAL_IMAGE}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(SOCIAL_IMAGE_ALT)}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     '<meta name="twitter:card" content="summary_large_image" />',
@@ -778,6 +779,7 @@ export function renderPage(template, page) {
     `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`,
     `<meta name="twitter:image" content="${SOCIAL_IMAGE}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(SOCIAL_IMAGE_ALT)}" />`,
   ].join('\n    ')
 
   const body = `<div id="root"><div class="page-wrapper">

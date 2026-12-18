@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://apoorvdarshan.com'
-export const SOCIAL_IMAGE = `${SITE_URL}/apoorv-darshan-social.png`
+export const SOCIAL_IMAGE = `${SITE_URL}/apoorv-darshan-social.png?v=m87`
+export const SOCIAL_IMAGE_ALT = 'Apoorv Darshan — Agentic Engineer · Open Source. The first image of M87*, released in 2019 by the EHT Collaboration.'
 
 export const SEO_BY_PATH = {
   '/': {
@@ -65,7 +66,7 @@ export function structuredData(path) {
         givenName: 'Apoorv',
         familyName: 'Darshan',
         url: `${SITE_URL}/`,
-        image: `${SITE_URL}/android-chrome-512x512.png`,
+        image: `${SITE_URL}/android-chrome-512x512.png?v=m87`,
         email: 'mailto:ad13dtu@gmail.com',
         address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
         jobTitle: 'Software Developer',

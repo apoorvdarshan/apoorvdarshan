@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { SEO_BY_PATH, SOCIAL_IMAGE, canonicalUrl, structuredData } from '../src/seo.js'
+import { SEO_BY_PATH, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, canonicalUrl, structuredData } from '../src/seo.js'
 
 const htmlPath = new URL('../dist/index.html', import.meta.url)
 const baseHtml = await readFile(htmlPath, 'utf8')
@@ -26,14 +26,14 @@ function pageHtml(path) {
       `<meta property="og:image" content="${SOCIAL_IMAGE}" />`,
       '<meta property="og:image:width" content="1200" />',
       '<meta property="og:image:height" content="630" />',
-      '<meta property="og:image:alt" content="Apoorv Darshan — developer and open-source builder" />',
+      `<meta property="og:image:alt" content="${escapeAttribute(SOCIAL_IMAGE_ALT)}" />`,
       '<meta name="twitter:card" content="summary_large_image" />',
       '<meta name="twitter:site" content="@apoorvdarshan" />',
       '<meta name="twitter:creator" content="@apoorvdarshan" />',
       `<meta name="twitter:title" content="${escapeAttribute(page.title)}" />`,
       `<meta name="twitter:description" content="${escapeAttribute(page.description)}" />`,
       `<meta name="twitter:image" content="${SOCIAL_IMAGE}" />`,
-      '<meta name="twitter:image:alt" content="Apoorv Darshan — developer and open-source builder" />',
+      `<meta name="twitter:image:alt" content="${escapeAttribute(SOCIAL_IMAGE_ALT)}" />`,
     ].join('\n    '))
     .replace('<!-- SEO:structured-data -->', `<script type="application/ld+json">${jsonLd}</script>`)
 }

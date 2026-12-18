@@ -400,7 +400,7 @@
       "status": "",
       "starBadgeUrl": "",
       "visitors": "1K+",
-      "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
+      "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
     },
     {
       "name": "opengraph-studio",
@@ -959,7 +959,7 @@
           "status": "",
           "starBadgeUrl": "",
           "visitors": "1K+",
-          "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
+          "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
         },
         {
           "name": "opengraph-studio",
@@ -2632,7 +2632,7 @@
       "group": "Profiles & work",
       "icon": {
         "kind": "image",
-        "src": "/brand/profile.jpg"
+        "src": "/android-chrome-192x192.png?v=m87"
       }
     },
     {
