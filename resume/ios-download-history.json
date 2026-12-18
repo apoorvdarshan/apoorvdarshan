@@ -11612,7 +11612,9 @@
       },
       "days": {},
       "seen_instances": {},
-      "imported_snapshots": []
+      "imported_snapshots": [],
+      "checked_on": "2026-12-18",
+      "complete_through": "2026-12-15"
     }
   }
 }

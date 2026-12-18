@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "metric": "lifetime itch.io downloads, plus Google Play first-time installs where configured",
+  "metric": "lifetime itch.io downloads plus verified first-time App Store and Google Play downloads where configured",
   "note": "itch.io dashboard download totals: every download of any file on the game page, including the free demo and repeat downloads, so not unique players or purchases.",
   "games": {
     "5487611": {
@@ -12,10 +12,12 @@
       "badge": "10+",
       "checked_on": "2026-12-18",
       "source": "https://api.itch.io/profile/games",
-      "config_sha256": "898313cdfef4a52b775ff7fd9d7b8e5f582c551fb4aa87dc2831cae43f29e3e0",
+      "config_sha256": "d9676446cf9d60fff3330ad7a057eaa5151c5415b864ecc808f436da24bd003c",
       "android_package": "com.apoorvdarshan.lastbustobellwick",
       "android_first_time": 8,
       "android_as_of": "2026-12-13",
+      "ios_app_id": "6842866071",
+      "ios_pending": true,
       "display_total": 11
     }
   }
