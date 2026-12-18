@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 16150,
+  "total": 16177,
   "badge": "16K+",
   "show_at": 50,
   "sites_counted": 46,
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 4551,
+      "visitors": 4567,
       "shown": true,
       "checked_on": "2026-12-18",
       "counter": "shared counter"
@@ -30,7 +30,7 @@
       "id": "verceltics",
       "name": "verceltics",
       "url": "https://verceltics.com",
-      "visitors": 1557,
+      "visitors": 1559,
       "shown": true,
       "checked_on": "2026-12-18",
       "counter": "shared counter"
@@ -39,7 +39,7 @@
       "id": "apoorvdarshan",
       "name": "apoorvdarshan",
       "url": "https://apoorvdarshan.com",
-      "visitors": 1004,
+      "visitors": 1005,
       "shown": true,
       "checked_on": "2026-12-18",
       "counter": "shared counter"
@@ -48,7 +48,7 @@
       "id": "coincide",
       "name": "coincide",
       "url": "https://coincide.dev",
-      "visitors": 948,
+      "visitors": 954,
       "shown": true,
       "checked_on": "2026-12-18",
       "counter": "shared counter"
@@ -66,7 +66,7 @@
       "id": "scowld",
       "name": "scowld",
       "url": "https://scowld.xyz",
-      "visitors": 142,
+      "visitors": 143,
       "shown": true,
       "checked_on": "2026-12-18",
       "counter": "shared counter"
@@ -210,7 +210,7 @@
       "id": "gesture-keyboard",
       "name": "gesture-keyboard",
       "url": "https://gesture-keyboard.apoorvdarshan.com",
-      "visitors": 9,
+      "visitors": 10,
       "shown": false,
       "checked_on": "2026-12-18",
       "counter": "shared counter"
