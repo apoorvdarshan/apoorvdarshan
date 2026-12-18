@@ -492,6 +492,13 @@ function GitHubActivity() {
   )
 }
 
+const CONNECT_GROUPS = []
+for (const item of profile.connect) {
+  const heading = item.group ?? ''
+  if (CONNECT_GROUPS.at(-1)?.heading !== heading) CONNECT_GROUPS.push({ heading, items: [] })
+  CONNECT_GROUPS.at(-1).items.push(item)
+}
+
 function ReadmeDetails() {
   return (
     <>
@@ -531,9 +538,16 @@ function ReadmeDetails() {
         </ul>
       </section>
 
-      <section>
+      <section id="connect">
         <h2>Connect</h2>
-        <BrandGrid items={profile.connect} />
+        <div className="connect-groups">
+          {CONNECT_GROUPS.map(({ heading, items }) => (
+            <div className="connect-group" key={items[0].url}>
+              {heading && <h3>{heading}</h3>}
+              <BrandGrid items={items} />
+            </div>
+          ))}
+        </div>
       </section>
 
       <section>
@@ -627,8 +641,12 @@ function HomePage({ navigate }) {
     <>
       <section className="intro">
         <h1 className="visually-hidden">Apoorv Darshan</h1>
-        <p className="intro-deck">{profile.intro.statement}</p>
-        <img className="orbit" src="/orbit.webp" alt="" width="1280" height="699" fetchPriority="high" />
+        <p className="intro-deck">
+          {profile.intro.statement.split(/(actually use)/).map((part, i) =>
+            i % 2 ? <em key={i}>{part}</em> : part
+          )}
+        </p>
+        <div className="orbit" aria-hidden="true" />
         {INTRO_TOTALS.length > 0 && (
           <p className="intro-total">
             {INTRO_TOTALS.map(({ value, label }) => (
@@ -762,14 +780,14 @@ const themeIsDark = () => document.documentElement.dataset.theme === 'dark'
 
 // initialPath is set when scripts/prerender.mjs renders a route at build time.
 function App({ initialPath }) {
-  const dark = useSyncExternalStore(subscribeTheme, themeIsDark, () => false)
+  const dark = useSyncExternalStore(subscribeTheme, themeIsDark, () => true)
   const [path, setPath] = useState(() => initialPath ?? currentPath())
 
   const setDark = (next) => {
     const theme = next ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('apoorv-theme-v2', theme)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#0f0f0f' : '#f4efe5')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#030304' : '#f4efe5')
+    try { localStorage.setItem('apoorv-theme-v2', theme) } catch { /* This page only. */ }
   }
 
   useEffect(() => {

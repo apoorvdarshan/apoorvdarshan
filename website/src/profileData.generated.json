@@ -2629,6 +2629,7 @@
     {
       "name": "Profile",
       "url": "https://apoorvdarshan.com",
+      "group": "Profiles & work",
       "icon": {
         "kind": "image",
         "src": "/brand/profile.jpg"
@@ -2637,6 +2638,7 @@
     {
       "name": "X",
       "url": "https://x.com/apoorvdarshan",
+      "group": "Profiles & work",
       "icon": {
         "kind": "path",
         "d": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
@@ -2647,6 +2649,7 @@
     {
       "name": "GitHub",
       "url": "https://github.com/apoorvdarshan",
+      "group": "Profiles & work",
       "icon": {
         "kind": "swap",
         "src": "/brand/github-black.svg",
@@ -2656,6 +2659,7 @@
     {
       "name": "LinkedIn",
       "url": "https://www.linkedin.com/in/apoorvdarshan/",
+      "group": "Profiles & work",
       "icon": {
         "kind": "mask",
         "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTUyIDM1Ljc2VjUySDQ0VjM3LjgxYzAtNC4zMS0yLjczLTYuMTEtNS02LjExYTUuODIgNS44MiAwIDAgMC02IDYuMjFWNTJIMjVWMjVoNy41M3YzLjc5aC4xMWMuOC0xLjY0IDQuNDQtNC4zNyA5LjEzLTQuMzdTNTIgMjcuNTkgNTIgMzUuNzZaTTE2IDExLjNBNC43IDQuNyAwIDEgMCAyMC43IDE2IDQuNjkgNC42OSAwIDAgMCAxNiAxMS4zWk0xMiA1Mmg4VjI1SDEyWiIvPjwvc3ZnPg==",
@@ -2666,6 +2670,7 @@
     {
       "name": "Upwork",
       "url": "https://www.upwork.com/freelancers/apoorvdarshan",
+      "group": "Profiles & work",
       "icon": {
         "kind": "image",
         "src": "/brand/upwork.png"
@@ -2674,6 +2679,7 @@
     {
       "name": "Contra",
       "url": "https://contra.com/apoorvxi",
+      "group": "Profiles & work",
       "icon": {
         "kind": "image",
         "src": "/brand/contra.png"
@@ -2682,6 +2688,7 @@
     {
       "name": "Product Hunt",
       "url": "https://www.producthunt.com/@apoorvdarshan",
+      "group": "Profiles & work",
       "icon": {
         "kind": "logo",
         "src": "/brand/producthunt.svg"
@@ -2690,6 +2697,7 @@
     {
       "name": "TrustMRR",
       "url": "https://trustmrr.com/founder/apoorvdarshan",
+      "group": "Profiles & work",
       "icon": {
         "kind": "image",
         "src": "/brand/trustmrr.png"
@@ -2698,6 +2706,7 @@
     {
       "name": "YouTube",
       "url": "https://www.youtube.com/@apoorvdarshan",
+      "group": "Video, games & photos",
       "icon": {
         "kind": "logo",
         "src": "/brand/youtube.png"
@@ -2706,6 +2715,7 @@
     {
       "name": "Twitch",
       "url": "https://www.twitch.tv/apoorvv",
+      "group": "Video, games & photos",
       "icon": {
         "kind": "path",
         "d": "M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z",
@@ -2716,6 +2726,7 @@
     {
       "name": "itch.io",
       "url": "https://apoorvdarshan.itch.io/",
+      "group": "Video, games & photos",
       "icon": {
         "kind": "swap",
         "src": "/brand/itch-black.svg",
@@ -2725,6 +2736,7 @@
     {
       "name": "Instagram",
       "url": "https://www.instagram.com/apoorvxi",
+      "group": "Video, games & photos",
       "icon": {
         "kind": "logo",
         "src": "/brand/instagram-icon.svg"
@@ -2733,6 +2745,7 @@
     {
       "name": "Sponsor me on GitHub",
       "url": "https://github.com/sponsors/apoorvdarshan",
+      "group": "Support my work",
       "icon": {
         "kind": "mask",
         "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0ibTggMTQuMjUuMzQ1LjY2NmEuNzUuNzUgMCAwIDEtLjY5IDBsLS4wMDgtLjAwNC0uMDE4LS4wMWE3LjE1MiA3LjE1MiAwIDAgMS0uMzEtLjE3IDIyLjA1NSAyMi4wNTUgMCAwIDEtMy40MzQtMi40MTRDMi4wNDUgMTAuNzMxIDAgOC4zNSAwIDUuNSAwIDIuODM2IDIuMDg2IDEgNC4yNSAxIDUuNzk3IDEgNy4xNTMgMS44MDIgOCAzLjAyIDguODQ3IDEuODAyIDEwLjIwMyAxIDExLjc1IDEgMTMuOTE0IDEgMTYgMi44MzYgMTYgNS41YzAgMi44NS0yLjA0NSA1LjIzMS0zLjg4NSA2LjgxOGEyMi4wNjYgMjIuMDY2IDAgMCAxLTMuNzQ0IDIuNTg0bC0uMDE4LjAxLS4wMDYuMDAzaC0uMDAyWk00LjI1IDIuNWMtMS4zMzYgMC0yLjc1IDEuMTY0LTIuNzUgMyAwIDIuMTUgMS41OCA0LjE0NCAzLjM2NSA1LjY4MkEyMC41OCAyMC41OCAwIDAgMCA4IDEzLjM5M2EyMC41OCAyMC41OCAwIDAgMCAzLjEzNS0yLjIxMUMxMi45MiA5LjY0NCAxNC41IDcuNjUgMTQuNSA1LjVjMC0xLjgzNi0xLjQxNC0zLTIuNzUtMy0xLjM3MyAwLTIuNjA5Ljk4Ni0zLjAyOSAyLjQ1NmEuNzQ5Ljc0OSAwIDAgMS0xLjQ0MiAwQzYuODU5IDMuNDg2IDUuNjIzIDIuNSA0LjI1IDIuNVoiLz48L3N2Zz4=",
@@ -2742,6 +2755,7 @@
     {
       "name": "Support me on Ko-fi",
       "url": "https://ko-fi.com/apoorvdarshan",
+      "group": "Support my work",
       "icon": {
         "kind": "logo",
         "src": "/brand/ko-fi.png"
@@ -2750,6 +2764,7 @@
     {
       "name": "GitLab",
       "url": "https://gitlab.com/apoorvdarshan",
+      "group": "Code & credentials",
       "icon": {
         "kind": "logo",
         "src": "/brand/gitlab.svg"
@@ -2758,6 +2773,7 @@
     {
       "name": "Grokipedia",
       "url": "https://grokipedia.com/page/Apoorv_Darshan",
+      "group": "Code & credentials",
       "icon": {
         "kind": "mask",
         "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZyBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMjEwLjQ4NCAzMTIuNzU5TDM0My40NjUgMjEwLjM4M0MzNDkuOTg0IDIwNS4zNjQgMzU5LjMwMiAyMDcuMzIyIDM2Mi40MDggMjE1LjExN0MzNzguNzU4IDI1Ni4yMzEgMzcxLjQ1NCAzMDUuNjQgMzM4LjkyNSAzMzkuNTYzQzMwNi4zOTcgMzczLjQ4NyAyNjEuMTM3IDM4MC45MjcgMjE5Ljc2OCAzNjMuOTgzTDE3NC41NzcgMzg1LjgwM0MyMzkuMzk0IDQzMi4wMDggMzE4LjEwNCA0MjAuNTgxIDM2Ny4yODkgMzY5LjI1MUM0MDYuMzAzIDMyOC41NjQgNDE4LjM4NiAyNzMuMTA0IDQwNy4wODggMjIzLjA5MUw0MDcuMTkgMjIzLjE5OEMzOTAuODA3IDE0OS43MjYgNDExLjIxOCAxMjAuMzU5IDQ1My4wMyA2MC4zMDcyQzQ1NC4wMiA1OC44ODMzIDQ1NS4wMSA1Ny40NTk1IDQ1NiA1Nkw0MDAuOTc4IDExMy4zODJWMTEzLjIwNEwyMTAuNDUgMzEyLjc5NCIvPjxwYXRoIGQ9Ik0xODMuMDQyIDMzNy42NDFDMTM2LjUxOSAyOTEuMjk0IDE0NC41NCAyMTkuNTY3IDE4NC4yMzYgMTc4LjIwM0MyMTMuNTkgMTQ3LjU5IDI2MS42ODMgMTM1LjA5NiAzMDMuNjY2IDE1My40NjRMMzQ4Ljc1NSAxMzEuNzVDMzQwLjYzMiAxMjUuNjI3IDMzMC4yMjEgMTE5LjA0MiAzMTguMjc1IDExNC40MTRDMjY0LjI3NyA5MS4yNDA3IDE5OS42MyAxMDIuNzc0IDE1NS43MzUgMTQ4LjUxNkMxMTMuNTEzIDE5Mi41NDkgMTAwLjIzNiAyNjAuMjU0IDEyMy4wMzYgMzE4LjAyN0MxNDAuMDY5IDM2MS4yMDYgMTEyLjE0OCAzOTEuNzQ4IDg0LjAyMjkgNDIyLjU3NUM3NC4wNTYxIDQzMy41MDMgNjQuMDU1MyA0NDQuNDMxIDU2IDQ1NkwxODMuMDA3IDMzNy42NzciLz48L2c+PC9zdmc+",
@@ -2768,6 +2784,7 @@
     {
       "name": "Credly",
       "url": "https://www.credly.com/users/apoorvdarshan",
+      "group": "Code & credentials",
       "icon": {
         "kind": "image",
         "src": "/brand/credly.png"
@@ -2776,6 +2793,7 @@
     {
       "name": "ORCID",
       "url": "https://orcid.org/0009-0006-8989-0151",
+      "group": "Code & credentials",
       "icon": {
         "kind": "logo",
         "src": "/brand/orcid.svg"
@@ -2784,6 +2802,7 @@
     {
       "name": "Email 1",
       "url": "mailto:apoorvdarshan@gmail.com",
+      "group": "Email & meetings",
       "icon": {
         "kind": "logo",
         "src": "/brand/gmail.svg"
@@ -2792,6 +2811,7 @@
     {
       "name": "Email 2",
       "url": "mailto:ad13dtu@gmail.com",
+      "group": "Email & meetings",
       "icon": {
         "kind": "logo",
         "src": "/brand/gmail.svg"
@@ -2800,6 +2820,7 @@
     {
       "name": "Email 3",
       "url": "mailto:apoorv@fud-ai.app",
+      "group": "Email & meetings",
       "icon": {
         "kind": "logo",
         "src": "/brand/gmail.svg"
@@ -2808,6 +2829,7 @@
     {
       "name": "Schedule a Meeting",
       "url": "https://cal.com/apoorvdarshan",
+      "group": "Email & meetings",
       "icon": {
         "kind": "image",
         "src": "/brand/cal.png"
@@ -2816,6 +2838,7 @@
     {
       "name": "Hacker News",
       "url": "https://news.ycombinator.com/user?id=apoorvdarshan",
+      "group": "Communities & social",
       "icon": {
         "kind": "logo",
         "src": "/brand/hacker-news.svg"
@@ -2824,6 +2847,7 @@
     {
       "name": "Medium",
       "url": "https://apoorvdarshan.medium.com",
+      "group": "Communities & social",
       "icon": {
         "kind": "path",
         "d": "M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z",
@@ -2834,6 +2858,7 @@
     {
       "name": "Bluesky",
       "url": "https://bsky.app/profile/apoorvdarshan.com",
+      "group": "Communities & social",
       "icon": {
         "kind": "logo",
         "src": "/brand/bluesky.svg"
@@ -2842,6 +2867,7 @@
     {
       "name": "Mastodon",
       "url": "https://mastodon.social/@apoorvcodes",
+      "group": "Communities & social",
       "icon": {
         "kind": "logo",
         "src": "/brand/mastodon.svg"
@@ -2850,6 +2876,7 @@
     {
       "name": "DEV",
       "url": "https://dev.to/apoorvdarshan",
+      "group": "Communities & social",
       "icon": {
         "kind": "path",
         "d": "M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z",
@@ -2860,6 +2887,7 @@
     {
       "name": "Indie Hackers",
       "url": "https://www.indiehackers.com/apoorvdarshan",
+      "group": "Communities & social",
       "icon": {
         "kind": "path",
         "d": "M0 0h24v24H0V0Zm5.4 17.2h2.4V6.8H5.4v10.4Zm4.8 0h2.4v-4h3.6v4h2.4V6.8h-2.4v4h-3.6v-4h-2.4v10.4Z",
@@ -2870,6 +2898,7 @@
     {
       "name": "daily.dev",
       "url": "https://daily.dev/apoorvdarshan",
+      "group": "Communities & social",
       "icon": {
         "kind": "image",
         "src": "/brand/daily-dev.png"
@@ -2878,6 +2907,7 @@
     {
       "name": "Pinterest",
       "url": "https://www.pinterest.com/apoorvdarshan",
+      "group": "Communities & social",
       "icon": {
         "kind": "path",
         "d": "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z",
@@ -2889,6 +2919,7 @@
     {
       "name": "Spotify",
       "url": "https://open.spotify.com/user/31lawlmexv2yrccl6xbhxggb6bza",
+      "group": "Communities & social",
       "icon": {
         "kind": "logo",
         "src": "/brand/spotify.svg"

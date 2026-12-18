@@ -11,6 +11,9 @@ test('Connect preserves badge destinations and ships the icons for both themes',
   const { connect } = parseReadme(readme)
   assert.ok(links.length)
   assert.deepEqual(connect.map(item => item.url), links)
+  const headings = [...section.matchAll(/^\*\*(.+?)\*\*<br>$/gm)].map(match => match[1])
+  assert.ok(headings.length)
+  assert.deepEqual([...new Set(connect.map(item => item.group))], headings)
   for (const { name, url, icon } of connect) {
     assert.ok(icon?.src || icon?.d, `Missing icon for ${name}`)
     if (new URL(url).hostname === 'cal.com') assert.equal(icon.src, '/brand/cal.png')
@@ -19,6 +22,18 @@ test('Connect preserves badge destinations and ships the icons for both themes',
       if (src?.startsWith('/brand/')) assert.ok((await readFile(new URL(`../../public${src}`, import.meta.url))).length, name)
     }
   }
+})
+
+test('Connect keeps ungrouped badges and follows heading changes in order', () => {
+  const { connect } = parseReadme(`## Connect
+[![Profile](badge)](https://example.com/)
+**Work &amp; code**<br>
+[![GitHub](badge)](https://example.com/github)
+[![GitLab](badge)](https://example.com/gitlab)
+**Social**<br>
+[![Bluesky](badge)](https://example.com/bluesky)
+### Recognition`)
+  assert.deepEqual(connect.map(item => item.group), ['', 'Work & code', 'Work & code', 'Social'])
 })
 
 test('only Shields endpoint download tiles get a live JSON count URL', () => {

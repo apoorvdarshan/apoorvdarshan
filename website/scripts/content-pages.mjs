@@ -767,13 +767,13 @@ const THEME_SCRIPT = `(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     button.setAttribute('aria-pressed', String(dark))
     button.setAttribute('aria-label', 'Use ' + (dark ? 'light' : 'dark') + ' color mode')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f0f0f' : '#f4efe5')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#030304' : '#f4efe5')
   }
   apply(document.documentElement.dataset.theme === 'dark')
   button.addEventListener('click', () => {
     const dark = document.documentElement.dataset.theme !== 'dark'
-    localStorage.setItem('apoorv-theme-v2', dark ? 'dark' : 'light')
     apply(dark)
+    try { localStorage.setItem('apoorv-theme-v2', dark ? 'dark' : 'light') } catch { /* This page only. */ }
   })
 })()`
 
@@ -817,7 +817,7 @@ export function renderPage(template, page) {
 </nav>
 <div class="header-actions">
 <a class="home-link home-link-primary" href="/hire">Hire me</a>
-<button class="toggle-switch" type="button" aria-label="Use dark color mode" aria-pressed="false">${TOGGLE_INNER}</button>
+<button class="toggle-switch" type="button" aria-label="Use light color mode" aria-pressed="true">${TOGGLE_INNER}</button>
 </div>
 </div></header>
 <main class="page-main" id="content"><article class="container content-page">

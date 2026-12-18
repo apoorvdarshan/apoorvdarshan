@@ -239,13 +239,19 @@ function markdownBullets(value) {
 }
 
 function badgeLinks(value) {
+  let group = ''
   return value.split('\n').flatMap((line) => {
+    const heading = line.match(/^\*\*(.+?)\*\*\s*(?:<br\s*\/?>)?\s*$/i)
+    if (heading) {
+      group = plainText(heading[1])
+      return []
+    }
     const match = line.match(/^\[!\[([^\]]+)\]\([^)]*\)\]\(([^)]+)\)/)
     if (!match) return []
     const sourceName = plainText(match[1]).replace(/^[-★\s]+$/, 'X')
     const name = sourceName === 'Twitter' ? 'X' : sourceName
     const icon = badgeIcon(name, decode(line.match(/^\[!\[[^\]]+\]\(([^)]*)\)/)?.[1] ?? ''))
-    return [{ name, url: decode(match[2]), ...(icon && { icon }) }]
+    return [{ name, url: decode(match[2]), group, ...(icon && { icon }) }]
   })
 }
 
