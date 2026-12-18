@@ -163,6 +163,8 @@ Before a count is accepted, the listing must contain the configured numeric `gam
 
 The first verified count adds the maroon `/badges/downloads/v1/<encoded-label>.svg` tile to the game's README entry and the `↓` count to its resume entry; later runs replace them. Entries are matched by the configured `link` (the game's own website, since the game is closed source).
 
+On HTTP 429, the updater waits 60 seconds before retrying and 120 seconds before the last attempt. A longer `Retry-After` (seconds or HTTP date) takes precedence. If the requested wait exceeds three minutes, the updater leaves the retry to the next scheduled run. All games share these three attempts.
+
 The public audit snapshot is `profile-automation/itch-downloads.json`, with each verified total, label, check date, game id, page and configuration fingerprint. A failed check, including a missing or rejected key, keeps the last verified count and fails the final health step.
 
 Local check: `ITCH_API_KEY=... PROFILE_README_PATH=/path/to/README.md PROFILE_RESUME_PATH=/path/to/resume/Apoorv_Darshan_Resume.tex python3 scripts/automation/itch_downloads.py`.

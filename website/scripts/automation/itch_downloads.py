@@ -6,8 +6,10 @@ sent only in the Authorization header. Each configured game is pinned by its
 numeric id and its public page URL before a count is accepted.
 """
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
+from math import ceil
 import os
 from pathlib import Path
 import time
@@ -19,9 +21,25 @@ from download_badges import badge, check, upsert_download_copy
 CONFIG = Path(__file__).with_name('itch-downloads.json')
 SOURCE = 'https://itch.io/api/1/key/my-games'
 LIMIT = 4_000_000
+MAX_RETRY_WAIT = 180
 METRIC = 'lifetime itch.io downloads, plus Google Play first-time installs where configured'
 NOTE = ('itch.io dashboard download totals: every download of any file on the game page, including the free '
         'demo and repeat downloads, so not unique players or purchases.')
+
+
+def rate_limit_delay(attempt, headers):
+    """Allow a minute for the rate limit to clear, doubling on the second retry."""
+    delay = 60 * 2 ** attempt
+    value = (headers or {}).get('Retry-After', '').strip()
+    if not value:
+        return delay
+    try:
+        if value.isdigit():
+            return max(delay, int(value))
+        until = parsedate_to_datetime(value)
+        return max(delay, ceil((until - datetime.now(timezone.utc)).total_seconds()))
+    except (ValueError, TypeError, OverflowError):
+        return delay
 
 
 def read(key):
@@ -30,18 +48,26 @@ def read(key):
     request = Request(SOURCE, headers={'User-Agent': 'apoorvdarshan-profile-downloads', 'Accept': 'application/json',
                                        'Authorization': 'Bearer ' + key.strip()})
     for attempt in range(3):
+        delay = 2 ** attempt
         try:
             with urlopen(request, timeout=30) as response:  # nosec B310 # fixed HTTPS URL above
                 body = response.read(LIMIT + 1)
             check(len(body) <= LIMIT, 'Oversized itch.io response')
             return body.decode('utf-8')
         except HTTPError as error:
+            error.close()
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
+            if error.code == 429:
+                delay = rate_limit_delay(attempt, error.headers)
+                if delay > MAX_RETRY_WAIT:
+                    print('itch.io requested a longer wait; deferring to the next refresh.')
+                    raise
+                print(f'itch.io rate limit (HTTP 429); retrying in {delay}s.', flush=True)
         except (URLError, TimeoutError, ConnectionError):
             if attempt == 2:
                 raise
-        time.sleep(2 ** attempt)
+        time.sleep(delay)
 
 
 def games(text):
@@ -113,7 +139,8 @@ def main():
     readme, resume = readme_path.read_text(), resume_path.read_text()
     android_path = resume_path.parent / 'android-downloads.json'
     android = json.loads(android_path.read_text()) if android_path.exists() else {}
-    projects, pending, errors, listed = {}, {}, [], None
+    projects, pending, errors = {}, {}, []
+    listed = listing_error = None
     for key, item in zip(keys, config['games']):
         fingerprint = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
         previous = saved.get('games', {}).get(key)
@@ -121,14 +148,21 @@ def main():
                 and not force):
             row = previous
         else:
-            try:
-                if listed is None:
-                    # One request covers every configured game.
+            # Every game shares the same account listing and retry budget.
+            if listed is None and listing_error is None:
+                try:
                     listed = games(read(os.environ.get('ITCH_API_KEY', '')))
-                row, reason = refresh(item, today, previous, listed)
-            except Exception as error:
+                except Exception as error:
+                    listing_error = f'{type(error).__name__}: {error}'
+            failure = listing_error
+            if failure is None:
+                try:
+                    row, reason = refresh(item, today, previous, listed)
+                except Exception as error:
+                    failure = f'{type(error).__name__}: {error}'
+            if failure:
                 # Keep the last verified count (and its README tile); the final health check reports this.
-                errors.append(f'{key}: {type(error).__name__}: {error}')
+                errors.append(f'{key}: {failure}')
                 if previous:
                     projects[key] = previous = with_android(previous, item, android)
                     readme, resume = upsert_download_copy(readme, resume, item, previous['badge'])
