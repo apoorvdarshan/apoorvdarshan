@@ -157,7 +157,7 @@ A follow-up probe confirmed that adding the email identity scope does not resolv
 
 The metric is **lifetime itch.io downloads**: the dashboard total for the game page. It counts every download of any file, including the free demo and repeat downloads, so it is not unique players or purchases.
 
-**Source.** itch.io's server-side API, `GET https://itch.io/api/1/key/my-games`, lists the account's own games with `downloads_count`. itch.io publishes no public download count, so this needs the account's API key: the `ITCH_API_KEY` Actions secret, sent only in the `Authorization: Bearer` header and never written to the snapshot, logs or summary. One request covers every configured game.
+**Source.** itch.io's server-side API, `GET https://api.itch.io/profile/games`, lists games the account can edit with `downloads_count`. The `ITCH_API_KEY` Actions secret is sent only in the `Authorization: Bearer` header on the initial request. It is never forwarded on redirects or written to the snapshot, logs or summary. One request covers every configured game. A same-day snapshot from a different endpoint is rechecked before the new source is recorded.
 
 Before a count is accepted, the listing must contain the configured numeric `game_id` exactly once, with a page URL equal to the configured `page`, and the game must be published. The total must be an exact non-negative integer and may not be lower than the last verified total. A game with 0 downloads stays under `pending` with no tile.
 

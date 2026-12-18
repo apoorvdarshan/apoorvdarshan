@@ -72,9 +72,10 @@ class ItchDownloadsTest(unittest.TestCase):
             self.assertEqual(itch.read(' secret-key '), '{"games": []}')
         self.assertEqual(len(seen), 2)
         for request in seen:
-            self.assertEqual(request.full_url, 'https://itch.io/api/1/key/my-games')
+            self.assertEqual(request.full_url, 'https://api.itch.io/profile/games')
             self.assertNotIn('secret-key', request.full_url)
             self.assertEqual(request.get_header('Authorization'), 'Bearer secret-key')
+            self.assertNotIn('Authorization', request.headers)
         for key in ['', '   ', None]:
             with self.subTest(key=key), self.assertRaises(ValueError):
                 itch.read(key)

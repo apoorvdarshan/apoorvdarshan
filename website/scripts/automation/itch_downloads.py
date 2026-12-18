@@ -1,7 +1,7 @@
 """Daily lifetime itch.io downloads for configured games.
 
-Source: itch.io's server-side API, GET /api/1/key/my-games, which lists the
-account's own games with their dashboard totals. It needs the account's API key,
+Source: itch.io's server-side API, GET /profile/games, which lists games
+the account can edit with their dashboard totals. It needs the account's API key,
 sent only in the Authorization header. Each configured game is pinned by its
 numeric id and its public page URL before a count is accepted.
 """
@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 from download_badges import badge, check, upsert_download_copy
 
 CONFIG = Path(__file__).with_name('itch-downloads.json')
-SOURCE = 'https://itch.io/api/1/key/my-games'
+SOURCE = 'https://api.itch.io/profile/games'
 LIMIT = 4_000_000
 MAX_RETRY_WAIT = 180
 METRIC = 'lifetime itch.io downloads, plus Google Play first-time installs where configured'
@@ -45,8 +45,8 @@ def rate_limit_delay(attempt, headers):
 def read(key):
     check(isinstance(key, str) and key.strip(), 'Missing ITCH_API_KEY')
     # Fixed HTTPS URL; the key travels only in the header and is never logged or stored.
-    request = Request(SOURCE, headers={'User-Agent': 'apoorvdarshan-profile-downloads', 'Accept': 'application/json',
-                                       'Authorization': 'Bearer ' + key.strip()})
+    request = Request(SOURCE, headers={'User-Agent': 'apoorvdarshan-profile-downloads', 'Accept': 'application/json'})
+    request.add_unredirected_header('Authorization', 'Bearer ' + key.strip())
     for attempt in range(3):
         delay = 2 ** attempt
         try:
@@ -144,8 +144,8 @@ def main():
     for key, item in zip(keys, config['games']):
         fingerprint = hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
         previous = saved.get('games', {}).get(key)
-        if (previous and previous.get('checked_on') == str(today) and previous.get('config_sha256') == fingerprint
-                and not force):
+        if (previous and previous.get('checked_on') == str(today) and previous.get('source') == SOURCE
+                and previous.get('config_sha256') == fingerprint and not force):
             row = previous
         else:
             # Every game shares the same account listing and retry budget.
