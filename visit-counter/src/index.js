@@ -160,7 +160,9 @@ async function profileViews(request, env, badge) {
 <text x="${leftWidth / 2}" y="14" textLength="${leftWidth - 10}" lengthAdjust="spacingAndGlyphs">GitHub profile views</text><text x="${(width + leftWidth) / 2}" y="14" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">${label}</text>
 </g></svg>`
   return new Response(request.method === 'HEAD' ? null : svg, { headers: {
-    ...HEADERS, 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'no-cache, no-store, must-revalidate',
+    ...HEADERS, 'content-type': 'image/svg+xml; charset=utf-8',
+    // Fastly can serve a cached Camo image despite no-cache and no-store alone.
+    'cache-control': 'private, max-age=0, s-maxage=0, no-cache, no-store, must-revalidate',
   } })
 }
 

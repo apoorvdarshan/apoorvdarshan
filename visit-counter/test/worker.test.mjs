@@ -40,7 +40,10 @@ test('profile views continue from Komarev, persist across restarts and never ent
   assert.equal((await read()).views, 7832)
   const first = await call(env, path + '.svg', camo)
   assert.match(first.headers.get('content-type'), /^image\/svg\+xml/)
-  assert.match(first.headers.get('cache-control'), /no-store/)
+  const directives = first.headers.get('cache-control').split(',').map(value => value.trim())
+  for (const directive of ['private', 'max-age=0', 's-maxage=0', 'no-store']) {
+    assert.ok(directives.includes(directive), `Missing badge cache directive: ${directive}`)
+  }
   const svg = await first.text()
   assert.match(svg, /<title>GitHub profile views: 7,833<\/title>/)
   assert.match(svg, />GitHub profile views<\/text>/)
