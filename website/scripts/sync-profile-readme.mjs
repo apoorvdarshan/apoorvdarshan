@@ -322,8 +322,8 @@ function featuredImageSet(file) {
 function featuredEntry(readme) {
   const block = readme.split('<!-- featured:start -->')[1]?.split('<!-- featured:end -->')[0]
   if (!block) return null
-  // a star badge (or other <img> tiles) may sit between the name and the dash
-  const link = block.match(/<strong><a href="([^"]+)">([^<]+)<\/a><\/strong>\s*(?:<img[^>]*>\s*)*-\s*([^<]+)</)
+  // The featured description sits below the badges; older profiles used a dash.
+  const link = block.match(/<strong><a href="([^"]+)">([^<]+)<\/a><\/strong>\s*(?:<img[^>]*>\s*)*(?:<br>|-)\s*([^<]+)</)
   const image = block.match(/<img src="([^"]+)" alt="([^"]*)"/)
   if (!link) return null
   return {
@@ -338,11 +338,12 @@ function featuredEntry(readme) {
 }
 
 export function parseReadme(readme) {
-  const beforeApps = section(readme, '# Hi,', '## Mobile Apps')
+  const beforeApps = readme.split('## Mobile Apps', 1)[0]
   const technologyMatches = [...beforeApps.matchAll(/!\[([^\]]+)\]\(https:\/\/img\.shields\.io\/badge/g)]
   const technologies = technologyMatches.map((match) => match[1])
   const tagline = readme.split('\n').find((line) => line.startsWith('📍')) ?? ''
-  const statement = beforeApps.split('\n').find((line) => line.startsWith('> '))?.slice(2) ?? ''
+  const statement = beforeApps.match(/^<p align="center">👋 <strong>(.+?)<\/strong><\/p>$/m)?.[1]
+    ?? beforeApps.match(/^> (.+)$/m)?.[1] ?? ''
   const totalDownloads = beforeApps.match(/<img alt="Total downloads: ([^"]+)"/)?.[1] ?? ''
   const totalFollowers = beforeApps.match(/<img alt="Total followers: ([^"]+)"/)?.[1] ?? ''
   const totalStars = beforeApps.match(/<img alt="Total stars: ([^"]+)"/)?.[1] ?? ''

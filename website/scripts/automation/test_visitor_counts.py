@@ -51,6 +51,15 @@ def counters(bsmash=6466, eclipse=58, shared=None, fail=()):
 
 
 class VisitorCountsTest(unittest.TestCase):
+    def test_featured_tile_stays_above_the_description(self):
+        site = CONFIG['sites'][0]
+        original = f'<p><strong><a href="{site["link"]}">Film</a></strong><br>Short films - in code</p>'
+        added, _ = vc.set_tile(original, site, '100+')
+        updated, _ = vc.set_tile(added, site, '200+')
+        self.assertIn('alt="Visitors: 200+"', updated)
+        self.assertIn('"><br>Short films - in code', updated)
+        self.assertEqual(vc.set_tile(updated, site, None)[0], original)
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

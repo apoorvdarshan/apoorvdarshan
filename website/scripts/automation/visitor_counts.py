@@ -168,11 +168,12 @@ def set_tile(readme, site, label):
     if label is not None:
         # The tile goes after the name and any star or download badge, before the description.
         head, strong, tail = line.partition('</strong>')
-        check(strong and ' - ' in tail, f'Missing description boundary for {site["name"]}')
+        separator = '<br>' if '<br>' in tail else ' - '
+        check(strong and separator in tail, f'Missing description boundary for {site["name"]}')
         alt, path = ('Site visits', 'site-visits/v1') if unit == 'site visits' else ('Visitors', 'visitors/v2')
         image = (f' <img alt="{alt}: {label}" src="https://apoorvdarshan.com/badges/{path}/'
                  f'{quote(label, safe="")}.svg">')
-        line = head + strong + tail.replace(' - ', image + ' - ', 1)
+        line = head + strong + tail.replace(separator, image + separator, 1)
     rows[i] = line
     return ''.join(rows), unit
 

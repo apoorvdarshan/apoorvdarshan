@@ -141,7 +141,9 @@ export function updateReadme(readme, pulls, stars, previous = null, renames = {}
   for (const row of rows) row.html = badge(row.html, row.repo, getStars(row.repo))
   rows.sort((a,b) => getStars(b.repo)-getStars(a.repo) || a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()))
   const top = rows.slice(0,10).map(r => `  <li>${r.html}</li>`).join('\n')
-  const more = rows.length > 10 ? `\n\n  <li>\n    <details>\n      <summary>Show More</summary>\n      <div>\n${rows.slice(10).map(r => `      <div>&bull; ${r.html}</div>`).join('\n')}\n      </div>\n    </details>\n  </li>` : ''
+  const overflow = rows.slice(10)
+  const summary = `Show ${overflow.length} more ${overflow.length === 1 ? 'repository' : 'repositories'}`
+  const more = overflow.length ? `\n\n  <li>\n    <details>\n      <summary>${summary}</summary>\n      <div>\n${overflow.map(r => `      <div>&bull; ${r.html}</div>`).join('\n')}\n      </div>\n    </details>\n  </li>` : ''
   const { start, end } = boundaries(readme)
   let prefix = readme.slice(0,start)
   prefix = prefix.split('\n').map(line => {

@@ -4,6 +4,21 @@ import { parseReadme } from '../sync-profile-readme.mjs'
 
 const readme = (badge) => `# Hi, I'm Apoorv 👋\n\n📍 **Delhi** | 🤖 **Agentic engineering**\n\n${badge}> I build things people actually use.\n\n## Mobile Apps\n<ul>\n</ul>\n`
 
+test('illustrated header and featured project preserve the site copy and totals', () => {
+  const { intro, featured } = parseReadme(`# <picture><img alt="Hi" src="day.jpg"></picture>
+<p align="center">👋 <strong>I build things.</strong></p>
+<img alt="Total downloads: 49K+" src="count.svg">
+<!-- featured:start -->
+<img src=".github/film.jpg" alt="Film">
+<p><strong><a href="https://example.com">Studio</a></strong> <img alt="Stars" src="stars.svg"><br>Short films</p>
+<!-- featured:end -->
+## Mobile Apps`)
+  assert.equal(intro.statement, 'I build things.')
+  assert.equal(intro.totalDownloads, '49K+')
+  assert.equal(featured.description, 'Short films')
+  assert.equal(featured.starBadgeUrl, 'stars.svg')
+})
+
 test('the README header total reaches the site intro without joining the tagline or statement', () => {
   const badge = '<a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 47K+" src="https://apoorvdarshan.com/badges/total-downloads/v1/47K%2B.svg"></a>\n\n'
   const { intro } = parseReadme(readme(badge))

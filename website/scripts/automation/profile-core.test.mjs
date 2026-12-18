@@ -20,6 +20,7 @@ test('new merges refresh summaries and counts while sorting and overflow stay st
   const oss=first.readme.split('### Open Source Contributions')[1]
   assert.equal((oss.match(/<li>.*<strong>/g)||[]).length,10)
   assert.equal((oss.match(/<div>&bull;/g)||[]).length,2)
+  assert(oss.includes('<summary>Show 2 more repositories</summary>'))
   assert(first.readme.endsWith('PRIVATE-SENTINEL-DO-NOT-EDIT\n'))
   assert.equal(updateReadme(first.readme,prs,stars,first.state).readme,first.readme)
   const next=updateReadme(first.readme,[...prs,pr(repos[0],3,{title:'feat: Export CSV'})],stars,first.state)
