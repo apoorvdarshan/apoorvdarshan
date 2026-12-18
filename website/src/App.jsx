@@ -135,14 +135,14 @@ function ExternalLink({ href, children, className = '' }) {
   return <a className={className} href={href} target={isWeb ? '_blank' : undefined} rel={isWeb ? 'noreferrer' : undefined}>{children}</a>
 }
 
-function InternalLink({ to, onNavigate, children, className = '' }) {
+function InternalLink({ to, onNavigate, children, className = '', current = false }) {
   const handleClick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
     event.preventDefault()
     onNavigate(to)
   }
 
-  return <a className={className} href={to} onClick={handleClick}>{children}</a>
+  return <a className={className} href={to} onClick={handleClick} aria-current={current ? 'page' : undefined}>{children}</a>
 }
 
 function BrandMark({ item }) {
@@ -408,15 +408,18 @@ function DetailList({ items, pages = {}, pageKey = 'name' }) {
         <li key={`${item.name}-${item.url}`}>
           <ItemIcon item={item} />
           <span className="entry-body">
-          {pages[item[pageKey]] ? (
-            <>
-              <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
-              <ExternalLink className="entry-out" href={item.url}><span aria-hidden="true">↗</span><span className="visually-hidden"> {displayName(item.name)} source</span></ExternalLink>
-            </>
-          ) : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
-          {item.status && <span className="item-status">({item.status})</span>}
-          <EntryMetrics item={item} />
-          {item.description && <span className="entry-summary"><span className="entry-dash"> — </span>{item.description}</span>}
+            {pages[item[pageKey]] ? (
+              <>
+                <a href={pages[item[pageKey]]}>{displayName(item.name)}</a>
+                <ExternalLink className="entry-out" href={item.url}>
+                  <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden">View {displayName(item.name)} {pageKey === 'url' ? 'contribution on GitHub' : 'project'}</span>
+                </ExternalLink>
+              </>
+            ) : <ExternalLink href={item.url}>{displayName(item.name)}</ExternalLink>}
+            {item.status && <span className="item-status">({item.status})</span>}
+            <EntryMetrics item={item} />
+            {item.description && <span className="entry-summary"><span className="entry-dash"> — </span>{item.description}</span>}
           </span>
           <span className="row-hint" aria-hidden="true">{rowHint(item, Boolean(pages[item[pageKey]]))}</span>
         </li>
@@ -656,7 +659,8 @@ function HomePage({ navigate }) {
             alt="M87* in polarized light. Fine lines trace polarization around the black hole’s shadow." />
           <figcaption>
             <a href="https://www.eso.org/public/images/eso2105a/" target="_blank" rel="noreferrer">
-              <strong>M87*</strong> · EHT Collaboration
+              <strong>M87* in polarized light</strong>
+              <span>EHT Collaboration · <time dateTime="2021-03-24" title="Released 24 March 2021">2021</time></span>
             </a>
             <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer" target="_blank">CC BY 4.0</a>
           </figcaption>
@@ -731,7 +735,7 @@ function ProjectsPage() {
   ]
   return (
     <>
-      <PageHeading title="Projects">Every project listed in Apoorv’s GitHub profile README. A title opens its write-up where there is one; the arrow opens the project itself.</PageHeading>
+      <PageHeading title="Projects">{categories.reduce((total, section) => total + section.items.length, 0)} projects by category. Use ↗ to open a project directly.</PageHeading>
       {categories.map((projectSection) => (
         <section className="detail-section" id={sectionSlug(projectSection.name)} key={projectSection.name}>
           <h2>{projectSection.name}</h2>
@@ -767,7 +771,7 @@ function EducationPage() {
 function OpenSourcePage() {
   return (
     <>
-      <PageHeading title="Open source">All {profile.openSource.length} contributions from Apoorv’s GitHub profile README. A title opens its write-up where there is one; the arrow opens the pull request or contribution history.</PageHeading>
+      <PageHeading title="Open source">{profile.openSource.length} contributions. Use ↗ to view the changes on GitHub.</PageHeading>
       <section className="detail-section">
         <DetailList items={profile.openSource} pages={contentIndex.openSource} pageKey="url" />
       </section>
@@ -833,10 +837,12 @@ function App({ initialPath }) {
     scrollToHash()
   }, [path])
 
-  // In-app page changes: a thin bar until the new page's images have decoded.
-  const firstPath = useRef(true)
+  // Move keyboard focus into the new page without overriding scroll restoration.
+  const previousPath = useRef(path)
   useEffect(() => {
-    if (firstPath.current) { firstPath.current = false; return }
+    if (previousPath.current === path) return
+    previousPath.current = path
+    if (!window.location.hash) document.getElementById('content')?.focus({ preventScroll: true })
     window.__pageProgress?.()
   }, [path])
 
@@ -871,8 +877,8 @@ function App({ initialPath }) {
           <InternalLink className="header-name" to="/" onNavigate={navigate}>Apoorv Darshan</InternalLink>
           <nav className="header-links" aria-label="Main">
             {path !== '/' && <InternalLink className="home-link nav-home" to="/" onNavigate={navigate}>Home</InternalLink>}
-            <InternalLink to="/projects" onNavigate={navigate}>Projects</InternalLink>
-            <InternalLink to="/open-source" onNavigate={navigate}>Open source</InternalLink>
+            <InternalLink to="/projects" onNavigate={navigate} current={path === '/projects'}>Projects</InternalLink>
+            <InternalLink to="/open-source" onNavigate={navigate} current={path === '/open-source'}>Open source</InternalLink>
             <a href="/about">About</a>
             <a className="resume-nav" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
           </nav>
@@ -880,7 +886,7 @@ function App({ initialPath }) {
         </div>
       </header>
 
-      <main className="page-main" id="content">
+      <main className="page-main" id="content" tabIndex={-1}>
         <article className="container page-enter" key={path}>
           {page}
         </article>

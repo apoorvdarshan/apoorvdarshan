@@ -786,9 +786,9 @@ export function renderPage(template, page) {
 <a class="header-name" href="/">Apoorv Darshan</a>
 <nav class="header-links" aria-label="Main">
 <a class="home-link nav-home" href="/">Home</a>
-<a href="/projects">Projects</a>
-<a href="/open-source">Open source</a>
-<a href="/about">About</a>
+<a href="/projects"${page.path.startsWith('/projects/') || page.path.startsWith('/categories/') ? ' aria-current="location"' : ''}>Projects</a>
+<a href="/open-source"${page.path.startsWith('/open-source/') ? ' aria-current="location"' : ''}>Open source</a>
+<a href="/about"${page.path === '/about' ? ' aria-current="page"' : ''}>About</a>
 <a class="resume-nav" href="/resume" target="_blank" rel="noreferrer">Resume</a>
 </nav>
 <a class="home-link home-link-primary" href="/hire">Hire me</a>
