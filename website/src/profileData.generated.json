@@ -19,7 +19,7 @@
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "description": "AI-powered calorie and nutrition tracker app",
+      "description": "AI calorie tracker for iOS and Android",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "20K+",
@@ -31,7 +31,7 @@
     {
       "name": "verceltics",
       "url": "https://github.com/apoorvdarshan/verceltics",
-      "description": "Open-source iOS hub for hosting, domains, analytics, and uptime",
+      "description": "Hosting, domains and uptime on iOS and Android",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&v=4",
       "downloads": "1K+",
@@ -43,7 +43,7 @@
     {
       "name": "scowld",
       "url": "https://github.com/apoorvdarshan/scowld",
-      "description": "iOS AI companion with a live VRM avatar that sees you",
+      "description": "iOS voice companion with an animated avatar and offline AI",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
       "downloads": "900+",
@@ -172,7 +172,7 @@
     {
       "name": "opencode-rex",
       "url": "https://github.com/apoorvdarshan/opencode-rex",
-      "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
+      "description": "Get notified in Rex when OpenCode finishes or fails",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
@@ -230,7 +230,7 @@
     {
       "name": "claw-c",
       "url": "https://github.com/apoorvdarshan/claw-c",
-      "description": "Claude Code reimplemented in pure C",
+      "description": "Independent coding agent written in C, inspired by Claude Code",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
       "starCount": "6",
@@ -247,7 +247,7 @@
     {
       "name": "coincide",
       "url": "https://github.com/apoorvdarshan/coincide",
-      "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
+      "description": "AI spam and phishing filter for Apple Mail",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
       "downloads": "2K+",
@@ -314,7 +314,7 @@
     {
       "name": "browser-cookie-bridge",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "description": "Transfer local Chromium sessions to Codex on macOS",
+      "description": "Move sessions between browsers and Codex on Mac",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
       "downloads": "4K+",
@@ -336,7 +336,7 @@
     {
       "name": "TetherShot",
       "url": "https://github.com/apoorvdarshan/TetherShot",
-      "description": "macOS menu-bar iPhone screenshots to a folder you choose",
+      "description": "Capture iPhone and Android screenshots on Mac",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
       "downloads": "5K+",
@@ -405,7 +405,7 @@
     {
       "name": "opengraph-studio",
       "url": "https://github.com/apoorvdarshan/opengraph-studio",
-      "description": "Edit and preview OpenGraph metadata live",
+      "description": "Preview Open Graph images, titles and descriptions as you edit",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
@@ -721,7 +721,7 @@
         {
           "name": "opencode-rex",
           "url": "https://github.com/apoorvdarshan/opencode-rex",
-          "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
+          "description": "Get notified in Rex when OpenCode finishes or fails",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
@@ -779,7 +779,7 @@
         {
           "name": "claw-c",
           "url": "https://github.com/apoorvdarshan/claw-c",
-          "description": "Claude Code reimplemented in pure C",
+          "description": "Independent coding agent written in C, inspired by Claude Code",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
           "starCount": "6",
@@ -801,7 +801,7 @@
         {
           "name": "coincide",
           "url": "https://github.com/apoorvdarshan/coincide",
-          "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
+          "description": "AI spam and phishing filter for Apple Mail",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
           "downloads": "2K+",
@@ -868,7 +868,7 @@
         {
           "name": "browser-cookie-bridge",
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-          "description": "Transfer local Chromium sessions to Codex on macOS",
+          "description": "Move sessions between browsers and Codex on Mac",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
           "downloads": "4K+",
@@ -890,7 +890,7 @@
         {
           "name": "TetherShot",
           "url": "https://github.com/apoorvdarshan/TetherShot",
-          "description": "macOS menu-bar iPhone screenshots to a folder you choose",
+          "description": "Capture iPhone and Android screenshots on Mac",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
           "downloads": "5K+",
@@ -964,7 +964,7 @@
         {
           "name": "opengraph-studio",
           "url": "https://github.com/apoorvdarshan/opengraph-studio",
-          "description": "Edit and preview OpenGraph metadata live",
+          "description": "Preview Open Graph images, titles and descriptions as you edit",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",

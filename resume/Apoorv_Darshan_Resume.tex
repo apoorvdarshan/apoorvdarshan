@@ -8,7 +8,7 @@
 \documentclass[letterpaper,11pt]{article}
 
 \usepackage[letterpaper,top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}
-\usepackage[usenames,dvipsnames]{color}
+\usepackage{needspace}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage[english]{babel}
@@ -17,7 +17,11 @@
 % Standard f-ligatures are off so "ff"/"fi" extract as plain letters; TeX dashes still become – and —.
 \ifdefined\XeTeXversion
   \usepackage{fontspec}
-  \setmainfont{texgyrepagella}[
+  \setmainfont{texgyretermes}[
+    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+    Ligatures={TeX,NoCommon}]
+  \setsansfont{texgyreheros}[
     Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
     ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
     Ligatures={TeX,NoCommon}]
@@ -45,8 +49,8 @@
 \setlength{\parskip}{0pt}
 
 % Section headings: bold, a rule underneath, the same space around every one.
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titleformat{\section}{\sffamily\fontsize{13}{15}\selectfont\bfseries}{}{0em}{}[\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
 % Don't bias toward a page break right before a section heading.
 \makeatletter
@@ -61,8 +65,9 @@
 
 % An experience or education entry: title and dates, then organisation and place. Dates align right.
 \newcommand{\resumeSubheading}[4]{%
-  \item\vspace{3pt}\textbf{#1}\hfill #2\par
-  {\itshape #3}\hfill{\itshape #4}\par}
+  \Needspace{4\baselineskip}%
+  \item\vspace{2pt}\textbf{#1}\hfill #2\par\nobreak
+  {\small\itshape #3\hfill #4\par}}
 
 \newcommand{\resumeSubSubheading}[2]{\item{\itshape #1}\hfill{\itshape #2}\par}
 
@@ -76,14 +81,14 @@
   \dimexpr\@totalleftmargin+1.2em\relax \dimexpr\linewidth-1.2em\relax}
 \makeatother
 
-% One-line entries: 10 pt type on a slightly tighter line, so long lists stay compact but readable.
-\newcommand{\resumeLineSize}{\fontsize{10}{11.6}\selectfont}
+% Keep each wrapped entry together when new contributions or metrics change page breaks.
+\newcommand{\resumeLineSize}{\fontsize{10.25}{11.15}\selectfont\interlinepenalty=10000\relax}
 
 % The automation writes "name ... \textnormal{ -- description}"; one space before the dash, never two.
 \newcommand{\resumeTidyDescription}{\renewcommand{\textnormal}[1]{\unskip\ \ignorespaces##1}}
 
 % A group heading inside Projects.
-\newcommand{\resumeCategory}[1]{\par\vspace{5pt}{\bfseries #1}\par\vspace{1pt}}
+\newcommand{\resumeCategory}[1]{\par\Needspace{3\baselineskip}\vspace{5pt}{\sffamily\bfseries #1}\par\nobreak\vspace{1pt}}
 
 % An award: name, details, date on the right.
 \newcommand{\resumeHonor}[3]{%
@@ -91,7 +96,7 @@
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}, itemsep=0.2pt, parsep=0pt, topsep=1pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}, itemsep=.65pt, parsep=0pt, topsep=1pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.3em, label=\textbullet, nosep, itemsep=1pt, topsep=1pt, before=\small]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{3pt}}
@@ -206,11 +211,12 @@
     \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------
+\clearpage
 \section{Projects}
 \resumeCategory{Featured}
     \resumeSubHeadingListStart
 
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/compilm}{compilm}} $|$ {\small 6 stars} $|$ {\small 100+ visitors} \textnormal{ -- my film studio's repo: short films made entirely in code, starting with blink (Blender Python, Cycles)}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/compilm}{compilm}} $|$ {\small 6 stars} $|$ {\small 100+ visitors} \textnormal{ -- My film studio for short films made in code with Blender, Python and Cycles}}{}
 
     \resumeSubHeadingListEnd
 
@@ -218,11 +224,11 @@
 \resumeCategory{Mobile Apps}
     \resumeSubHeadingListStart
 
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/fud-ai}{fud-ai}} $|$ {\small 605 stars $|$ 20K+ downloads} $|$ {\small 4K+ site visits} \textnormal{ -- AI-powered calorie and nutrition tracker app}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/verceltics}{verceltics}} $|$ {\small 45 stars $|$ 1K+ downloads} $|$ {\small 1K+ site visits} \textnormal{ -- open-source iOS hub for hosting, domains, analytics, and uptime}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/scowld}{scowld}} $|$ {\small 42 stars $|$ 900+ downloads} $|$ {\small 100+ site visits} \textnormal{ -- open-source iOS AI companion with a live VRM avatar that sees you (SwiftUI)}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/fud-ai}{fud-ai}} $|$ {\small 605 stars $|$ 20K+ downloads} $|$ {\small 4K+ site visits} \textnormal{ -- AI calorie tracker for iOS and Android}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/verceltics}{verceltics}} $|$ {\small 45 stars $|$ 1K+ downloads} $|$ {\small 1K+ site visits} \textnormal{ -- Hosting, domains and uptime on iOS and Android}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/scowld}{scowld}} $|$ {\small 42 stars $|$ 900+ downloads} $|$ {\small 100+ site visits} \textnormal{ -- iOS voice companion with an animated avatar and offline AI}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/quit-all}{quit-all}} $|$ {\small 100+ downloads} \textnormal{ -- iOS app to quit addictions --- smoking, alcohol, social media, and more}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/pcm-notes}{pcm-notes}} $|$ {\small 100+ downloads} $|$ {\small 80+ site visits} \textnormal{ -- offline handwritten PCM notes for JEE Main, JEE Advanced \& NEET on iPhone and iPad}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/pcm-notes}{pcm-notes}} $|$ {\small 100+ downloads} $|$ {\small 80+ site visits} \textnormal{ -- Offline handwritten JEE and NEET notes for iPhone and iPad}}{}
 
     \resumeSubHeadingListEnd
 
@@ -230,7 +236,7 @@
 \resumeCategory{Games}
     \resumeSubHeadingListStart
 
-      \resumeProjectHeading{\textbf{\href{https://last-bus-to-bellwick.apoorvdarshan.com/}{Last Bus to Bellwick}} $|$ {\small 10+ downloads} $|$ {\small 70+ site visits} \textnormal{ (closed source) -- first-person horror on a night bus. Decide who gets aboard.}}{}
+      \resumeProjectHeading{\textbf{\href{https://last-bus-to-bellwick.apoorvdarshan.com/}{Last Bus to Bellwick}} $|$ {\small 10+ downloads} $|$ {\small 70+ site visits} \textnormal{ (closed source) -- First-person horror game set on a night bus}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/abysm}{abysm}} $|$ {\small 100+ downloads} $|$ {\small 80+ site visits} \textnormal{ -- calm pixel-art dive past 75 real sea creatures to Challenger Deep}}{}
 
     \resumeSubHeadingListEnd
@@ -252,14 +258,14 @@
 
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/opencode-extension}{OpenCode Extension}} $|$ {\small 400+ downloads} \textnormal{ -- Generate and edit images or switch models automatically on rate limits}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/opencode-fallback-chains}{opencode-fallback-chains}} $|$ {\small 200+ downloads} \textnormal{ -- Per-provider fallback model chains for OpenCode when a model hits a limit}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/opencode-rex}{opencode-rex}} \textnormal{ -- Done and error status for Rex notifications and clean tab titles for OpenCode in Rex}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/opencode-rex}{opencode-rex}} \textnormal{ -- Get notified in Rex when OpenCode finishes or fails}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/dot-bridge}{dot-bridge}} $|$ {\small 400+ downloads} \textnormal{ -- Connect ChatGPT dots to your Mac through MCP}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/fud-mail}{fud-mail}} \textnormal{ -- Multi-account Gmail MCP for Codex, Claude Code, and OpenCode}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/macbook-24x7-agents}{macbook-24x7-agents}} \textnormal{ -- Run agents with the lid closed and display off; reversible}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/linkedin-connection-sender}{linkedin-connection-sender}} \textnormal{ -- Send requests by country/role at a human pace}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/wellfound-bot}{wellfound-bot}} \textnormal{ -- Automate Wellfound job searches with Playwright}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/karasufumi}{karasufumi}} \textnormal{ -- automated job hunt via Claude Code/Codex with Gmail MCP outreach}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/claw-c}{claw-c}} $|$ {\small 6 stars} \textnormal{ -- Claude Code reimplemented in pure C}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/claw-c}{claw-c}} $|$ {\small 6 stars} \textnormal{ -- Independent coding agent written in C, inspired by Claude Code}}{}
 
     \resumeSubHeadingListEnd
 
@@ -268,16 +274,16 @@
     \resumeSubHeadingListStart
 
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/cipher-hunt}{cipher-hunt}} \textnormal{ -- Rust solver and tools for reading unsolved historical ciphers}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/coincide}{coincide}} $|$ {\small 6 stars} $|$ {\small 2K+ downloads} $|$ {\small 900+ site visits} \textnormal{ -- AI spam filter for Apple Mail: on-device, local models or your own key}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/coincide}{coincide}} $|$ {\small 6 stars} $|$ {\small 2K+ downloads} $|$ {\small 900+ site visits} \textnormal{ -- AI spam and phishing filter for Apple Mail}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/job-calendar}{job-calendar}} \textnormal{ -- Local calendar of job applications, founder messages and follow-ups}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/marketing-calendar}{marketing-calendar}} \textnormal{ -- Local calendar of scheduled marketing posts with previews and status}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/store-release}{store-release}} $|$ {\small 2K+ downloads} \textnormal{ -- Reusable GitHub Actions + PyPI CLI; the release pipeline for 6 of my iOS/Android apps}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/github-backup}{github-backup}} \textnormal{ -- Daily GitHub backups to private GitLab with integrity checks}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/lithosai-bar}{lithosai-bar}} $|$ {\small 6 downloads} \textnormal{ -- LithosAI balance, daily usage, and model spend in the macOS menu bar}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/DesktopWorm}{DesktopWorm}} $|$ {\small 6 downloads} \textnormal{ -- macOS C. elegans simulation using the OpenWorm c302 connectome}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/browser-cookie-bridge}{browser-cookie-bridge}} $|$ {\small 16 stars $|$ 4K+ downloads} $|$ {\small 60+ site visits} \textnormal{ -- Transfer local Chromium sessions to Codex on macOS}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/browser-cookie-bridge}{browser-cookie-bridge}} $|$ {\small 16 stars $|$ 4K+ downloads} $|$ {\small 60+ site visits} \textnormal{ -- Move sessions between browsers and Codex on Mac}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/hash-harbor}{hash-harbor}} $|$ {\small 900+ downloads} \textnormal{ -- local torrent streamer and downloader with a native engine and browser UI}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/TetherShot}{TetherShot}} $|$ {\small 30 stars $|$ 5K+ downloads} $|$ {\small 200+ site visits} \textnormal{ -- macOS menu-bar iPhone screenshots to a folder you choose}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/TetherShot}{TetherShot}} $|$ {\small 30 stars $|$ 5K+ downloads} $|$ {\small 200+ site visits} \textnormal{ -- Capture iPhone and Android screenshots on Mac}}{}
 
     \resumeSubHeadingListEnd
 
@@ -291,7 +297,7 @@
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/ringtone-cropper}{ringtone-cropper}} $|$ {\small 100+ visitors} \textnormal{ -- Audio/YouTube to Android/iPhone ringtones}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/crossposter}{crossposter}} $|$ {\small 40 stars $|$ 5K+ downloads} \textnormal{ -- Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube \& more}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/apoorvdarshan}{apoorvdarshan}} $|$ {\small 1K+ visitors} \textnormal{ -- my GitHub profile, website, and resume}}{}
-      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/opengraph-studio}{opengraph-studio}} \textnormal{ -- Edit and preview OpenGraph metadata live}}{}
+      \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/opengraph-studio}{opengraph-studio}} \textnormal{ -- Preview Open Graph images, titles and descriptions as you edit}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/nornlore}{nornlore}} \textnormal{ -- discover what the universe was doing the day you were born}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/github-readme-contribution-merger}{github-readme-contribution-merger}} $|$ {\small 17 stars} \textnormal{ -- Combine contribution graphs into one SVG}}{}
       \resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/Xscore}{Xscore}} $|$ {\small 500+ downloads} \textnormal{ -- X account engagement scorer using the open-source algorithm}}{}
@@ -477,6 +483,7 @@
     \resumeSubHeadingListEnd
 
 %-----------HONORS & AWARDS-----------
+\Needspace{14\baselineskip}
 \section{Honors \& Awards}
   \resumeSubHeadingListStart
     \resumeHonor{Mensa India}{Qualified for membership; 99th percentile on the supervised admission test (IQ 156, Cattell)}{Dec 2026}
