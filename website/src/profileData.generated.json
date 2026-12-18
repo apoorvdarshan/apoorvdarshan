@@ -159,6 +159,16 @@
   ],
   "projects": [
     {
+      "name": "OpenCode Extension",
+      "url": "https://github.com/apoorvdarshan/opencode-extension",
+      "description": "Generate and edit images or switch models automatically on rate limits",
+      "status": "",
+      "marker": "🖼️",
+      "starBadgeUrl": "",
+      "downloads": "400+",
+      "metric": "downloads"
+    },
+    {
       "name": "opencode-fallback-chains",
       "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
       "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
@@ -186,16 +196,6 @@
       "downloads": "400+",
       "metric": "downloads",
       "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
-    },
-    {
-      "name": "OpenCode Extension",
-      "url": "https://github.com/apoorvdarshan/opencode-extension",
-      "description": "Generate and edit images or switch models automatically on rate limits",
-      "status": "",
-      "marker": "🖼️",
-      "starBadgeUrl": "",
-      "downloads": "400+",
-      "metric": "downloads"
     },
     {
       "name": "fud-mail",
@@ -749,6 +749,16 @@
       "name": "AI & Agents",
       "items": [
         {
+          "name": "OpenCode Extension",
+          "url": "https://github.com/apoorvdarshan/opencode-extension",
+          "description": "Generate and edit images or switch models automatically on rate limits",
+          "status": "",
+          "marker": "🖼️",
+          "starBadgeUrl": "",
+          "downloads": "400+",
+          "metric": "downloads"
+        },
+        {
           "name": "opencode-fallback-chains",
           "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
           "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
@@ -776,16 +786,6 @@
           "downloads": "400+",
           "metric": "downloads",
           "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
-        },
-        {
-          "name": "OpenCode Extension",
-          "url": "https://github.com/apoorvdarshan/opencode-extension",
-          "description": "Generate and edit images or switch models automatically on rate limits",
-          "status": "",
-          "marker": "🖼️",
-          "starBadgeUrl": "",
-          "downloads": "400+",
-          "metric": "downloads"
         },
         {
           "name": "fud-mail",
