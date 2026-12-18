@@ -82,8 +82,8 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn('<a href="y"><img alt="Total site visits: 6K+" '
                       'src="https://apoorvdarshan.com/badges/total-site-visits/v1/6K%2B.svg"></a>', readme)
         self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
-                      'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
-        self.assertIn('&amp;v=4"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg">'
+                      'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg" height="18" align="absmiddle"> - Voting', readme)
+        self.assertIn('&amp;v=4"> <img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg" height="18" align="absmiddle">'
                       ' - Toggle', readme)
         self.assertIn('inkwind</a></strong> - Scrolls', readme)
         self.assertIn('Total stars: 800+', readme)
@@ -107,7 +107,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.update(counters())
         readme = self.readme.read_text()
         self.assertNotIn('/badges/visitors/v1/', readme)
-        self.assertEqual(readme.count('<img alt="Visitors: 6K+" src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg">'), 1)
+        self.assertEqual(readme.count('<img alt="Visitors: 6K+" src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg" height="18" align="absmiddle">'), 1)
 
     def test_a_project_below_the_threshold_loses_its_tile_and_resume_count(self):
         self.readme.write_text(README.replace(
@@ -176,7 +176,7 @@ class VisitorCountsTest(unittest.TestCase):
                                                        config=config)
         self.assertEqual((problems, missing, stale), ([], [], []))
         self.assertIn('<em>(closed source)</em> <img alt="Downloads: 4" src="https://apoorvdarshan.com/badges/downloads/v1/'
-                      '4.svg"> <img alt="Site visits: 50+" src="https://apoorvdarshan.com/badges/site-visits/v1/50%2B.svg"> - '
+                      '4.svg"> <img alt="Site visits: 50+" src="https://apoorvdarshan.com/badges/site-visits/v1/50%2B.svg" height="18" align="absmiddle"> - '
                       'Night bus horror', self.readme.read_text())
         self.assertIn(r'{\small 4 downloads} $|$ {\small 50+ site visits} \textnormal{ (closed source)',
                       self.resume.read_text())
@@ -195,19 +195,19 @@ class VisitorCountsTest(unittest.TestCase):
                                                                'billionaire-smash</a></strong>' + download))
         self.update(counters())
         readme, resume = self.readme.read_text(), self.resume.read_text()
-        self.assertIn(download + ' <img alt="Site visits: 6K+" src="https://apoorvdarshan.com/badges/site-visits/v1/6K%2B.svg">'
+        self.assertIn(download + ' <img alt="Site visits: 6K+" src="https://apoorvdarshan.com/badges/site-visits/v1/6K%2B.svg" height="18" align="absmiddle">'
                       ' - Voting', readme)
         self.assertNotIn('alt="Visitors: 6K+"', readme)
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ site visits} \textnormal{ -- Voting}', resume)
         self.assertNotIn('6K+ visitors', resume)
         # A website without a download tile keeps its Visitors tile.
-        self.assertIn('<img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg"> - Toggle', readme)
+        self.assertIn('<img alt="Visitors: 50+" src="https://apoorvdarshan.com/badges/visitors/v2/50%2B.svg" height="18" align="absmiddle"> - Toggle', readme)
         # Losing the download tile switches it back.
         self.readme.write_text(readme.replace(download, ''))
         self.update(counters())
         readme, resume = self.readme.read_text(), self.resume.read_text()
         self.assertIn('billionaire-smash</a></strong> <img alt="Visitors: 6K+" '
-                      'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg"> - Voting', readme)
+                      'src="https://apoorvdarshan.com/badges/visitors/v2/6K%2B.svg" height="18" align="absmiddle"> - Voting', readme)
         self.assertNotIn('Site visits', readme)
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
         self.assertNotIn('site visits}', resume.replace('total site visits}', ''))

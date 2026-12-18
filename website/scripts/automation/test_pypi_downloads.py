@@ -149,7 +149,7 @@ class PypiDownloadTests(unittest.TestCase):
         resume = r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/other}{other}} \textnormal{ -- x}}{}'
         out = pypi.upsert_download_copy(readme, resume, ITEM, '10+')
         self.assertIn('<img alt="Stars" src="stars"> <img alt="Downloads: 10+" '
-                      'src="https://apoorvdarshan.com/badges/downloads/v1/10%2B.svg"> - Ship - apps</li>', out[0])
+                      'src="https://apoorvdarshan.com/badges/downloads/v1/10%2B.svg" height="18" align="absmiddle"> - Ship - apps</li>', out[0])
         self.assertEqual(out[1], resume)
         self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '10+'), out)
         self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '20+')[0].count('Downloads: 20+'), 1)
@@ -198,7 +198,7 @@ class PypiDownloadTests(unittest.TestCase):
             self.assertEqual(json.loads(snapshot.read_text())['pending'], {'example-tool': 'not on PyPI yet'})
             self.assertEqual(json.loads(snapshot.read_text())['projects'], {})
             self.run_main(root, FakeAPI(downloads=57))
-            self.assertIn('<img alt="Downloads: 50+" src="https://apoorvdarshan.com/badges/downloads/v1/50%2B.svg"> - Keep description', readme.read_text())
+            self.assertIn('<img alt="Downloads: 50+" src="https://apoorvdarshan.com/badges/downloads/v1/50%2B.svg" height="18" align="absmiddle"> - Keep description', readme.read_text())
             self.assertEqual(resume.read_text(), before[1])
             saved = json.loads(snapshot.read_text())
             self.assertNotIn('pending', saved)

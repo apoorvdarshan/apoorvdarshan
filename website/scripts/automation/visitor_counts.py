@@ -20,7 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
-from download_badges import badge, check
+from download_badges import badge, check, project_tile
 
 SHOW_AT = 50
 STALE_DAYS = 7
@@ -30,7 +30,7 @@ ID = re.compile(r'[a-z0-9-]{1,64}')
 # A project's README link: its repository, or for a closed-source project its own website on apoorvdarshan.com.
 LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/)')
 TILE = re.compile(r' <img alt="(?:Visitors|Site visits): [^"]*" '
-                  r'src="https://apoorvdarshan\.com/badges/(?:visitors|site-visits)/v[0-9]+/[^"]*\.svg">')
+                  r'src="https://apoorvdarshan\.com/badges/(?:visitors|site-visits)/v[0-9]+/[^"]*\.svg"[^>]*>')
 # Plain black text; the old maroon form is still matched so a stale copy is cleaned up.
 RESUME_COUNT = re.compile(r' \$\|\$ \{\\small (?:\\textcolor\{Maroon\}\{[^{}$]+ (?:visitors|site visits)\}|[^{}$]+ (?:visitors|site visits))\}')
 # The README header total. Its URL version changes only with the badge's look, so GitHub's image cache refetches it.
@@ -170,9 +170,7 @@ def set_tile(readme, site, label):
         head, strong, tail = line.partition('</strong>')
         separator = '<br>' if '<br>' in tail else ' - '
         check(strong and separator in tail, f'Missing description boundary for {site["name"]}')
-        alt, path = ('Site visits', 'site-visits/v1') if unit == 'site visits' else ('Visitors', 'visitors/v2')
-        image = (f' <img alt="{alt}: {label}" src="https://apoorvdarshan.com/badges/{path}/'
-                 f'{quote(label, safe="")}.svg">')
+        image = ' ' + project_tile(unit.capitalize(), label)
         line = head + strong + tail.replace(separator, image + separator, 1)
     rows[i] = line
     return ''.join(rows), unit

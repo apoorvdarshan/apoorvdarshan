@@ -12,9 +12,9 @@ import re
 import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlparse
+from urllib.parse import urlencode, urlparse
 
-from download_badges import RESUME_DOWNLOADS, badge, check, resume_count
+from download_badges import RESUME_DOWNLOADS, badge, check, project_tile, resume_count
 
 
 def fetch(url, github=False, chrome=False):
@@ -124,9 +124,7 @@ def chrome_installs(item, publisher, today, request=fetch):
 def update_copy(readme, resume, item, label, users=False):
     link = 'https://github.com/' + item['repo']
     kind = 'Users' if users else 'Downloads'
-    image_url = (f'https://apoorvdarshan.com/badges/users/v1/{quote(label, safe="")}.svg'
-                 if users else f'https://apoorvdarshan.com/badges/downloads/v1/{quote(label, safe="")}.svg')
-    image = f'<img alt="{kind}: {label}" src="{image_url}">'
+    image = project_tile(kind, label)
     rows = readme.splitlines(keepends=True)
     indices = [i for i, row in enumerate(rows) if f'<strong><a href="{link}">' in row]
     check(len(indices) == 1, 'Expected one README project: ' + item['name'])

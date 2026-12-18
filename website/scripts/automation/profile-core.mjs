@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 export const AUTHOR = 'apoorvdarshan'
 const START = '### Open Source Contributions\n'
 const END = '## GitHub Activity\n'
-const STAR = /\s*<img alt="Stars" src="[^"]*">/g
+const STAR = /\s*<img alt="Stars" src="[^"]*"[^>]*>/g
 // Only strip legacy linked credits. Parentheses in PR titles and authored-commit notes are content.
 const LINKED_CREDIT = /\s+\((?:by|merged by)\s+<a\b.*\)$/
 export const escapeHtml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
@@ -53,7 +53,7 @@ function contributionRow({repo, html}) {
 }
 export function starBadge(repo) {
   assert(/^[\w.-]+\/[\w.-]+$/.test(repo), 'Invalid repository name')
-  return `<img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=${repo}&amp;v=4">`
+  return `<img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=${repo}&amp;v=4" height="18" align="absmiddle">`
 }
 export function badge(html, repo, stars, minimum = 1) {
   const cleaned = html.replace(STAR, '')

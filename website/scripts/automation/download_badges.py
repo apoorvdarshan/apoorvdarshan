@@ -53,12 +53,19 @@ def badge(count):
     return f'{count // 1_000_000}M+'
 
 
+def project_tile(kind, label):
+    """Match the size and alignment of the README's inline star badges."""
+    paths = {'Downloads': 'downloads/v1', 'Users': 'users/v1',
+             'Visitors': 'visitors/v2', 'Site visits': 'site-visits/v1'}
+    url = f'https://apoorvdarshan.com/badges/{paths[kind]}/{quote(label, safe="")}.svg'
+    return f'<img alt="{kind}: {label}" src="{url}" height="18" align="absmiddle">'
+
+
 def update_download_copy(readme, resume, entries):
     for item in entries:
         label = item['badge']
         check(re.fullmatch(r'\d{1,6}[KM]?\+?', label), 'Invalid download label')
-        image = (f'<img alt="Downloads: {label}" src="https://apoorvdarshan.com/badges/downloads/v1/'
-                 f'{quote(label, safe="")}.svg">')
+        image = project_tile('Downloads', label)
         rows = readme.splitlines(keepends=True)
         matched = [i for i, line in enumerate(rows) if f'<strong><a href="{item["link"]}">' in line]
         check(len(matched) == 1, f'Expected one README entry for {item["name"]}')
@@ -81,8 +88,7 @@ def update_download_copy(readme, resume, entries):
 def upsert_download_copy(readme, resume, item, label):
     """Add or refresh one project's README tile, and its resume count when the resume lists it."""
     check(re.fullmatch(r'\d{1,6}[KM]?\+?', label), 'Invalid download label')
-    image = (f'<img alt="Downloads: {label}" src="https://apoorvdarshan.com/badges/downloads/v1/'
-             f'{quote(label, safe="")}.svg">')
+    image = project_tile('Downloads', label)
     rows = readme.splitlines(keepends=True)
     matched = [i for i, line in enumerate(rows) if f'<strong><a href="{item["link"]}">' in line]
     check(len(matched) == 1, f'Expected one README entry for {item["name"]}')
