@@ -757,8 +757,8 @@ function personSchema() {
   }
 }
 
-// The theme switch's inside: a sliding ink disc behind a sun and a moon (styles.css). Same markup as App.jsx.
-const TOGGLE_INNER = '<span class="toggle-knob"></span><svg class="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>'
+// The active theme's glyph mirrors the React header in App.jsx.
+const TOGGLE_INNER = '<svg class="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>'
 
 const THEME_SCRIPT = `(() => {
   const button = document.querySelector('.toggle-switch')
@@ -808,10 +808,15 @@ export function renderPage(template, page) {
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="header"><div class="container header-container">
 <a class="header-name" href="/">Apoorv Darshan</a>
-<div class="header-actions">
+<nav class="header-links" aria-label="Main">
 <a class="home-link nav-home" href="/">Home</a>
+<a href="/projects">Projects</a>
+<a href="/open-source">Open source</a>
+<a href="/about">About</a>
+<a class="resume-nav" href="/resume" target="_blank" rel="noreferrer">Resume</a>
+</nav>
+<div class="header-actions">
 <a class="home-link home-link-primary" href="/hire">Hire me</a>
-<a class="home-link" href="/resume" target="_blank" rel="noreferrer">Resume</a>
 <button class="toggle-switch" type="button" aria-label="Use dark color mode" aria-pressed="false">${TOGGLE_INNER}</button>
 </div>
 </div></header>

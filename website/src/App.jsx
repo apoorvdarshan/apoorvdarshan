@@ -11,12 +11,12 @@ const ROUTES = new Set(['/', '/experience', '/education', '/projects', '/open-so
 const RESUME_URL = '/resume'
 const RESUME_FILENAME = 'Apoorv_Darshan_Resume.pdf'
 
-// The README header totals, kept short on one line in the intro.
+// The four public totals come from the same snapshot as the README.
 const INTRO_TOTALS = [
-  { key: 'downloads', icon: 'download', value: profile.intro.totalDownloads, label: 'downloads' },
-  { key: 'followers', icon: '', value: profile.intro.totalFollowers, label: 'followers' },
-  { key: 'stars', icon: 'star', value: profile.intro.totalStars, label: 'GitHub stars' },
-  { key: 'site-visits', icon: '', value: profile.intro.totalSiteVisits, label: 'site visits' },
+  { value: profile.intro.totalDownloads, label: 'downloads' },
+  { value: profile.intro.totalFollowers, label: 'followers' },
+  { value: profile.intro.totalStars, label: 'GitHub stars' },
+  { value: profile.intro.totalSiteVisits, label: 'site visits' },
 ].filter(total => total.value)
 
 const NAME_OVERRIDES = {
@@ -560,8 +560,8 @@ function ExperienceList({ limit }) {
         <li key={`${item.role}-${item.company}-${item.dates}`}>
           <OrgLogo logo={item.logo} name={item.company} />
           <span className="entry-body">
-            <strong>{item.role}</strong> · {item.company}
-            <span className="item-status">({item.dates})</span>
+            <span className="org-title"><strong>{item.role}</strong> · {item.company}</span>
+            <span className="item-status">{item.dates}</span>
             <span className="entry-summary entry-summary-block">{item.summary}</span>
           </span>
         </li>
@@ -588,8 +588,8 @@ function EducationList({ limit }) {
         <li key={`${item.institution}-${item.program}-${item.dates}`}>
           <OrgLogo logo={item.logo} name={item.institution} />
           <span className="entry-body">
-            <strong>{item.institution}</strong>
-            <span className="item-status">({item.dates})</span>
+            <strong className="org-title">{item.institution}</strong>
+            <span className="item-status">{item.dates}</span>
             <span className="entry-summary entry-summary-block">{item.program}{item.grade && `; ${item.grade}`}{item.note && `; ${item.note}`}</span>
           </span>
         </li>
@@ -628,12 +628,12 @@ function HomePage({ navigate }) {
       <section className="intro">
         <h1 className="visually-hidden">Apoorv Darshan</h1>
         <p className="intro-deck">{profile.intro.statement}</p>
+        <img className="orbit" src="/orbit.webp" alt="" width="1280" height="699" fetchPriority="high" />
         {INTRO_TOTALS.length > 0 && (
           <p className="intro-total">
-            {INTRO_TOTALS.flatMap(({ key, icon, value, label }, index) => [
-              index > 0 ? '\u00a0· ' : null,
-              <span key={key} className="intro-stat"><strong>{icon && <MetricIcon kind={icon} />}{value}</strong> {label}</span>,
-            ])}
+            {INTRO_TOTALS.map(({ value, label }) => (
+              <span key={label} className="intro-stat"><strong>{value}</strong> {label}</span>
+            ))}
           </p>
         )}
       </section>
@@ -651,7 +651,7 @@ function HomePage({ navigate }) {
               <FeaturedImage src={profile.featured.image} alt={profile.featured.imageAlt} />
             </picture>
           </a>
-          <p className="featured-line"><ItemIcon item={profile.featured} className="featured-logo" /><strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>
+          <p className="featured-line"><ItemIcon item={profile.featured} className="featured-logo" /><strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /><span className="entry-summary">{profile.featured.description}</span></p>
         </section>
       )}
 
@@ -698,10 +698,16 @@ function HomePage({ navigate }) {
 }
 
 function ProjectsPage() {
+  const categories = [
+    { name: 'Mobile Apps', items: profile.apps },
+    { name: 'Games', items: profile.games },
+    { name: 'Chrome extensions', items: profile.extensions },
+    ...projectSectionGroups(),
+  ]
   return (
     <>
       <PageHeading title="Projects">Every project listed in Apoorv’s GitHub profile README. A title opens its write-up where there is one; the arrow opens the project itself.</PageHeading>
-      {projectSectionGroups().map((projectSection) => (
+      {categories.map((projectSection) => (
         <section className="detail-section" id={sectionSlug(projectSection.name)} key={projectSection.name}>
           <h2>{projectSection.name}</h2>
           <DetailList items={projectSection.items} pages={contentIndex.projects} />
@@ -829,9 +835,10 @@ function App({ initialPath }) {
 
   const navigate = (to) => {
     const [toPath, hash] = to.split('#')
-    if (toPath === path && !hash) return
-    window.history.pushState({}, '', to)
-    setPath(toPath)
+    if (to !== path + window.location.hash) {
+      window.history.pushState({}, '', to)
+      setPath(toPath)
+    }
     if (hash) {
       if (toPath === path) scrollToHash()
       return
@@ -855,12 +862,16 @@ function App({ initialPath }) {
       <header className="header">
         <div className="container header-container">
           <InternalLink className="header-name" to="/" onNavigate={navigate}>Apoorv Darshan</InternalLink>
-          <div className="header-actions">
+          <nav className="header-links" aria-label="Main">
             {path !== '/' && <InternalLink className="home-link nav-home" to="/" onNavigate={navigate}>Home</InternalLink>}
+            <InternalLink to="/projects" onNavigate={navigate}>Projects</InternalLink>
+            <InternalLink to="/open-source" onNavigate={navigate}>Open source</InternalLink>
+            <a href="/about">About</a>
+            <a className="resume-nav" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
+          </nav>
+          <div className="header-actions">
             <a className="home-link home-link-primary" href="/hire">Hire me</a>
-            <a className="home-link" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
             <button className="toggle-switch" type="button" onClick={() => setDark(!dark)} aria-label={`Use ${dark ? 'light' : 'dark'} color mode`} aria-pressed={dark}>
-              <span className="toggle-knob"></span>
               <svg className="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
               <svg className="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" /></svg>
             </button>
