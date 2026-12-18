@@ -142,7 +142,7 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .org-list + .after-list { margin-left: 3.05em; }
 .entry-body { flex: 1; min-width: 0; }
 .item-icon { flex: none; display: block; width: 1.25em; height: 1.25em; margin-top: .175em; border-radius: 24%; object-fit: cover; }
-.item-icon-emoji { display: flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; margin-top: .175em; font-size: 1em; line-height: 1; }
+.item-initial { text-align: center; font-weight: 600; }
 .org-list li { gap: .75em; }
 .org-logo { flex: none; display: block; width: 2.3em; height: 2.3em; margin-top: .2em; border-radius: 22%; object-fit: cover; }
 .org-logo-letter { display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1.3em; font-weight: 700; line-height: 1; }
@@ -502,7 +502,6 @@ main article > section:has(> h2) > h2::before { content: counter(sec, decimal-le
   .item-icon { width: 1.5em; height: 1.5em; margin-top: .05em; }
   .metric, .item-status { font-size: .86em; }
   .row-hint { display: none !important; }
-  .item-icon-emoji { width: 1.5em; height: 1.5em; margin-top: .05em; font-size: 1em; }
   .nav-home { display: none; }
 
   /* Small UI buttons get full touch height. */

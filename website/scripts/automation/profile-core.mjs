@@ -1,4 +1,6 @@
 import { htmlText } from '../html-text.mjs'
+import { existsSync } from 'node:fs'
+import { iconKind } from '../sync-profile-readme.mjs'
 import assert from 'node:assert/strict'
 
 export const AUTHOR = 'apoorvdarshan'
@@ -17,13 +19,34 @@ export function boundaries(readme) {
 export function entries(readme) {
   const { start, end } = boundaries(readme)
   const rows = readme.slice(start, end).split('\n').flatMap((line) => {
-    const match = line.match(/^\s*(?:<li>|<div>&bull;\s*)(.*<strong><a href="https:\/\/github\.com\/([^/]+\/[^/"?]+)[^"]*">[^<]+<\/a><\/strong>.*)(?:<\/li>|<\/div>)\s*$/)
+    const match = line.match(/^\s*<(?:li|div)>.*?(<strong><a href="https:\/\/github\.com\/([^/]+\/[^/"?]+)[^"]*">[^<]+<\/a><\/strong>.*)<\/(?:li|div)>\s*$/)
     if (!match) return []
     return [{ repo: match[2], html: match[1] }]
   })
   assert(rows.length > 0, 'No contribution entries parsed')
   assert.equal(new Set(rows.map(x => x.repo.toLowerCase())).size, rows.length, 'Duplicate repository entry')
   return rows
+}
+// GitHub strips styling, so use the same files as the site and a white copy of each mask.
+export function readmeIcon(group, key, href, name) {
+  assert(/^[a-z0-9_.-]+$/.test(key))
+  const base = `website/public/icons/${group}/${key}`
+  let src = `${base}.webp`
+  let dark
+  const kind = iconKind(group, key)
+  if (group === 'oss' && !existsSync(new URL(`../../../${src}`, import.meta.url))) {
+    src = `https://github.com/${key}.png?size=96`
+  } else if (kind === 'mask') dark = `${base}.dark.webp`
+  else if (kind === 'swap') dark = `${base}.alt.webp`
+  else if (kind === 'swap-light') [src, dark] = [`${base}.alt.webp`, src]
+  const image = `<img src="${src}" alt="" width="20" height="20" align="center">`
+  const art = dark ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${dark}">${image}</picture>` : image
+  return `<a href="${href}" aria-label="${escapeHtml(name)}">${art}</a>&nbsp; `
+}
+function contributionRow({repo, html}) {
+  const [owner, name] = repo.split('/')
+  const href = html.match(/<strong><a href="([^"]+)">/)[1]
+  return `<div>${readmeIcon('oss', owner.toLowerCase(), href, name)}${html}</div>`
 }
 export function starBadge(repo) {
   assert(/^[\w.-]+\/[\w.-]+$/.test(repo), 'Invalid repository name')
@@ -112,7 +135,7 @@ export function updateReadme(readme, pulls, stars, previous = null, renames = {}
     const isNew = !row
     if (!row) {
       const latest = [...prs].sort((a,b) => b.mergedAt.localeCompare(a.mergedAt) || b.number-a.number)[0]
-      row = { repo: latest.repo, html: `🔧 <strong><a href="${latest.url}">${escapeHtml(latest.repo.split('/')[1])}</a></strong> - ${escapeHtml(cleanTitle(latest.title))}` }
+      row = { repo: latest.repo, html: `<strong><a href="${latest.url}">${escapeHtml(latest.repo.split('/')[1])}</a></strong> - ${escapeHtml(cleanTitle(latest.title))}` }
       rows.push(row)
       changes.push(`Added ${row.repo}`)
     }
@@ -140,10 +163,10 @@ export function updateReadme(readme, pulls, stars, previous = null, renames = {}
   }
   for (const row of rows) row.html = badge(row.html, row.repo, getStars(row.repo))
   rows.sort((a,b) => getStars(b.repo)-getStars(a.repo) || a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()))
-  const top = rows.slice(0,10).map(r => `  <li>${r.html}</li>`).join('\n')
+  const top = rows.slice(0,10).map(contributionRow).join('\n')
   const overflow = rows.slice(10)
   const summary = `Show ${overflow.length} more ${overflow.length === 1 ? 'repository' : 'repositories'}`
-  const more = overflow.length ? `\n\n  <li>\n    <details>\n      <summary>${summary}</summary>\n      <div>\n${overflow.map(r => `      <div>&bull; ${r.html}</div>`).join('\n')}\n      </div>\n    </details>\n  </li>` : ''
+  const more = overflow.length ? `\n\n<details>\n<summary>${summary}</summary>\n${overflow.map(contributionRow).join('\n')}\n</details>` : ''
   const { start, end } = boundaries(readme)
   let prefix = readme.slice(0,start)
   prefix = prefix.split('\n').map(line => {
@@ -151,7 +174,7 @@ export function updateReadme(readme, pulls, stars, previous = null, renames = {}
     if (!repo || /closed source/i.test(line)) return line
     return badge(line, repo, getStars(repo), repo.toLowerCase().startsWith(`${AUTHOR}/`) ? 5 : 1)
   }).join('\n')
-  const updated = prefix + `\n<ul>\n${top}${more}\n</ul>\n\n` + readme.slice(end)
+  const updated = prefix + `\n${top}${more}\n\n` + readme.slice(end)
   // Nothing outside the contribution list or project star badges is managed.
   assert.equal(prefix.replace(STAR,''), readme.slice(0,start).replace(STAR,''))
   assert.equal(updated.slice(updated.indexOf(END)), readme.slice(end))

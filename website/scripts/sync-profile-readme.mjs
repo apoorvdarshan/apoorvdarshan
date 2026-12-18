@@ -75,15 +75,11 @@ function monoBadgeIcon(name, badgeUrl) {
   return { kind: 'image', src: logo }
 }
 
-// Small images beside list entries, built by scripts/fetch-icons.mjs. An entry links
-// one only when its file exists; the site shows the README emoji otherwise. The
+// Small images beside list entries, built by scripts/fetch-icons.mjs. The
 // ?v= content hash gives a changed image a new URL, so browsers never keep a stale one.
 const ICONS_URL = new URL('../public/icons/', import.meta.url)
 const ICON_SPECS = JSON.parse(await readFile(new URL('../content/icons.json', import.meta.url), 'utf8'))
 
-// How the site draws an icon: "mask" paints a one-colour mark in the text colour,
-// "invert" shows a dark logo inverted in the dark theme and "invert-light" a light
-// logo inverted in the light theme (see content/icons.json).
 // mask: a one-colour mark drawn in the text colour. swap / swap-light: the logo's alt
 // (a real light or dark version) replaces it in the dark / light theme.
 export function iconKind(group, key) {
@@ -124,8 +120,6 @@ async function attachIcons(data) {
     const owner = item.url?.match(/^https:\/\/github\.com\/([^/]+)\//i)?.[1]
     if (!owner) continue
     const key = owner.toLowerCase()
-    // An owner whose avatar is only a colour (skip in content/icons.json) shows the README emoji.
-    if (ICON_SPECS.oss?.[key]?.skip) continue
     // New contributors' avatars come straight from GitHub until fetch-icons.mjs saves them.
     const saved = await iconUrl('oss', key)
     item.logo = saved || `https://github.com/${owner}.png?size=96`
@@ -185,8 +179,6 @@ function htmlEntriesFrom(text) {
     const match = line.match(/<strong><a href="([^"]+)">([^<]+)<\/a><\/strong>(.*?)(?:<\/li>|<\/div>)/)
     if (!match) return []
 
-    const prefix = line.slice(0, line.indexOf('<strong>'))
-    const marker = plainText(prefix).replace(/^•\s*/, '').trim()
     const starBadgeUrl = decode(line.match(/<img alt="Stars" src="([^"]+)"/)?.[1] ?? '')
     const rawTail = plainText(match[3])
     const status = rawTail.match(/^\(([^)]+)\)/)?.[1] ?? ''
@@ -213,7 +205,6 @@ function htmlEntriesFrom(text) {
       url: decode(match[1]),
       description,
       status,
-      marker,
       starBadgeUrl,
       ...(downloads ? { downloads, metric: usersFromBadge ? 'users' : 'downloads' } : {}),
       ...(downloads && downloadsLive ? { downloadsLiveUrl: downloadsLive } : {}),

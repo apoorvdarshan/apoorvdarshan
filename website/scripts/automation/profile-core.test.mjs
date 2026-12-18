@@ -18,8 +18,11 @@ test('new merges refresh summaries and counts while sorting and overflow stay st
   assert(first.readme.includes('2 merged PRs: Offline mode; Login bug'))
   assert.equal(entries(first.readme)[0].repo,'org/repo11')
   const oss=first.readme.split('### Open Source Contributions')[1]
-  assert.equal((oss.match(/<li>.*<strong>/g)||[]).length,10)
-  assert.equal((oss.match(/<div>&bull;/g)||[]).length,2)
+  const [visible, more] = oss.split('<details>')
+  assert.equal((visible.match(/<div>.*<strong>/g)||[]).length,10)
+  assert.equal((more.match(/<div>.*<strong>/g)||[]).length,2)
+  assert.doesNotMatch(oss, /<li>|&bull;|🔧/)
+  assert.match(oss, /src="https:\/\/github.com\/org.png\?size=96"/)
   assert(oss.includes('<summary>Show 2 more repositories</summary>'))
   assert(first.readme.endsWith('PRIVATE-SENTINEL-DO-NOT-EDIT\n'))
   assert.equal(updateReadme(first.readme,prs,stars,first.state).readme,first.readme)

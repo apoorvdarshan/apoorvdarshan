@@ -369,10 +369,10 @@ function IconImage({ src, kind, alt, className, size }) {
   return image(src)
 }
 
-// App icon, avatar or logo beside an entry; entries without one show their README emoji.
+// An initial keeps the row aligned until new artwork is available.
 function ItemIcon({ item, className = '' }) {
   if (item.logo) return <IconImage className={`item-icon ${className}`.trim()} src={item.logo} kind={item.logoKind} alt={item.logoAlt} size="24" />
-  return <span className="item-icon item-icon-emoji" aria-hidden="true">{item.marker || displayName(item.name).charAt(0)}</span>
+  return <span className="item-icon item-initial" aria-hidden="true">{displayName(item.name).charAt(0)}</span>
 }
 
 // What clicking a row opens, shown at the row's end on hover.
@@ -662,7 +662,7 @@ function HomePage({ navigate }) {
               <FeaturedImage src={profile.featured.image} alt={profile.featured.imageAlt} />
             </picture>
           </a>
-          <p className="featured-line">{profile.featured.logo ? <ItemIcon item={profile.featured} className="featured-logo" /> : '🎬 '}<strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>
+          <p className="featured-line"><ItemIcon item={profile.featured} className="featured-logo" /><strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /> — {profile.featured.description}</p>
         </section>
       )}
 

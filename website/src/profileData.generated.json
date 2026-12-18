@@ -21,7 +21,6 @@
       "url": "https://github.com/apoorvdarshan/fud-ai",
       "description": "AI-powered calorie and nutrition tracker app",
       "status": "",
-      "marker": "🥦",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "20K+",
       "metric": "downloads",
@@ -34,7 +33,6 @@
       "url": "https://github.com/apoorvdarshan/verceltics",
       "description": "Open-source iOS hub for hosting, domains, analytics, and uptime",
       "status": "",
-      "marker": "📈",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/verceltics&v=4",
       "downloads": "1K+",
       "metric": "downloads",
@@ -47,7 +45,6 @@
       "url": "https://github.com/apoorvdarshan/scowld",
       "description": "iOS AI companion with a live VRM avatar that sees you",
       "status": "",
-      "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
       "downloads": "900+",
       "metric": "downloads",
@@ -60,7 +57,6 @@
       "url": "https://github.com/apoorvdarshan/quit-all",
       "description": "iOS app to quit smoking, alcohol, social media, and more",
       "status": "",
-      "marker": "🚫",
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
@@ -71,7 +67,6 @@
       "url": "https://github.com/apoorvdarshan/pcm-notes",
       "description": "Offline PCM notes for JEE Main/Advanced & NEET (iPhone/iPad)",
       "status": "",
-      "marker": "📚",
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
@@ -85,7 +80,6 @@
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
       "description": "First-person horror on a night bus. Decide who gets aboard.",
       "status": "closed source",
-      "marker": "🚌",
       "starBadgeUrl": "",
       "downloads": "10+",
       "metric": "downloads",
@@ -97,7 +91,6 @@
       "url": "https://github.com/apoorvdarshan/abysm",
       "description": "Calm pixel-art dive past 75 real sea creatures to Challenger Deep",
       "status": "",
-      "marker": "🌊",
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
@@ -123,7 +116,6 @@
       "url": "https://github.com/apoorvdarshan/x-country-filter",
       "description": "Hide X (Twitter) posts from selected countries",
       "status": "",
-      "marker": "🗺️",
       "starBadgeUrl": "",
       "downloads": "1K+",
       "metric": "downloads",
@@ -134,15 +126,14 @@
       "url": "https://github.com/apoorvdarshan/newest-youtube-search",
       "description": "True newest-first YouTube search",
       "status": "",
-      "marker": "🆕",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/newest-youtube-search.webp?v=438a1808"
     },
     {
       "name": "streaming-autopause",
       "url": "https://github.com/apoorvdarshan/streaming-autopause",
       "description": "Auto-pauses Netflix & Prime Video when you switch away",
       "status": "",
-      "marker": "⏸️",
       "starBadgeUrl": "",
       "downloads": "1K+",
       "metric": "downloads",
@@ -153,8 +144,8 @@
       "url": "https://github.com/apoorvdarshan/streaming-indian-filter",
       "description": "Hides Indian Netflix & Prime Video titles (personal preference)",
       "status": "",
-      "marker": "🎬",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/streaming-indian-filter.webp?v=8365eeba"
     }
   ],
   "projects": [
@@ -163,35 +154,34 @@
       "url": "https://github.com/apoorvdarshan/opencode-extension",
       "description": "Generate and edit images or switch models automatically on rate limits",
       "status": "",
-      "marker": "🖼️",
       "starBadgeUrl": "",
       "downloads": "400+",
-      "metric": "downloads"
+      "metric": "downloads",
+      "logo": "/icons/projects/opencode-extension.webp?v=63757216"
     },
     {
       "name": "opencode-fallback-chains",
       "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
       "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
       "status": "",
-      "marker": "🪂",
       "starBadgeUrl": "",
       "downloads": "200+",
-      "metric": "downloads"
+      "metric": "downloads",
+      "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
     },
     {
       "name": "opencode-rex",
       "url": "https://github.com/apoorvdarshan/opencode-rex",
       "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
       "status": "",
-      "marker": "🔔",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
     },
     {
       "name": "dot-bridge",
       "url": "https://github.com/apoorvdarshan/dot-bridge",
       "description": "Connect ChatGPT dots to your Mac through MCP",
       "status": "",
-      "marker": "💻",
       "starBadgeUrl": "",
       "downloads": "500+",
       "metric": "downloads",
@@ -202,64 +192,63 @@
       "url": "https://github.com/apoorvdarshan/fud-mail",
       "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
       "status": "",
-      "marker": "📬",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/fud-mail.webp?v=95d5afa6"
     },
     {
       "name": "macbook-24x7-agents",
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
       "description": "Run agents with the lid closed and display off; reversible",
       "status": "",
-      "marker": "🌙",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
     },
     {
       "name": "linkedin-connection-sender",
       "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
       "description": "Send requests by country/role at a human pace",
       "status": "",
-      "marker": "🤝",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/linkedin-connection-sender.webp?v=56862f4a"
     },
     {
       "name": "wellfound-bot",
       "url": "https://github.com/apoorvdarshan/wellfound-bot",
       "description": "Automate Wellfound job searches with Playwright",
       "status": "",
-      "marker": "🎯",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/wellfound-bot.webp?v=35a2815d"
     },
     {
       "name": "karasufumi",
       "url": "https://github.com/apoorvdarshan/karasufumi",
       "description": "Automated job hunt via Claude Code/Codex with Gmail MCP outreach",
       "status": "",
-      "marker": "🐦‍⬛",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/karasufumi.webp?v=85c368ec"
     },
     {
       "name": "claw-c",
       "url": "https://github.com/apoorvdarshan/claw-c",
       "description": "Claude Code reimplemented in pure C",
       "status": "",
-      "marker": "🦀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
-      "starCount": "6"
+      "starCount": "6",
+      "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
     },
     {
       "name": "cipher-hunt",
       "url": "https://github.com/apoorvdarshan/cipher-hunt",
       "description": "Rust solver and tools for reading unsolved historical ciphers",
       "status": "",
-      "marker": "🗝️",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
     },
     {
       "name": "coincide",
       "url": "https://github.com/apoorvdarshan/coincide",
       "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
       "status": "",
-      "marker": "✉️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
       "downloads": "2K+",
       "metric": "downloads",
@@ -272,7 +261,6 @@
       "url": "https://github.com/apoorvdarshan/job-calendar",
       "description": "Local calendar of job applications, founder messages and follow-ups",
       "status": "",
-      "marker": "🦊",
       "starBadgeUrl": "",
       "logo": "/icons/projects/job-calendar.webp?v=87108f78"
     },
@@ -281,7 +269,6 @@
       "url": "https://github.com/apoorvdarshan/marketing-calendar",
       "description": "Local calendar of scheduled marketing posts with previews and status",
       "status": "",
-      "marker": "🗓️",
       "starBadgeUrl": "",
       "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
     },
@@ -290,25 +277,24 @@
       "url": "https://github.com/apoorvdarshan/store-release",
       "description": "Ship iOS and Android apps to the stores with GitHub Actions",
       "status": "",
-      "marker": "🚀",
       "starBadgeUrl": "",
       "downloads": "2K+",
-      "metric": "downloads"
+      "metric": "downloads",
+      "logo": "/icons/projects/store-release.webp?v=72c78754"
     },
     {
       "name": "github-backup",
       "url": "https://github.com/apoorvdarshan/github-backup",
       "description": "Daily GitHub backups to private GitLab with integrity checks",
       "status": "",
-      "marker": "💾",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/github-backup.webp?v=eed87256"
     },
     {
       "name": "lithosai-bar",
       "url": "https://github.com/apoorvdarshan/lithosai-bar",
       "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
       "status": "",
-      "marker": "📊",
       "starBadgeUrl": "",
       "downloads": "6",
       "metric": "downloads",
@@ -320,17 +306,16 @@
       "url": "https://github.com/apoorvdarshan/DesktopWorm",
       "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
       "status": "",
-      "marker": "🪱",
       "starBadgeUrl": "",
       "downloads": "6",
-      "metric": "downloads"
+      "metric": "downloads",
+      "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
     },
     {
       "name": "browser-cookie-bridge",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
       "description": "Transfer local Chromium sessions to Codex on macOS",
       "status": "",
-      "marker": "🍪",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
       "downloads": "4K+",
       "metric": "downloads",
@@ -343,7 +328,6 @@
       "url": "https://github.com/apoorvdarshan/hash-harbor",
       "description": "Local torrent streamer/downloader with a browser UI",
       "status": "",
-      "marker": "⚓",
       "starBadgeUrl": "",
       "downloads": "900+",
       "metric": "downloads",
@@ -354,7 +338,6 @@
       "url": "https://github.com/apoorvdarshan/TetherShot",
       "description": "macOS menu-bar iPhone screenshots to a folder you choose",
       "status": "",
-      "marker": "📸",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
       "downloads": "5K+",
       "metric": "downloads",
@@ -367,7 +350,6 @@
       "url": "https://github.com/apoorvdarshan/glow-agent",
       "description": "AI skin map, shade try-on and PayPal checkout agent",
       "status": "",
-      "marker": "🧴",
       "starBadgeUrl": "",
       "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
     },
@@ -376,7 +358,6 @@
       "url": "https://github.com/apoorvdarshan/uopeople-journey",
       "description": "My UoPeople degrees: actual costs, transfer credits, diplomas",
       "status": "",
-      "marker": "🎓",
       "starBadgeUrl": "",
       "logo": "/icons/projects/uopeople-journey.webp?v=39ab3032",
       "logoKind": "mask"
@@ -386,7 +367,6 @@
       "url": "https://github.com/apoorvdarshan/omi-leaderboard",
       "description": "Omi contributor rankings, merged PRs, and shareable profiles",
       "status": "",
-      "marker": "🏆",
       "starBadgeUrl": "",
       "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
       "logoKind": "mask"
@@ -396,16 +376,15 @@
       "url": "https://github.com/apoorvdarshan/ringtone-cropper",
       "description": "Audio/YouTube to Android/iPhone ringtones",
       "status": "",
-      "marker": "🔔",
       "starBadgeUrl": "",
-      "visitors": "100+"
+      "visitors": "100+",
+      "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
     },
     {
       "name": "crossposter",
       "url": "https://github.com/apoorvdarshan/crossposter",
       "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
       "status": "",
-      "marker": "📣",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
       "downloads": "5K+",
       "metric": "downloads",
@@ -417,7 +396,6 @@
       "url": "https://github.com/apoorvdarshan/apoorvdarshan",
       "description": "My GitHub profile, website, and résumé",
       "status": "",
-      "marker": "👤",
       "starBadgeUrl": "",
       "visitors": "1K+",
       "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
@@ -427,7 +405,6 @@
       "url": "https://github.com/apoorvdarshan/opengraph-studio",
       "description": "Edit and preview OpenGraph metadata live",
       "status": "",
-      "marker": "🌐",
       "starBadgeUrl": "",
       "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
       "logoKind": "mask"
@@ -437,7 +414,6 @@
       "url": "https://github.com/apoorvdarshan/nornlore",
       "description": "Discover what the universe was doing the day you were born",
       "status": "",
-      "marker": "🌌",
       "starBadgeUrl": "",
       "logo": "/icons/projects/nornlore.webp?v=e736a248",
       "logoKind": "mask"
@@ -447,16 +423,15 @@
       "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
       "description": "Combine contribution graphs into one SVG",
       "status": "",
-      "marker": "📊",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-      "starCount": "17"
+      "starCount": "17",
+      "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
     },
     {
       "name": "Xscore",
       "url": "https://github.com/apoorvdarshan/Xscore",
       "description": "X engagement scorer using the open-source algorithm",
       "status": "",
-      "marker": "📊",
       "starBadgeUrl": "",
       "downloads": "500+",
       "metric": "downloads",
@@ -467,7 +442,6 @@
       "url": "https://github.com/apoorvdarshan/zyro",
       "description": "AI news website (GNews.io API, 100 req/day limit)",
       "status": "",
-      "marker": "📰",
       "starBadgeUrl": "",
       "logo": "/icons/projects/zyro.webp?v=c1290ed7"
     },
@@ -476,7 +450,6 @@
       "url": "https://affiliate.axentraos.com/",
       "description": "CRM platform built during internship at XIRCLS",
       "status": "closed source",
-      "marker": "💼",
       "starBadgeUrl": "",
       "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
       "logoKind": "mask"
@@ -486,7 +459,6 @@
       "url": "https://github.com/apoorvdarshan/resume-codes",
       "description": "Resume builder with live preview",
       "status": "",
-      "marker": "📄",
       "starBadgeUrl": "",
       "logo": "/icons/projects/resume-codes.webp?v=917c776e"
     },
@@ -495,7 +467,6 @@
       "url": "https://github.com/apoorvdarshan/compress-image",
       "description": "Client-side image compression (browser-only, nothing uploaded)",
       "status": "",
-      "marker": "🖼️",
       "starBadgeUrl": "",
       "logo": "/icons/projects/compress-image.webp?v=f9196490"
     },
@@ -504,15 +475,14 @@
       "url": "https://github.com/apoorvdarshan/todo-app",
       "description": "Harry Potter-themed To-Do app",
       "status": "",
-      "marker": "🧙",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
     },
     {
       "name": "eclipse-toggle",
       "url": "https://github.com/apoorvdarshan/eclipse-toggle",
       "description": "Three.js dark mode toggle with a real-time solar eclipse",
       "status": "",
-      "marker": "🌘",
       "starBadgeUrl": "",
       "visitors": "90+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
@@ -522,7 +492,6 @@
       "url": "https://github.com/apoorvdarshan/inkwind",
       "description": "Herculaneum scroll text lines as unrolling guides",
       "status": "",
-      "marker": "📜",
       "starBadgeUrl": "",
       "logo": "/icons/projects/inkwind.webp?v=6cfd1965"
     },
@@ -531,7 +500,6 @@
       "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car",
       "description": "Blender flying-car demo, fully scripted",
       "status": "",
-      "marker": "🚗",
       "starBadgeUrl": "",
       "logo": "/icons/projects/tesla-roadster-flying-car.webp?v=5e0d650f"
     },
@@ -540,7 +508,6 @@
       "url": "https://github.com/apoorvdarshan/machina-cordis",
       "description": "Editable animated mechanical heart reactor in Blender",
       "status": "",
-      "marker": "🫀",
       "starBadgeUrl": "",
       "logo": "/icons/projects/machina-cordis.webp?v=78c4f2e3"
     },
@@ -549,7 +516,6 @@
       "url": "https://github.com/apoorvdarshan/helios-01",
       "description": "Editable animated solar-system orrery in Blender",
       "status": "",
-      "marker": "🪐",
       "starBadgeUrl": "",
       "logo": "/icons/projects/helios-01.webp?v=07aba971"
     },
@@ -558,7 +524,6 @@
       "url": "https://github.com/apoorvdarshan/doodle-beats",
       "description": "Doodle-style web music player",
       "status": "",
-      "marker": "🎵",
       "starBadgeUrl": "",
       "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
     },
@@ -567,7 +532,6 @@
       "url": "https://github.com/apoorvdarshan/gesture-keyboard",
       "description": "MediaPipe-powered hands-free virtual keyboard",
       "status": "",
-      "marker": "🖐️",
       "starBadgeUrl": "",
       "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
     },
@@ -576,7 +540,6 @@
       "url": "https://github.com/apoorvdarshan/drawtica",
       "description": "Hand-gesture drawing app",
       "status": "",
-      "marker": "🎨",
       "starBadgeUrl": "",
       "logo": "/icons/projects/drawtica.webp?v=7e483775"
     },
@@ -585,7 +548,6 @@
       "url": "https://github.com/apoorvdarshan/peek-a-pupil",
       "description": "Horror-themed interactive eye with gesture control",
       "status": "",
-      "marker": "👁️",
       "starBadgeUrl": "",
       "logo": "/icons/projects/peek-a-pupil.webp?v=475bf8b7"
     },
@@ -594,7 +556,6 @@
       "url": "https://github.com/apoorvdarshan/headshot-tracker",
       "description": "Real-time face tracking with sci-fi HUD",
       "status": "",
-      "marker": "🎯",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
       "starCount": "7",
       "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
@@ -604,7 +565,6 @@
       "url": "https://github.com/apoorvdarshan/dax-in-rust",
       "description": "Dax's watercolour pfp painted in pure Rust, no crates",
       "status": "",
-      "marker": "🦀",
       "starBadgeUrl": "",
       "logo": "/icons/projects/dax-in-rust.webp?v=45199759"
     },
@@ -613,24 +573,23 @@
       "url": "https://github.com/apoorvdarshan/how-rich-are-you",
       "description": "90s-style income rankings with meme GIF reactions",
       "status": "",
-      "marker": "💸",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
     },
     {
       "name": "billionaire-smash",
       "url": "https://github.com/apoorvdarshan/billionaire-smash",
       "description": "Head-to-head voting on Forbes billionaires",
       "status": "",
-      "marker": "💰",
       "starBadgeUrl": "",
-      "visitors": "6K+"
+      "visitors": "6K+",
+      "logo": "/icons/projects/billionaire-smash.webp?v=2e319a0a"
     },
     {
       "name": "daxerly",
       "url": "https://github.com/apoorvdarshan/daxerly",
       "description": "Proof of work as a priced receipt",
       "status": "",
-      "marker": "🧾",
       "starBadgeUrl": "",
       "logo": "/icons/projects/daxerly.webp?v=7ec177d4"
     },
@@ -639,7 +598,6 @@
       "url": "https://github.com/apoorvdarshan/dob-selector",
       "description": "Intentionally bad UI date picker; viral on Reddit (130K+ views)",
       "status": "",
-      "marker": "🌍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
       "starCount": "10",
       "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
@@ -649,7 +607,6 @@
       "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
       "description": "Slot machine date picker; intentionally bad UI",
       "status": "",
-      "marker": "🎰",
       "starBadgeUrl": "",
       "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
     },
@@ -658,7 +615,6 @@
       "url": "https://github.com/apoorvdarshan/zombie-game",
       "description": "3D zombie survival FPS with Three.js",
       "status": "",
-      "marker": "🎮",
       "starBadgeUrl": "",
       "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
     },
@@ -667,7 +623,6 @@
       "url": "https://github.com/apoorvdarshan/dtu-clone",
       "description": "DTU website with cyberpunk UI",
       "status": "",
-      "marker": "🏫",
       "starBadgeUrl": "",
       "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
     },
@@ -676,7 +631,6 @@
       "url": "https://github.com/apoorvdarshan/redbull",
       "description": "Red Bull landing page reimagined",
       "status": "",
-      "marker": "🐂",
       "starBadgeUrl": "",
       "logo": "/icons/projects/redbull.webp?v=32b7a87e"
     },
@@ -685,7 +639,6 @@
       "url": "https://github.com/apoorvdarshan/simon-says",
       "description": "Fantasy-themed Simon Says memory game",
       "status": "",
-      "marker": "🐉",
       "starBadgeUrl": "",
       "logo": "/icons/projects/simon-says.webp?v=90bcbf8f"
     },
@@ -694,7 +647,6 @@
       "url": "https://github.com/apoorvdarshan/toggle-button",
       "description": "Star Wars themed dark/light mode toggle",
       "status": "",
-      "marker": "🌓",
       "starBadgeUrl": "",
       "logo": "/icons/projects/toggle-button.webp?v=a864a11e"
     },
@@ -703,7 +655,6 @@
       "url": "https://github.com/apoorvdarshan/bmw",
       "description": "BMW landing page clone",
       "status": "",
-      "marker": "🚗",
       "starBadgeUrl": "",
       "logo": "/icons/projects/bmw.webp?v=28deb7de"
     },
@@ -712,15 +663,14 @@
       "url": "https://github.com/apoorvdarshan/monster-energy",
       "description": "Monster Energy landing page",
       "status": "",
-      "marker": "🐉",
-      "starBadgeUrl": ""
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/monster-energy.webp?v=812e737b"
     },
     {
       "name": "random-dog-images",
       "url": "https://github.com/apoorvdarshan/random-dog-images",
       "description": "Random dog images powered by Dog CEO API",
       "status": "",
-      "marker": "🐕",
       "starBadgeUrl": "",
       "logo": "/icons/projects/random-dog-images.webp?v=888c7609"
     },
@@ -729,7 +679,6 @@
       "url": "https://github.com/apoorvdarshan/random-cat-facts",
       "description": "Cat facts powered by catfact.ninja API",
       "status": "",
-      "marker": "🐱",
       "starBadgeUrl": "",
       "logo": "/icons/projects/random-cat-facts.webp?v=606c8c94",
       "logoKind": "mask"
@@ -739,7 +688,6 @@
       "url": "https://github.com/apoorvdarshan/spotify-clone",
       "description": "Spotify UI clone",
       "status": "",
-      "marker": "🎧",
       "starBadgeUrl": "",
       "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
     }
@@ -753,35 +701,34 @@
           "url": "https://github.com/apoorvdarshan/opencode-extension",
           "description": "Generate and edit images or switch models automatically on rate limits",
           "status": "",
-          "marker": "🖼️",
           "starBadgeUrl": "",
           "downloads": "400+",
-          "metric": "downloads"
+          "metric": "downloads",
+          "logo": "/icons/projects/opencode-extension.webp?v=63757216"
         },
         {
           "name": "opencode-fallback-chains",
           "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
           "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
           "status": "",
-          "marker": "🪂",
           "starBadgeUrl": "",
           "downloads": "200+",
-          "metric": "downloads"
+          "metric": "downloads",
+          "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
         },
         {
           "name": "opencode-rex",
           "url": "https://github.com/apoorvdarshan/opencode-rex",
           "description": "Done and error status for Rex notifications and clean tab titles for OpenCode in Rex",
           "status": "",
-          "marker": "🔔",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
         },
         {
           "name": "dot-bridge",
           "url": "https://github.com/apoorvdarshan/dot-bridge",
           "description": "Connect ChatGPT dots to your Mac through MCP",
           "status": "",
-          "marker": "💻",
           "starBadgeUrl": "",
           "downloads": "500+",
           "metric": "downloads",
@@ -792,49 +739,49 @@
           "url": "https://github.com/apoorvdarshan/fud-mail",
           "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
           "status": "",
-          "marker": "📬",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/fud-mail.webp?v=95d5afa6"
         },
         {
           "name": "macbook-24x7-agents",
           "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
           "description": "Run agents with the lid closed and display off; reversible",
           "status": "",
-          "marker": "🌙",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
         },
         {
           "name": "linkedin-connection-sender",
           "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
           "description": "Send requests by country/role at a human pace",
           "status": "",
-          "marker": "🤝",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/linkedin-connection-sender.webp?v=56862f4a"
         },
         {
           "name": "wellfound-bot",
           "url": "https://github.com/apoorvdarshan/wellfound-bot",
           "description": "Automate Wellfound job searches with Playwright",
           "status": "",
-          "marker": "🎯",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/wellfound-bot.webp?v=35a2815d"
         },
         {
           "name": "karasufumi",
           "url": "https://github.com/apoorvdarshan/karasufumi",
           "description": "Automated job hunt via Claude Code/Codex with Gmail MCP outreach",
           "status": "",
-          "marker": "🐦‍⬛",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/karasufumi.webp?v=85c368ec"
         },
         {
           "name": "claw-c",
           "url": "https://github.com/apoorvdarshan/claw-c",
           "description": "Claude Code reimplemented in pure C",
           "status": "",
-          "marker": "🦀",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
-          "starCount": "6"
+          "starCount": "6",
+          "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
         }
       ]
     },
@@ -846,15 +793,14 @@
           "url": "https://github.com/apoorvdarshan/cipher-hunt",
           "description": "Rust solver and tools for reading unsolved historical ciphers",
           "status": "",
-          "marker": "🗝️",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
         },
         {
           "name": "coincide",
           "url": "https://github.com/apoorvdarshan/coincide",
           "description": "AI spam filter for Apple Mail: on-device, local models or your own key",
           "status": "",
-          "marker": "✉️",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
           "downloads": "2K+",
           "metric": "downloads",
@@ -867,7 +813,6 @@
           "url": "https://github.com/apoorvdarshan/job-calendar",
           "description": "Local calendar of job applications, founder messages and follow-ups",
           "status": "",
-          "marker": "🦊",
           "starBadgeUrl": "",
           "logo": "/icons/projects/job-calendar.webp?v=87108f78"
         },
@@ -876,7 +821,6 @@
           "url": "https://github.com/apoorvdarshan/marketing-calendar",
           "description": "Local calendar of scheduled marketing posts with previews and status",
           "status": "",
-          "marker": "🗓️",
           "starBadgeUrl": "",
           "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
         },
@@ -885,25 +829,24 @@
           "url": "https://github.com/apoorvdarshan/store-release",
           "description": "Ship iOS and Android apps to the stores with GitHub Actions",
           "status": "",
-          "marker": "🚀",
           "starBadgeUrl": "",
           "downloads": "2K+",
-          "metric": "downloads"
+          "metric": "downloads",
+          "logo": "/icons/projects/store-release.webp?v=72c78754"
         },
         {
           "name": "github-backup",
           "url": "https://github.com/apoorvdarshan/github-backup",
           "description": "Daily GitHub backups to private GitLab with integrity checks",
           "status": "",
-          "marker": "💾",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/github-backup.webp?v=eed87256"
         },
         {
           "name": "lithosai-bar",
           "url": "https://github.com/apoorvdarshan/lithosai-bar",
           "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
           "status": "",
-          "marker": "📊",
           "starBadgeUrl": "",
           "downloads": "6",
           "metric": "downloads",
@@ -915,17 +858,16 @@
           "url": "https://github.com/apoorvdarshan/DesktopWorm",
           "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
           "status": "",
-          "marker": "🪱",
           "starBadgeUrl": "",
           "downloads": "6",
-          "metric": "downloads"
+          "metric": "downloads",
+          "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
         },
         {
           "name": "browser-cookie-bridge",
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
           "description": "Transfer local Chromium sessions to Codex on macOS",
           "status": "",
-          "marker": "🍪",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
           "downloads": "4K+",
           "metric": "downloads",
@@ -938,7 +880,6 @@
           "url": "https://github.com/apoorvdarshan/hash-harbor",
           "description": "Local torrent streamer/downloader with a browser UI",
           "status": "",
-          "marker": "⚓",
           "starBadgeUrl": "",
           "downloads": "900+",
           "metric": "downloads",
@@ -949,7 +890,6 @@
           "url": "https://github.com/apoorvdarshan/TetherShot",
           "description": "macOS menu-bar iPhone screenshots to a folder you choose",
           "status": "",
-          "marker": "📸",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
           "downloads": "5K+",
           "metric": "downloads",
@@ -967,7 +907,6 @@
           "url": "https://github.com/apoorvdarshan/glow-agent",
           "description": "AI skin map, shade try-on and PayPal checkout agent",
           "status": "",
-          "marker": "🧴",
           "starBadgeUrl": "",
           "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
         },
@@ -976,7 +915,6 @@
           "url": "https://github.com/apoorvdarshan/uopeople-journey",
           "description": "My UoPeople degrees: actual costs, transfer credits, diplomas",
           "status": "",
-          "marker": "🎓",
           "starBadgeUrl": "",
           "logo": "/icons/projects/uopeople-journey.webp?v=39ab3032",
           "logoKind": "mask"
@@ -986,7 +924,6 @@
           "url": "https://github.com/apoorvdarshan/omi-leaderboard",
           "description": "Omi contributor rankings, merged PRs, and shareable profiles",
           "status": "",
-          "marker": "🏆",
           "starBadgeUrl": "",
           "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
           "logoKind": "mask"
@@ -996,16 +933,15 @@
           "url": "https://github.com/apoorvdarshan/ringtone-cropper",
           "description": "Audio/YouTube to Android/iPhone ringtones",
           "status": "",
-          "marker": "🔔",
           "starBadgeUrl": "",
-          "visitors": "100+"
+          "visitors": "100+",
+          "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
         },
         {
           "name": "crossposter",
           "url": "https://github.com/apoorvdarshan/crossposter",
           "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
           "status": "",
-          "marker": "📣",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
           "downloads": "5K+",
           "metric": "downloads",
@@ -1017,7 +953,6 @@
           "url": "https://github.com/apoorvdarshan/apoorvdarshan",
           "description": "My GitHub profile, website, and résumé",
           "status": "",
-          "marker": "👤",
           "starBadgeUrl": "",
           "visitors": "1K+",
           "logo": "/icons/projects/apoorvdarshan.webp?v=1c3c609b"
@@ -1027,7 +962,6 @@
           "url": "https://github.com/apoorvdarshan/opengraph-studio",
           "description": "Edit and preview OpenGraph metadata live",
           "status": "",
-          "marker": "🌐",
           "starBadgeUrl": "",
           "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
           "logoKind": "mask"
@@ -1037,7 +971,6 @@
           "url": "https://github.com/apoorvdarshan/nornlore",
           "description": "Discover what the universe was doing the day you were born",
           "status": "",
-          "marker": "🌌",
           "starBadgeUrl": "",
           "logo": "/icons/projects/nornlore.webp?v=e736a248",
           "logoKind": "mask"
@@ -1047,16 +980,15 @@
           "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
           "description": "Combine contribution graphs into one SVG",
           "status": "",
-          "marker": "📊",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-          "starCount": "17"
+          "starCount": "17",
+          "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
         },
         {
           "name": "Xscore",
           "url": "https://github.com/apoorvdarshan/Xscore",
           "description": "X engagement scorer using the open-source algorithm",
           "status": "",
-          "marker": "📊",
           "starBadgeUrl": "",
           "downloads": "500+",
           "metric": "downloads",
@@ -1067,7 +999,6 @@
           "url": "https://github.com/apoorvdarshan/zyro",
           "description": "AI news website (GNews.io API, 100 req/day limit)",
           "status": "",
-          "marker": "📰",
           "starBadgeUrl": "",
           "logo": "/icons/projects/zyro.webp?v=c1290ed7"
         },
@@ -1076,7 +1007,6 @@
           "url": "https://affiliate.axentraos.com/",
           "description": "CRM platform built during internship at XIRCLS",
           "status": "closed source",
-          "marker": "💼",
           "starBadgeUrl": "",
           "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
           "logoKind": "mask"
@@ -1086,7 +1016,6 @@
           "url": "https://github.com/apoorvdarshan/resume-codes",
           "description": "Resume builder with live preview",
           "status": "",
-          "marker": "📄",
           "starBadgeUrl": "",
           "logo": "/icons/projects/resume-codes.webp?v=917c776e"
         },
@@ -1095,7 +1024,6 @@
           "url": "https://github.com/apoorvdarshan/compress-image",
           "description": "Client-side image compression (browser-only, nothing uploaded)",
           "status": "",
-          "marker": "🖼️",
           "starBadgeUrl": "",
           "logo": "/icons/projects/compress-image.webp?v=f9196490"
         },
@@ -1104,8 +1032,8 @@
           "url": "https://github.com/apoorvdarshan/todo-app",
           "description": "Harry Potter-themed To-Do app",
           "status": "",
-          "marker": "🧙",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
         }
       ]
     },
@@ -1117,7 +1045,6 @@
           "url": "https://github.com/apoorvdarshan/eclipse-toggle",
           "description": "Three.js dark mode toggle with a real-time solar eclipse",
           "status": "",
-          "marker": "🌘",
           "starBadgeUrl": "",
           "visitors": "90+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
@@ -1127,7 +1054,6 @@
           "url": "https://github.com/apoorvdarshan/inkwind",
           "description": "Herculaneum scroll text lines as unrolling guides",
           "status": "",
-          "marker": "📜",
           "starBadgeUrl": "",
           "logo": "/icons/projects/inkwind.webp?v=6cfd1965"
         },
@@ -1136,7 +1062,6 @@
           "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car",
           "description": "Blender flying-car demo, fully scripted",
           "status": "",
-          "marker": "🚗",
           "starBadgeUrl": "",
           "logo": "/icons/projects/tesla-roadster-flying-car.webp?v=5e0d650f"
         },
@@ -1145,7 +1070,6 @@
           "url": "https://github.com/apoorvdarshan/machina-cordis",
           "description": "Editable animated mechanical heart reactor in Blender",
           "status": "",
-          "marker": "🫀",
           "starBadgeUrl": "",
           "logo": "/icons/projects/machina-cordis.webp?v=78c4f2e3"
         },
@@ -1154,7 +1078,6 @@
           "url": "https://github.com/apoorvdarshan/helios-01",
           "description": "Editable animated solar-system orrery in Blender",
           "status": "",
-          "marker": "🪐",
           "starBadgeUrl": "",
           "logo": "/icons/projects/helios-01.webp?v=07aba971"
         },
@@ -1163,7 +1086,6 @@
           "url": "https://github.com/apoorvdarshan/doodle-beats",
           "description": "Doodle-style web music player",
           "status": "",
-          "marker": "🎵",
           "starBadgeUrl": "",
           "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
         },
@@ -1172,7 +1094,6 @@
           "url": "https://github.com/apoorvdarshan/gesture-keyboard",
           "description": "MediaPipe-powered hands-free virtual keyboard",
           "status": "",
-          "marker": "🖐️",
           "starBadgeUrl": "",
           "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
         },
@@ -1181,7 +1102,6 @@
           "url": "https://github.com/apoorvdarshan/drawtica",
           "description": "Hand-gesture drawing app",
           "status": "",
-          "marker": "🎨",
           "starBadgeUrl": "",
           "logo": "/icons/projects/drawtica.webp?v=7e483775"
         },
@@ -1190,7 +1110,6 @@
           "url": "https://github.com/apoorvdarshan/peek-a-pupil",
           "description": "Horror-themed interactive eye with gesture control",
           "status": "",
-          "marker": "👁️",
           "starBadgeUrl": "",
           "logo": "/icons/projects/peek-a-pupil.webp?v=475bf8b7"
         },
@@ -1199,7 +1118,6 @@
           "url": "https://github.com/apoorvdarshan/headshot-tracker",
           "description": "Real-time face tracking with sci-fi HUD",
           "status": "",
-          "marker": "🎯",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
           "starCount": "7",
           "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
@@ -1214,7 +1132,6 @@
           "url": "https://github.com/apoorvdarshan/dax-in-rust",
           "description": "Dax's watercolour pfp painted in pure Rust, no crates",
           "status": "",
-          "marker": "🦀",
           "starBadgeUrl": "",
           "logo": "/icons/projects/dax-in-rust.webp?v=45199759"
         },
@@ -1223,24 +1140,23 @@
           "url": "https://github.com/apoorvdarshan/how-rich-are-you",
           "description": "90s-style income rankings with meme GIF reactions",
           "status": "",
-          "marker": "💸",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
         },
         {
           "name": "billionaire-smash",
           "url": "https://github.com/apoorvdarshan/billionaire-smash",
           "description": "Head-to-head voting on Forbes billionaires",
           "status": "",
-          "marker": "💰",
           "starBadgeUrl": "",
-          "visitors": "6K+"
+          "visitors": "6K+",
+          "logo": "/icons/projects/billionaire-smash.webp?v=2e319a0a"
         },
         {
           "name": "daxerly",
           "url": "https://github.com/apoorvdarshan/daxerly",
           "description": "Proof of work as a priced receipt",
           "status": "",
-          "marker": "🧾",
           "starBadgeUrl": "",
           "logo": "/icons/projects/daxerly.webp?v=7ec177d4"
         },
@@ -1249,7 +1165,6 @@
           "url": "https://github.com/apoorvdarshan/dob-selector",
           "description": "Intentionally bad UI date picker; viral on Reddit (130K+ views)",
           "status": "",
-          "marker": "🌍",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/dob-selector&v=4",
           "starCount": "10",
           "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
@@ -1259,7 +1174,6 @@
           "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
           "description": "Slot machine date picker; intentionally bad UI",
           "status": "",
-          "marker": "🎰",
           "starBadgeUrl": "",
           "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
         },
@@ -1268,7 +1182,6 @@
           "url": "https://github.com/apoorvdarshan/zombie-game",
           "description": "3D zombie survival FPS with Three.js",
           "status": "",
-          "marker": "🎮",
           "starBadgeUrl": "",
           "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
         },
@@ -1277,7 +1190,6 @@
           "url": "https://github.com/apoorvdarshan/dtu-clone",
           "description": "DTU website with cyberpunk UI",
           "status": "",
-          "marker": "🏫",
           "starBadgeUrl": "",
           "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
         },
@@ -1286,7 +1198,6 @@
           "url": "https://github.com/apoorvdarshan/redbull",
           "description": "Red Bull landing page reimagined",
           "status": "",
-          "marker": "🐂",
           "starBadgeUrl": "",
           "logo": "/icons/projects/redbull.webp?v=32b7a87e"
         },
@@ -1295,7 +1206,6 @@
           "url": "https://github.com/apoorvdarshan/simon-says",
           "description": "Fantasy-themed Simon Says memory game",
           "status": "",
-          "marker": "🐉",
           "starBadgeUrl": "",
           "logo": "/icons/projects/simon-says.webp?v=90bcbf8f"
         },
@@ -1304,7 +1214,6 @@
           "url": "https://github.com/apoorvdarshan/toggle-button",
           "description": "Star Wars themed dark/light mode toggle",
           "status": "",
-          "marker": "🌓",
           "starBadgeUrl": "",
           "logo": "/icons/projects/toggle-button.webp?v=a864a11e"
         },
@@ -1313,7 +1222,6 @@
           "url": "https://github.com/apoorvdarshan/bmw",
           "description": "BMW landing page clone",
           "status": "",
-          "marker": "🚗",
           "starBadgeUrl": "",
           "logo": "/icons/projects/bmw.webp?v=28deb7de"
         },
@@ -1322,15 +1230,14 @@
           "url": "https://github.com/apoorvdarshan/monster-energy",
           "description": "Monster Energy landing page",
           "status": "",
-          "marker": "🐉",
-          "starBadgeUrl": ""
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/monster-energy.webp?v=812e737b"
         },
         {
           "name": "random-dog-images",
           "url": "https://github.com/apoorvdarshan/random-dog-images",
           "description": "Random dog images powered by Dog CEO API",
           "status": "",
-          "marker": "🐕",
           "starBadgeUrl": "",
           "logo": "/icons/projects/random-dog-images.webp?v=888c7609"
         },
@@ -1339,7 +1246,6 @@
           "url": "https://github.com/apoorvdarshan/random-cat-facts",
           "description": "Cat facts powered by catfact.ninja API",
           "status": "",
-          "marker": "🐱",
           "starBadgeUrl": "",
           "logo": "/icons/projects/random-cat-facts.webp?v=606c8c94",
           "logoKind": "mask"
@@ -1349,7 +1255,6 @@
           "url": "https://github.com/apoorvdarshan/spotify-clone",
           "description": "Spotify UI clone",
           "status": "",
-          "marker": "🎧",
           "starBadgeUrl": "",
           "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
         }
@@ -1362,7 +1267,6 @@
       "url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/66544",
       "description": "fix(curriculum): correct example for ochenta y uno gender rule",
       "status": "",
-      "marker": "🏕️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=freeCodeCamp/freeCodeCamp&v=4",
       "starCount": "460k",
       "logo": "/icons/oss/freecodecamp.webp?v=a0c7ffc8",
@@ -1373,7 +1277,6 @@
       "url": "https://github.com/tensorflow/tensorflow/pull/110665",
       "description": "fix: resource misclassification for unsorted read-only inputs (by TensorFlow)",
       "status": "",
-      "marker": "🔶",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=4",
       "starCount": "200k",
       "logo": "/icons/oss/tensorflow.webp?v=5d18e253"
@@ -1383,7 +1286,6 @@
       "url": "https://github.com/flutter/flutter/pull/182546",
       "description": "remove material imports from navigator and overlay tests (by Flutter)",
       "status": "",
-      "marker": "🦋",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=flutter/flutter&v=4",
       "starCount": "182k",
       "logo": "/icons/oss/flutter.webp?v=f08673fc"
@@ -1393,7 +1295,6 @@
       "url": "https://github.com/langgenius/dify/pull/32386",
       "description": "Use RegExp.exec() for non-global regex matches",
       "status": "",
-      "marker": "🧠",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=langgenius/dify&v=4",
       "starCount": "163k",
       "logo": "/icons/oss/langgenius.webp?v=fda60e33",
@@ -1405,7 +1306,6 @@
       "url": "https://github.com/kubernetes/kubernetes/pull/137095",
       "description": "migrate SignerName to declarative validation (by Kubernetes)",
       "status": "",
-      "marker": "☸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kubernetes/kubernetes&v=4",
       "starCount": "128k",
       "logo": "/icons/oss/kubernetes.webp?v=0fade48e"
@@ -1415,7 +1315,6 @@
       "url": "https://github.com/jaywcjlove/awesome-mac/pull/4143",
       "description": "Add Coincide to IDEs",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-mac&v=4",
       "starCount": "121k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
@@ -1425,7 +1324,6 @@
       "url": "https://github.com/sveltejs/svelte/pull/17745",
       "description": "fix: keep select.__value current when effect is deferred (by Svelte)",
       "status": "",
-      "marker": "🔥",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sveltejs/svelte&v=4",
       "starCount": "90k",
       "logo": "/icons/oss/sveltejs.webp?v=418df9a5"
@@ -1435,7 +1333,6 @@
       "url": "https://github.com/laravel/laravel/pull/6755",
       "description": "add APP_NAME fallback in mail config (merged by @taylorotwell, creator of Laravel)",
       "status": "",
-      "marker": "🔴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=4",
       "starCount": "86k",
       "logo": "/icons/oss/laravel.webp?v=5033009f",
@@ -1446,7 +1343,6 @@
       "url": "https://github.com/spring-projects/spring-boot/pull/49261",
       "description": "fix: align TestRestTemplate cookie handling with RestTemplate (by Spring)",
       "status": "",
-      "marker": "🍃",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spring-projects/spring-boot&v=4",
       "starCount": "82k",
       "logo": "/icons/oss/spring-projects.webp?v=380f3aef"
@@ -1456,7 +1352,6 @@
       "url": "https://github.com/ansible/ansible/pull/87212",
       "description": "ansible-config: default to checking all plugin configs",
       "status": "",
-      "marker": "⚙️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ansible/ansible&v=4",
       "starCount": "72k",
       "logo": "/icons/oss/ansible.webp?v=aafe0504"
@@ -1466,7 +1361,6 @@
       "url": "https://github.com/jquery/jquery/pull/5775",
       "description": "fix: use createElementNS for XSLT documents (by jQuery)",
       "status": "",
-      "marker": "💲",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jquery/jquery&v=4",
       "starCount": "60k",
       "logo": "/icons/oss/jquery.webp?v=4548d93b"
@@ -1476,16 +1370,15 @@
       "url": "https://github.com/dkhamsing/open-source-ios-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "3 merged PRs: Add Fud AI; Add Verceltics; Add Scowld",
       "status": "",
-      "marker": "📱",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dkhamsing/open-source-ios-apps&v=4",
-      "starCount": "54k"
+      "starCount": "54k",
+      "logo": "/icons/oss/dkhamsing.webp?v=90dece89"
     },
     {
       "name": "open-source-mac-os-apps",
       "url": "https://github.com/serhii-londar/open-source-mac-os-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Add Browser Cookie Bridge; Add TetherShot",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=serhii-londar/open-source-mac-os-apps&v=4",
       "starCount": "52k",
       "logo": "/icons/oss/serhii-londar.webp?v=570f66be"
@@ -1495,7 +1388,6 @@
       "url": "https://github.com/pandas-dev/pandas/pull/66117",
       "description": "fix: interpolate leaving NAs unfilled for pyarrow dtypes (by pandas)",
       "status": "",
-      "marker": "🐼",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pandas-dev/pandas&v=4",
       "starCount": "51k",
       "logo": "/icons/oss/pandas-dev.webp?v=53ba0d69"
@@ -1505,7 +1397,6 @@
       "url": "https://github.com/JuliaLang/julia/pull/61054",
       "description": "fix: quote Symbol values in @test failure output (by Julia)",
       "status": "",
-      "marker": "🟣",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=JuliaLang/julia&v=4",
       "starCount": "49k",
       "logo": "/icons/oss/julialang.webp?v=8d44c6d5"
@@ -1515,7 +1406,6 @@
       "url": "https://github.com/payloadcms/payload/pull/18057",
       "description": "fix: return 404 for version operations when versions are disabled",
       "status": "",
-      "marker": "🧱",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=payloadcms/payload&v=4",
       "starCount": "46k",
       "logo": "/icons/oss/payloadcms.webp?v=e39caa4f",
@@ -1526,7 +1416,6 @@
       "url": "https://github.com/google/zx/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: improve error handling for…; provide clear error when cwd… (by Google)",
       "status": "",
-      "marker": "🐚",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=google/zx&v=4",
       "starCount": "46k",
       "logo": "/icons/oss/google.webp?v=6ead14e1"
@@ -1536,7 +1425,6 @@
       "url": "https://github.com/soxoj/maigret/pull/3046",
       "description": "fix graph reports for non-string identity values",
       "status": "",
-      "marker": "🔍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&v=4",
       "starCount": "42k",
       "logo": "/icons/oss/soxoj.webp?v=6b7cfebd"
@@ -1546,17 +1434,15 @@
       "url": "https://github.com/OpenAPITools/openapi-generator/pull/26053",
       "description": "[rust] Fix compile errors for required nullable params and model form fields",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenAPITools/openapi-generator&v=4",
       "starCount": "27k",
-      "logo": "https://github.com/OpenAPITools.png?size=96"
+      "logo": "/icons/oss/openapitools.webp?v=e5db49b9"
     },
     {
       "name": "Cap",
       "url": "https://github.com/CapSoftware/Cap/pull/2499",
       "description": "stop scanning every cursor event on each rendered frame",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=4",
       "starCount": "27k",
       "logo": "/icons/oss/capsoftware.webp?v=ddf2041a"
@@ -1566,7 +1452,6 @@
       "url": "https://github.com/steipete/CodexBar/pull/344/commits",
       "description": "fix: region-specific API endpoint for MiniMax (by @steipete, 🦞 OpenClaw)",
       "status": "",
-      "marker": "🛠️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=steipete/CodexBar&v=4",
       "starCount": "24k",
       "logo": "/icons/oss/steipete.webp?v=a82a2ae4"
@@ -1576,7 +1461,6 @@
       "url": "https://github.com/dotnet/core/pull/10349",
       "description": "add F# release notes for .NET 11 Preview 3 (by .NET)",
       "status": "",
-      "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/core&v=4",
       "starCount": "22k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
@@ -1587,7 +1471,6 @@
       "url": "https://github.com/dotnet/roslyn/pull/82424",
       "description": "Fix CS8618 suggesting 'required' on events",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/roslyn&v=4",
       "starCount": "21k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
@@ -1598,7 +1481,6 @@
       "url": "https://github.com/spotify/luigi/pull/3410",
       "description": "Replace deprecated utcfromtimestamp() calls (by Spotify)",
       "status": "",
-      "marker": "🎵",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spotify/luigi&v=4",
       "starCount": "19k",
       "logo": "/icons/oss/spotify.webp?v=2c5a5437"
@@ -1608,7 +1490,6 @@
       "url": "https://github.com/dotnet/runtime/pull/124498",
       "description": "fix: fractional-token AttemptAcquire(0) behavior (by .NET)",
       "status": "",
-      "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=4",
       "starCount": "19k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
@@ -1619,7 +1500,6 @@
       "url": "https://github.com/Effect-TS/effect/pull/7533",
       "description": "fix(atom-solid): forward default idle TTL",
       "status": "",
-      "marker": "⚡",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Effect-TS/effect&v=4",
       "starCount": "18k",
       "logo": "/icons/oss/effect-ts.webp?v=5e8f8315",
@@ -1630,7 +1510,6 @@
       "url": "https://github.com/The-PR-Agent/pr-agent/pull/2895",
       "description": "fix: share language matcher with plain diff provider",
       "status": "",
-      "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=The-PR-Agent/pr-agent&v=4",
       "starCount": "17k",
       "logo": "/icons/oss/the-pr-agent.webp?v=77fb86ea"
@@ -1640,7 +1519,6 @@
       "url": "https://github.com/tracel-ai/burn/pull/5536",
       "description": "fix(store): exclude adapter-matched tensors from unused",
       "status": "",
-      "marker": "🦀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tracel-ai/burn&v=4",
       "starCount": "16k",
       "logo": "/icons/oss/tracel-ai.webp?v=bb81aea7"
@@ -1650,7 +1528,6 @@
       "url": "https://github.com/adobe/react-spectrum/pull/9678",
       "description": "Fix setLocalTimeZone timezone conversion (by Adobe)",
       "status": "",
-      "marker": "🎨",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adobe/react-spectrum&v=4",
       "starCount": "16k",
       "logo": "/icons/oss/adobe.webp?v=3f402d6b"
@@ -1660,7 +1537,6 @@
       "url": "https://github.com/zhuima/awesome-cloudflare/pull/252",
       "description": "Add Verceltics to Developer Tools / Others",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zhuima/awesome-cloudflare&v=4",
       "starCount": "16k",
       "logo": "/icons/oss/zhuima.webp?v=91a6e926"
@@ -1670,7 +1546,6 @@
       "url": "https://github.com/prowler-cloud/prowler/pull/10102",
       "description": "fix: remove return statements from finally blocks",
       "status": "",
-      "marker": "🛡️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=prowler-cloud/prowler&v=4",
       "starCount": "15k",
       "logo": "/icons/oss/prowler-cloud.webp?v=12a479a0",
@@ -1681,7 +1556,6 @@
       "url": "https://github.com/jupyterlab/jupyterlab/pull/18530",
       "description": "fix: theme settings in non-English locales (by Jupyter)",
       "status": "",
-      "marker": "📓",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jupyterlab/jupyterlab&v=4",
       "starCount": "15k",
       "logo": "/icons/oss/jupyterlab.webp?v=2d5a1e28"
@@ -1691,7 +1565,6 @@
       "url": "https://github.com/BasedHardware/omi/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "135 merged PRs: deliver the in-flight Whisper…; detect introduced names that…",
       "status": "",
-      "marker": "🎙️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=BasedHardware/omi&v=4",
       "starCount": "14k",
       "logo": "/icons/oss/basedhardware.webp?v=20cd91d0",
@@ -1702,7 +1575,6 @@
       "url": "https://github.com/kornia/kornia/pull/4121",
       "description": "fix(geometry): validate NMS box shape",
       "status": "",
-      "marker": "👁️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kornia/kornia&v=4",
       "starCount": "13k",
       "logo": "/icons/oss/kornia.webp?v=738353d5"
@@ -1712,7 +1584,6 @@
       "url": "https://github.com/Heapy/awesome-kotlin/pull/1207",
       "description": "Add Verceltics to Android projects",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Heapy/awesome-kotlin&v=4",
       "starCount": "11k",
       "logo": "/icons/oss/heapy.webp?v=d806aee2"
@@ -1722,7 +1593,6 @@
       "url": "https://github.com/benoitc/gunicorn/pull/3686",
       "description": "Fix ASGI connection count on server close (authored commit)",
       "status": "",
-      "marker": "🦄",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=benoitc/gunicorn&v=4",
       "starCount": "11k",
       "logo": "/icons/oss/benoitc.webp?v=3381c0cc"
@@ -1732,7 +1602,6 @@
       "url": "https://github.com/pcqpcq/open-source-android-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Add Fud AI to Health & Fitness; Add Verceltics to Tools",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pcqpcq/open-source-android-apps&v=4",
       "starCount": "11k",
       "logo": "/icons/oss/pcqpcq.webp?v=cd4aa587"
@@ -1742,7 +1611,6 @@
       "url": "https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "7 merged PRs: Read Jinja macro files with the…; ClickHouse: parse GROUP BY WITH…",
       "status": "",
-      "marker": "❄️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sqlfluff/sqlfluff&v=4",
       "starCount": "10k",
       "logo": "/icons/oss/sqlfluff.webp?v=c8ddde68"
@@ -1752,7 +1620,6 @@
       "url": "https://github.com/Kozea/WeasyPrint/pull/2831",
       "description": "fix: line_height() crash on calc() values",
       "status": "",
-      "marker": "📄",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Kozea/WeasyPrint&v=4",
       "starCount": "9.9k",
       "logo": "/icons/oss/kozea.webp?v=435e5ad8"
@@ -1762,7 +1629,6 @@
       "url": "https://github.com/openclaw/clawhub/pull/421",
       "description": "Fix 429 Retry-After delay (by @steipete, 🦞 OpenClaw)",
       "status": "",
-      "marker": "🦞",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=openclaw/clawhub&v=4",
       "starCount": "9.6k",
       "logo": "/icons/oss/openclaw.webp?v=62beb141"
@@ -1772,7 +1638,6 @@
       "url": "https://github.com/jd/tenacity/pull/653",
       "description": "fix: keep statistics visible when @retry is further wrapped",
       "status": "",
-      "marker": "🔁",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jd/tenacity&v=4",
       "starCount": "8.9k",
       "logo": "/icons/oss/jd.webp?v=3752ae59"
@@ -1782,7 +1647,6 @@
       "url": "https://github.com/gitextensions/gitextensions/pull/12841",
       "description": "fix: console launch fails when Windows username contains spaces",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gitextensions/gitextensions&v=4",
       "starCount": "8.7k",
       "logo": "/icons/oss/gitextensions.webp?v=4f8509a7"
@@ -1792,7 +1656,6 @@
       "url": "https://github.com/MagicStack/asyncpg/pull/1333",
       "description": "fix: segfault in Record.get() with invalid positional argument count",
       "status": "",
-      "marker": "🐘",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=MagicStack/asyncpg&v=4",
       "starCount": "8.1k",
       "logo": "/icons/oss/magicstack.webp?v=86e964bf",
@@ -1803,7 +1666,6 @@
       "url": "https://github.com/boa-dev/boa/pull/4631",
       "description": "feat: implement BOM stripping and ignoreBOM option in TextDecoder",
       "status": "",
-      "marker": "🐍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=boa-dev/boa&v=4",
       "starCount": "7.8k",
       "logo": "/icons/oss/boa-dev.webp?v=70554e72",
@@ -1814,7 +1676,6 @@
       "url": "https://github.com/gorakhargosh/watchdog/pull/1176",
       "description": "Fixed #1110 -- Do not report symlink create/delete as a move in DirectorySnapshotDiff",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gorakhargosh/watchdog&v=4",
       "starCount": "7.5k",
       "logo": "/icons/oss/gorakhargosh.webp?v=3db8dfba"
@@ -1824,7 +1685,6 @@
       "url": "https://github.com/universal-ctags/ctags/pull/4566",
       "description": "dsl,Tmain: avoid undefined behavior in optscript's bitshift operator",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=universal-ctags/ctags&v=4",
       "starCount": "7.3k",
       "logo": "/icons/oss/universal-ctags.webp?v=d722d9b8"
@@ -1834,7 +1694,6 @@
       "url": "https://github.com/lexiforest/curl_cffi/pull/796",
       "description": "Use stdlib JSON when Response.json() receives kwargs",
       "status": "",
-      "marker": "🌀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=4",
       "starCount": "7k",
       "logo": "/icons/oss/lexiforest.webp?v=9ee8fa51"
@@ -1844,7 +1703,6 @@
       "url": "https://github.com/PyCQA/isort/pull/2574",
       "description": "fix: honor # isort: skip when a __future__ import is present",
       "status": "",
-      "marker": "🔤",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/isort&v=4",
       "starCount": "7k",
       "logo": "/icons/oss/pycqa.webp?v=cd936677"
@@ -1854,7 +1712,6 @@
       "url": "https://github.com/lark-parser/lark/pull/1619",
       "description": "fix: preserve lexer callbacks for keyword terminals",
       "status": "",
-      "marker": "🐦",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lark-parser/lark&v=4",
       "starCount": "6.1k",
       "logo": "/icons/oss/lark-parser.webp?v=7d834927"
@@ -1864,7 +1721,6 @@
       "url": "https://github.com/up-for-grabs/up-for-grabs.net/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "8 merged PRs: Add Verceltics project; Add Fud AI project; Add Nornlore project",
       "status": "",
-      "marker": "🆙",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=4",
       "starCount": "6.1k",
       "logo": "/icons/oss/up-for-grabs.webp?v=4602e3fd"
@@ -1874,7 +1730,6 @@
       "url": "https://github.com/python-websockets/websockets/pull/1726",
       "description": "fix: handle rejected handshakes cleanly in the threading server",
       "status": "",
-      "marker": "🔌",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-websockets/websockets&v=4",
       "starCount": "5.8k",
       "logo": "/icons/oss/python-websockets.webp?v=7e008ccf"
@@ -1884,7 +1739,6 @@
       "url": "https://github.com/zenml-io/zenml/pull/4496",
       "description": "fix: include git submodule files in code archive",
       "status": "",
-      "marker": "🔮",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=zenml-io/zenml&v=4",
       "starCount": "5.7k",
       "logo": "/icons/oss/zenml-io.webp?v=92df999b",
@@ -1895,7 +1749,6 @@
       "url": "https://github.com/tortoise/tortoise-orm/pull/2243",
       "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
       "status": "",
-      "marker": "🐢",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=4",
       "starCount": "5.6k",
       "logo": "/icons/oss/tortoise.webp?v=ca9bd00c"
@@ -1905,17 +1758,15 @@
       "url": "https://github.com/rmosolgo/graphql-ruby/pull/5935",
       "description": "Execution::Next: don't crash on context errors without a path",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=rmosolgo/graphql-ruby&v=4",
       "starCount": "5.4k",
-      "logo": "https://github.com/rmosolgo.png?size=96"
+      "logo": "/icons/oss/rmosolgo.webp?v=67e97590"
     },
     {
       "name": "typeshed",
       "url": "https://github.com/python/typeshed/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Add functools.partial.__get__ for…; Fix frozendict constructor: drop…",
       "status": "",
-      "marker": "🏷️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&v=4",
       "starCount": "5.2k",
       "logo": "/icons/oss/python.webp?v=485c6067"
@@ -1925,7 +1776,6 @@
       "url": "https://github.com/tonyzedginidze/awesome-opensource-ai/pull/664",
       "description": "docs: add Scowld mobile AI companion",
       "status": "",
-      "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&v=4",
       "starCount": "5.1k",
       "logo": "/icons/oss/tonyzedginidze.webp?v=085b0ba4"
@@ -1935,7 +1785,6 @@
       "url": "https://github.com/akkadotnet/akka.net/pull/8048",
       "description": "fix: downgrade RemoveChild log from Warning to Debug",
       "status": "",
-      "marker": "⚡",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=akkadotnet/akka.net&v=4",
       "starCount": "5.1k",
       "logo": "/icons/oss/akkadotnet.webp?v=bcaa7b8d"
@@ -1945,7 +1794,6 @@
       "url": "https://github.com/lincolnloop/python-qrcode/pull/430",
       "description": "Honor --ascii when writing to a file (#428)",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lincolnloop/python-qrcode&v=4",
       "starCount": "5k",
       "logo": "/icons/oss/lincolnloop.webp?v=64d4c512"
@@ -1955,7 +1803,6 @@
       "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
       "description": "add Coincide to Desktop and Web",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=4",
       "starCount": "4.9k",
       "logo": "/icons/oss/agentclientprotocol.webp?v=f8ed33f1",
@@ -1966,7 +1813,6 @@
       "url": "https://github.com/geopy/geopy/pull/610",
       "description": "fix: guard Point.from_string against ReDoS on very long inputs",
       "status": "",
-      "marker": "📍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=geopy/geopy&v=4",
       "starCount": "4.9k",
       "logo": "/icons/oss/geopy.webp?v=c82c2f27"
@@ -1976,7 +1822,6 @@
       "url": "https://github.com/kotest/kotest/pull/6345",
       "description": "Skip the kotest task when customGradleTask is not set",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kotest/kotest&v=4",
       "starCount": "4.8k",
       "logo": "/icons/oss/kotest.webp?v=a7362816"
@@ -1986,7 +1831,6 @@
       "url": "https://github.com/dry-python/returns/pull/2446",
       "description": "Fix partial plugin keyword-only argument binding",
       "status": "",
-      "marker": "↩️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dry-python/returns&v=4",
       "starCount": "4.4k",
       "logo": "/icons/oss/dry-python.webp?v=85e1318d",
@@ -1997,7 +1841,6 @@
       "url": "https://github.com/dotnet/fsharp/pull/19317",
       "description": "fix: Seq.empty serializer rendering (by .NET)",
       "status": "",
-      "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/fsharp&v=4",
       "starCount": "4.4k",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
@@ -2008,7 +1851,6 @@
       "url": "https://github.com/dynaconf/dynaconf/pull/1421",
       "description": "feat: support list values for environment configuration",
       "status": "",
-      "marker": "🧰",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dynaconf/dynaconf&v=4",
       "starCount": "4.3k",
       "logo": "/icons/oss/dynaconf.webp?v=5d1dc8e9"
@@ -2018,7 +1860,6 @@
       "url": "https://github.com/RipMeApp/ripme/pull/2172",
       "description": "feat: add configurable API key support for Rule34Ripper",
       "status": "",
-      "marker": "📥",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=RipMeApp/ripme&v=4",
       "starCount": "4.2k",
       "logo": "/icons/oss/ripmeapp.webp?v=94e3ef82"
@@ -2028,7 +1869,6 @@
       "url": "https://github.com/andialbrecht/sqlparse/pull/860",
       "description": "fix: recognize ROW_FORMAT as a keyword",
       "status": "",
-      "marker": "🗃️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=andialbrecht/sqlparse&v=4",
       "starCount": "4k",
       "logo": "/icons/oss/andialbrecht.webp?v=a7c07ee3"
@@ -2038,7 +1878,6 @@
       "url": "https://github.com/tox-dev/tox/pull/3976",
       "description": "fix: don't double-close the child pty fd (parallel Bad file descriptor)",
       "status": "",
-      "marker": "🧪",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tox-dev/tox&v=4",
       "starCount": "4k",
       "logo": "/icons/oss/tox-dev.webp?v=4e7ab591"
@@ -2048,7 +1887,6 @@
       "url": "https://github.com/coveragepy/coveragepy/pull/2223",
       "description": "Fix false missing branch for one-line class body with sysmon core (#2167)",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=coveragepy/coveragepy&v=4",
       "starCount": "3.4k",
       "logo": "/icons/oss/coveragepy.webp?v=dd56024e"
@@ -2058,7 +1896,6 @@
       "url": "https://github.com/django-oauth/django-oauth-toolkit/pull/1750",
       "description": "fix: validate Netlify double-dash wildcard redirect URIs",
       "status": "",
-      "marker": "🔐",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=django-oauth/django-oauth-toolkit&v=4",
       "starCount": "3.4k",
       "logo": "/icons/oss/django-oauth.webp?v=e844a636"
@@ -2068,7 +1905,6 @@
       "url": "https://github.com/mkleehammer/pyodbc/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Fix reference leak and…; Fix reference leak in…",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mkleehammer/pyodbc&v=4",
       "starCount": "3.1k",
       "logo": "/icons/oss/mkleehammer.webp?v=6901744d"
@@ -2078,7 +1914,6 @@
       "url": "https://github.com/cdgriffith/Box/pull/315",
       "description": "Fix serialization of frozen_box with nested lists (#272)",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=cdgriffith/Box&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/cdgriffith.webp?v=b0faa11c"
@@ -2088,7 +1923,6 @@
       "url": "https://github.com/hgrecco/pint/pull/2330",
       "description": "Support decimal points and fraction slashes in superscript exponents",
       "status": "",
-      "marker": "📐",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=hgrecco/pint&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/hgrecco.webp?v=0644fd4b"
@@ -2098,7 +1932,6 @@
       "url": "https://github.com/trentm/python-markdown2/pull/713",
       "description": "fix: prevent duplicate IDs from the header-ids extra",
       "status": "",
-      "marker": "📝",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=trentm/python-markdown2&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/trentm.webp?v=1626197f"
@@ -2108,7 +1941,6 @@
       "url": "https://github.com/pygments/pygments/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Mathematica: recognize \\[Name]…; Add 'yml' as an alias for the YAML…",
       "status": "",
-      "marker": "🖍️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygments/pygments&v=4",
       "starCount": "2.2k",
       "logo": "/icons/oss/pygments.webp?v=de82661d"
@@ -2118,7 +1950,6 @@
       "url": "https://github.com/TEAMMATES/teammates/pull/13553",
       "description": "replace file-saver with native browser APIs",
       "status": "",
-      "marker": "👥",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=TEAMMATES/teammates&v=4",
       "starCount": "1.9k",
       "logo": "/icons/oss/teammates.webp?v=dcabfb83",
@@ -2129,7 +1960,6 @@
       "url": "https://github.com/alecthomas/voluptuous/pull/546",
       "description": "add __repr__ to Invalid so it surfaces the path and error type",
       "status": "",
-      "marker": "✅",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=alecthomas/voluptuous&v=4",
       "starCount": "1.9k",
       "logo": "/icons/oss/alecthomas.webp?v=df03e380"
@@ -2139,7 +1969,6 @@
       "url": "https://github.com/jaywcjlove/awesome-swift-macos-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Add Coincide to AI; Add TetherShot",
       "status": "",
-      "marker": "🍎",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=4",
       "starCount": "1.8k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
@@ -2149,7 +1978,6 @@
       "url": "https://github.com/simplejson/simplejson/pull/381",
       "description": "fix: handle non-finite Decimal values like floats in the encoder",
       "status": "",
-      "marker": "🔢",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=simplejson/simplejson&v=4",
       "starCount": "1.7k",
       "logo": "/icons/oss/simplejson.webp?v=212b97f3"
@@ -2159,7 +1987,6 @@
       "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/320",
       "description": "fix: sync server metadata version with published package",
       "status": "",
-      "marker": "☸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Flux159/mcp-server-kubernetes&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/flux159.webp?v=aaf87347"
@@ -2169,7 +1996,6 @@
       "url": "https://github.com/kislyuk/argcomplete/pull/553",
       "description": "fix: expand ~ in DirectoriesCompleter",
       "status": "",
-      "marker": "⌨️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kislyuk/argcomplete&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/kislyuk.webp?v=76948732"
@@ -2179,7 +2005,6 @@
       "url": "https://github.com/pwaller/pyfiglet/pull/161",
       "description": "fix: return False from isValidFont for missing fonts",
       "status": "",
-      "marker": "🔤",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pwaller/pyfiglet&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/pwaller.webp?v=2a1d10b4"
@@ -2189,7 +2014,6 @@
       "url": "https://github.com/py-pdf/fpdf2/pull/1883",
       "description": "Handle escaped markdown markers inside markdown links",
       "status": "",
-      "marker": "📄",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=py-pdf/fpdf2&v=4",
       "starCount": "1.6k",
       "logo": "/icons/oss/py-pdf.webp?v=304ce4dc"
@@ -2199,7 +2023,6 @@
       "url": "https://github.com/SquadcastHub/awesome-sre-tools/pull/208",
       "description": "Add Verceltics to Continuous Monitoring",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SquadcastHub/awesome-sre-tools&v=4",
       "starCount": "1.5k",
       "logo": "/icons/oss/squadcasthub.webp?v=6d227eed"
@@ -2209,7 +2032,6 @@
       "url": "https://github.com/DasterProkio/awesome-ai-companion/pull/10",
       "description": "docs: add Scowld companion client",
       "status": "",
-      "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=DasterProkio/awesome-ai-companion&v=4",
       "starCount": "1.4k",
       "logo": "/icons/oss/dasterprokio.webp?v=bba1111b"
@@ -2219,7 +2041,6 @@
       "url": "https://github.com/jsonpickle/jsonpickle/pull/612",
       "description": "fix: NumPy view py/id desync when base is shared",
       "status": "",
-      "marker": "🥒",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jsonpickle/jsonpickle&v=4",
       "starCount": "1.3k",
       "logo": "/icons/oss/jsonpickle.webp?v=30cd16f3"
@@ -2229,7 +2050,6 @@
       "url": "https://github.com/mpmath/mpmath/pull/1123",
       "description": "fix: close leftover figure in plot/cplot/splot on error",
       "status": "",
-      "marker": "🧮",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mpmath/mpmath&v=4",
       "starCount": "1.2k",
       "logo": "/icons/oss/mpmath.webp?v=7e1be01d"
@@ -2239,7 +2059,6 @@
       "url": "https://github.com/jaraco/inflect/pull/259",
       "description": "Handle negative numbers in ordinal() (#192)",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaraco/inflect&v=4",
       "starCount": "1.1k",
       "logo": "/icons/oss/jaraco.webp?v=6ee598bf"
@@ -2249,7 +2068,6 @@
       "url": "https://github.com/onmyway133/awesome-swiftui/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Add Fud AI to iOS open source apps; Add Verceltics to iOS open source apps",
       "status": "",
-      "marker": "🍏",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=onmyway133/awesome-swiftui&v=4",
       "starCount": "1.1k",
       "logo": "/icons/oss/onmyway133.webp?v=0a555167"
@@ -2259,7 +2077,6 @@
       "url": "https://github.com/miyuchina/mistletoe/pull/284",
       "description": "Fix Heading.content leaking the last heading's text (#212)",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=miyuchina/mistletoe&v=4",
       "starCount": "1.1k",
       "logo": "/icons/oss/miyuchina.webp?v=7042eae5"
@@ -2269,7 +2086,6 @@
       "url": "https://github.com/djlint/djLint/pull/2206",
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
-      "marker": "🧹",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
       "starCount": "969",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
@@ -2279,7 +2095,6 @@
       "url": "https://github.com/CCExtractor/ccextractor/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Fix null pointer dereference in…; Fix configuration file parsing bugs…",
       "status": "",
-      "marker": "📺",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=4",
       "starCount": "924",
       "logo": "/icons/oss/ccextractor.webp?v=b5b5d1f2"
@@ -2289,7 +2104,6 @@
       "url": "https://github.com/micheles/decorator/pull/186",
       "description": "fix: FunctionMaker.create() with return type annotation",
       "status": "",
-      "marker": "🎀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=micheles/decorator&v=4",
       "starCount": "905",
       "logo": "/icons/oss/micheles.webp?v=6ad52f24"
@@ -2299,7 +2113,6 @@
       "url": "https://github.com/yukinarit/pyserde/pull/775",
       "description": "fix: nested generic dataclass deserialization",
       "status": "",
-      "marker": "🧬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=yukinarit/pyserde&v=4",
       "starCount": "855",
       "logo": "/icons/oss/yukinarit.webp?v=0dc04502"
@@ -2309,7 +2122,6 @@
       "url": "https://github.com/pygraphviz/pygraphviz/pull/639",
       "description": "fix: graph-level attribute masking node/edge default",
       "status": "",
-      "marker": "🕸️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=4",
       "starCount": "849",
       "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
@@ -2319,7 +2131,6 @@
       "url": "https://github.com/ikamensh/flynt/pull/254",
       "description": "fix: don't convert %c percent formatting to f-strings",
       "status": "",
-      "marker": "🪶",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ikamensh/flynt&v=4",
       "starCount": "733",
       "logo": "/icons/oss/ikamensh.webp?v=1caccfc7"
@@ -2329,7 +2140,6 @@
       "url": "https://github.com/fastavro/fastavro/pull/888",
       "description": "Convert bytes/fixed field defaults to bytes during schema resolution",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fastavro/fastavro&v=4",
       "starCount": "713",
       "logo": "/icons/oss/fastavro.webp?v=970f3306"
@@ -2339,7 +2149,6 @@
       "url": "https://github.com/koordinates/kart/pull/1120",
       "description": "fix: export crash for generic GEOMETRY Z/M/ZM geometry types",
       "status": "",
-      "marker": "🗺️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=4",
       "starCount": "694",
       "logo": "/icons/oss/koordinates.webp?v=33782b68",
@@ -2350,16 +2159,15 @@
       "url": "https://github.com/WhyNotHugo/python-barcode/commit/73316bf7e485b8aefcf89f3aaab8f76b8f261375",
       "description": "fix: make Code128 build() deterministic across repeated calls",
       "status": "",
-      "marker": "🏷️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=WhyNotHugo/python-barcode&v=4",
-      "starCount": "655"
+      "starCount": "655",
+      "logo": "/icons/oss/whynothugo.webp?v=89b32856"
     },
     {
       "name": "styled-components-website",
       "url": "https://github.com/styled-components/styled-components-website/pull/993",
       "description": "Improve site accessibility for WCAG 2.1",
       "status": "",
-      "marker": "💅",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=styled-components/styled-components-website&v=4",
       "starCount": "618",
       "logo": "/icons/oss/styled-components.webp?v=b75ec30d"
@@ -2369,7 +2177,6 @@
       "url": "https://github.com/PyCQA/docformatter/pull/360",
       "description": "Fix crashes on blank lines with trailing whitespace",
       "status": "",
-      "marker": "📏",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&v=4",
       "starCount": "602",
       "logo": "/icons/oss/pycqa.webp?v=cd936677"
@@ -2379,7 +2186,6 @@
       "url": "https://github.com/resend/resend-mcp/pull/166",
       "description": "feat: better order of validation for command running",
       "status": "",
-      "marker": "📧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
       "starCount": "592",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
@@ -2390,7 +2196,6 @@
       "url": "https://github.com/OpenRouterTeam/awesome-openrouter/pull/103",
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
-      "marker": "🔀",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
       "starCount": "576",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
@@ -2400,7 +2205,6 @@
       "url": "https://github.com/mjs/imapclient/pull/644",
       "description": "fix: reset IMAP state to AUTH after unselect_folder()",
       "status": "",
-      "marker": "📬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mjs/imapclient&v=4",
       "starCount": "568",
       "logo": "/icons/oss/mjs.webp?v=31e51856"
@@ -2410,7 +2214,6 @@
       "url": "https://github.com/giselles-ai/giselle/pull/2739",
       "description": "fix: use continue instead of return in handleEdgesChange",
       "status": "",
-      "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&v=4",
       "starCount": "564",
       "logo": "/icons/oss/giselles-ai.webp?v=d4d152a5"
@@ -2420,7 +2223,6 @@
       "url": "https://github.com/guibranco/BancosBrasileiros/pull/895",
       "description": "fix: redirected bank URLs reported by link checker",
       "status": "",
-      "marker": "🏦",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=4",
       "starCount": "558",
       "logo": "/icons/oss/guibranco.webp?v=5b44afae"
@@ -2430,7 +2232,6 @@
       "url": "https://github.com/netromdk/vermin/pull/344",
       "description": "fix: detect keyword arguments correctly for chained receivers",
       "status": "",
-      "marker": "🐍",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=netromdk/vermin&v=4",
       "starCount": "542",
       "logo": "/icons/oss/netromdk.webp?v=ba2ce8df"
@@ -2440,7 +2241,6 @@
       "url": "https://github.com/fork-commit-merge/fork-commit-merge/pull/6370",
       "description": "solve: filter even numbers from array",
       "status": "",
-      "marker": "🍴",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
       "starCount": "530",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888"
@@ -2450,7 +2250,6 @@
       "url": "https://github.com/python-poetry/poetry-core/pull/953",
       "description": "fix: Version.difference with local variants of the same version",
       "status": "",
-      "marker": "📝",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-poetry/poetry-core&v=4",
       "starCount": "483",
       "logo": "/icons/oss/python-poetry.webp?v=60d2fc6a"
@@ -2460,7 +2259,6 @@
       "url": "https://github.com/SpamScope/mail-parser/pull/161",
       "description": "fix: address parsing on Python versions before 3.13",
       "status": "",
-      "marker": "✉️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=4",
       "starCount": "461",
       "logo": "/icons/oss/spamscope.webp?v=6e5e400e"
@@ -2470,7 +2268,6 @@
       "url": "https://github.com/tefra/xsdata/pull/1224",
       "description": "fix: wrapper binding when collection item element name is reused",
       "status": "",
-      "marker": "🧬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tefra/xsdata&v=4",
       "starCount": "458",
       "logo": "/icons/oss/tefra.webp?v=cb9d030c"
@@ -2480,7 +2277,6 @@
       "url": "https://github.com/Pylons/webob/pull/496",
       "description": "fix: make timedelta date headers UTC-based (authored commit)",
       "status": "",
-      "marker": "🌐",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=Pylons/webob&v=4",
       "starCount": "443",
       "logo": "/icons/oss/pylons.webp?v=6589d27e"
@@ -2490,7 +2286,6 @@
       "url": "https://github.com/moinwiki/moin/pull/2166",
       "description": "fix: markdown parser crash on emphasized text inside HTML tags",
       "status": "",
-      "marker": "📝",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=moinwiki/moin&v=4",
       "starCount": "377",
       "logo": "/icons/oss/moinwiki.webp?v=8e45b61b"
@@ -2500,7 +2295,6 @@
       "url": "https://github.com/aregtech/areg-sdk/pull/675",
       "description": "add comprehensive unit tests for the String class",
       "status": "",
-      "marker": "🧪",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
       "starCount": "370",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
@@ -2511,7 +2305,6 @@
       "url": "https://github.com/radis/radis/pull/918",
       "description": "fix: inconsistent spectral_points reporting",
       "status": "",
-      "marker": "🔬",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=4",
       "starCount": "292",
       "logo": "/icons/oss/radis.webp?v=70a043e8"
@@ -2521,7 +2314,6 @@
       "url": "https://github.com/dhyeythumar/awesome-readme-tools/pull/36",
       "description": "Add GitHub Readme Contribution Merger",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dhyeythumar/awesome-readme-tools&v=4",
       "starCount": "280",
       "logo": "/icons/oss/dhyeythumar.webp?v=bd4221d2"
@@ -2531,7 +2323,6 @@
       "url": "https://github.com/rr-/docstring_parser/pull/113",
       "description": "Fix RST field list absorbing trailing blocks into last field (#86)",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=rr-/docstring_parser&v=4",
       "starCount": "274",
       "logo": "/icons/oss/rr-.webp?v=86b139e7"
@@ -2541,7 +2332,6 @@
       "url": "https://github.com/click-contrib/click-repl/pull/136",
       "description": "fix: stop boolean flags from offering value completions",
       "status": "",
-      "marker": "🖱️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=click-contrib/click-repl&v=4",
       "starCount": "244",
       "logo": "/icons/oss/click-contrib.webp?v=e3283a7a"
@@ -2551,7 +2341,6 @@
       "url": "https://github.com/dotnet/docs-desktop/pull/2197",
       "description": "fix: MD001 heading violations in WinForms docs (by .NET)",
       "status": "",
-      "marker": "🔷",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=4",
       "starCount": "242",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
@@ -2562,7 +2351,6 @@
       "url": "https://github.com/gristlabs/asttokens/pull/174",
       "description": "fix: IndexError when source mixes lone CR with LF line endings",
       "status": "",
-      "marker": "🌳",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gristlabs/asttokens&v=4",
       "starCount": "198",
       "logo": "/icons/oss/gristlabs.webp?v=b998e542"
@@ -2572,7 +2360,6 @@
       "url": "https://github.com/adbar/htmldate/pull/194",
       "description": "fix: preserve time and timezone for regex-extracted dates",
       "status": "",
-      "marker": "🕰️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adbar/htmldate&v=4",
       "starCount": "162",
       "logo": "/icons/oss/adbar.webp?v=1050833d"
@@ -2582,7 +2369,6 @@
       "url": "https://github.com/jrhizor/awesome-nutrition-tracking/pull/56",
       "description": "Add Fud AI to Open Source Tools",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jrhizor/awesome-nutrition-tracking&v=4",
       "starCount": "157",
       "logo": "/icons/oss/jrhizor.webp?v=17e4e6b7"
@@ -2592,7 +2378,6 @@
       "url": "https://github.com/PierrunoYT/awesome-ai-dev-tools/pull/104",
       "description": "Add Coincide",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=4",
       "starCount": "84",
       "logo": "/icons/oss/pierrunoyt.webp?v=525a0a77",
@@ -2603,7 +2388,6 @@
       "url": "https://github.com/tomasz-buczek/awesome-ai-companions/pull/18",
       "description": "add Scowld to open-source companions",
       "status": "",
-      "marker": "🤖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=4",
       "starCount": "68",
       "logo": "/icons/oss/tomasz-buczek.webp?v=4dd4f733"
@@ -2613,7 +2397,6 @@
       "url": "https://github.com/abordage/awesome-mac/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
       "status": "",
-      "marker": "🍎",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
       "starCount": "51",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
@@ -2623,7 +2406,6 @@
       "url": "https://github.com/petertzy/markdown-reader/pull/84",
       "description": "fix: NameError in choose_bg_color when color picker is cancelled",
       "status": "",
-      "marker": "📖",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=petertzy/markdown-reader&v=4",
       "starCount": "48",
       "logo": "/icons/oss/petertzy.webp?v=d7b1001a"
@@ -2633,7 +2415,6 @@
       "url": "https://github.com/opcotech/elemo/pull/394",
       "description": "feat: add project endpoints to the OpenAPI spec",
       "status": "",
-      "marker": "📋",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=opcotech/elemo&v=4",
       "starCount": "39",
       "logo": "/icons/oss/opcotech.webp?v=6cbee043"
@@ -2643,7 +2424,6 @@
       "url": "https://github.com/kailiu42/awesome-coding-agents/pull/113",
       "description": "Add Coincide to CLI Agent Helpers",
       "status": "",
-      "marker": "🔧",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kailiu42/awesome-coding-agents&v=4",
       "starCount": "15",
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"

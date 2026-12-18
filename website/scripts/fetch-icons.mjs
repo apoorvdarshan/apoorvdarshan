@@ -8,9 +8,8 @@
 //   node scripts/fetch-icons.mjs --force    # refetch everything
 //   node scripts/fetch-icons.mjs --force --only=oss,books
 //
-// The site never fetches these at runtime: scripts/sync-profile-readme.mjs links
-// an image only when its file exists, and entries without one show their README
-// emoji instead.
+// README and website share the saved images. A symbol describes an entry with
+// no artwork of its own. See public/icons/LUCIDE-LICENSE.txt.
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -428,11 +427,27 @@ async function build(group, key, spec) {
     await rm(file, { force: true })
     return 'skipped'
   }
-  if (!force && await exists(file)) return 'kept'
-  const notes = []
-  await writeFile(file, await render(await source(spec.src), SIZES[group], spec, notes))
-  for (const note of notes) console.log(`icons: ${group}/${key} kept its ground: ${note}`)
-  return 'written'
+  const refresh = force || !await exists(file)
+  if (refresh) {
+    const notes = []
+    if (spec.symbol) {
+      const svg = await download(`https://cdn.jsdelivr.net/npm/lucide-static@1.94.0/icons/${spec.symbol}.svg`)
+      const ink = svg.toString().replace('currentColor', spec.stroke)
+      await writeFile(file, await render(Buffer.from(ink), SIZES[group], { clear: false }, notes))
+    } else {
+      await writeFile(file, await render(await source(spec.src), SIZES[group], spec, notes))
+    }
+    for (const note of notes) console.log(`icons: ${group}/${key} kept its ground: ${note}`)
+  }
+  // GitHub cannot apply the site's CSS mask. Keep its exact alpha in white for dark mode.
+  if (spec.mono && (group === 'projects' || group === 'oss')) {
+    const dark = new URL(`${group}/${key}.dark.webp`, OUT)
+    if (refresh || !await exists(dark)) {
+      await sharp(fileURLToPath(file)).linear([0, 0, 0, 1], [255, 255, 255, 0])
+        .webp({ lossless: true }).toFile(fileURLToPath(dark))
+    }
+  }
+  return refresh ? 'written' : 'kept'
 }
 
 async function main() {

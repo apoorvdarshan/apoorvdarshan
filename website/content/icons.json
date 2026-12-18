@@ -1,6 +1,27 @@
 {
-  "_comment": "Sources for the small images beside list entries on apoorvdarshan.com. scripts/fetch-icons.mjs turns each into public/icons/<group>/<key>.webp. Projects are keyed by repository name (lowercase) or by the slugified README name; open-source owners need no entry (their GitHub avatars are fetched automatically, and an entry under oss only adds options). Schemes: appstore:<id>, github:<owner>/<repo>/<path>, avatar:<github login>, repo:<path in this repository>, or an https URL. A plain ground (a full or rounded tile in one colour) is removed automatically when the logo reads on both page colours without it; otherwise the run prints the options to add. Options: fit (contain|cover), position (attention|centre), background (#hex or edge), padding (0-0.4), clean (checkerboard), crop ([left, top, width, height] of the source), clear (true: remove the ground even when the logo needs mono or tone to stay visible, or when it is a gradient; false: keep it), holes (true|false: also clear enclosed patches of the ground colour, like the inside of an O; on by default for dark and coloured grounds), inset (true: the tile has a bevel, glow or outline along its border; read the ground inside it), mono (dark|light: a one-colour mark, drawn in the text colour), tone with alt (dark: a dark logo whose alt, a real light version such as the organisation's own white logo, replaces it in the dark theme; light: the reverse, alt replaces it in the light theme; alt is a spec like the logo's own, src plus options, saved as <key>.alt.webp; never invert, filter or put a backdrop behind a multi-colour logo, a one-colour mark uses mono instead), skip (true: no image; the entry shows its README emoji).",
+  "_comment": "Sources for the small images beside list entries on apoorvdarshan.com. scripts/fetch-icons.mjs turns each into public/icons/<group>/<key>.webp. Projects are keyed by repository name (lowercase) or by the slugified README name; open-source owners need no entry (their GitHub avatars are fetched automatically, and an entry under oss only adds options). Schemes: appstore:<id>, github:<owner>/<repo>/<path>, avatar:<github login>, repo:<path in this repository>, or an https URL. A plain ground (a full or rounded tile in one colour) is removed automatically when the logo reads on both page colours without it; otherwise the run prints the options to add. Options: fit (contain|cover), position (attention|centre), background (#hex or edge), padding (0-0.4), clean (checkerboard), crop ([left, top, width, height] of the source), clear (true: remove the ground even when the logo needs mono or tone to stay visible, or when it is a gradient; false: keep it), holes (true|false: also clear enclosed patches of the ground colour, like the inside of an O; on by default for dark and coloured grounds), inset (true: the tile has a bevel, glow or outline along its border; read the ground inside it), mono (dark|light: a one-colour mark, drawn in the text colour), tone with alt (dark: a dark logo whose alt, a real light version such as the organisation's own white logo, replaces it in the dark theme; light: the reverse, alt replaces it in the light theme; alt is a spec like the logo's own, src plus options, saved as <key>.alt.webp; never invert, filter or put a backdrop behind a multi-colour logo, a one-colour mark uses mono instead), symbol and stroke (Lucide illustration and ink colour when no project artwork is available).",
   "projects": {
+    "newest-youtube-search": { "symbol": "list-video", "stroke": "#d14956" },
+    "streaming-indian-filter": { "symbol": "list-filter", "stroke": "#8766cf" },
+    "opencode-extension": { "symbol": "puzzle", "stroke": "#8766cf" },
+    "opencode-fallback-chains": { "symbol": "workflow", "stroke": "#3680d0" },
+    "opencode-rex": { "symbol": "bell-ring", "stroke": "#bb7416" },
+    "fud-mail": { "symbol": "mail", "stroke": "#d14956" },
+    "macbook-24x7-agents": { "symbol": "laptop-minimal", "stroke": "#33848f" },
+    "linkedin-connection-sender": { "symbol": "user-round-plus", "stroke": "#3680d0" },
+    "wellfound-bot": { "symbol": "briefcase-business", "stroke": "#bb7416" },
+    "karasufumi": { "symbol": "send", "stroke": "#8766cf" },
+    "claw-c": { "symbol": "terminal", "stroke": "#22885e" },
+    "cipher-hunt": { "symbol": "key-round", "stroke": "#bb7416" },
+    "store-release": { "symbol": "package-check", "stroke": "#22885e" },
+    "github-backup": { "symbol": "database-backup", "stroke": "#3680d0" },
+    "desktopworm": { "symbol": "worm", "stroke": "#c75581" },
+    "ringtone-cropper": { "src": "repo:website/content/icon-sources/ringtone-cropper.svg", "clear": false },
+    "github-readme-contribution-merger": { "src": "repo:website/content/icon-sources/github-readme-contribution-merger.svg", "clear": false },
+    "todo-app": { "symbol": "list-checks", "stroke": "#22885e" },
+    "how-rich-are-you": { "symbol": "chart-no-axes-combined", "stroke": "#33848f" },
+    "billionaire-smash": { "symbol": "trophy", "stroke": "#bb7416" },
+    "monster-energy": { "symbol": "zap", "stroke": "#22885e" },
     "fud-ai": {
       "src": "appstore:6758935726"
     },
@@ -313,7 +334,7 @@
       "clear": false
     },
     "dkhamsing": {
-      "skip": true
+      "symbol": "smartphone", "stroke": "#3680d0"
     },
     "dotnet": {
       "clear": true,
@@ -421,7 +442,7 @@
       "clear": true
     },
     "whynothugo": {
-      "skip": true
+      "symbol": "barcode", "stroke": "#33848f"
     },
     "zenml-io": {
       "clear": true,
