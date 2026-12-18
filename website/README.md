@@ -21,10 +21,10 @@ It brings together shipped apps, games, Chrome extensions, projects, open-source
 
 ## Highlights
 
-- Light and dark themes with a persistent preference
+- Dark appearance on every page
 - Responsive layout with system fonts and a credited Event Horizon Telescope image of M87*
 - Smooth internal navigation with dedicated expanded pages
-- Live merged GitHub contribution graph styled for both themes
+- Live GitHub contribution graph with a still version for reduced motion
 - Repository star counts only where the GitHub profile README includes them
 - Collapsible Random Facts section
 - Complete favicon and installable web-app icon set
@@ -93,7 +93,7 @@ src/App.jsx                    Interface, routes, and page sections
 src/linkedinEducation.js       Verified education snapshot
 src/linkedinExperience.js      Verified experience snapshot
 src/profileData.generated.json Generated GitHub profile data
-src/styles.css                 Typography, themes, and responsive layout
+src/styles.css                 Typography, colors, and responsive layout
 wrangler.jsonc                 Cloudflare Workers configuration
 ```
 

@@ -22,7 +22,3 @@ installLogoLight()
 requestAnimationFrame(() => requestAnimationFrame(() => window.__splashAppReady?.()))
 // iOS Safari only applies :active (the rows' pressed state) once a touch listener exists.
 document.addEventListener('touchstart', () => {}, { passive: true })
-// The paper texture loads after the page has painted, so it never delays first paint.
-const addPaper = () => (window.requestIdleCallback || setTimeout)(() => document.documentElement.classList.add('paper'))
-if (document.readyState === 'complete') addPaper()
-else window.addEventListener('load', addPaper, { once: true })

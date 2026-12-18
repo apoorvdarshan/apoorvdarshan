@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 // A namespace import lets the bundler leave out the README data the page never reads.
 import * as profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
@@ -356,17 +356,10 @@ function SiteVisitors() {
 }
 
 // An image from scripts/fetch-icons.mjs, always in its own colours and never on a backdrop.
-// mask: a one-colour mark drawn in the text colour. swap / swap-light: alt, a real light
-// (or dark) version of the logo, replaces it in the dark (or light) theme; the hidden one
-// is display: none, so a lazy image is never downloaded.
+// Only "swap" needs the alternate artwork on a dark background.
 function IconImage({ src, kind, alt, className, size }) {
   if (kind === 'mask') return <span className={`${className} icon-mask`} style={{ '--icon': `url("${src}")` }} aria-hidden="true" />
-  const image = (url, extra = '') => <img className={`${className}${extra}`} src={url} alt="" width={size} height={size} loading="lazy" decoding="async" />
-  if (alt && (kind === 'swap' || kind === 'swap-light')) {
-    const [base, other] = kind === 'swap' ? [' icon-light-only', ' icon-dark-only'] : [' icon-dark-only', ' icon-light-only']
-    return <>{image(src, base)}{image(alt, other)}</>
-  }
-  return image(src)
+  return <img className={className} src={kind === 'swap' && alt ? alt : src} alt="" width={size} height={size} loading="lazy" decoding="async" />
 }
 
 // An initial keeps the row aligned until new artwork is available.
@@ -450,8 +443,7 @@ function PageHeading({ title, children }) {
 }
 
 // The contribution snake (Platane/snk), redrawn every six hours by the profile refresh
-// in the site's colours and served from /snake/. One drawing per theme follows the theme
-// switch; with reduced motion a still frame is shown instead. It starts loading only
+// in the site's colours and served from /snake/. Reduced motion uses a still frame. It starts loading only
 // after the page's load event, at the first idle moment, so it stays off the critical
 // path; the progress bar waits for it until it has decoded, then it fades in whole.
 const SNAKE_ALT = 'A snake eating Apoorv Darshan’s GitHub contribution squares'
@@ -459,7 +451,7 @@ const SNAKE = profile.snake ?? { version: '', width: 880, height: 176 }
 const snakeUrl = (name) => `/snake/${name}.svg${SNAKE.version ? `?v=${SNAKE.version}` : ''}`
 function GitHubActivity() {
   const [go, setGo] = useState(false)
-  const images = useRef([])
+  const graph = useRef(null)
   const finished = useRef(null)
 
   useEffect(() => {
@@ -474,20 +466,22 @@ function GitHubActivity() {
 
   useEffect(() => {
     if (!go) return
-    Promise.all(images.current.filter(Boolean).map((image) => (image.complete ? Promise.resolve() : new Promise((resolve) => {
-      image.addEventListener('load', resolve, { once: true })
-      image.addEventListener('error', resolve, { once: true })
-    })).then(() => image.decode?.().catch(() => {})))).then(() => finished.current?.())
+    const image = graph.current
+    const finish = () => finished.current?.()
+    if (image.decode) image.decode().then(finish, finish)
+    else if (image.complete) finish()
+    else {
+      image.addEventListener('load', finish, { once: true })
+      image.addEventListener('error', finish, { once: true })
+    }
   }, [go])
 
   return (
     <ExternalLink className="activity-link" href="https://github.com/apoorvdarshan">
-      {['light', 'dark'].map((theme, index) => (
-        <picture key={theme}>
-          {go && <source media="(prefers-reduced-motion: reduce)" srcSet={snakeUrl(`site-${theme}-static`)} />}
-          <img ref={(image) => { images.current[index] = image }} className={`activity-graph activity-graph-${theme}`} src={go ? snakeUrl(`site-${theme}`) : undefined} alt={SNAKE_ALT} width={SNAKE.width} height={SNAKE.height} style={{ aspectRatio: `${SNAKE.width} / ${SNAKE.height}` }} fetchPriority="low" decoding="async" />
-        </picture>
-      ))}
+      <picture>
+        {go && <source media="(prefers-reduced-motion: reduce)" srcSet={snakeUrl('site-dark-static')} />}
+        <img ref={graph} className="activity-graph" src={go ? snakeUrl('site-dark') : undefined} alt={SNAKE_ALT} width={SNAKE.width} height={SNAKE.height} style={{ aspectRatio: `${SNAKE.width} / ${SNAKE.height}` }} fetchPriority="low" decoding="async" />
+      </picture>
     </ExternalLink>
   )
 }
@@ -781,27 +775,9 @@ function OpenSourcePage() {
   )
 }
 
-// The theme lives on <html data-theme>, set before the first paint by the inline
-// script in index.html. Reading it through a store lets the pre-rendered HTML,
-// which cannot know the visitor's theme, hydrate without a mismatch.
-function subscribeTheme(onChange) {
-  const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  return () => observer.disconnect()
-}
-const themeIsDark = () => document.documentElement.dataset.theme === 'dark'
-
 // initialPath is set when scripts/prerender.mjs renders a route at build time.
 function App({ initialPath }) {
-  const dark = useSyncExternalStore(subscribeTheme, themeIsDark, () => true)
   const [path, setPath] = useState(() => initialPath ?? currentPath())
-
-  const setDark = (next) => {
-    const theme = next ? 'dark' : 'light'
-    document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#030304' : '#f4efe5')
-    try { localStorage.setItem('apoorv-theme-v2', theme) } catch { /* This page only. */ }
-  }
 
   useEffect(() => {
     const handlePopState = () => setPath(currentPath())
@@ -900,13 +876,7 @@ function App({ initialPath }) {
             <a href="/about">About</a>
             <a className="resume-nav" href={RESUME_URL} target="_blank" rel="noreferrer">Resume</a>
           </nav>
-          <div className="header-actions">
-            <a className="home-link home-link-primary" href="/hire">Hire me</a>
-            <button className="toggle-switch" type="button" onClick={() => setDark(!dark)} aria-label={`Use ${dark ? 'light' : 'dark'} color mode`} aria-pressed={dark}>
-              <svg className="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
-              <svg className="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" /></svg>
-            </button>
-          </div>
+          <a className="home-link home-link-primary" href="/hire">Hire me</a>
         </div>
       </header>
 

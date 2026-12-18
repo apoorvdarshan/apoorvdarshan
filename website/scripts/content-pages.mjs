@@ -214,16 +214,12 @@ function crumbs(trail) {
   return `<nav class="crumbs" aria-label="Breadcrumb">${trail.map(([href, text], index) => (index === trail.length - 1 || !href ? `<span aria-current="page">${escapeHtml(text)}</span>` : link(href, text))).join('<span aria-hidden="true"> / </span>')}</nav>`
 }
 
-// kind comes from content/icons.json: "mask" (a one-colour mark in the text colour), or
-// "swap" / "swap-light" (alt, a real light or dark version, replaces the logo in the
-// dark / light theme).
+// Match IconImage in App.jsx: only "swap" needs the alternate logo on dark.
 function heading(title, lede, icon, kind, alt) {
-  const img = (src, extra = '') => `<img class="heading-icon${extra}" src="${escapeHtml(src)}" alt="" width="56" height="56" decoding="async">\n`
-  const swap = alt && (kind === 'swap' || kind === 'swap-light')
+  const src = kind === 'swap' && alt ? alt : icon
   const image = !icon ? ''
     : kind === 'mask' ? `<span class="heading-icon icon-mask" style="--icon: url(${escapeHtml(icon)})" aria-hidden="true"></span>\n`
-      : swap ? img(icon, kind === 'swap' ? ' icon-light-only' : ' icon-dark-only') + img(alt, kind === 'swap' ? ' icon-dark-only' : ' icon-light-only')
-        : img(icon)
+      : `<img class="heading-icon" src="${escapeHtml(src)}" alt="" width="56" height="56" decoding="async">\n`
   return `<section class="page-heading content-heading">\n${image}<h1>${escapeHtml(title)}</h1>\n${lede ? `<p>${escapeHtml(lede)}</p>` : ''}\n</section>`
 }
 
@@ -757,26 +753,6 @@ function personSchema() {
   }
 }
 
-// The active theme's glyph mirrors the React header in App.jsx.
-const TOGGLE_INNER = '<svg class="toggle-glyph toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="toggle-glyph toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>'
-
-const THEME_SCRIPT = `(() => {
-  const button = document.querySelector('.toggle-switch')
-  if (!button) return
-  const apply = (dark) => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    button.setAttribute('aria-pressed', String(dark))
-    button.setAttribute('aria-label', 'Use ' + (dark ? 'light' : 'dark') + ' color mode')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#030304' : '#f4efe5')
-  }
-  apply(document.documentElement.dataset.theme === 'dark')
-  button.addEventListener('click', () => {
-    const dark = document.documentElement.dataset.theme !== 'dark'
-    apply(dark)
-    try { localStorage.setItem('apoorv-theme-v2', dark ? 'dark' : 'light') } catch { /* This page only. */ }
-  })
-})()`
-
 export function renderPage(template, page) {
   const canonical = `${SITE_URL}${page.path}`
   const schema = {
@@ -815,10 +791,7 @@ export function renderPage(template, page) {
 <a href="/about">About</a>
 <a class="resume-nav" href="/resume" target="_blank" rel="noreferrer">Resume</a>
 </nav>
-<div class="header-actions">
 <a class="home-link home-link-primary" href="/hire">Hire me</a>
-<button class="toggle-switch" type="button" aria-label="Use light color mode" aria-pressed="true">${TOGGLE_INNER}</button>
-</div>
 </div></header>
 <main class="page-main" id="content"><article class="container content-page">
 ${page.html}
@@ -827,8 +800,7 @@ ${page.html}
 <a class="footer-name" href="/">Apoorv Darshan</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
 </div></footer>
 </div></div>
-<script>${THEME_SCRIPT}</script>
-<script>(${installLogoLight})();document.addEventListener('touchstart',()=>{},{passive:true});addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>document.documentElement.classList.add('paper')),{once:true})</script>`
+<script>(${installLogoLight})();document.addEventListener('touchstart',()=>{},{passive:true})</script>`
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
