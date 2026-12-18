@@ -41,7 +41,9 @@ test('profile views continue from Komarev, persist across restarts and never ent
   const first = await call(env, path + '.svg', camo)
   assert.match(first.headers.get('content-type'), /^image\/svg\+xml/)
   assert.match(first.headers.get('cache-control'), /no-store/)
-  assert.match(await first.text(), /<title>Profile views: 7,833<\/title>/)
+  const svg = await first.text()
+  assert.match(svg, /<title>GitHub profile views: 7,833<\/title>/)
+  assert.match(svg, />GitHub profile views<\/text>/)
   restart()
   await Promise.all(Array.from({ length: 10 }, () => call(env, path + '.svg', { agent: 'Camo Asset Proxy 1.0' })))
   const result = await read()
@@ -57,7 +59,7 @@ test('direct previews, HEAD, data requests and invalid URLs cannot add profile v
   const path = '/github/profile-views'
   const badge = path + '.svg'
   const agent = 'github-camo'
-  assert.match(await (await call(env, badge)).text(), /Profile views: 7,832/)
+  assert.match(await (await call(env, badge)).text(), /GitHub profile views: 7,832/)
   for (const url of [path, badge]) {
     assert.equal(await (await call(env, url, { method: 'HEAD', agent })).text(), '')
     assert.equal((await call(env, url, { method: 'POST', agent })).status, 405)

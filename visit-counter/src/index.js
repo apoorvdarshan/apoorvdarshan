@@ -151,12 +151,13 @@ async function profileViews(request, env, badge) {
 
   const label = views.toLocaleString('en-US')
   const textWidth = Math.ceil(label.length * 7.2)
-  const width = 88 + textWidth + 10
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-label="Profile views: ${label}">
-<title>Profile views: ${label}</title>
-<path fill="#555" d="M0 0h88v20H0z"/><path fill="#8250DF" d="M88 0H${width}v20H88z"/>
+  const leftWidth = 122
+  const width = leftWidth + textWidth + 10
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-label="GitHub profile views: ${label}">
+<title>GitHub profile views: ${label}</title>
+<path fill="#555" d="M0 0h${leftWidth}v20H0z"/><path fill="#8250DF" d="M${leftWidth} 0H${width}v20H${leftWidth}z"/>
 <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-<text x="44" y="14" textLength="78" lengthAdjust="spacingAndGlyphs">profile views</text><text x="${(width + 88) / 2}" y="14" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">${label}</text>
+<text x="${leftWidth / 2}" y="14" textLength="${leftWidth - 10}" lengthAdjust="spacingAndGlyphs">GitHub profile views</text><text x="${(width + leftWidth) / 2}" y="14" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">${label}</text>
 </g></svg>`
   return new Response(request.method === 'HEAD' ? null : svg, { headers: {
     ...HEADERS, 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'no-cache, no-store, must-revalidate',
