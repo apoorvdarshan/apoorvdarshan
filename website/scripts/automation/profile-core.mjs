@@ -39,7 +39,8 @@ export function readmeIcon(group, key, href, name) {
   } else if (kind === 'mask') dark = `${base}.dark.webp`
   else if (kind === 'swap') dark = `${base}.alt.webp`
   else if (kind === 'swap-light') [src, dark] = [`${base}.alt.webp`, src]
-  const image = `<img src="${src}" alt="" width="20" height="20" align="center">`
+  // Chrome maps "center" and "middle" to the baseline, placing icons too low.
+  const image = `<img src="${src}" alt="" width="20" height="20" align="absmiddle">`
   const art = dark ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${dark}">${image}</picture>` : image
   return `<a href="${href}" aria-label="${escapeHtml(name)}">${art}</a>&nbsp; `
 }
