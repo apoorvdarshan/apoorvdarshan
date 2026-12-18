@@ -3,6 +3,8 @@
 //   GET  /v1         -> { sites: { <site>: visits, ... } }  every counted site (read by the profile refresh)
 //   GET  /v1/<site>  -> { site, visits }                     read only
 //   POST /v1/<site>  -> { site, visits }                     counts one visit; only the site's own origin may send it
+//   GET  /github/profile-views      -> read-only total and source
+//   GET  /github/profile-views.svg  -> profile README badge; counts GitHub image proxy requests
 //
 // A page sends POST at most once a day per browser (it keeps the day in localStorage) and GET otherwise.
 // The counter also counts each browser (IP address plus user agent, stored only as a salted hash for six
@@ -66,6 +68,8 @@ export const SITES = {
 }
 
 export const WINDOW_MS = 6 * 60 * 60 * 1000
+// Last Komarev reading for apoorvdarshan on 2026-12-18. Store only the subsequent requests.
+const PROFILE_START = 7832
 
 /** One SQLite-backed Durable Object holds every site's count, so counts are strongly consistent. */
 export class VisitCounter {
@@ -73,6 +77,7 @@ export class VisitCounter {
     this.sql = state.storage.sql
     state.blockConcurrencyWhile(async () => {
       this.sql.exec('CREATE TABLE IF NOT EXISTS counts (site TEXT PRIMARY KEY, value INTEGER NOT NULL)')
+      this.sql.exec('CREATE TABLE IF NOT EXISTS profile_views (id INTEGER PRIMARY KEY, hits INTEGER NOT NULL)')
       this.sql.exec('CREATE TABLE IF NOT EXISTS recent (client TEXT PRIMARY KEY, at INTEGER NOT NULL)')
       this.sql.exec('CREATE INDEX IF NOT EXISTS recent_at ON recent (at)')
       this.sql.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
@@ -91,6 +96,13 @@ export class VisitCounter {
 
   async fetch(request) {
     const { pathname } = new URL(request.url)
+    if (pathname === '/profile' && ['GET', 'POST'].includes(request.method)) {
+      if (request.method === 'POST') {
+        this.sql.exec('INSERT INTO profile_views (id, hits) VALUES (1, 1) ON CONFLICT(id) DO UPDATE SET hits = hits + 1')
+      }
+      const hits = this.sql.exec('SELECT hits FROM profile_views WHERE id = 1').toArray()[0]?.hits ?? 0
+      return Response.json({ hits })
+    }
     if (request.method === 'GET' && pathname === '/counts') return Response.json({ counts: this.counts() })
     if (request.method !== 'POST' || pathname !== '/visit') return new Response('Not found', { status: 404 })
     const { site, client } = await request.json()
@@ -121,9 +133,43 @@ function reply(body, status, extra = {}) {
   return new Response(body === null ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } })
 }
 
+async function profileViews(request, env, badge) {
+  if (!['GET', 'HEAD'].includes(request.method)) return reply({ error: 'method not allowed' }, 405, { allow: 'GET, HEAD' })
+  // Camo hides individual visitors. Its headers filter out ordinary direct reads,
+  // but can be imitated, and cached images may serve several profile views.
+  const proxy = /\bcamo\b/i.test(request.headers.get('user-agent') || '') || /\bcamo\b/i.test(request.headers.get('via') || '')
+  const count = badge && request.method === 'GET' && proxy
+  const counter = env.VISITS.get(env.VISITS.idFromName('all'))
+  const response = await counter.fetch('https://counter/profile', { method: count ? 'POST' : 'GET' })
+  const { hits } = await response.json()
+  if (!Number.isSafeInteger(hits) || hits < 0) return reply({ error: 'counter unavailable' }, 503)
+  const views = PROFILE_START + hits
+  if (!badge) return reply(request.method === 'HEAD' ? null : {
+    views, imported: PROFILE_START, source: 'Komarev, 2026-12-18', githubProxyRequests: hits,
+    note: 'Counts profile README image requests reaching this server. Caching and repeat loads affect the total.',
+  }, 200)
+
+  const label = views.toLocaleString('en-US')
+  const textWidth = Math.ceil(label.length * 7.2)
+  const width = 88 + textWidth + 10
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-label="Profile views: ${label}">
+<title>Profile views: ${label}</title>
+<path fill="#555" d="M0 0h88v20H0z"/><path fill="#8250DF" d="M88 0H${width}v20H88z"/>
+<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text x="44" y="14" textLength="78" lengthAdjust="spacingAndGlyphs">profile views</text><text x="${(width + 88) / 2}" y="14" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">${label}</text>
+</g></svg>`
+  return new Response(request.method === 'HEAD' ? null : svg, { headers: {
+    ...HEADERS, 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'no-cache, no-store, must-revalidate',
+  } })
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.pathname === '/github/profile-views' || url.pathname === '/github/profile-views.svg') {
+      if (url.search) return reply({ error: 'not found' }, 404)
+      return profileViews(request, env, url.pathname.endsWith('.svg'))
+    }
     if (url.pathname === '/' || url.pathname === '/health') {
       return new Response('Visit counter is running\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } })
     }

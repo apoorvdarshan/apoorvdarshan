@@ -31,6 +31,42 @@ const call = (env, path, { method = 'GET', origin, ip = '203.0.113.7', agent = '
 
 const visit = (env, site, options = {}) => call(env, '/v1/' + site, { method: 'POST', origin: SITES[site].origins[0], ...options })
 
+test('profile views continue from Komarev, persist across restarts and never enter website totals', async () => {
+  const { env, db, restart } = setup()
+  const path = '/github/profile-views'
+  const camo = { agent: 'github-camo (proxy)' }
+  const read = async () => (await call(env, path, camo)).json()
+  const sites = await (await call(env, '/v1')).json()
+  assert.equal((await read()).views, 7832)
+  const first = await call(env, path + '.svg', camo)
+  assert.match(first.headers.get('content-type'), /^image\/svg\+xml/)
+  assert.match(first.headers.get('cache-control'), /no-store/)
+  assert.match(await first.text(), /<title>Profile views: 7,833<\/title>/)
+  restart()
+  await Promise.all(Array.from({ length: 10 }, () => call(env, path + '.svg', { agent: 'Camo Asset Proxy 1.0' })))
+  const result = await read()
+  assert.equal(result.imported, 7832)
+  assert.equal(result.githubProxyRequests, 11)
+  assert.equal(result.views, 7843)
+  assert.deepEqual(await (await call(env, '/v1')).json(), sites)
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recent').get().n, 0)
+})
+
+test('direct previews, HEAD, data requests and invalid URLs cannot add profile views', async () => {
+  const { env } = setup()
+  const path = '/github/profile-views'
+  const badge = path + '.svg'
+  const agent = 'github-camo'
+  assert.match(await (await call(env, badge)).text(), /Profile views: 7,832/)
+  for (const url of [path, badge]) {
+    assert.equal(await (await call(env, url, { method: 'HEAD', agent })).text(), '')
+    assert.equal((await call(env, url, { method: 'POST', agent })).status, 405)
+    assert.equal((await call(env, url + '?base=9999', { agent })).status, 404)
+  }
+  assert.equal((await call(env, '/profile', { method: 'POST' })).status, 404)
+  assert.equal((await (await call(env, path, { agent })).json()).views, 7832)
+})
+
 test('every site starts from the visits it had before the counter', async () => {
   const { env } = setup()
   const all = await call(env, '/v1')
