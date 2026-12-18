@@ -157,7 +157,7 @@
       "starBadgeUrl": "",
       "downloads": "400+",
       "metric": "downloads",
-      "logo": "/icons/projects/opencode-extension.webp?v=63757216"
+      "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
     },
     {
       "name": "opencode-fallback-chains",
@@ -193,7 +193,7 @@
       "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
       "status": "",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/fud-mail.webp?v=95d5afa6"
+      "logo": "/icons/projects/fud-mail.webp?v=833cc79b"
     },
     {
       "name": "macbook-24x7-agents",
@@ -280,7 +280,7 @@
       "starBadgeUrl": "",
       "downloads": "2K+",
       "metric": "downloads",
-      "logo": "/icons/projects/store-release.webp?v=72c78754"
+      "logo": "/icons/projects/store-release.webp?v=034eeddd"
     },
     {
       "name": "github-backup",
@@ -288,7 +288,7 @@
       "description": "Daily GitHub backups to private GitLab with integrity checks",
       "status": "",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/github-backup.webp?v=eed87256"
+      "logo": "/icons/projects/github-backup.webp?v=06a29c23"
     },
     {
       "name": "lithosai-bar",
@@ -389,7 +389,9 @@
       "downloads": "5K+",
       "metric": "downloads",
       "starCount": "40",
-      "logo": "/icons/projects/crossposter.webp?v=9bc4edd1"
+      "logo": "/icons/projects/crossposter.webp?v=9bc4edd1",
+      "logoKind": "swap",
+      "logoAlt": "/icons/projects/crossposter.alt.webp?v=8d9c426c"
     },
     {
       "name": "apoorvdarshan",
@@ -704,7 +706,7 @@
           "starBadgeUrl": "",
           "downloads": "400+",
           "metric": "downloads",
-          "logo": "/icons/projects/opencode-extension.webp?v=63757216"
+          "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
         },
         {
           "name": "opencode-fallback-chains",
@@ -740,7 +742,7 @@
           "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
           "status": "",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/fud-mail.webp?v=95d5afa6"
+          "logo": "/icons/projects/fud-mail.webp?v=833cc79b"
         },
         {
           "name": "macbook-24x7-agents",
@@ -832,7 +834,7 @@
           "starBadgeUrl": "",
           "downloads": "2K+",
           "metric": "downloads",
-          "logo": "/icons/projects/store-release.webp?v=72c78754"
+          "logo": "/icons/projects/store-release.webp?v=034eeddd"
         },
         {
           "name": "github-backup",
@@ -840,7 +842,7 @@
           "description": "Daily GitHub backups to private GitLab with integrity checks",
           "status": "",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/github-backup.webp?v=eed87256"
+          "logo": "/icons/projects/github-backup.webp?v=06a29c23"
         },
         {
           "name": "lithosai-bar",
@@ -946,7 +948,9 @@
           "downloads": "5K+",
           "metric": "downloads",
           "starCount": "40",
-          "logo": "/icons/projects/crossposter.webp?v=9bc4edd1"
+          "logo": "/icons/projects/crossposter.webp?v=9bc4edd1",
+          "logoKind": "swap",
+          "logoAlt": "/icons/projects/crossposter.alt.webp?v=8d9c426c"
         },
         {
           "name": "apoorvdarshan",

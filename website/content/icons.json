@@ -3,18 +3,18 @@
   "projects": {
     "newest-youtube-search": { "symbol": "list-video", "stroke": "#d14956" },
     "streaming-indian-filter": { "symbol": "list-filter", "stroke": "#8766cf" },
-    "opencode-extension": { "symbol": "puzzle", "stroke": "#8766cf" },
+    "opencode-extension": { "src": "repo:website/content/icon-sources/opencode-extension.png", "clear": false },
     "opencode-fallback-chains": { "symbol": "workflow", "stroke": "#3680d0" },
     "opencode-rex": { "symbol": "bell-ring", "stroke": "#bb7416" },
-    "fud-mail": { "symbol": "mail", "stroke": "#d14956" },
+    "fud-mail": { "src": "repo:website/content/icon-sources/fud-mail.png", "clear": false },
     "macbook-24x7-agents": { "symbol": "laptop-minimal", "stroke": "#33848f" },
     "linkedin-connection-sender": { "symbol": "user-round-plus", "stroke": "#3680d0" },
     "wellfound-bot": { "symbol": "briefcase-business", "stroke": "#bb7416" },
     "karasufumi": { "symbol": "send", "stroke": "#8766cf" },
     "claw-c": { "symbol": "terminal", "stroke": "#22885e" },
     "cipher-hunt": { "symbol": "key-round", "stroke": "#bb7416" },
-    "store-release": { "symbol": "package-check", "stroke": "#22885e" },
-    "github-backup": { "symbol": "database-backup", "stroke": "#3680d0" },
+    "store-release": { "src": "repo:website/content/icon-sources/store-release.png", "clear": false },
+    "github-backup": { "src": "repo:website/content/icon-sources/github-backup.png", "clear": false },
     "desktopworm": { "symbol": "worm", "stroke": "#c75581" },
     "ringtone-cropper": { "src": "repo:website/content/icon-sources/ringtone-cropper.svg", "clear": false },
     "github-readme-contribution-merger": { "src": "repo:website/content/icon-sources/github-readme-contribution-merger.svg", "clear": false },
@@ -107,7 +107,8 @@
     },
     "crossposter": {
       "src": "repo:website/content/icon-sources/crossposter.png",
-      "clear": false
+      "clear": false,
+      "alt": { "src": "repo:website/content/icon-sources/crossposter-dark.png", "clear": false }
     },
     "apoorvdarshan": {
       "src": "repo:website/public/android-chrome-512x512.png",
