@@ -641,11 +641,22 @@ function HomePage({ navigate }) {
     <>
       <section className="intro">
         <h1 className="visually-hidden">Apoorv Darshan</h1>
-        <p className="intro-deck">
-          {profile.intro.statement.split(/(actually use)/).map((part, i) =>
-            i % 2 ? <em key={i}>{part}</em> : part
+        <div className="intro-copy">
+          <p className="intro-deck">{profile.intro.statement}</p>
+          {INTRO_TOTALS.length > 0 && (
+            <p className="intro-total">
+              {INTRO_TOTALS.map(({ value, label }) => (
+                <span key={label}><strong>{value}</strong> {label}</span>
+              ))}
+            </p>
           )}
-        </p>
+          <nav aria-label="More about me" className="intro-links">
+            <InternalLink to="/experience" onNavigate={navigate}>Experience</InternalLink>
+            <InternalLink to="/education" onNavigate={navigate}>Education</InternalLink>
+            <a href="#books">Reading</a>
+            <a href="#connect">Connect</a>
+          </nav>
+        </div>
         <figure className="observation">
           <img src="/m87-eht.webp" width="1000" height="1009" fetchPriority="high"
             alt="M87* in polarized light. Fine lines trace polarization around the black hole’s shadow." />
@@ -656,13 +667,6 @@ function HomePage({ navigate }) {
             <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer" target="_blank">CC BY 4.0</a>
           </figcaption>
         </figure>
-        {INTRO_TOTALS.length > 0 && (
-          <p className="intro-total">
-            {INTRO_TOTALS.map(({ value, label }) => (
-              <span key={label} className="intro-stat"><strong>{value}</strong> {label}</span>
-            ))}
-          </p>
-        )}
       </section>
 
       <ExperienceSection navigate={navigate} />

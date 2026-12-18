@@ -22,7 +22,7 @@ It brings together shipped apps, games, Chrome extensions, projects, open-source
 ## Highlights
 
 - Light and dark themes with a persistent preference
-- Responsive, typography-led interface using Newsreader
+- Responsive layout with system fonts and a credited Event Horizon Telescope image of M87*
 - Smooth internal navigation with dedicated expanded pages
 - Live merged GitHub contribution graph styled for both themes
 - Repository star counts only where the GitHub profile README includes them
