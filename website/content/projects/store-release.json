@@ -4,7 +4,7 @@
   "title": "store-release",
   "tagline": "Reusable GitHub Actions workflows and Python tooling that release iOS and Android apps to the stores from a git tag.",
   "summary": [
-    "store-release is a set of reusable GitHub Actions workflows plus the Python tooling they run. It builds, signs, verifies and uploads an iOS or Android app, edits the store listing and submits for review, running only the steps that are switched on. It is for developers who want to release to App Store Connect and Google Play from a git tag without Fastlane or a Mac of their own.",
+    "Choose which steps run for each app: build, sign, verify, upload, update the store listing or submit for review. The workflows run on GitHub Actions without Fastlane or a personal Mac.",
     "An app repository keeps one config file, store/store-release.toml, and three small caller workflows pinned to a release commit SHA. Every store operation has its own switch, a repository variable that is off until set, and an invalid value fails the run. App Store Connect is driven by a hand-written client for its REST API, and Google Play through the Android Publisher API. Checks run before anything is built.",
     "A manual run validates the signed build and prints a read-only plan of what a tag run would change, through clients that refuse every write. Android artifacts are verified against a pinned upload certificate, signed with Sigstore and attested. The command-line tool is published on PyPI for Python 3.11 or later. Apoorv uses it to release his own apps, including Fud AI, Scowld and Verceltics."
   ],
@@ -40,5 +40,6 @@
       "url": "https://pypi.org/project/store-release/"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

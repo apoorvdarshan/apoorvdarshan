@@ -4,7 +4,7 @@
   "title": "Verceltics",
   "tagline": "Open-source native app for hosting, domains, deployments, analytics and uptime on iPhone, iPad and Android.",
   "summary": [
-    "Verceltics is an independent, open-source operator workspace for developers who manage sites across several providers. It puts hosting platforms, domain registrars and site services behind one native interface on iPhone, iPad and Android. Version 2.1 has 27 separate integrations: 10 hosting platforms, 8 registrars and 9 site services, including Vercel, Cloudflare, Netlify, Google Search Console, Google Analytics and UptimeRobot.",
+    "Check a Cloudflare traffic chart, inspect a Vercel deployment or review search performance without switching dashboards. Version 2.1 connects to 10 hosting platforms, 8 domain registrars and 9 site services, including Netlify, Google Search Console, Google Analytics and UptimeRobot.",
     "The iOS app is native SwiftUI with Swift Charts. The Android app is a separate native Kotlin and Jetpack Compose app, with no shared cross-platform UI runtime. Credentials are stored in the device-only iOS Keychain or encrypted with Android Keystore, and requests go directly from the app to each provider's HTTPS API. No Verceltics credential proxy or provider-data server sits in between.",
     "The app is on the App Store and Google Play, with Pro access sold as monthly, yearly or lifetime plans through RevenueCat. The source is MIT-licensed and can be built for personal use with your own provider credentials. Available data and operations vary with each provider's API, credential scope and account plan."
   ],
@@ -51,5 +51,26 @@
       "url": "https://verceltics.com"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18",
+  "screenshots": [
+    {
+      "file": "hosting",
+      "caption": "Hosting providers",
+      "width": 672,
+      "height": 1457
+    },
+    {
+      "file": "analytics",
+      "caption": "Traffic trends",
+      "width": 672,
+      "height": 1457
+    },
+    {
+      "file": "sites",
+      "caption": "Site services",
+      "width": 672,
+      "height": 1457
+    }
+  ]
 }

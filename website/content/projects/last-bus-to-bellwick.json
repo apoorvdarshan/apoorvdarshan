@@ -4,7 +4,7 @@
   "title": "Last Bus to Bellwick",
   "tagline": "A first-person 3D horror game aboard a rural night bus, where you decide which waiting passengers to let aboard.",
   "summary": [
-    "Last Bus to Bellwick is a first-person 3D horror game set in the driver's cab of a rural night bus. At each stop a passenger waits behind closed glass doors. The player checks their story against the route and the faces in the rearview mirror, then opens the doors or drives on. The people let aboard become clues at later stops.",
+    "At each stop a passenger waits behind the glass doors. Check their story against the route and the faces in the rearview mirror before you open the doors or drive on. The people you let aboard become clues at later stops.",
     "The campaign has ten five-stop chapters, with 50 encounters and 45 different passengers, including six folklore visitors and human-looking impostors. Dashboard instruments test each rider: a ticket punch counts holes, a bell tests whether the echo comes early, and a step scale shows whether the rider has weight. The game is built in Godot 4, with the bus, passengers and stops modelled in the engine and passenger voices from bundled ElevenLabs recordings with subtitles.",
     "The game is closed source. On Windows and Mac, a free demo covers all five stops of Chapter 1 and the full game has all ten chapters. The Android and iOS builds carry all ten chapters, with Chapter 1 free and one purchase, handled through RevenueCat, opening the other nine. The mobile builds are played entirely by touch."
   ],
@@ -39,6 +39,21 @@
     {
       "label": "itch.io",
       "url": "https://apoorvdarshan.itch.io/last-bus-to-bellwick"
+    }
+  ],
+  "updated": "2026-12-18",
+  "screenshots": [
+    {
+      "file": "cab",
+      "caption": "The driver’s seat",
+      "width": 1360,
+      "height": 765
+    },
+    {
+      "file": "infrared",
+      "caption": "Infrared camera",
+      "width": 1360,
+      "height": 765
     }
   ]
 }

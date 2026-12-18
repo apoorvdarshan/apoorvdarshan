@@ -4,7 +4,7 @@
   "title": "Peek-A-Pupil",
   "tagline": "A horror-themed interactive web eye that follows your hand gestures through the webcam.",
   "summary": [
-    "Peek-A-Pupil is a horror-themed interactive web app. A monstrous eye on screen tracks your hand in real time through the webcam. It follows palm movement, blinks when you close your fist and turns red when you point. Apoorv Darshan built it as a frontend-only experiment in gesture control, real-time interaction and creative interface design.",
+    "Close your fist and the eye blinks. Point at the camera and it turns red. The browser handles the interaction locally.",
     "Hand tracking uses the MediaPipe Hands API in the browser, with the rest written in HTML, CSS and JavaScript. A background soundtrack plays through the YouTube Embed API and has a mute toggle. The layout is responsive and includes a collapsible guide to the gestures. There is no backend."
   ],
   "features": [
@@ -36,5 +36,6 @@
       "url": "https://peek-a-pupil.apoorvdarshan.com"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

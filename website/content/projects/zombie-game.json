@@ -4,7 +4,7 @@
   "title": "Zombie Survival FPS",
   "tagline": "A 3D zombie wave-survival first-person shooter that runs in the browser, built with Three.js.",
   "summary": [
-    "Zombie Survival FPS is a 3D first-person shooter that runs in the browser. The player survives endless zombie waves that get harder over time. There are two weapons, a rifle with unlimited ammunition and a machine gun with 150 rounds, and four zombie types: Normal, Runner, Tank and Brute. Ammo packs for the machine gun can be collected during play.",
+    "Choose between a rifle with unlimited ammunition and a machine gun with 150 rounds. Pick up ammo packs as the waves get harder and four enemy types appear: Normal, Runner, Tank and Brute.",
     "The game is built with Three.js and plain JavaScript, HTML and CSS. It needs a browser with WebGL and the Web Audio API. It must be served over HTTP or HTTPS and not opened as a local file, because the audio will not load otherwise. The interface uses a glass-style design with a radar and health bar, and in-game buildings display the developer's social handles."
   ],
   "features": [
@@ -36,5 +36,6 @@
       "url": "https://zombie-game.apoorvdarshan.com"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

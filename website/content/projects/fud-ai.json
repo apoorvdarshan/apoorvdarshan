@@ -4,7 +4,7 @@
   "title": "Fud AI",
   "tagline": "Open-source calorie and nutrition tracker for iPhone, iPad and Android that logs food by voice, photo, barcode or text.",
   "summary": [
-    "Fud AI is an open-source calorie and nutrition tracker for iPhone, iPad and Android. Food can be logged by voice, photo, barcode, typed text or manual entry, and every AI estimate is shown for review and correction before it is saved. The app also tracks macros, detailed nutrients, water, fasting, weight, body fat and workouts. The core tracker needs no account and has no ads or analytics.",
+    "Review the portion size and nutrients before saving an AI estimate, or enter a meal manually. The same diary tracks water, fasting, weight, body fat and workouts. The core tracker works without an account and has no ads or analytics.",
     "AI requests work on a bring-your-own-key basis: the user picks one of 16 providers, such as Gemini, OpenAI, Claude or a local Ollama server, and requests go directly from the device to that provider. Keys are stored in the iOS Keychain or in EncryptedSharedPreferences on Android. On-device options and an optional hosted Plus or Pro subscription are available for people who do not want to manage a key. The Coach chat fetches only the ranges of logged data it needs through tool calls.",
     "The iOS app is written in Swift and SwiftUI and the Android app in Kotlin and Jetpack Compose. Data is stored locally, with optional sync to Apple Health or Health Connect and an optional iCloud or Google Drive backup that is off by default. Both apps are localized into 19 languages."
   ],
@@ -51,5 +51,26 @@
       "url": "https://fud-ai.app"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18",
+  "screenshots": [
+    {
+      "file": "home",
+      "caption": "Daily nutrition",
+      "width": 672,
+      "height": 978
+    },
+    {
+      "file": "food",
+      "caption": "Editing a meal",
+      "width": 672,
+      "height": 978
+    },
+    {
+      "file": "coach",
+      "caption": "AI Coach",
+      "width": 672,
+      "height": 978
+    }
+  ]
 }

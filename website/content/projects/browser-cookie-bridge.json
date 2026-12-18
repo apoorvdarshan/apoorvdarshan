@@ -4,7 +4,7 @@
   "title": "Browser Cookie Bridge",
   "tagline": "macOS app that moves signed-in sessions between Chromium browsers and into the ChatGPT Codex and Cursor built-in browsers.",
   "summary": [
-    "Browser Cookie Bridge is a native macOS app for moving signed-in sessions between browser profiles, so the same sites do not need a fresh login in every browser. Sources are Brave, Chrome, Edge, Arc, Vivaldi, Opera and Comet. Destinations are any of those, the built-in browsers of ChatGPT Codex and Cursor, an encrypted file for Grok Bot, or an optional upload to the user's own Browserless account. Cursor import is marked experimental.",
+    "Choose a source profile in Brave, Chrome, Edge, Arc, Vivaldi, Opera or Comet. The destination can be another of those profiles, the built-in browser in Codex or Cursor, an encrypted file for Grok Bot, or your own Browserless account. Cursor import is experimental.",
     "For Codex and Cursor the app reads the local Chromium profile, backs up the destination SQLite database, merges cookies into a working copy, validates it, then replaces the cookie database atomically, rolling back on failure. It refuses unknown database schemas. Browser-to-browser transfers go through unpacked extensions and a short-lived broker on loopback that holds data only in memory. Grok Bot exports are AES-256-GCM encrypted bundles that embed their own key.",
     "Local transfers use no account, analytics or remote relay. Passwords, bookmarks, autofill and payment data are never read. Sync can run manually, at login or daily at a fixed time. The app is distributed as signed and notarized DMGs for Apple silicon and Intel, through Homebrew and on npm, and requires macOS 13.5 or later."
   ],
@@ -46,5 +46,14 @@
       "url": "https://github.com/apoorvdarshan/homebrew-tap"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18",
+  "screenshots": [
+    {
+      "file": "transfer",
+      "caption": "Browser transfer settings",
+      "width": 1100,
+      "height": 1282
+    }
+  ]
 }

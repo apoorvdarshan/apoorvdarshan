@@ -4,7 +4,7 @@
   "title": "Streaming Regional Filter (India)",
   "tagline": "Chrome extension that hides Indian movies and shows from Netflix and Prime Video.",
   "summary": [
-    "Streaming Regional Filter is a Chrome extension that hides Indian movies and shows from Netflix and Prime Video, including mixed recommendation rows, search cards and banners. Apoorv built it as a personal-preference tool for his own feeds. It is installed through Developer mode by loading the folder unpacked, and it is not on the Chrome Web Store.",
+    "The filter covers mixed recommendation rows, search cards and banners. I built it for my own feeds. To install it, load the unpacked folder in Chrome’s Developer mode. It is unavailable on the Chrome Web Store.",
     "The extension bundles a country-of-origin catalog of tens of thousands of Indian films, TV series and web series from Wikidata, with English names, aliases, original titles and release years. Matching reads poster alt text, card attributes, accessible labels, text titles and banner logos. It rechecks lazy-loaded and recycled cards without polling the whole page. Filtering is local, uses only the storage permission and makes no network requests.",
     "It cannot guarantee every title is removed. Wikidata records can be missing or wrong, new titles and unfamiliar layouts can escape detection, and shared names are ambiguous without origin metadata. Tests run against fixtures and do not prove compatibility with the current live sites."
   ],
@@ -32,5 +32,6 @@
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/streaming-indian-filter"
     }
-  ]
+  ],
+  "updated": "2026-12-18"
 }

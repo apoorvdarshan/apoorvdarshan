@@ -242,6 +242,13 @@ function ownerIcon(repo) {
   }
 }
 
+function hireHeading(title, lede) {
+  return heading(title, lede).replace('</section>', `<p class="heading-actions">
+<a class="action-button action-button-primary action-internal" href="mailto:${escapeHtml(CONTACT.email)}">Email me</a>
+<a class="action-button" href="${escapeHtml(CONTACT.booking)}" target="_blank" rel="noreferrer">Book a call</a>
+</p></section>`)
+}
+
 function contactBlock() {
   return section('Get in touch', `<ul class="bullet-list plain-list">
 <li>Email ${link(`mailto:${CONTACT.email}`, CONTACT.email)}</li>
@@ -286,6 +293,17 @@ function packageLine(service) {
   return `${link(`/services#${service.id}`, service.short)} <span class="entry-summary">— ${escapeHtml(priceLabel(service))}, ${escapeHtml(service.delivery)}</span>`
 }
 
+function screenshots(page) {
+  if (!page.screenshots?.length) return ''
+  const images = page.screenshots.map(({ file, caption, width, height }) => {
+    const src = `/screenshots/${page.slug}/${file}.webp`
+    return `<a href="${escapeHtml(src)}" target="_blank" rel="noreferrer"${height > width * 1.3 ? ' class="portrait"' : ''}>
+<img src="${escapeHtml(src)}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async">
+${escapeHtml(caption)}<span class="visually-hidden"> (open full image in a new tab)</span></a>`
+  })
+  return section('Screenshots', `<div class="screenshots">${images.join('\n')}</div>`)
+}
+
 function buildProjectPages(content, pages) {
   const { projectPages } = content
   const byName = new Map(projectPages.map((page) => [page.name, page]))
@@ -320,6 +338,7 @@ function buildProjectPages(content, pages) {
     const html = [
       crumbs(trail),
       heading(page.title, page.tagline, item.logo, item.logoKind, item.logoAlt).replace('</section>', `${headingCounts(item, stars)}\n<p class="heading-actions">${links.map((entry, index) => external(entry.url, entry.label).replace('<a ', `<a class="action-button${index === 0 ? ' action-button-primary' : ''}" `)).join('\n')}</p>\n</section>`),
+      screenshots(page),
       `<section class="prose">\n${paragraphs(page.summary)}\n</section>`,
       section('What it does', list(strings(page.features).map(escapeHtml))),
       section('Details', list(facts)),
@@ -332,7 +351,7 @@ function buildProjectPages(content, pages) {
     pages.push({
       path: page.path,
       title: `${page.title} — ${clip(item.category ? `${item.category.title.replace(/s$/, '')} by Apoorv Darshan` : 'Project by Apoorv Darshan', 60)}`,
-      description: clip(`${page.tagline} ${strings(page.summary)[0] ?? ''}`, 158),
+      description: clip(page.tagline, 158),
       html,
       lastmod: isoDate(page.updated) || CONTENT_UPDATED,
       schema: [
@@ -341,6 +360,7 @@ function buildProjectPages(content, pages) {
           '@type': game ? 'VideoGame' : 'SoftwareApplication',
           name: page.title,
           description: page.tagline,
+          ...(page.screenshots?.length ? { screenshot: page.screenshots.map(({ file }) => `${SITE_URL}/screenshots/${page.slug}/${file}.webp`) } : {}),
           url: `${SITE_URL}${page.path}`,
           ...(game ? {} : { applicationCategory: item.category?.title ?? 'Software' }),
           ...(strings(page.platforms).length ? { [game ? 'gamePlatform' : 'operatingSystem']: strings(page.platforms).join(', ') } : {}),
@@ -511,7 +531,7 @@ function buildSitePages(content, pages) {
     description: HIRE_HUB.description,
     html: [
       crumbs(hireTrail),
-      heading(HIRE_HUB.title, HIRE_HUB.lede),
+      hireHeading(HIRE_HUB.title, HIRE_HUB.lede),
       `<section class="prose">\n${paragraphs(HIRE_HUB.paragraphs)}\n</section>`,
       section('What I do', list(hireLinks)),
       section('Fixed-price packages', `<p>Work with a set scope, price and delivery time. ${link('/services', 'See what each package includes')}.</p>\n${list(SERVICES.map(packageLine))}`),
@@ -532,7 +552,7 @@ function buildSitePages(content, pages) {
       description: hire.description,
       html: [
         crumbs(trail),
-        heading(`Hire ${article(hire.title)} ${hire.title}`, hire.lede),
+        hireHeading(`Hire ${article(hire.title)} ${hire.title}`, hire.lede),
         `<section class="prose">\n${paragraphs(hire.paragraphs)}\n</section>`,
         section('What I can do for you', list(strings(hire.services, 10).map(escapeHtml))),
         proof.length ? section('Work you can check', list(proof.map(projectLine))) : '',
@@ -732,6 +752,7 @@ export function contentIndex({ content }) {
   if (content.omiAreas.length && content.omiItem) openSource[content.omiItem.url] = '/open-source/omi'
   return {
     projects: Object.fromEntries(content.projectPages.map((page) => [page.name, page.path])),
+    projectKeywords: Object.fromEntries(content.projectPages.map(page => [page.name, [page.tagline, ...strings(page.platforms), ...strings(page.stack)].join(' ')])),
     openSource,
   }
 }
@@ -795,11 +816,12 @@ export function renderPage(template, page) {
 </nav>
 <a class="home-link home-link-primary" href="/hire">Hire me</a>
 </div></header>
-<main class="page-main" id="content"><article class="container content-page">
+<main class="page-main" id="content" tabindex="-1"><article class="container content-page">
 ${page.html}
 </article></main>
 <footer class="site-footer"><div class="container">
 <a class="footer-name" href="/">Apoorv Darshan</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
+<a class="back-top" href="#content">Back to top ↑</a>
 </div></footer>
 </div></div>
 <script>(${installLogoLight})();document.addEventListener('touchstart',()=>{},{passive:true})</script>`

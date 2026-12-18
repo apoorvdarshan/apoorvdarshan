@@ -2,10 +2,10 @@
   "slug": "opencode-extension",
   "name": "OpenCode Extension",
   "title": "OpenCode Extension",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "tagline": "Generate and edit images in OpenCode or switch models automatically when a provider hits a limit.",
   "summary": [
-    "One npm package adds two features to OpenCode. Image Gen lets you create and edit images in a coding session. Fallback Chains keeps the conversation going when a model runs out of quota or goes offline. You can enable either feature on its own.",
+    "Image Gen and Fallback Chains ship in one npm package. Enable either plugin independently, or use both in the same coding session.",
     "Image Gen uses the accounts connected through OpenCode. It supports GPT Image through ChatGPT or the OpenAI API, Grok Imagine through SuperGrok or the xAI API, and Gemini through the Google API. Edits send reference images to the selected provider and save the result in a new file.",
     "Fallback Chains retries a failed request on the next model in a list you define for each provider. The session stays on the model that answered. If the chain crosses providers, the next provider receives the request and its context.",
     "Image Gen builds on Marcio Costa Silva’s opencode-image-gen. Fallback Chains adapts the retry approach and parts of the model parser from vimtor’s opencode-fallback-model."

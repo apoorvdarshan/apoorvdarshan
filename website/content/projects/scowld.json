@@ -4,7 +4,7 @@
   "title": "Scowld",
   "tagline": "An open-source iOS voice companion: you talk live to an animated VRM character, with your own key, offline, or a paid plan.",
   "summary": [
-    "Scowld is an AI voice companion for iPhone and iPad. You speak to an animated VRM character and she answers out loud, with lip sync driven by the live audio. It is for people who want a hands-free spoken conversation with a model of their choice, using their own provider key, a model that runs on the device, or the optional Scowld Premium plan that needs no key.",
+    "Speak into your iPhone or iPad and the character answers out loud, with lip movements synced to the live audio. You can use your own provider key, run a model on the device or choose Scowld Premium for access without a key.",
     "Each conversation runs over one live connection to the chosen provider, which hears the microphone directly and answers in its own voice. There is no separate speech-to-text or text-to-speech step. The native Swift and SwiftUI app handles audio, turns, interruptions and camera frames, while the avatar is rendered in a WKWebView by the bundled Amica frontend using Three.js and three-vrm. Offline conversations use LFM3-Audio-2B through llama.cpp after an optional 1.27 GB download.",
     "With your own key the app connects straight to the provider and no Scowld server is involved. Scowld Premium relays the conversation to Gemini Live through a Cloudflare Worker that checks purchases with RevenueCat and meters connected minutes without storing audio, frames or transcripts. The repository also holds the scowld.xyz website. The app requires iOS 17 or later."
   ],
@@ -46,5 +46,14 @@
       "url": "https://scowld.xyz"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18",
+  "screenshots": [
+    {
+      "file": "chat",
+      "caption": "Voice chat on iPhone",
+      "width": 672,
+      "height": 1457
+    }
+  ]
 }

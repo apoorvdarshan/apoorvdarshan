@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import sharp from 'sharp'
 import { article, buildPages, contentIndex, priceLabel, renderPage, sitemapXml, slugify } from '../content-pages.mjs'
-import { HIRE_PAGES, SERVICES } from '../../content/site-pages.mjs'
+import { CONTACT, HIRE_PAGES, SERVICES } from '../../content/site-pages.mjs'
+import { filterGroups, indexGroup } from '../../src/archiveSearch.js'
 
 const TEMPLATE = `<!doctype html><html><head>
 <meta name="description" content="x" />
@@ -40,11 +42,49 @@ test('page titles and descriptions are not duplicated', () => {
 
 test('internal links point at pages that exist', () => {
   const known = new Set([...built.pages.map((page) => page.path), '/', '/projects', '/open-source', '/experience', '/education', '/resume'])
+  for (const project of built.content.projectPages) {
+    for (const shot of project.screenshots ?? []) known.add(`/screenshots/${project.slug}/${shot.file}.webp`)
+  }
   for (const page of built.pages) {
     for (const [, href] of page.html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
       assert.ok(known.has(href), `${page.path} links to missing ${href}`)
     }
   }
+})
+
+test('project screenshot links open local images with the declared dimensions', async () => {
+  const galleries = built.content.projectPages.filter(page => page.screenshots?.length)
+  for (const slug of ['fud-ai', 'verceltics']) assert.ok(galleries.some(page => page.slug === slug))
+  for (const project of galleries) {
+    const { html } = built.pages.find(page => page.path === project.path)
+    for (const { file, width, height, caption } of project.screenshots) {
+      const src = `/screenshots/${project.slug}/${file}.webp`
+      assert.ok(caption && html.includes(`href="${src}"`) && html.includes(`src="${src}"`))
+      const image = await sharp(new URL(`../../public${src}`, import.meta.url).pathname).metadata()
+      assert.deepEqual([image.width, image.height], [width, height], src)
+    }
+  }
+})
+
+test('the hiring introduction offers both contact options before the body', () => {
+  for (const page of built.pages.filter(page => /^\/hire(\/|$)/.test(page.path))) {
+    const intro = page.html.split('</section>')[0]
+    assert.ok(intro.includes(`href="mailto:${CONTACT.email}"`), page.path)
+    assert.ok(intro.includes(`href="${CONTACT.booking}"`), page.path)
+  }
+})
+
+test('archive search combines words across fields and preserves the original order on clear', () => {
+  const { projectKeywords } = contentIndex(built)
+  const apps = indexGroup({ name: 'Mobile Apps', items: built.content.profile.apps }, name => name, projectKeywords)
+  const oss = indexGroup({ name: '', items: built.content.profile.openSource }, name => name)
+  const groups = [apps, oss]
+  assert.deepEqual(filterGroups(groups, '  FuD AI   kotlin ').flatMap(group => group.items.map(item => item.name)), ['fud-ai'])
+  assert.ok(filterGroups(groups, 'mobile SwiftUI')[0].items.some(item => item.name === 'verceltics'))
+  const first = oss.items[0]
+  assert.ok(filterGroups([oss], first.description)[0].items.includes(first))
+  assert.deepEqual(filterGroups(groups, 'no-such-entry-3473'), [])
+  assert.equal(filterGroups(groups, '   '), groups)
 })
 
 test('hire pages only cite projects that have a page', () => {

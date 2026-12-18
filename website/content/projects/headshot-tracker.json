@@ -4,8 +4,8 @@
   "title": "Headshot Tracker",
   "tagline": "A browser-based face and hand-gesture tracker styled as a sci-fi HUD, with a crosshair that locks onto your forehead.",
   "summary": [
-    "Headshot Tracker is a small browser experiment in real-time face and gesture tracking, presented as a sci-fi heads-up display. Using the webcam, it locks a red crosshair onto the viewer's forehead and watches for hand gestures. It is a playful demo for anyone curious about computer vision in the browser.",
-    "The page uses MediaPipe face detection and hand landmarks, driven from plain JavaScript. Certain gestures trigger hidden reactions: raising both hands, for example, plays a cat meme video. The interface uses a dark theme with neon green HUD styling built in HTML and CSS. A gesture guide can be toggled from a hamburger menu, and the layout is responsive."
+    "Try raising both hands in front of the webcam. The tracker plays a cat meme video. A gesture guide in the menu helps you find the other reactions.",
+    "The page uses MediaPipe face detection and hand landmarks, driven from plain JavaScript. HTML and CSS give the responsive display its neon green markings."
   ],
   "features": [
     "Real-time face tracking with a red crosshair overlay",
@@ -33,5 +33,6 @@
       "url": "https://headshot-tracker.apoorvdarshan.com"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

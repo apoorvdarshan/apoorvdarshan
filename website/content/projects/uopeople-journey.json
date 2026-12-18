@@ -4,7 +4,7 @@
   "title": "My UoPeople Journey",
   "tagline": "A website documenting the costs, transfer credits and diplomas of Apoorv Darshan's University of the People degrees.",
   "summary": [
-    "My UoPeople Journey is a website documenting Apoorv Darshan's University of the People education: verified expenses, scholarships, milestones, transferred credits, courses taken at UoPeople and both Computer Science diplomas. It is useful to prospective students who want to see one real record of what the pathway cost. Historical personal results are not guarantees for future applicants.",
+    "I published my expenses, scholarships, transferred credits, courses and both Computer Science diplomas so prospective students can see how one degree pathway worked. Costs and credit decisions can vary by applicant.",
     "The site is static, built from a sanitized dataset in src/data.json. Confirmed spending is USD 581.89. The official transcript records 63 Coursera transfer credits, 27 Sophia transfer credits and 30 credits earned at UoPeople. Amounts show in US dollars by default and can be switched to any ECB reference currency, using live rates from Frankfurter with a saved snapshot as the offline fallback.",
     "Full transcripts, email bodies, address, date of birth, student identifiers and payment identifiers are not included. The site is a personal project and is not affiliated with or endorsed by the university. It is served as static assets by Cloudflare Workers."
   ],
@@ -36,5 +36,6 @@
       "label": "Website",
       "url": "https://uopeople.apoorvdarshan.com"
     }
-  ]
+  ],
+  "updated": "2026-12-18"
 }

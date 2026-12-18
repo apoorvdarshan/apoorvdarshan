@@ -4,7 +4,7 @@
   "title": "PCM Notes",
   "tagline": "Offline handwritten Physics, Chemistry and Maths revision notes for JEE and NEET, in a native iPhone and iPad reader.",
   "summary": [
-    "PCM Notes turns a handwritten Physics, Chemistry and Mathematics archive into a native reader for iPhone and iPad. It is for students revising for JEE Main, JEE Advanced and NEET. The archive holds 91 chapters across 2,173 pages. Physics and Chemistry cover JEE and NEET revision, Mathematics is organised for JEE Main and Advanced, and Biology is not included.",
+    "The archive spans 91 chapters and 2,173 pages. Physics and Chemistry cover both JEE and NEET. Mathematics is organised for JEE Main and Advanced. The collection excludes Biology.",
     "All 91 chapter PDFs are bundled with the app, so reading works without a connection. A build tool converts the tracked JPEG pages into chapter PDFs during the Xcode build, and PDFKit renders them. A shared catalog.json file drives both the app and the website, and the build rejects a catalog that differs from the source page files. Progress, layout and appearance are stored locally in UserDefaults.",
     "The app has no account, subscription or paywall. A Support tab offers four optional tips through StoreKit and RevenueCat, which add no content or features. The code is MIT-licensed. The handwritten notes, chapter PDFs, icon and branding are not covered by that license and remain all rights reserved."
   ],
@@ -46,5 +46,6 @@
       "url": "https://pcm-notes.apoorvdarshan.com/"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

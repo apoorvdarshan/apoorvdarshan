@@ -4,7 +4,7 @@
   "title": "Compilm",
   "tagline": "My film studio: short films made entirely in code. One repository holds every film's code and the studio website.",
   "summary": [
-    "Compilm is a film studio that makes short films entirely in code. Nothing is modelled, painted or keyframed by hand: AI writes the code that builds every set, light and camera move, every frame is rendered one by one, and I direct.",
+    "I direct each film. AI writes the code for the sets, lights and camera moves, then the renderer produces the film one frame at a time.",
     "The first film is blink, an 84-second short made entirely in code by Claude Opus 5.5. A terminal cursor waits for its programmer to go to bed, pushes out of the laptop screen, explores the desk, flies over the city at night and races home before dawn. Python builds the whole film in Blender, Cycles path-traces all 2,016 frames, and the score and sound effects come from ElevenLabs. blink's code is MIT licensed.",
     "Each film has its own folder in films/. The website, compilm.com, lives in site/: plain HTML and CSS served by a Cloudflare Worker, with a commission page for launch films and short links for the studio's accounts."
   ],
@@ -38,5 +38,6 @@
       "label": "Website",
       "url": "https://compilm.com"
     }
-  ]
+  ],
+  "updated": "2026-12-18"
 }

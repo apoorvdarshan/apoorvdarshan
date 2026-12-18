@@ -4,7 +4,7 @@
   "title": "Country Filter for X",
   "tagline": "Chrome extension that hides posts from countries or regions you pick in X's recommended Home feeds.",
   "summary": [
-    "Country Filter for X is a Manifest V3 Chrome extension for people who want to remove posts from chosen countries or regions in the recommended Home feeds on x.com and X Pro. It works in For You and selected topic tabs. The Following tab, notifications, opened conversations, profiles and search results are left untouched. The catalog covers 249 countries and areas across 10 regions.",
+    "Filtering applies to For You and selected topic tabs on x.com and X Pro. Following, notifications, open conversations, profiles and search results stay untouched. The catalogue covers 249 countries and areas across 10 regions.",
     "Detection combines several signals into a confidence score. The strongest is X's own \"Account based in\" value, fetched through the user's logged-in session. Fallbacks are the author's profile location, lists of known accounts, keywords in the post text and post language. A single keyword or language never hides a post, and competing countries are treated as ambiguous. Lookups are cached locally and nothing is sent to the developer.",
     "The extension is published on the Chrome Web Store and can also be loaded unpacked. It has no build-time dependencies. Account lookup depends on X's private web API, so it is best-effort and may need updates when X changes operation IDs or page structure."
   ],
@@ -42,5 +42,6 @@
       "url": "https://www.producthunt.com/products/country-filter-for-x-2"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

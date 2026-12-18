@@ -4,7 +4,7 @@
   "title": "Glow Agent",
   "tagline": "AI skin-care shopping agent: selfie skin analysis, a routine built from the scores, shade try-on and PayPal sandbox checkout.",
   "summary": [
-    "Glow Agent is a demo of an AI skin-care shopping agent. The user takes a selfie, and YouCam AI Skin Analysis scores 11 skin concerns and marks where each was found on the face. The agent then builds a morning and night routine from those scores, renders makeup shades on the user's own photo for comparison, and takes the bag to PayPal checkout in the same chat.",
+    "YouCam scores 11 skin concerns and marks them on your selfie. The demo turns those scores into morning and evening routines, then shows makeup shades on the same photo so you can compare them in chat.",
     "The front end is vanilla JavaScript with no build step, served by a Cloudflare Worker that handles the API routes. The routine comes from a deterministic recommender, not from the model. The agent is a tool-calling loop that works with any OpenAI-compatible chat API and can build routines, search products, run try-ons and fill the bag, but cannot pay. The server creates and captures the PayPal order and prices every line from its own catalog.",
     "It is a demo with limits. PayPal runs in sandbox only, so no real money moves, and the products are fictional. Daily per-IP and global quotas stored in KV cap YouCam and AI usage. Without an AI key the routine builder and shade matching still work from buttons. Photos go to YouCam for analysis and are not stored by Glow Agent."
   ],
@@ -39,5 +39,6 @@
       "url": "https://glow.apoorvdarshan.com"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

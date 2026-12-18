@@ -4,7 +4,7 @@
   "title": "Newest for YouTube",
   "tagline": "A Chrome extension that turns a YouTube search into a chronological, newest-first list of matching videos.",
   "summary": [
-    "Newest for YouTube is a Chrome extension that shows the results of a YouTube search in true chronological order, newest first. It is for people who want to see the most recent uploads matching a query. Results keep YouTube-style cards, so the page still looks like a normal search results page.",
+    "Results keep the familiar YouTube cards, so you can scan the latest uploads for a search term without switching to a separate site.",
     "The extension requests public video search results from the YouTube Data API v3 with type=video and order=date. The first API page holds the newest matching videos. Each user supplies their own Google Cloud API key, restricted to the YouTube Data API, through the extension popup. The key is stored in Chrome's local extension storage and is never part of the repository.",
     "It is an unpacked, personal-use extension loaded through Chrome's developer mode. It is not listed on the Chrome Web Store. YouTube Data API quota limits apply, and new uploads may take a short time to be indexed by YouTube before they appear."
   ],
@@ -30,5 +30,6 @@
       "url": "https://github.com/apoorvdarshan/newest-youtube-search"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

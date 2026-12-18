@@ -7,7 +7,7 @@
 
 export const CONTENT_UPDATED = '2026-12-07'
 // Last change to the hire, services, about and contact pages in this file.
-export const SITE_PAGES_UPDATED = '2026-12-12'
+export const SITE_PAGES_UPDATED = '2026-12-18'
 
 export const CONTACT = {
   email: 'apoorv@fud-ai.app',

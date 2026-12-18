@@ -4,6 +4,7 @@ import * as profile from './profileData.generated.json'
 import { linkedinExperience } from './linkedinExperience'
 import { linkedinEducation } from './linkedinEducation'
 import contentIndex from './contentIndex.generated.json'
+import { filterGroups, indexGroup } from './archiveSearch'
 import { SEO_BY_PATH, SOCIAL_IMAGE, canonicalUrl, structuredData } from './seo'
 
 const ROUTES = new Set(['/', '/experience', '/education', '/projects', '/open-source'])
@@ -347,6 +348,7 @@ function SiteVisitors() {
       <div className="container">
         <a className="footer-name" href="/">Apoorv Darshan</a>
         {FOOTER_LINKS.map(([href, text]) => <a key={href} href={href}>{text}</a>)}
+        <a className="back-top" href="#content">Back to top ↑</a>
         {visits !== null
           ? <p className="site-visitors">{new Intl.NumberFormat('en-US').format(visits)} {visits === 1 ? 'visitor' : 'visitors'}</p>
           : <p className="site-visitors site-visitors-pending" aria-hidden="true">0,000 visitors</p>}
@@ -639,6 +641,7 @@ function HomePage({ navigate }) {
       <section className="intro">
         <h1 className="visually-hidden">Apoorv Darshan</h1>
         <div className="intro-copy">
+          <div className="intro-role">Agentic Engineer · Open Source</div>
           <p className="intro-deck">{profile.intro.statement}</p>
           {INTRO_TOTALS.length > 0 && (
             <p className="intro-total">
@@ -726,20 +729,52 @@ function HomePage({ navigate }) {
   )
 }
 
-function ProjectsPage() {
-  const categories = [
-    { name: 'Mobile Apps', items: profile.apps },
-    { name: 'Games', items: profile.games },
-    { name: 'Chrome extensions', items: profile.extensions },
-    ...projectSectionGroups(),
-  ]
+const projectGroups = [
+  { name: 'Mobile Apps', items: profile.apps },
+  { name: 'Games', items: profile.games },
+  { name: 'Chrome extensions', items: profile.extensions },
+  ...projectSectionGroups(),
+  ...(profile.featured ? [{ name: 'Featured', items: [profile.featured] }] : []),
+].map(group => indexGroup(group, displayName, contentIndex.projectKeywords))
+const contributionGroups = [indexGroup({ name: '', items: profile.openSource }, displayName)]
+
+function ArchivePage({ projects = false }) {
+  const [query, setQuery] = useState('')
+  const field = useRef(null)
+  const groups = projects ? projectGroups : contributionGroups
+  const matches = filterGroups(groups, query)
+  const count = matches.reduce((total, group) => total + group.items.length, 0)
+  const label = projects ? 'project' : 'contribution'
+  const title = projects ? 'Projects' : 'Open source'
+  const clear = () => {
+    setQuery('')
+    field.current.focus()
+  }
   return (
     <>
-      <PageHeading title="Projects">{categories.reduce((total, section) => total + section.items.length, 0)} projects by category. Use ↗ to open a project directly.</PageHeading>
-      {categories.map((projectSection) => (
-        <section className="detail-section" id={sectionSlug(projectSection.name)} key={projectSection.name}>
-          <h2>{projectSection.name}</h2>
-          <DetailList items={projectSection.items} pages={contentIndex.projects} />
+      <section className="page-heading archive-heading">
+        <h1>{title}</h1>
+        <div role="search" className="archive-search">
+          <input type="search" ref={field} aria-label={`Search ${label}s`}
+            placeholder={projects ? 'Search projects, platforms or tools' : 'Search repositories or changes'}
+            value={query} onChange={event => setQuery(event.target.value)}
+            onKeyDown={event => { if (event.key === 'Escape') clear() }} />
+          {query && <button type="button" onClick={clear}>Clear</button>}
+        </div>
+        <p role="status">
+          {count ? `${count} ${label}${count === 1 ? '' : 's'}. ` : `No matching ${label}s. Try another search.`}
+          {count > 0 && (projects ? 'Use ↗ to open a project directly.' : 'Use ↗ to view the changes on GitHub.')}
+        </p>
+        {projects && matches.length > 1 && (
+          <nav className="category-links" aria-label="Project categories">
+            {matches.map(({ name }) => <a key={name} href={`#${sectionSlug(name)}`}>{name}</a>)}
+          </nav>
+        )}
+      </section>
+      {matches.map(({ name, items }) => (
+        <section className="detail-section" id={name ? sectionSlug(name) : undefined} key={name}>
+          {name && <h2>{name}</h2>}
+          <DetailList items={items} pages={projects ? contentIndex.projects : contentIndex.openSource} pageKey={projects ? 'name' : 'url'} />
         </section>
       ))}
     </>
@@ -763,17 +798,6 @@ function EducationPage() {
       <PageHeading title="Education">All {linkedinEducation.length} education entries from Apoorv’s LinkedIn profile.</PageHeading>
       <section className="detail-section">
         <EducationList />
-      </section>
-    </>
-  )
-}
-
-function OpenSourcePage() {
-  return (
-    <>
-      <PageHeading title="Open source">{profile.openSource.length} contributions. Use ↗ to view the changes on GitHub.</PageHeading>
-      <section className="detail-section">
-        <DetailList items={profile.openSource} pages={contentIndex.openSource} pageKey="url" />
       </section>
     </>
   )
@@ -864,8 +888,8 @@ function App({ initialPath }) {
   if (path === NOT_FOUND) page = <NotFoundPage navigate={navigate} />
   else if (path === '/experience') page = <ExperiencePage />
   else if (path === '/education') page = <EducationPage />
-  else if (path === '/projects') page = <ProjectsPage />
-  else if (path === '/open-source') page = <OpenSourcePage />
+  else if (path === '/projects') page = <ArchivePage projects />
+  else if (path === '/open-source') page = <ArchivePage />
   else page = <HomePage navigate={navigate} />
 
   return (

@@ -4,7 +4,7 @@
   "title": "OpenGraph Studio",
   "tagline": "Single-page browser tool for cropping, compressing, previewing and exporting Open Graph share cards at 1200 x 630.",
   "summary": [
-    "OpenGraph Studio is a single-page tool for designing, previewing and exporting Open Graph share cards. It is for anyone who sets link preview metadata on a site and wants to see the result before publishing. The user pastes a URL to load its existing tags and image, or drops in a JPG, PNG or WEBP, then crops the image and edits the title and description.",
+    "Paste a page URL to inspect its current tags and image, or drop in a JPG, PNG or WebP file. Adjust the crop, title and description to see how the link will look before publishing.",
     "The whole app is one index.html file of vanilla HTML, CSS and JavaScript, with no framework and no build step. Image work uses the Canvas API. An auto-compress button binary-searches for the highest quality that fits under 200 KB. URL fetching goes through a Cloudflare Worker that validates the address, blocks localhost, link-local and internal metadata hosts, applies a 10 second timeout and caches responses at the edge for five minutes.",
     "The page can also be opened directly from disk or hosted on any static host, in which case URL fetching falls back to public CORS proxies. A short roadmap is planned: safe-zone guides, saved presets and per-platform export sizes."
   ],
@@ -37,5 +37,6 @@
       "url": "https://opengraph.apoorvdarshan.com/"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

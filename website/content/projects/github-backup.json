@@ -4,7 +4,7 @@
   "title": "GitHub backup",
   "tagline": "Scheduled GitHub Actions job that mirrors every repository of a GitHub account to private GitLab projects and verifies them.",
   "summary": [
-    "GitHub backup makes private, cloud-only copies of all repositories owned by one GitHub account, including forks, archived and private repositories. Apoorv Darshan uses it for his own account. A daily GitHub Actions job copies each repository to its own private project on GitLab. No Mac, local cron or self-hosted runner is involved, and new repositories are discovered automatically.",
+    "I use this to back up my own account. The daily job picks up new repositories automatically, including forks, archived projects and private repositories. It runs entirely on GitHub Actions.",
     "All branches, tags, reachable history and Git LFS objects are copied, with original commit IDs and signatures preserved. Unchanged repositories are skipped and source code is never checked out or run. Refs are verified against GitHub after each write. Before a branch or tag is replaced, the old object is saved under a recovery tag, and leased pushes prevent overwriting concurrent changes. Destinations follow renames by stable GitHub repository ID.",
     "This is a Git-data backup, not a full account export: issues, pull request discussions, release assets, wikis and packages are not copied. A separate health workflow checks every six hours that the last successful backup is under 30 hours old. Deletions are mirrored only after GitHub confirms them, with a limit of 10 per run."
   ],
@@ -35,5 +35,6 @@
       "url": "https://github.com/apoorvdarshan/github-backup"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

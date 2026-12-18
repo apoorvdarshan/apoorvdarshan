@@ -4,7 +4,7 @@
   "title": "Gesture Keyboard",
   "tagline": "A browser-based virtual keyboard that lets you type by pointing your index finger at on-screen keys in front of a webcam.",
   "summary": [
-    "Gesture Keyboard is a virtual keyboard that runs in the browser and is operated with hand gestures in place of a physical keyboard. You point your index finger at keys shown on screen and the page registers the presses. Its intended uses are accessibility tools, virtual typing demos and gesture-based interface experiments.",
+    "The on-screen keys turn finger movements into key presses. The demo explores how someone could type without a physical keyboard.",
     "The page uses Google's MediaPipe Hands to track the index finger in real time from the webcam feed and to detect virtual key presses. The Canvas API draws the gesture visualization, and keys are highlighted on hover and press. It supports input from more than one hand. The project is frontend only, written in HTML, CSS and JavaScript, with no backend and no data tracking. The typed text can be downloaded as a .txt file, and the responsive layout works on desktop and mobile."
   ],
   "features": [
@@ -35,5 +35,6 @@
       "url": "https://gesture-keyboard.apoorvdarshan.com"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }

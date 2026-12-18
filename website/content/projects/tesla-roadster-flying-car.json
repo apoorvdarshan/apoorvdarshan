@@ -4,7 +4,7 @@
   "title": "Tesla Roadster Flying Car",
   "tagline": "A fully scripted Blender scene of a stylised Roadster riding a suction ramp, launching and kick-flipping.",
   "summary": [
-    "This project is a procedurally generated Blender scene that recreates the spirit of the Tesla and SpaceX flying-car demo at McGregor, Texas. A stylised electric hypercar rides a curved suction ramp, goes upside down, launches on compressed-air thrusters, kick-flips in mid-air and lands. It is a fan-made concept render, not an official product visual, and not a licensed CAD replica of the real car.",
+    "The car goes upside down on the ramp, fires compressed-air thrusters and lands after a mid-air flip. The scene is a fan concept inspired by the Tesla and SpaceX demonstration in McGregor, Texas. It uses a stylised model without official CAD data.",
     "Everything comes from one Python script with no manual modelling, so re-running it rebuilds the identical scene. The car is a lofted superellipse hull with boolean-cut wheel arches and separate canopy, aero, wheel and thruster parts. The flight is computed: launch velocity is the tangent to the ramp at the exit angle, the arc follows ballistic motion under gravity, and the landing time is solved analytically.",
     "The repository includes the editable .blend file, a 2560 by 1440 hero poster, an animation of about 8 seconds and a studio render of the car. The script targets Blender 5.2 with Cycles and has stages for the studio still, a fast preview, the poster and the animation."
   ],
@@ -32,5 +32,6 @@
       "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "updated": "2026-12-18"
 }
