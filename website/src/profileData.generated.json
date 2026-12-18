@@ -193,7 +193,7 @@
       "status": "",
       "marker": "💻",
       "starBadgeUrl": "",
-      "downloads": "400+",
+      "downloads": "500+",
       "metric": "downloads",
       "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
     },
@@ -261,7 +261,7 @@
       "status": "",
       "marker": "✉️",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
-      "downloads": "1K+",
+      "downloads": "2K+",
       "metric": "downloads",
       "siteVisits": "900+",
       "starCount": "6",
@@ -310,7 +310,7 @@
       "status": "",
       "marker": "📊",
       "starBadgeUrl": "",
-      "downloads": "5",
+      "downloads": "6",
       "metric": "downloads",
       "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
       "logoKind": "mask"
@@ -322,7 +322,7 @@
       "status": "",
       "marker": "🪱",
       "starBadgeUrl": "",
-      "downloads": "5",
+      "downloads": "6",
       "metric": "downloads"
     },
     {
@@ -783,7 +783,7 @@
           "status": "",
           "marker": "💻",
           "starBadgeUrl": "",
-          "downloads": "400+",
+          "downloads": "500+",
           "metric": "downloads",
           "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
         },
@@ -856,7 +856,7 @@
           "status": "",
           "marker": "✉️",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
-          "downloads": "1K+",
+          "downloads": "2K+",
           "metric": "downloads",
           "siteVisits": "900+",
           "starCount": "6",
@@ -905,7 +905,7 @@
           "status": "",
           "marker": "📊",
           "starBadgeUrl": "",
-          "downloads": "5",
+          "downloads": "6",
           "metric": "downloads",
           "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
           "logoKind": "mask"
@@ -917,7 +917,7 @@
           "status": "",
           "marker": "🪱",
           "starBadgeUrl": "",
-          "downloads": "5",
+          "downloads": "6",
           "metric": "downloads"
         },
         {
@@ -2271,7 +2271,7 @@
       "status": "",
       "marker": "🧹",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
-      "starCount": "969",
+      "starCount": "970",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
     },
     {
@@ -2615,7 +2615,7 @@
       "status": "",
       "marker": "🍎",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
-      "starCount": "50",
+      "starCount": "51",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
     {
@@ -2649,7 +2649,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=efd9419654",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=2686055229",
   "uses": {
     "hardware": [
       {
@@ -3211,7 +3211,7 @@
     }
   },
   "snake": {
-    "version": "efd9419654",
+    "version": "2686055229",
     "width": 880,
     "height": 176
   }

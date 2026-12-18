@@ -39,7 +39,7 @@
 <li>🖼️ <strong><a href="https://github.com/apoorvdarshan/opencode-extension">OpenCode Extension</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Generate and edit images or switch models automatically on rate limits</li>
 <li>🪂 <strong><a href="https://github.com/apoorvdarshan/opencode-fallback-chains">opencode-fallback-chains</a></strong> <img alt="Downloads: 200+" src="https://apoorvdarshan.com/badges/downloads/v1/200%2B.svg"> - Per-provider fallback model chains for OpenCode when a model hits a limit</li>
 <li>🔔 <strong><a href="https://github.com/apoorvdarshan/opencode-rex">opencode-rex</a></strong> - Done and error status for Rex notifications and clean tab titles for OpenCode in Rex</li>
-<li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 400+" src="https://apoorvdarshan.com/badges/downloads/v1/400%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
+<li>💻 <strong><a href="https://github.com/apoorvdarshan/dot-bridge">dot-bridge</a></strong> <img alt="Downloads: 500+" src="https://apoorvdarshan.com/badges/downloads/v1/500%2B.svg"> - Connect ChatGPT dots to your Mac through MCP</li>
 <li>📬 <strong><a href="https://github.com/apoorvdarshan/fud-mail">fud-mail</a></strong> - Multi-account Gmail MCP for Codex, Claude Code, and OpenCode</li>
 <li>🌙 <strong><a href="https://github.com/apoorvdarshan/macbook-24x7-agents">macbook-24x7-agents</a></strong> - Run agents with the lid closed and display off; reversible</li>
 <li>🤝 <strong><a href="https://github.com/apoorvdarshan/linkedin-connection-sender">linkedin-connection-sender</a></strong> - Send requests by country/role at a human pace</li>
@@ -51,13 +51,13 @@
 ## Apps & Utilities
 <ul>
 <li>🗝️ <strong><a href="https://github.com/apoorvdarshan/cipher-hunt">cipher-hunt</a></strong> - Rust solver and tools for reading unsolved historical ciphers</li>
-<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&amp;v=4"> <img alt="Downloads: 1K+" src="https://apoorvdarshan.com/badges/downloads/v1/1K%2B.svg"> <img alt="Site visits: 900+" src="https://apoorvdarshan.com/badges/site-visits/v1/900%2B.svg"> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
+<li>✉️ <strong><a href="https://github.com/apoorvdarshan/coincide">coincide</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&amp;v=4"> <img alt="Downloads: 2K+" src="https://apoorvdarshan.com/badges/downloads/v1/2K%2B.svg"> <img alt="Site visits: 900+" src="https://apoorvdarshan.com/badges/site-visits/v1/900%2B.svg"> - AI spam filter for Apple Mail: on-device, local models or your own key</li>
 <li>🦊 <strong><a href="https://github.com/apoorvdarshan/job-calendar">job-calendar</a></strong> - Local calendar of job applications, founder messages and follow-ups</li>
 <li>🗓️ <strong><a href="https://github.com/apoorvdarshan/marketing-calendar">marketing-calendar</a></strong> - Local calendar of scheduled marketing posts with previews and status</li>
 <li>🚀 <strong><a href="https://github.com/apoorvdarshan/store-release">store-release</a></strong> <img alt="Downloads: 2K+" src="https://apoorvdarshan.com/badges/downloads/v1/2K%2B.svg"> - Ship iOS and Android apps to the stores with GitHub Actions</li>
 <li>💾 <strong><a href="https://github.com/apoorvdarshan/github-backup">github-backup</a></strong> - Daily GitHub backups to private GitLab with integrity checks</li>
-<li>📊 <strong><a href="https://github.com/apoorvdarshan/lithosai-bar">lithosai-bar</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - LithosAI balance, daily usage, and model spend in the macOS menu bar</li>
-<li>🪱 <strong><a href="https://github.com/apoorvdarshan/DesktopWorm">DesktopWorm</a></strong> <img alt="Downloads: 5" src="https://apoorvdarshan.com/badges/downloads/v1/5.svg"> - macOS C. elegans simulation using the OpenWorm c302 connectome</li>
+<li>📊 <strong><a href="https://github.com/apoorvdarshan/lithosai-bar">lithosai-bar</a></strong> <img alt="Downloads: 6" src="https://apoorvdarshan.com/badges/downloads/v1/6.svg"> - LithosAI balance, daily usage, and model spend in the macOS menu bar</li>
+<li>🪱 <strong><a href="https://github.com/apoorvdarshan/DesktopWorm">DesktopWorm</a></strong> <img alt="Downloads: 6" src="https://apoorvdarshan.com/badges/downloads/v1/6.svg"> - macOS C. elegans simulation using the OpenWorm c302 connectome</li>
 <li>🍪 <strong><a href="https://github.com/apoorvdarshan/browser-cookie-bridge">browser-cookie-bridge</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&amp;v=4"> <img alt="Downloads: 4K+" src="https://apoorvdarshan.com/badges/downloads/v1/4K%2B.svg"> <img alt="Site visits: 60+" src="https://apoorvdarshan.com/badges/site-visits/v1/60%2B.svg"> - Transfer local Chromium sessions to Codex on macOS</li>
 <li>⚓ <strong><a href="https://github.com/apoorvdarshan/hash-harbor">hash-harbor</a></strong> <img alt="Downloads: 900+" src="https://apoorvdarshan.com/badges/downloads/v1/900%2B.svg"> - Local torrent streamer/downloader with a browser UI</li>
 
@@ -284,8 +284,8 @@
 
 <a href="https://github.com/apoorvdarshan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=efd9419654" />
-    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=efd9419654" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=2686055229" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=2686055229" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
   </picture>
 </a>
 

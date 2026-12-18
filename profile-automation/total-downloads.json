@@ -1,22 +1,22 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 49534,
+  "total": 49805,
   "badge": "49K+",
   "projects_counted": 21,
-  "updated_on": "2026-12-17",
+  "updated_on": "2026-12-18",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 20399,
+      "downloads": 20504,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 5774,
+      "downloads": 5776,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -28,37 +28,37 @@
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 4848,
+      "downloads": 4853,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "store-release",
       "link": "https://github.com/apoorvdarshan/store-release",
-      "downloads": 2776,
+      "downloads": 2814,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 1993,
+      "downloads": 2034,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
-      "downloads": 1680,
+      "downloads": 1688,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1532,
+      "downloads": 1557,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "streaming-autopause",
       "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1385,
+      "downloads": 1410,
       "source": "Chrome Web Store installs"
     },
     {
@@ -70,7 +70,7 @@
     {
       "name": "scowld",
       "link": "https://github.com/apoorvdarshan/scowld",
-      "downloads": 964,
+      "downloads": 973,
       "source": "App Store first-time downloads"
     },
     {
@@ -82,7 +82,7 @@
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 499,
+      "downloads": 505,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -94,7 +94,7 @@
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 229,
+      "downloads": 232,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -106,7 +106,7 @@
     {
       "name": "pcm-notes",
       "link": "https://github.com/apoorvdarshan/pcm-notes",
-      "downloads": 135,
+      "downloads": 136,
       "source": "App Store first-time downloads"
     },
     {
@@ -118,19 +118,19 @@
     {
       "name": "Last Bus to Bellwick",
       "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 10,
+      "downloads": 11,
       "source": "itch.io downloads + Google Play first-time downloads"
     },
     {
       "name": "DesktopWorm",
       "link": "https://github.com/apoorvdarshan/DesktopWorm",
-      "downloads": 5,
+      "downloads": 6,
       "source": "GitHub release downloads"
     },
     {
       "name": "lithosai-bar",
       "link": "https://github.com/apoorvdarshan/lithosai-bar",
-      "downloads": 5,
+      "downloads": 6,
       "source": "GitHub release downloads"
     }
   ]
