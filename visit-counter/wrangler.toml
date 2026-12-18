@@ -1,6 +1,6 @@
 name = "visit-counter"
 account_id = "9e5adbe3da178e02dbb5b3c27ac1c761"
-main = "src/index.js"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
 preview_urls = false

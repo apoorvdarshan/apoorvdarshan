@@ -129,6 +129,14 @@ const HEADERS = {
   'x-content-type-options': 'nosniff',
 }
 
+// Crawlers can run the site's JavaScript with fresh storage on every page.
+// Cloudflare's verified bot flag is only available on some plans.
+function automated(request, agent) {
+  return request.cf?.botManagement?.verifiedBot === true || !agent.trim()
+    || /bot\b|spider|crawl|slurp|meta-(?:webindexer|externalagent|externalfetcher)|facebookexternalhit|googleother|google-inspectiontool|playstore-google|amazon-quick-on-behalf-of/i.test(agent)
+    || /headlesschrome|lighthouse|pagespeed|siteownervisitorcheck|^(?:curl|wget|python-requests|go-http-client|node-fetch|undici)\b/i.test(agent)
+}
+
 function reply(body, status, extra = {}) {
   return new Response(body === null ? null : JSON.stringify(body), { status, headers: { ...HEADERS, ...extra } })
 }
@@ -201,10 +209,12 @@ export default {
     if (request.method === 'POST' && site !== undefined) {
       if (!allowed) return reply({ error: 'forbidden' }, 403)
       const ip = request.headers.get('cf-connecting-ip') || ''
-      const agent = (request.headers.get('user-agent') || '').slice(0, 512)
-      const response = await counter.fetch('https://counter/visit', {
-        method: 'POST', body: JSON.stringify({ site, client: `${ip}\n${agent}` }),
-      })
+      const agent = request.headers.get('user-agent') || ''
+      const response = automated(request, agent)
+        ? await counter.fetch('https://counter/counts')
+        : await counter.fetch('https://counter/visit', {
+            method: 'POST', body: JSON.stringify({ site, client: `${ip}\n${agent.slice(0, 512)}` }),
+          })
       const { counts } = await response.json()
       return reply({ site, visits: SITES[site].start + (counts[site] || 0) }, 200,
         { 'access-control-allow-origin': origin, vary: 'Origin' })

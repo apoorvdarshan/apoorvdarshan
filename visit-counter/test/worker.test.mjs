@@ -106,6 +106,44 @@ test('a browser counts once every six hours per site, from that site only', asyn
   assert.equal((await (await call(env, '/v1/inkwind')).json()).visits, start + 4, 'GET never counts')
 })
 
+test('automated visits read the current total without writing or reserving a browser slot', async () => {
+  const { env, db } = setup()
+  const site = 'inkwind'
+  const agents = [
+    'Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1)',
+    'Mozilla/5.0 (compatible; Googlebot/2.1)', 'Applebot/0.1', 'OAI-SearchBot/1.0',
+    'Bingbot/2.0', 'facebookexternalhit/1.1', 'Mozilla/5.0 HeadlessChrome/159.0',
+    'Mozilla/5.0 Chrome-Lighthouse', 'SiteOwnerVisitorCheck/1.0', 'curl/8.0', '',
+  ]
+  for (const agent of agents) {
+    const response = await visit(env, site, { agent })
+    assert.equal(response.headers.get('access-control-allow-origin'), SITES[site].origins[0])
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    assert.equal((await response.json()).visits, SITES[site].start, agent)
+  }
+  assert.equal((await visit(env, site, { agent: 'Googlebot', origin: 'https://example.org' })).status, 403)
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recent').get().n, 0)
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM counts').get().n, 0)
+})
+
+test('every site counts a new browser once and serves later changes on reload', async () => {
+  const { env } = setup()
+  const desktop = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/159.0.0.0 Safari/537.36'
+  const mobile = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'
+  for (const [site, { start, origins }] of Object.entries(SITES)) {
+    const read = async () => (await (await call(env, `/v1/${site}`)).json()).visits
+    const post = async (agent, origin) => (await (await visit(env, site, { agent, origin })).json()).visits
+    assert.equal(await read(), start, site)
+    assert.equal(await post('meta-webindexer/1.1', origins[0]), start, site)
+    for (const origin of origins) assert.equal(await post(desktop, origin), start + 1, site)
+    assert.equal(await post(desktop, origins[0]), start + 1, site)
+    assert.equal(await read(), start + 1, site)
+    assert.equal(await post(mobile, origins[0]), start + 2, site)
+    assert.equal(await post('Applebot/0.1', origins[0]), start + 2, site)
+    assert.equal(await read(), start + 2, site)
+  }
+})
+
 test('POST from any other origin is refused and counts nothing', async () => {
   const { env } = setup()
   for (const origin of [undefined, 'https://evil.example', 'https://nornlore.apoorvdarshan.com', 'null',
