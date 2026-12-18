@@ -19,6 +19,8 @@ explicitly narrower. Keep curated ordering, concise one-line descriptions,
 verified links/metrics, and the resume header unchanged. Connect, What I Use,
 and Agent Setup edits normally affect only README and website.
 
+Whenever a project launches on a new platform or distribution channel, update its descriptions across GitHub, website and résumé, and add the new download source to automation without double-counting.
+
 From the root: npm ci; npm --prefix website ci; npm run sync-profile; inspect
 the generated diff; npm run build; commit/push authorized changes; npm run deploy.
 Local README and star snapshots are used by default. The existing domain and
