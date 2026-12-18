@@ -341,9 +341,6 @@ export function parseReadme(readme) {
   const totalSiteVisits = beforeApps.match(/<img alt="Total site visits: ([^"]+)"/)?.[1] ?? ''
   const activitySection = section(readme, '## GitHub Activity', '## What I Use')
   const activityImage = activitySection.match(/<img src="([^"]+)"/)?.[1] ?? ''
-  const philosophySection = section(readme, '### Philosophy')
-  const philosophy = philosophySection.split('\n').find((line) => line.startsWith('> '))?.slice(2) ?? ''
-  const randomFactsPart = philosophySection.split('<summary>Random Facts</summary>')[1]?.split('</details>')[0] ?? ''
 
   return {
     source: {
@@ -380,9 +377,7 @@ export function parseReadme(readme) {
     books: htmlEntries(readme, '## Reading', '## Resume')
       .map(({ name, url, description, status }) => ({ name, url, description, status })),
     connect: badgeLinks(section(readme, '## Connect', '### Recognition')),
-    recognition: markdownBullets(section(readme, '### Recognition', '### Philosophy')),
-    philosophy: plainText(philosophy),
-    randomFacts: markdownBullets(randomFactsPart),
+    recognition: markdownBullets(section(readme, '### Recognition', '## Repository maintenance')),
   }
 }
 

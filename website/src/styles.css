@@ -241,9 +241,6 @@ h3 { margin: 0 0 .6em; font-size: 1.05em; font-weight: 600; line-height: 1.2; }
 .resume-links li { padding-left: 0; }
 .resume-links li::before { content: none; }
 blockquote { margin: 0; padding: 0; font-style: italic; }
-.random-facts summary { width: fit-content; cursor: pointer; font-size: 1.2em; font-weight: 600; line-height: 1.2; }
-.random-facts summary::marker { font-size: .72em; }
-.random-facts .bullet-list { margin-top: .8em; }
 .page-enter { animation: page-enter .28s ease both; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .entry-out { position: relative; z-index: 1; margin-right: .3em; color: var(--secondary); font-size: .72em; text-decoration: none; }
@@ -508,7 +505,6 @@ main article > section:has(> h2) > h2::before { content: counter(sec, decimal-le
   .after-list a, .resume-link { min-height: 44px; padding: 0 1.2em; font-size: .74em; }
   .crumbs { font-size: .74em; }
   .crumbs a { display: inline-block; padding: .55em 0; }
-  .random-facts summary { padding: .3em 0; }
 
   /* Footer: a two-column list of links, each a full-height row. */
   .site-footer { padding: 2rem 0 calc(2.2rem + env(safe-area-inset-bottom)); font-size: .82em; }

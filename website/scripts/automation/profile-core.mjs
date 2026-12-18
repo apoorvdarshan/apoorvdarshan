@@ -7,6 +7,8 @@ export const AUTHOR = 'apoorvdarshan'
 const START = '### Open Source Contributions\n'
 const END = '## GitHub Activity\n'
 const STAR = /\s*<img alt="Stars" src="[^"]*">/g
+// Only strip legacy linked credits. Parentheses in PR titles and authored-commit notes are content.
+const LINKED_CREDIT = /\s+\((?:by|merged by)\s+<a\b.*\)$/
 export const escapeHtml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 export const plain = htmlText
 export function boundaries(readme) {
@@ -117,6 +119,7 @@ export function updateReadme(readme, pulls, stars, previous = null, renames = {}
   const changes = []
   const warnings = []
   const rows = entries(readme).map(row => {
+    row.html = row.html.replace(LINKED_CREDIT, '')
     const repo = currentName(row.repo, renames)
     if (repo === row.repo) return row
     changes.push(`Renamed ${row.repo} to ${repo}`)
@@ -151,9 +154,8 @@ export function updateReadme(readme, pulls, stars, previous = null, renames = {}
       row.html = row.html.replace(/(<strong><a href=")[^"]+(">)/, `$1${href}$2`)
       const separator = row.html.indexOf(' - ')
       assert(separator >= 0, `Contribution description missing for ${row.repo}`)
-      const attribution = row.html.slice(separator).match(/\s+\((?:by|merged by)\s+<a\b[\s\S]*\)$/)?.[0] ?? ''
-      row.autoDescription = recentDescription(prs, 90 - [...plain(attribution)].length)
-      row.html = row.html.slice(0,separator) + ' - ' + escapeHtml(row.autoDescription) + attribution
+      row.autoDescription = recentDescription(prs)
+      row.html = row.html.slice(0,separator) + ' - ' + escapeHtml(row.autoDescription)
       if (row.html !== old) changes.push(`Updated ${row.repo}: ${prs.length} merged PRs and recent descriptions`)
     }
   }
@@ -190,7 +192,7 @@ export const texEscape = (s) => s.replace(/[\\{}$&#_%~^]/g, c => ({'\\':'\\textb
 export function readmeDescription(html) {
   const separator = html.indexOf(' - ')
   assert(separator >= 0, 'Contribution description missing')
-  const text = html.slice(separator + 3).replace(/\s+\((?:by|merged by)\s+<a\b[\s\S]*\)$/, '')
+  const text = html.slice(separator + 3).replace(LINKED_CREDIT, '')
   return plain(text).trim()
 }
 export function updateResume(source, rows, stars, renames = {}) {

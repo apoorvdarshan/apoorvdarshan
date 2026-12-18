@@ -183,12 +183,13 @@ test('long summaries keep the two newest titles inside the one-line budget',()=>
   assert(withShort.includes('Login; 😀'))
   assert(!withShort.includes('\uFFFD'))
 })
-test('brand attribution survives description replacement and counts toward the limit',()=>{
+test('refresh removes trailing linked credits from both curated and generated descriptions',()=>{
   const attribution=' (by <a href="https://github.com/org"><img alt="Brand" src="brand.svg"></a>)'
-  const before=readme([['org/r','old wording'+attribution]])
-  const stars={'apoorvdarshan/app':0,'org/r':1}
+  const before=readme([['org/r','old wording'+attribution],['org/s','Keep (by design) (merged by <a href="https://github.com/name">@name</a>)']])
+  const stars={'apoorvdarshan/app':0,'org/r':1,'org/s':2}
   const first=updateReadme(before,[pr('org/r',1),pr('org/r',2,{title:'feat: A new feature'})],stars)
-  assert(first.readme.includes(attribution))
+  assert(!first.readme.includes(attribution))
+  assert(first.readme.includes('Keep (by design)</div>'))
   assert(first.readme.includes('A new feature; Correct &lt;script&gt; &amp; $value'))
   assert(!first.readme.includes('old wording'))
   assert.equal(updateReadme(first.readme,[pr('org/r',1),pr('org/r',2,{title:'feat: A new feature'})],stars,first.state).readme,first.readme)

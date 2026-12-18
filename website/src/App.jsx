@@ -541,17 +541,6 @@ function ReadmeDetails() {
         <ul className="bullet-list">{profile.recognition.map((item) => <li key={item}>{typeset(item)}</li>)}</ul>
       </section>
 
-      <section>
-        <h2>Philosophy</h2>
-        <blockquote>{typeset(profile.philosophy)}</blockquote>
-      </section>
-
-      <section className="random-facts">
-        <details>
-          <summary>Random facts</summary>
-          <ul className="bullet-list">{profile.randomFacts.map((item) => <li key={item}>{typeset(item)}</li>)}</ul>
-        </details>
-      </section>
     </>
   )
 }

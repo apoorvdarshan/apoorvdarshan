@@ -1279,7 +1279,7 @@
     {
       "name": "tensorflow",
       "url": "https://github.com/tensorflow/tensorflow/pull/110665",
-      "description": "fix: resource misclassification for unsorted read-only inputs (by TensorFlow)",
+      "description": "fix: resource misclassification for unsorted read-only inputs",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=4",
       "starCount": "200k",
@@ -1288,7 +1288,7 @@
     {
       "name": "flutter",
       "url": "https://github.com/flutter/flutter/pull/182546",
-      "description": "remove material imports from navigator and overlay tests (by Flutter)",
+      "description": "remove material imports from navigator and overlay tests",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=flutter/flutter&v=4",
       "starCount": "182k",
@@ -1308,7 +1308,7 @@
     {
       "name": "kubernetes",
       "url": "https://github.com/kubernetes/kubernetes/pull/137095",
-      "description": "migrate SignerName to declarative validation (by Kubernetes)",
+      "description": "migrate SignerName to declarative validation",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=kubernetes/kubernetes&v=4",
       "starCount": "128k",
@@ -1326,7 +1326,7 @@
     {
       "name": "svelte",
       "url": "https://github.com/sveltejs/svelte/pull/17745",
-      "description": "fix: keep select.__value current when effect is deferred (by Svelte)",
+      "description": "fix: keep select.__value current when effect is deferred",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=sveltejs/svelte&v=4",
       "starCount": "90k",
@@ -1335,7 +1335,7 @@
     {
       "name": "laravel",
       "url": "https://github.com/laravel/laravel/pull/6755",
-      "description": "add APP_NAME fallback in mail config (merged by @taylorotwell, creator of Laravel)",
+      "description": "add APP_NAME fallback in mail config",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=laravel/laravel&v=4",
       "starCount": "86k",
@@ -1345,7 +1345,7 @@
     {
       "name": "spring-boot",
       "url": "https://github.com/spring-projects/spring-boot/pull/49261",
-      "description": "fix: align TestRestTemplate cookie handling with RestTemplate (by Spring)",
+      "description": "fix: align TestRestTemplate cookie handling with RestTemplate",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spring-projects/spring-boot&v=4",
       "starCount": "82k",
@@ -1363,7 +1363,7 @@
     {
       "name": "jquery",
       "url": "https://github.com/jquery/jquery/pull/5775",
-      "description": "fix: use createElementNS for XSLT documents (by jQuery)",
+      "description": "fix: use createElementNS for XSLT documents",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jquery/jquery&v=4",
       "starCount": "60k",
@@ -1390,7 +1390,7 @@
     {
       "name": "pandas",
       "url": "https://github.com/pandas-dev/pandas/pull/66117",
-      "description": "fix: interpolate leaving NAs unfilled for pyarrow dtypes (by pandas)",
+      "description": "fix: interpolate leaving NAs unfilled for pyarrow dtypes",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pandas-dev/pandas&v=4",
       "starCount": "51k",
@@ -1399,7 +1399,7 @@
     {
       "name": "julia",
       "url": "https://github.com/JuliaLang/julia/pull/61054",
-      "description": "fix: quote Symbol values in @test failure output (by Julia)",
+      "description": "fix: quote Symbol values in @test failure output",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=JuliaLang/julia&v=4",
       "starCount": "49k",
@@ -1418,7 +1418,7 @@
     {
       "name": "zx",
       "url": "https://github.com/google/zx/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
-      "description": "2 merged PRs: improve error handling for…; provide clear error when cwd… (by Google)",
+      "description": "2 merged PRs: improve error handling for…; provide clear error when cwd…",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=google/zx&v=4",
       "starCount": "46k",
@@ -1454,7 +1454,7 @@
     {
       "name": "CodexBar",
       "url": "https://github.com/steipete/CodexBar/pull/344/commits",
-      "description": "fix: region-specific API endpoint for MiniMax (by @steipete, 🦞 OpenClaw)",
+      "description": "fix: region-specific API endpoint for MiniMax",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=steipete/CodexBar&v=4",
       "starCount": "24k",
@@ -1463,7 +1463,7 @@
     {
       "name": "core",
       "url": "https://github.com/dotnet/core/pull/10349",
-      "description": "add F# release notes for .NET 11 Preview 3 (by .NET)",
+      "description": "add F# release notes for .NET 11 Preview 3",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/core&v=4",
       "starCount": "22k",
@@ -1483,7 +1483,7 @@
     {
       "name": "luigi",
       "url": "https://github.com/spotify/luigi/pull/3410",
-      "description": "Replace deprecated utcfromtimestamp() calls (by Spotify)",
+      "description": "Replace deprecated utcfromtimestamp() calls",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=spotify/luigi&v=4",
       "starCount": "19k",
@@ -1492,7 +1492,7 @@
     {
       "name": "runtime",
       "url": "https://github.com/dotnet/runtime/pull/124498",
-      "description": "fix: fractional-token AttemptAcquire(0) behavior (by .NET)",
+      "description": "fix: fractional-token AttemptAcquire(0) behavior",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/runtime&v=4",
       "starCount": "19k",
@@ -1530,7 +1530,7 @@
     {
       "name": "react-spectrum",
       "url": "https://github.com/adobe/react-spectrum/pull/9678",
-      "description": "Fix setLocalTimeZone timezone conversion (by Adobe)",
+      "description": "Fix setLocalTimeZone timezone conversion",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adobe/react-spectrum&v=4",
       "starCount": "16k",
@@ -1558,7 +1558,7 @@
     {
       "name": "jupyterlab",
       "url": "https://github.com/jupyterlab/jupyterlab/pull/18530",
-      "description": "fix: theme settings in non-English locales (by Jupyter)",
+      "description": "fix: theme settings in non-English locales",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jupyterlab/jupyterlab&v=4",
       "starCount": "15k",
@@ -1631,7 +1631,7 @@
     {
       "name": "clawhub",
       "url": "https://github.com/openclaw/clawhub/pull/421",
-      "description": "Fix 429 Retry-After delay (by @steipete, 🦞 OpenClaw)",
+      "description": "Fix 429 Retry-After delay",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=openclaw/clawhub&v=4",
       "starCount": "9.6k",
@@ -1843,7 +1843,7 @@
     {
       "name": "fsharp",
       "url": "https://github.com/dotnet/fsharp/pull/19317",
-      "description": "fix: Seq.empty serializer rendering (by .NET)",
+      "description": "fix: Seq.empty serializer rendering",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/fsharp&v=4",
       "starCount": "4.4k",
@@ -2343,7 +2343,7 @@
     {
       "name": "docs-desktop",
       "url": "https://github.com/dotnet/docs-desktop/pull/2197",
-      "description": "fix: MD001 heading violations in WinForms docs (by .NET)",
+      "description": "fix: MD001 heading violations in WinForms docs",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=4",
       "starCount": "242",
@@ -2909,13 +2909,6 @@
     "JEE 2023 - Ranked in top 1.5% candidates",
     "Certificate of Merit - Top 0.1% nationally in Social Science Class 10, CBSE",
     "Indian Olympiad Qualifier in Mathematics (IOQM) qualified + Regional Mathematical Olympiad (RMO) appeared - Among top 300 candidates at state level"
-  ],
-  "philosophy": "\"Be alone, that is the secret of invention; be alone, that is when ideas are born.\" - Nikola Tesla",
-  "randomFacts": [
-    "Turns out electrons are probability clouds until observed",
-    "Mathematics, physics, and electronics keep me curious",
-    "Linux > Apple > Windows, no debate",
-    "Hit the gym when I'm not at the keyboard"
   ],
   "orgIcons": {
     "allen": {
