@@ -91,19 +91,30 @@ class ItchDownloadsTest(unittest.TestCase):
         config = json.loads(itch.CONFIG.read_text())
         self.assertTrue(config['games'])
         for item in config['games']:
-            self.assertEqual(set(item) - {'android_package'}, {'name', 'game_id', 'page', 'link'})
+            self.assertEqual(set(item) - {'android_package', 'ios_app_id'}, {'name', 'game_id', 'page', 'link'})
             self.assertIs(type(item['game_id']), int)
             self.assertTrue(item['page'].startswith('https://apoorvdarshan.itch.io/'))
 
-    def test_android_installs_are_added_to_the_badge(self):
+    def test_game_combines_only_first_time_store_downloads_once(self):
         item = {**ITEM, 'android_package': 'com.example.game'}
         row = {'name': 'Example Game', 'downloads': 3}
         android = {'apps': {'com.example.game': {'first_time': 8, 'as_of': '2026-12-02'}}}
-        combined = itch.with_android(row, item, android)
+        combined = itch.with_stores(row, item, android, {})
         self.assertEqual((combined['display_total'], combined['badge'], combined['android_first_time']), (11, '10+', 8))
-        self.assertEqual(itch.with_android(row, ITEM, {})['badge'], '3')
+        self.assertEqual(itch.with_stores(row, ITEM, {}, {})['badge'], '3')
         with self.assertRaises(ValueError):
-            itch.with_android(row, item, {'apps': {}})
+            itch.with_stores(row, item, {'apps': {}}, {})
+        item['ios_app_id'] = '42'
+        pending = itch.with_stores(row, item, android, {'pending': {'42': item['name']}})
+        self.assertEqual(pending['display_total'], 11)
+        self.assertNotIn('ios_first_time', pending)
+        ios = {'apps': {'42': {'name': item['name'], 'first_time': 9, 'redownload': 7, 'as_of': '2026-12-01'}}}
+        ready = itch.with_stores(pending, item, android, ios)
+        self.assertEqual((ready['display_total'], ready['badge'], ready['ios_first_time']), (20, '20+', 9))
+        self.assertNotIn('ios_pending', ready)
+        self.assertEqual(itch.with_stores(ready, item, android, ios), ready)
+        with self.assertRaises(ValueError):
+            itch.with_stores(ready, item, android, {})
 
     def run_main(self, root, text, today=TODAY, force='false', key='secret-key'):
         env = {'PROFILE_README_PATH': str(root / 'README.md'), 'PROFILE_RESUME_PATH': str(root / 'resume.tex'),

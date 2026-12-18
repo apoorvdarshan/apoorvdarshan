@@ -124,6 +124,25 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(ios.totals(result, '2026-10-09')['first_time'], 102)
         self.assertEqual(result['imported_snapshots'], ['snapshot'])
 
+    def test_game_waits_for_launch_history_then_merges_overlapping_days_once(self):
+        app = state()
+        app.update(history_start=None, baseline={'through': '2025-12-31', 'counts': ios.zero()},
+                   checked_on='2026-10-10')
+        configs = [{'id': '123', 'name': 'Game'}]
+        today = date(2026, 10, 11)
+        def publish(row):
+            return ios.publish_snapshot({'apps': {'123': row}}, configs, '2026-10-09', today)
+        client = FakeClient(historical=True)
+        listing = client.listing
+        with patch.object(client, 'listing', side_effect=lambda path: [] if path.startswith(
+                'analyticsReports/snapshot/') else listing(path)):
+            pending = ios.refresh_app(client, '123', app, today)
+        self.assertEqual(publish(pending)['pending'], {'123': 'Game'})
+        self.assertNotIn('123', publish(pending)['apps'])
+        ready = ios.refresh_app(client, '123', pending, today)
+        self.assertEqual(publish(ready)['apps']['123']['first_time'], 102)
+        self.assertNotIn('pending', publish(ready))
+
     def test_gap_requires_full_history_and_snapshot_can_recover_it(self):
         old = state()
         old['checked_on'] = '2026-08-01'
@@ -150,6 +169,8 @@ class DownloadTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             history = {'version': 1, 'apps': {a['id']: state() for a in config['apps']}}
+            games = json.loads(Path(ios.__file__).with_name('itch-downloads.json').read_text())['games']
+            history['apps'].update({g['ios_app_id']: state() for g in games if g.get('ios_app_id')})
             originals = {'ios-download-history.json': json.dumps(history),
                          'ios-downloads.json': '{}', 'README.md': 'unchanged readme',
                          'resume.tex': 'unchanged resume'}

@@ -171,6 +171,9 @@ def refresh_app(client, app_id, existing, today):
     ongoing = [r for r in requests if r['attributes']['accessType'] == 'ONGOING']
     check(len(ongoing) == 1 and not ongoing[0]['attributes']['stoppedDueToInactivity'],
           f'App {app_id} needs its ongoing report request reactivated by an Admin')
+    if app['history_start'] is None:
+        check(any(r['attributes']['accessType'] == 'ONE_TIME_SNAPSHOT' for r in requests),
+              f'App {app_id} needs an initial historical snapshot')
     # An outage longer than Apple's retention must not silently reduce lifetime totals.
     last = date.fromisoformat(app.get('checked_on', app['baseline']['through']))
     gap = (today - last).days
@@ -204,6 +207,9 @@ def refresh_app(client, app_id, existing, today):
         if snapshot and snapshot_days:
             # A generated one-time snapshot contains all available history since 2024.
             # Validate it includes the known app history before replacing the old baseline.
+            if app['history_start'] is None:
+                # New app: its first download can be later than its release date.
+                app['history_start'] = min(snapshot_days)
             check(min(snapshot_days) <= app['history_start'], 'Historical snapshot starts after known app history')
             check(max(snapshot_days) >= app['baseline']['through'], 'Historical snapshot predates baseline')
             for day, record in snapshot_days.items():
@@ -228,6 +234,9 @@ def publish_snapshot(state, configs, through, today):
         app = state['apps'][config['id']]
         complete = app.get('complete_through', app.get('bootstrap', {}).get('through', app['baseline']['through']))
         cutoff = min(through, complete)
+        if app['history_start'] is None or cutoff < app['history_start']:
+            result.setdefault('pending', {})[config['id']] = config['name']
+            continue
         counts = totals(app, cutoff)
         other = config.get('other_platform_downloads', 0)
         result['apps'][config['id']] = {
@@ -235,8 +244,9 @@ def publish_snapshot(state, configs, through, today):
             'other_platform_downloads': other, 'display_total': counts['first_time'] + other,
             'badge': badge(counts['first_time'] + other),
         }
-    result['as_of'] = min(a['as_of'] for a in result['apps'].values())
-    result['latest_as_of'] = max(a['as_of'] for a in result['apps'].values())
+    dates = [a['as_of'] for a in result['apps'].values()]
+    result['as_of'] = min(dates, default=None)
+    result['latest_as_of'] = max(dates, default=None)
     return result
 
 
@@ -249,15 +259,21 @@ def main():
     config = json.loads(Path(__file__).with_name('ios-downloads.json').read_text())
     state = json.loads(state_path.read_text())
     check(state['version'] == 1, 'Unsupported download history version')
-    apps = config['apps']
-    if state.get('checked_on') == today.isoformat() and os.environ.get('ASC_DOWNLOADS_FORCE') != 'true':
+    # Game downloads are reported by Apple here, but only the itch.io step writes their combined tiles.
+    games = json.loads(Path(__file__).with_name('itch-downloads.json').read_text())['games']
+    apps = config['apps'] + [{'id': g['ios_app_id'], 'name': g['name']} for g in games if g.get('ios_app_id')]
+    check(len({app['id'] for app in apps}) == len(apps), 'Duplicate App Store download mapping')
+    force = os.environ.get('ASC_DOWNLOADS_FORCE') == 'true'
+    due = [a for a in apps if force or state['apps'][a['id']].get('checked_on') != today.isoformat()
+           or state['apps'][a['id']]['history_start'] is None]
+    if not due:
         print('iOS download reports already checked today; using verified counts.')
         saved = json.loads(snapshot_path.read_text())
         snapshot = publish_snapshot(state, apps, saved.get('target_as_of', saved['as_of']), today)
     else:
         client = Client()
         updated = copy.deepcopy(state)
-        for app in apps:
+        for app in due:
             print(f'Checking ASC downloads for {app["name"]}...', flush=True)
             updated['apps'][app['id']] = refresh_app(client, app['id'], state['apps'][app['id']], today)
         updated['checked_on'] = today.isoformat()
@@ -267,8 +283,8 @@ def main():
         state = updated
     android_path = resume_path.parent / 'android-downloads.json'
     android = json.loads(android_path.read_text()) if android_path.exists() else {}
-    snapshot = combine(snapshot, apps, android)
-    readme, resume = update_copy(readme_path.read_text(), resume_path.read_text(), apps, snapshot)
+    snapshot = combine(snapshot, config['apps'], android)
+    readme, resume = update_copy(readme_path.read_text(), resume_path.read_text(), config['apps'], snapshot)
     # Finish ALL fetching, validation, and rendering before writing any managed file.
     outputs = {state_path: json.dumps(state, indent=2) + '\n',
                snapshot_path: json.dumps(snapshot, indent=2) + '\n',
@@ -279,10 +295,12 @@ def main():
             temp.write_text(content)
             temp.replace(path)
     lines = [f'## iOS downloads checked {snapshot["checked_on"]}', '',
-             '| App | Data through | First-time iOS | Redownloads | Public badge |', '| --- | --- | ---: | ---: | --- |']
+             '| App | Data through | First-time iOS | Redownloads | Store subtotal |', '| --- | --- | ---: | ---: | --- |']
     for item in snapshot['apps'].values():
         lines.append(f'| {item["name"]} | {item["as_of"]} | {item["first_time"]} | {item["redownload"]} | {item["badge"]} |')
-    lines += ['', 'Badges use first-time downloads; Fud AI includes the latest verified Google Play snapshot.', '']
+    for name in snapshot.get('pending', {}).values():
+        lines.append(f'| {name} | Awaiting initial Apple history | - | - | - |')
+    lines += ['', 'Game badges combine first-time store downloads with itch.io in the game download step.', '']
     summary = '\n'.join(lines)
     print(summary)
     if os.environ.get('GITHUB_STEP_SUMMARY'):

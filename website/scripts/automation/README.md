@@ -28,7 +28,7 @@ The existing `/resume` and `/Apoorv_Darshan_Resume.pdf` URLs continue serving th
 - `GITHUB_TOKEN`: public GitHub reads and commits to the README repository.
 - `PROFILE_SITE_DEPLOY_KEY`: write access only to `apoorvdarshan/apoorvdarshan`.
 - `PROFILE_COMMIT_SIGNING_KEY`: dedicated SSH private signing key, registered only for signing on Apoorv's account (not authentication). The corresponding public key is pinned in the README repo's `.github/profile-signing.pub`. The runner writes it with private permissions only for the commit step and removes it afterward, including on failure. To rotate it, register a new signing public key, replace the secret and pinned public key, and confirm GitHub verifies the next automated commit before retiring the old key.
-- `ASC_REPORTS_KEY_ID`, `ASC_REPORTS_ISSUER_ID`, `ASC_REPORTS_PRIVATE_KEY`: the dedicated **Profile Download Reporting** ASC team key, with Sales and Reports access. It reads reports for all six configured iOS apps. Only this reporting key is stored here; existing app publishing, notarization and RevenueCat keys remain separate. The issuer is shared with other team keys.
+- `ASC_REPORTS_KEY_ID`, `ASC_REPORTS_ISSUER_ID`, `ASC_REPORTS_PRIVATE_KEY`: the dedicated **Profile Download Reporting** ASC team key, with Sales and Reports access. It reads reports for all configured iOS apps and games. Only this reporting key is stored here; existing app publishing, notarization and RevenueCat keys remain separate. The issuer is shared with other team keys.
 - Existing `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`: site deployment.
 
 Only scheduled/manual runs execute this workflow. Secrets are not exposed to pull-request code. GitHub-hosted runners do the cloud work, so the Mac can be off. GitHub's normal Actions/account limits still apply.
@@ -54,7 +54,7 @@ All API validation completes before source files are written. There is no automa
 
 `ios_downloads.py` checks Apple once per UTC day during the first successful six-hour refresh (normally the 00:17 UTC run / 05:47 IST). Later runs reuse that day's verified totals. Failed checks retry on the next run. Manual dispatch can set `refresh_ios_downloads` to force another check.
 
-The managed apps/links are in `ios-downloads.json`: Fud AI, Verceltics, Scowld, Quit All, PCM Notes, and ABYSM. Adding an app requires an explicit config entry, an existing README/resume download badge, and an Admin-created ONGOING report request. The daily reporting key cannot create requests or publish app releases.
+The managed apps/links are in `ios-downloads.json`: Fud AI, Verceltics, Scowld, Quit All, PCM Notes, and ABYSM. Games with an `ios_app_id` in `itch-downloads.json` share this Apple reporting step. Adding an app requires an explicit config entry, an existing README/resume download badge, and an Admin-created ONGOING report request. The daily reporting key cannot create requests or publish app releases.
 
 The updater reads **App Downloads Standard**, DAILY instances only, paginates all API lists, verifies every compressed segment's size/checksum, and aggregates all rows/segments within each instance. For an event date repeated across instances, the latest `processingDate` replaces the entire date partition; it never sums overlapping instances or deduplicates legitimate identical rows. Badges use **lifetime first-time downloads**, excluding redownloads, restores and updates. Exact first-time counts, redownloads, and first-time + redownload totals are retained in `resume/`. Apple completes this report after two days. Each app's cutoff is the latest observed report processing date minus two days, capped at UTC today minus two days; a previously verified later cutoff is retained. Delayed reports never promote a partially reported day. Quiet apps may keep an older data-through date until another report arrives. The snapshot and run summary show each app's date.
 
@@ -154,6 +154,10 @@ A follow-up probe confirmed that adding the email identity scope does not resolv
 ## Daily itch.io downloads
 
 `itch_downloads.py` refreshes the games in `itch-downloads.json` (currently Last Bus to Bellwick) once per UTC day in the six-hour workflow. `refresh_itch_downloads` in manual dispatch rechecks the same day.
+
+Last Bus to Bellwick combines itch.io downloads, Google Play first-time installs and App Store first-time downloads. Its `android_package` and `ios_app_id` point to the separate store snapshots under `resume/`. Only the game step writes its badge, and the profile total includes that combined count once. Reusing an itch.io result still recomputes both store contributions.
+
+Apple's ONGOING and ONE_TIME_SNAPSHOT reports were requested on 2026-12-18. Until launch history arrives, `history_start` is null and the workflow checks that game every run, keeping its iOS contribution pending. It retains the verified itch.io and Google Play counts. The first historical report establishes the start date and merges with ongoing reports by event date. Only completed dates count. Later checks use the daily schedule.
 
 The metric is **lifetime itch.io downloads**: the dashboard total for the game page. It counts every download of any file, including the free demo and repeat downloads, so it is not unique players or purchases.
 

@@ -11598,6 +11598,21 @@
         "api_overlap": "All available days through 2026-10-09 matched exactly"
       },
       "complete_through": "2026-12-15"
+    },
+    "6842866071": {
+      "history_start": null,
+      "history_source": "Awaiting App Store Connect historical snapshot requested 2026-12-18",
+      "baseline": {
+        "through": "2026-12-15",
+        "counts": {
+          "first_time": 0,
+          "redownload": 0
+        },
+        "source": "Before App Store release on 2026-12-16 (https://apps.apple.com/app/id6842866071)"
+      },
+      "days": {},
+      "seen_instances": {},
+      "imported_snapshots": []
     }
   }
 }

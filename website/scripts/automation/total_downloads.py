@@ -67,8 +67,16 @@ def exact_counts(audit, resume_dir):
         put(project['link'], project['name'], pypi.get(project['project']), 'downloads', 'PyPI downloads')
     itch = load(audit / 'itch-downloads.json')['games']
     for game in load(configs / 'itch-downloads.json')['games']:
-        source = 'itch.io downloads' + (' + Google Play first-time downloads' if game.get('android_package') else '')
-        put(game['link'], game['name'], itch.get(str(game['game_id'])), 'display_total', source)
+        row = itch.get(str(game['game_id']))
+        stores = []
+        if row and 'ios_first_time' in row:
+            stores.append('App Store')
+        if game.get('android_package'):
+            stores.append('Google Play')
+        source = 'itch.io downloads'
+        if stores:
+            source += ' + ' + ' + '.join(stores) + ' first-time downloads'
+        put(game['link'], game['name'], row, 'display_total', source)
     config = load(configs / 'distribution-counts.json')
     sources = load(audit / 'distribution-counts.json')['sources']
     for kind in ('releases', 'extensions'):

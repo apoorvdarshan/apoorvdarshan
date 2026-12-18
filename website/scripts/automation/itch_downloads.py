@@ -5,7 +5,7 @@ the account can edit with their dashboard totals. It needs the account's API key
 sent only in the Authorization header. Each configured game is pinned by its
 numeric id and its public page URL before a count is accepted.
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
 import json
@@ -22,7 +22,7 @@ CONFIG = Path(__file__).with_name('itch-downloads.json')
 SOURCE = 'https://api.itch.io/profile/games'
 LIMIT = 4_000_000
 MAX_RETRY_WAIT = 180
-METRIC = 'lifetime itch.io downloads, plus Google Play first-time installs where configured'
+METRIC = 'lifetime itch.io downloads plus verified first-time App Store and Google Play downloads where configured'
 NOTE = ('itch.io dashboard download totals: every download of any file on the game page, including the free '
         'demo and repeat downloads, so not unique players or purchases.')
 
@@ -105,8 +105,8 @@ def refresh(item, today, previous, listed):
             'downloads': total, 'badge': badge(total), 'checked_on': str(today), 'source': SOURCE}, None
 
 
-def with_android(row, item, android):
-    """Add the verified Google Play first-time installs for a game that also ships on Android."""
+def with_stores(row, item, android, ios):
+    """Always rebuild from raw itch.io downloads, even when reusing a saved listing."""
     row = dict(row)
     package = item.get('android_package')
     other = 0
@@ -116,6 +116,21 @@ def with_android(row, item, android):
         other = report.get('first_time')
         check(type(other) is int and other >= 0, 'Invalid Android first-time count')
         row.update(android_package=package, android_first_time=other, android_as_of=report['as_of'])
+    app_id = item.get('ios_app_id')
+    if app_id:
+        report = ios.get('apps', {}).get(app_id)
+        if report is None:
+            check(ios.get('pending', {}).get(app_id) == item['name'] and 'ios_first_time' not in row,
+                  f'Missing verified iOS snapshot for {item["name"]}')
+            row.update(ios_app_id=app_id, ios_pending=True)
+        else:
+            first_time = report.get('first_time')
+            check(report['name'] == item['name'] and type(first_time) is int and first_time >= 0,
+                  'Invalid iOS first-time count or game')
+            date.fromisoformat(report['as_of'])
+            row.pop('ios_pending', None)
+            row.update(ios_app_id=app_id, ios_first_time=first_time, ios_as_of=report['as_of'])
+            other += first_time
     row['display_total'] = row['downloads'] + other
     row['badge'] = badge(row['display_total'])
     return row
@@ -139,6 +154,8 @@ def main():
     readme, resume = readme_path.read_text(), resume_path.read_text()
     android_path = resume_path.parent / 'android-downloads.json'
     android = json.loads(android_path.read_text()) if android_path.exists() else {}
+    ios_path = resume_path.parent / 'ios-downloads.json'
+    ios = json.loads(ios_path.read_text()) if ios_path.exists() else {}
     projects, pending, errors = {}, {}, []
     listed = listing_error = None
     for key, item in zip(keys, config['games']):
@@ -163,15 +180,15 @@ def main():
             if failure:
                 # Keep the last verified count (and its README tile); the final health check reports this.
                 errors.append(f'{key}: {failure}')
-                if previous:
-                    projects[key] = previous = with_android(previous, item, android)
-                    readme, resume = upsert_download_copy(readme, resume, item, previous['badge'])
-                continue
-            if not row:
+                if not previous:
+                    continue
+                row = previous
+            elif not row:
                 pending[key] = reason
                 continue
-            row['config_sha256'] = fingerprint
-        row = with_android(row, item, android)
+            else:
+                row['config_sha256'] = fingerprint
+        row = with_stores(row, item, android, ios)
         projects[key] = row
         readme, resume = upsert_download_copy(readme, resume, item, row['badge'])
     result = {'version': 1, 'metric': METRIC, 'note': NOTE, 'games': projects}
@@ -186,15 +203,16 @@ def main():
             temporary.write_text(content)
             temporary.replace(path)
     lines = [f'## itch.io lifetime downloads, checked {today}', '',
-             '| Game | itch.io | Google Play | Badge | Status |', '| --- | ---: | ---: | --- | --- |']
+             '| Game | itch.io | Google Play | App Store | Badge | Status |', '| --- | ---: | ---: | ---: | --- | --- |']
     failed = {error.split(':', 1)[0] for error in errors}
     for key, row in projects.items():
         status = f'check failed; kept the count verified {row["checked_on"]}' if key in failed else f'verified {row["checked_on"]}'
-        lines.append(f'| {row["name"]} | {row["downloads"]} | {row.get("android_first_time", "-")} | {row["badge"]} | {status} |')
+        apple = 'pending' if row.get('ios_pending') else row.get('ios_first_time', '-')
+        lines.append(f'| {row["name"]} | {row["downloads"]} | {row.get("android_first_time", "-")} | {apple} | {row["badge"]} | {status} |')
     for key in sorted(failed - set(projects)):
-        lines.append(f'| {key} | - | - | - | check failed; no verified count yet |')
+        lines.append(f'| {key} | - | - | - | - | check failed; no verified count yet |')
     for key, reason in pending.items():
-        lines.append(f'| {key} | - | - | - | pending, no badge: {reason} |')
+        lines.append(f'| {key} | - | - | - | - | pending, no badge: {reason} |')
     lines += ['', NOTE, '']
     summary = '\n'.join(lines)
     print(summary)
