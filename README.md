@@ -21,9 +21,9 @@
 <!-- featured:start -->
 <a href="https://github.com/apoorvdarshan/compilm"><img src=".github/compilm-featured.jpg" alt="Compilm: short films made entirely in code" align="right" width="38%"></a>
 
-<sub><a href="https://github.com/apoorvdarshan/compilm" aria-label="Compilm"><picture><source media="(prefers-color-scheme: dark)" srcset="website/public/icons/projects/compilm.dark.webp"><img src="website/public/icons/projects/compilm.webp" alt="" width="20" height="20" align="absmiddle"></picture></a>&nbsp; FEATURED PROJECT</sub>
+<sub>FEATURED PROJECT</sub>
 
-<p><strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 100+" src="https://apoorvdarshan.com/badges/visitors/v2/100%2B.svg"><br>My film studio: short films made entirely in code</p>
+<p><a href="https://github.com/apoorvdarshan/compilm" aria-label="Compilm"><picture><source media="(prefers-color-scheme: dark)" srcset="website/public/icons/projects/compilm.dark.webp"><img src="website/public/icons/projects/compilm.webp" alt="" width="20" height="20" align="absmiddle"></picture></a>&nbsp; <strong><a href="https://github.com/apoorvdarshan/compilm">Compilm</a></strong> <img alt="Stars" src="https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&amp;v=4"> <img alt="Visitors: 100+" src="https://apoorvdarshan.com/badges/visitors/v2/100%2B.svg"><br>My film studio: short films made entirely in code</p>
 
 [Watch the films ↗](https://compilm.com/)
 
