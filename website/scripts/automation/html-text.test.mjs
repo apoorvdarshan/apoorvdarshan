@@ -1,7 +1,25 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { htmlText, decodeEntities } from '../html-text.mjs'
 import { plainText, liveDownloadsUrl, parseReadme } from '../sync-profile-readme.mjs'
+
+test('Connect preserves badge destinations and ships the icons for both themes', async () => {
+  const readme = await readFile(new URL('../../../README.md', import.meta.url), 'utf8')
+  const section = readme.split('## Connect\n')[1].split('### Recognition')[0]
+  const links = [...section.matchAll(/^\[!\[.*?\]\(.*?\)\]\(([^)]+)\)$/gm)].map(match => match[1])
+  const { connect } = parseReadme(readme)
+  assert.ok(links.length)
+  assert.deepEqual(connect.map(item => item.url), links)
+  for (const { name, url, icon } of connect) {
+    assert.ok(icon?.src || icon?.d, `Missing icon for ${name}`)
+    if (new URL(url).hostname === 'cal.com') assert.equal(icon.src, '/brand/cal.png')
+    if (icon.kind === 'swap') assert.ok(icon.alt && icon.alt !== icon.src, name)
+    for (const src of [icon.src, icon.alt, icon.colorSrc]) {
+      if (src?.startsWith('/brand/')) assert.ok((await readFile(new URL(`../../public${src}`, import.meta.url))).length, name)
+    }
+  }
+})
 
 test('only Shields endpoint download tiles get a live JSON count URL', () => {
   assert.equal(
