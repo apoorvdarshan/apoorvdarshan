@@ -11,7 +11,7 @@
       "downloads": 3,
       "badge": "10+",
       "checked_on": "2026-12-18",
-      "source": "https://itch.io/api/1/key/my-games",
+      "source": "https://api.itch.io/profile/games",
       "config_sha256": "898313cdfef4a52b775ff7fd9d7b8e5f582c551fb4aa87dc2831cae43f29e3e0",
       "android_package": "com.apoorvdarshan.lastbustobellwick",
       "android_first_time": 8,
