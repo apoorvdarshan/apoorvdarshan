@@ -72,4 +72,11 @@ test('books preserve the title, link and reading status and exclude adjacent sec
     status: 'Dec 2026',
   }])
   assert.deepEqual(parseReadme(readme.slice(readme.indexOf('## Resume'))).books, [])
+  const stacked = readme.replace(/<ul>[\s\S]*?<\/ul>/, `<p>
+    <strong><a href="https://example.com/kindle?a=1&amp;b=2">A Reader's Book</a></strong><br>
+    An Author (Kindle edition)<br>
+    <img src="reading.svg" alt=""> <em>Currently reading</em><br clear="left">
+  </p>
+  <p><strong><a href="https://example.com/done">A Finished Book</a></strong><br>An Author<br><em>Finished Dec 2026</em></p>`)
+  assert.deepEqual(parseReadme(stacked).books, profile.books)
 })

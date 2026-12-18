@@ -10,7 +10,7 @@ function isResumePath(pathname) {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url)
+    const { pathname, searchParams } = new URL(request.url)
     const badge = downloadBadge(request, pathname)
     if (badge) return badge
     const scorecard = await scorecardBadge(request, pathname)
@@ -26,7 +26,8 @@ export default {
 
     const headers = new Headers(assetResponse.headers)
     headers.set('Content-Type', 'application/pdf')
-    headers.set('Content-Disposition', `inline; filename="${RESUME_FILENAME}"`)
+    const disposition = searchParams.get('download') === '1' ? 'attachment' : 'inline'
+    headers.set('Content-Disposition', `${disposition}; filename="${RESUME_FILENAME}"`)
     headers.set('Cache-Control', 'public, max-age=0, must-revalidate')
 
     return new Response(assetResponse.body, {

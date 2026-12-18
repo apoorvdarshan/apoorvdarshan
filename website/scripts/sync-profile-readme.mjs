@@ -310,6 +310,19 @@ function featuredImageSet(file) {
   return copies.filter(([name]) => existsSync(new URL(`../public/featured/${name}`, import.meta.url))).map(([name, width]) => `/featured/${name} ${width}w`).join(', ')
 }
 
+function bookEntries(readme) {
+  // Keep the bookshelf data identical for stacked paragraphs and older inline rows.
+  const reading = section(readme, '## Reading', '## Resume')
+  const rows = reading.replace(/<p>([\s\S]*?)<\/p>/g, (paragraph, block) => {
+    const [title, author, progress] = block.split(/<br\s*\/?>/)
+    if (!title.includes('<strong><a ') || !author || !progress) return paragraph
+    const label = progress.match(/<em>([^<]+)<\/em>/)?.[1] ?? ''
+    const status = label.replace(/^Finished /, '').replace(/^Currently reading$/, 'currently reading')
+    return `<div>${title.trim()} ${status ? `(${status}) ` : ''}- ${author.trim()}</div>`
+  })
+  return htmlEntriesFrom(rows).map(({ name, url, description, status }) => ({ name, url, description, status }))
+}
+
 function featuredEntry(readme) {
   const block = readme.split('<!-- featured:start -->')[1]?.split('<!-- featured:end -->')[0]
   if (!block) return null
@@ -374,8 +387,7 @@ export function parseReadme(readme) {
         software: badgeTiles(section(usesSection, '### Software')),
       }
     })(),
-    books: htmlEntries(readme, '## Reading', '## Resume')
-      .map(({ name, url, description, status }) => ({ name, url, description, status })),
+    books: bookEntries(readme),
     connect: badgeLinks(section(readme, '## Connect', '### Recognition')),
     recognition: markdownBullets(section(readme, '### Recognition', '## Repository maintenance')),
   }

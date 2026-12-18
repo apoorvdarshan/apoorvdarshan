@@ -301,15 +301,28 @@
 
 ## Reading
 
-<div><a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/"><img src="website/public/icons/books/harry-potter-and-the-chamber-of-secrets.webp" alt="" height="44" align="absmiddle"></a>&nbsp; <strong><a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/">Harry Potter and the Chamber of Secrets</a></strong> <em>(currently reading)</em> - J.K. Rowling</div>
-<div><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/"><img src="website/public/icons/books/harry-potter-and-the-philosopher-s-stone.webp" alt="" height="44" align="absmiddle"></a>&nbsp; <strong><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/">Harry Potter and the Philosopher's Stone</a></strong> <em>(Dec 2026)</em> - J.K. Rowling</div>
+<p>
+  <a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/" aria-label="Harry Potter and the Chamber of Secrets"><img src="website/public/icons/books/harry-potter-and-the-chamber-of-secrets.webp" alt="" width="42" height="70" align="left"></a>
+  <strong><a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/">Harry Potter and the Chamber of Secrets</a></strong><br>
+  J.K. Rowling<br>
+  <img src=".github/reading.svg" alt="" width="14" height="14" align="absmiddle"> <em>Currently reading</em>
+  <br clear="left">
+</p>
+
+<p>
+  <a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/" aria-label="Harry Potter and the Philosopher's Stone"><img src="website/public/icons/books/harry-potter-and-the-philosopher-s-stone.webp" alt="" width="42" height="70" align="left"></a>
+  <strong><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/">Harry Potter and the Philosopher's Stone</a></strong><br>
+  J.K. Rowling<br>
+  <img src=".github/finished.svg" alt="" width="14" height="14" align="absmiddle"> <em>Finished Dec 2026</em>
+  <br clear="left">
+</p>
 
 ## Resume
 
-PDF resume — view or download.
-
-[![View](https://img.shields.io/badge/-View-000000?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://apoorvdarshan.com/resume)
-[![Download](https://img.shields.io/badge/-Download-D14836?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://apoorvdarshan.com/resume)
+<p>
+  <a href="https://apoorvdarshan.com/resume"><img src=".github/view-resume.svg" alt="View PDF" width="116" height="38"></a>&nbsp;
+  <a href="https://apoorvdarshan.com/resume?download=1"><img src=".github/download-resume.svg" alt="Download PDF" width="148" height="38"></a>
+</p>
 
 ## Connect
 

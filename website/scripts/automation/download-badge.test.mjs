@@ -46,7 +46,9 @@ test('badge routing preserves normal assets and the resume PDF response', async 
     assert.equal(response.headers.get('Content-Type'), 'application/pdf')
     assert.equal(response.headers.get('Content-Disposition'), 'inline; filename="Apoorv_Darshan_Resume.pdf"')
   }
-  assert.deepEqual(seen, ['/', '/Apoorv_Darshan_Resume.pdf', '/Apoorv_Darshan_Resume.pdf'])
+  const download = await worker.fetch(new Request(`${origin}/resume?download=1`), env)
+  assert.equal(download.headers.get('Content-Disposition'), 'attachment; filename="Apoorv_Darshan_Resume.pdf"')
+  assert.deepEqual(seen, ['/', ...Array(3).fill('/Apoorv_Darshan_Resume.pdf')])
 })
 
 
