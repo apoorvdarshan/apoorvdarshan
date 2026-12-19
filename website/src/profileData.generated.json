@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "49K+",
+    "totalDownloads": "51K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
     "totalSiteVisits": "16K+"
@@ -70,7 +70,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
-      "siteVisits": "80+",
+      "siteVisits": "90+",
       "logo": "/icons/projects/pcm-notes.webp?v=00e3cb25"
     }
   ],
@@ -155,7 +155,7 @@
       "description": "Generate and edit images or switch models automatically on rate limits",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "400+",
+      "downloads": "800+",
       "metric": "downloads",
       "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
     },
@@ -165,7 +165,7 @@
       "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "200+",
+      "downloads": "400+",
       "metric": "downloads",
       "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
     },
@@ -278,7 +278,7 @@
       "description": "Ship iOS and Android apps to the stores with GitHub Actions",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "2K+",
+      "downloads": "3K+",
       "metric": "downloads",
       "logo": "/icons/projects/store-release.webp?v=034eeddd"
     },
@@ -486,7 +486,7 @@
       "description": "Three.js dark mode toggle with a real-time solar eclipse",
       "status": "",
       "starBadgeUrl": "",
-      "visitors": "90+",
+      "visitors": "100+",
       "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
     },
     {
@@ -704,7 +704,7 @@
           "description": "Generate and edit images or switch models automatically on rate limits",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "400+",
+          "downloads": "800+",
           "metric": "downloads",
           "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
         },
@@ -714,7 +714,7 @@
           "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "200+",
+          "downloads": "400+",
           "metric": "downloads",
           "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
         },
@@ -832,7 +832,7 @@
           "description": "Ship iOS and Android apps to the stores with GitHub Actions",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "2K+",
+          "downloads": "3K+",
           "metric": "downloads",
           "logo": "/icons/projects/store-release.webp?v=034eeddd"
         },
@@ -1050,7 +1050,7 @@
           "description": "Three.js dark mode toggle with a real-time solar eclipse",
           "status": "",
           "starBadgeUrl": "",
-          "visitors": "90+",
+          "visitors": "100+",
           "logo": "/icons/projects/eclipse-toggle.webp?v=c6f98d36"
         },
         {
@@ -2201,7 +2201,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "576",
+      "starCount": "577",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
@@ -2246,7 +2246,7 @@
       "description": "solve: filter even numbers from array",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
-      "starCount": "530",
+      "starCount": "531",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888"
     },
     {
@@ -2433,7 +2433,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=2686055229",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=e40ab83a19",
   "uses": {
     "hardware": [
       {
@@ -2995,7 +2995,7 @@
     }
   },
   "snake": {
-    "version": "2686055229",
+    "version": "e40ab83a19",
     "width": 880,
     "height": 176
   }

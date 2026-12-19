@@ -1,139 +1,146 @@
 {
   "version": 1,
   "metric": "lifetime npm package downloads",
-  "checked_on": "2026-12-18",
-  "as_of": "2026-12-16",
+  "checked_on": "2026-12-19",
+  "as_of": "2026-12-17",
   "packages": {
     "@apoorvdarshan/opencode-extension": {
       "name": "opencode-extension",
       "created": "2026-12-17",
-      "downloads": 0,
-      "badge": "0",
-      "reports": []
+      "downloads": 284,
+      "badge": "200+",
+      "reports": [
+        {
+          "start": "2026-12-17",
+          "end": "2026-12-17",
+          "downloads": 284,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-17:2026-12-17/@apoorvdarshan%2Fopencode-extension"
+        }
+      ]
     },
     "@apoorvdarshan/opencode-image-gen": {
       "name": "opencode-extension",
       "created": "2026-12-16",
-      "downloads": 415,
-      "badge": "400+",
+      "downloads": 506,
+      "badge": "500+",
       "reports": [
         {
           "start": "2026-12-16",
-          "end": "2026-12-16",
-          "downloads": 415,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-16/@apoorvdarshan%2Fopencode-image-gen"
+          "end": "2026-12-17",
+          "downloads": 506,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-17/@apoorvdarshan%2Fopencode-image-gen"
         }
       ]
     },
     "@apoorvdarshan/opencode-fallback-chains": {
       "name": "opencode-fallback-chains",
       "created": "2026-12-16",
-      "downloads": 227,
-      "badge": "200+",
+      "downloads": 471,
+      "badge": "400+",
       "reports": [
         {
           "start": "2026-12-16",
-          "end": "2026-12-16",
-          "downloads": 227,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-16/@apoorvdarshan%2Fopencode-fallback-chains"
+          "end": "2026-12-17",
+          "downloads": 471,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-17/@apoorvdarshan%2Fopencode-fallback-chains"
         }
       ]
     },
     "coincide-mail": {
       "name": "coincide",
       "created": "2026-12-05",
-      "downloads": 1853,
-      "badge": "1K+",
+      "downloads": 2045,
+      "badge": "2K+",
       "reports": [
         {
           "start": "2026-12-05",
-          "end": "2026-12-16",
-          "downloads": 1853,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-05:2026-12-16/coincide-mail"
+          "end": "2026-12-17",
+          "downloads": 2045,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-05:2026-12-17/coincide-mail"
         }
       ]
     },
     "dot-bridge": {
       "name": "dot-bridge",
       "created": "2026-11-27",
-      "downloads": 482,
-      "badge": "400+",
+      "downloads": 513,
+      "badge": "500+",
       "reports": [
         {
           "start": "2026-11-27",
-          "end": "2026-12-16",
-          "downloads": 482,
-          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-16/dot-bridge"
+          "end": "2026-12-17",
+          "downloads": 513,
+          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-17/dot-bridge"
         }
       ]
     },
     "browser-cookie-bridge": {
       "name": "browser-cookie-bridge",
       "created": "2026-08-10",
-      "downloads": 4394,
+      "downloads": 4430,
       "badge": "4K+",
       "reports": [
         {
           "start": "2026-08-10",
-          "end": "2026-12-16",
-          "downloads": 4394,
-          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-16/browser-cookie-bridge"
+          "end": "2026-12-17",
+          "downloads": 4430,
+          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-17/browser-cookie-bridge"
         }
       ]
     },
     "hash-harbor": {
       "name": "hash-harbor",
       "created": "2026-07-26",
-      "downloads": 937,
+      "downloads": 943,
       "badge": "900+",
       "reports": [
         {
           "start": "2026-07-26",
-          "end": "2026-12-16",
-          "downloads": 937,
-          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-16/hash-harbor"
+          "end": "2026-12-17",
+          "downloads": 943,
+          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-17/hash-harbor"
         }
       ]
     },
     "tethershot": {
       "name": "TetherShot",
       "created": "2026-06-10",
-      "downloads": 5456,
+      "downloads": 5484,
       "badge": "5K+",
       "reports": [
         {
           "start": "2026-06-10",
-          "end": "2026-12-16",
-          "downloads": 5456,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-16/tethershot"
+          "end": "2026-12-17",
+          "downloads": 5484,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-17/tethershot"
         }
       ]
     },
     "@apoorvdarshan/crossposter": {
       "name": "crossposter",
       "created": "2026-06-05",
-      "downloads": 5079,
+      "downloads": 5106,
       "badge": "5K+",
       "reports": [
         {
           "start": "2026-06-05",
-          "end": "2026-12-16",
-          "downloads": 5079,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-16/@apoorvdarshan%2Fcrossposter"
+          "end": "2026-12-17",
+          "downloads": 5106,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-17/@apoorvdarshan%2Fcrossposter"
         }
       ]
     },
     "@apoorvdarshan/xscore": {
       "name": "Xscore",
       "created": "2026-03-18",
-      "downloads": 542,
+      "downloads": 545,
       "badge": "500+",
       "reports": [
         {
           "start": "2026-03-18",
-          "end": "2026-12-16",
-          "downloads": 542,
-          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-16/@apoorvdarshan%2Fxscore"
+          "end": "2026-12-17",
+          "downloads": 545,
+          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-17/@apoorvdarshan%2Fxscore"
         }
       ]
     }
