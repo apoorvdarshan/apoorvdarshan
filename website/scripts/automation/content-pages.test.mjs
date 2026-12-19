@@ -4,6 +4,7 @@ import sharp from 'sharp'
 import { article, buildPages, contentIndex, priceLabel, renderPage, sitemapXml, slugify } from '../content-pages.mjs'
 import { CONTACT, HIRE_PAGES, SERVICES } from '../../content/site-pages.mjs'
 import { filterGroups, indexGroup } from '../../src/archiveSearch.js'
+import { SEO_BY_PATH, structuredData } from '../../src/seo.js'
 
 const TEMPLATE = `<!doctype html><html><head>
 <meta name="description" content="x" />
@@ -137,7 +138,11 @@ test('rendered pages carry their own head and no app bundle', () => {
   assert.ok(html.includes(`<link rel="canonical" href="https://apoorvdarshan.com${page.path}" />`))
   assert.ok(!html.includes('type="module"'))
   assert.ok(html.includes('application/ld+json'))
-  JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)[1])
+  const schema = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)[1])
+  const person = (data) => data['@graph'].find((item) => item['@type'] === 'Person')
+  const profile = person(structuredData('/'))
+  assert.equal(SEO_BY_PATH['/'].title, `${profile.name} — ${profile.jobTitle}`)
+  assert.equal(person(schema).jobTitle, profile.jobTitle)
 })
 
 test('content is escaped', () => {

@@ -1,11 +1,12 @@
 export const SITE_URL = 'https://apoorvdarshan.com'
+export const JOB_TITLE = 'Agentic Engineer'
 export const SOCIAL_IMAGE = `${SITE_URL}/apoorv-darshan-social.png?v=m87`
 export const SOCIAL_IMAGE_ALT = 'Apoorv Darshan — Agentic Engineer · Open Source. The first image of M87*, released in 2019 by the EHT Collaboration.'
 
 export const SEO_BY_PATH = {
   '/': {
-    title: 'Apoorv Darshan — Developer & Open-Source Builder',
-    description: 'Apoorv Darshan is a developer in Delhi building AI products, mobile apps, web tools, browser extensions, and open-source software.',
+    title: `Apoorv Darshan — ${JOB_TITLE}`,
+    description: 'Apoorv Darshan is an agentic engineer based in Delhi. He builds AI agents, mobile apps, web tools, browser extensions, and open-source software.',
   },
   '/experience': {
     title: 'Experience — Apoorv Darshan',
@@ -69,7 +70,7 @@ export function structuredData(path) {
         image: `${SITE_URL}/android-chrome-512x512.png?v=m87`,
         email: 'mailto:ad13dtu@gmail.com',
         address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
-        jobTitle: 'Software Developer',
+        jobTitle: JOB_TITLE,
         knowsAbout: ['Artificial intelligence', 'Open-source software', 'Web development', 'iOS development', 'Android development', 'Browser extensions'],
         sameAs: SOCIAL_PROFILES,
       },

@@ -16,7 +16,7 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "description": "The personal website of developer and open-source builder Apoorv Darshan.",
+  "description": "Apps, tools, and open-source projects by Apoorv Darshan, an agentic engineer based in Delhi.",
   "background_color": "#030304",
   "theme_color": "#030304"
 }

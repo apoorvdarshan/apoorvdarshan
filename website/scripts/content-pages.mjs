@@ -15,7 +15,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { installLogoLight } from '../src/logoLight.js'
-import { SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, SOCIAL_PROFILES } from '../src/seo.js'
+import { JOB_TITLE, SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, SOCIAL_PROFILES } from '../src/seo.js'
 import {
   ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES, PRIVACY_PAGE,
   SERVICES, SERVICES_PAGE, SITE_PAGES_UPDATED,
@@ -768,7 +768,7 @@ function personSchema() {
     familyName: 'Darshan',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/android-chrome-512x512.png?v=m87`,
-    jobTitle: 'Software Developer',
+    jobTitle: JOB_TITLE,
     address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
     sameAs: SOCIAL_PROFILES,
   }
