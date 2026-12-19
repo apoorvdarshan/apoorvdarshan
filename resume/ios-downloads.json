@@ -66,11 +66,18 @@
       "other_platform_downloads": 0,
       "display_total": 108,
       "badge": "100+"
+    },
+    "6842866071": {
+      "name": "Last Bus to Bellwick",
+      "as_of": "2026-12-17",
+      "first_time": 1,
+      "redownload": 0,
+      "ios_total_downloads": 1,
+      "other_platform_downloads": 0,
+      "display_total": 1,
+      "badge": "1"
     }
   },
-  "pending": {
-    "6842866071": "Last Bus to Bellwick"
-  },
   "as_of": "2026-12-16",
-  "latest_as_of": "2026-12-16"
+  "latest_as_of": "2026-12-17"
 }

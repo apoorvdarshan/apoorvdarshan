@@ -25,7 +25,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "4K+",
-      "starCount": "605",
+      "starCount": "606",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -1754,7 +1754,7 @@
       "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=4",
-      "starCount": "5.6k",
+      "starCount": "5.7k",
       "logo": "/icons/oss/tortoise.webp?v=ca9bd00c"
     },
     {
@@ -2201,7 +2201,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "579",
+      "starCount": "581",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
@@ -2264,7 +2264,7 @@
       "description": "fix: address parsing on Python versions before 3.13",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=SpamScope/mail-parser&v=4",
-      "starCount": "460",
+      "starCount": "461",
       "logo": "/icons/oss/spamscope.webp?v=6e5e400e"
     },
     {

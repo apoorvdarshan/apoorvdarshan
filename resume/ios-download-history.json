@@ -11656,21 +11656,49 @@
       "complete_through": "2026-12-16"
     },
     "6842866071": {
-      "history_start": null,
-      "history_source": "Awaiting App Store Connect historical snapshot requested 2026-12-18",
+      "history_start": "2026-12-16",
+      "history_source": "full ASC report history",
       "baseline": {
-        "through": "2026-12-15",
+        "through": "2023-12-31",
         "counts": {
           "first_time": 0,
           "redownload": 0
         },
-        "source": "Before App Store release on 2026-12-16 (https://apps.apple.com/app/id6842866071)"
+        "source": "Full ASC historical snapshot"
       },
-      "days": {},
-      "seen_instances": {},
-      "imported_snapshots": [],
+      "days": {
+        "2026-12-16": {
+          "revision": [
+            "2026-12-18",
+            1,
+            "f032f4c4-1b19-4a64-a681-850d41769718"
+          ],
+          "counts": {
+            "first_time": 1,
+            "redownload": 0
+          }
+        },
+        "2026-12-18": {
+          "revision": [
+            "2026-12-19",
+            0,
+            "d9a805b8-0950-424f-85bc-ec1ffddd2816"
+          ],
+          "counts": {
+            "first_time": 1,
+            "redownload": 0
+          }
+        }
+      },
+      "seen_instances": {
+        "f032f4c4-1b19-4a64-a681-850d41769718": "2026-12-18",
+        "d9a805b8-0950-424f-85bc-ec1ffddd2816": "2026-12-19"
+      },
+      "imported_snapshots": [
+        "cde302fa-f2d4-47df-baae-572e8cd8827a"
+      ],
       "checked_on": "2026-12-19",
-      "complete_through": "2026-12-15"
+      "complete_through": "2026-12-17"
     }
   }
 }

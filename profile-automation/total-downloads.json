@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 51441,
+  "total": 51442,
   "badge": "51K+",
   "projects_counted": 21,
   "updated_on": "2026-12-19",
@@ -118,8 +118,8 @@
     {
       "name": "Last Bus to Bellwick",
       "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 11,
-      "source": "itch.io downloads + Google Play first-time downloads"
+      "downloads": 12,
+      "source": "itch.io downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "DesktopWorm",
