@@ -12,7 +12,7 @@ const ICON_SLUG_OVERRIDES = { 'Google Chrome': 'googlechrome' }
 
 // Official full-colour logos in public/brand, shown on hover over the one-colour mark.
 const COLOR_LOGOS = {
-  'Google Chrome': 'chrome.svg', Obsidian: 'obsidian.svg',
+  'Google Chrome': 'chrome.svg',
   Bitwarden: 'bitwarden.svg', 'OBS Studio': 'obs.svg', LinkedIn: 'linkedin.svg',
   Twitch: 'twitch.svg', Pinterest: 'pinterest.svg',
 }
