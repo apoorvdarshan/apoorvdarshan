@@ -312,6 +312,18 @@
       "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
     },
     {
+      "name": "TetherShot",
+      "url": "https://github.com/apoorvdarshan/TetherShot",
+      "description": "Capture iPhone and Android screenshots on Mac",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
+      "downloads": "5K+",
+      "metric": "downloads",
+      "siteVisits": "200+",
+      "starCount": "30",
+      "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
+    },
+    {
       "name": "browser-cookie-bridge",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
       "description": "Move sessions between browsers and Codex on Mac",
@@ -332,18 +344,6 @@
       "downloads": "900+",
       "metric": "downloads",
       "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
-    },
-    {
-      "name": "TetherShot",
-      "url": "https://github.com/apoorvdarshan/TetherShot",
-      "description": "Capture iPhone and Android screenshots on Mac",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
-      "downloads": "5K+",
-      "metric": "downloads",
-      "siteVisits": "200+",
-      "starCount": "30",
-      "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
     },
     {
       "name": "glow-agent",
@@ -866,6 +866,18 @@
           "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
         },
         {
+          "name": "TetherShot",
+          "url": "https://github.com/apoorvdarshan/TetherShot",
+          "description": "Capture iPhone and Android screenshots on Mac",
+          "status": "",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
+          "downloads": "5K+",
+          "metric": "downloads",
+          "siteVisits": "200+",
+          "starCount": "30",
+          "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
+        },
+        {
           "name": "browser-cookie-bridge",
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge",
           "description": "Move sessions between browsers and Codex on Mac",
@@ -886,18 +898,6 @@
           "downloads": "900+",
           "metric": "downloads",
           "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
-        },
-        {
-          "name": "TetherShot",
-          "url": "https://github.com/apoorvdarshan/TetherShot",
-          "description": "Capture iPhone and Android screenshots on Mac",
-          "status": "",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
-          "downloads": "5K+",
-          "metric": "downloads",
-          "siteVisits": "200+",
-          "starCount": "30",
-          "logo": "/icons/projects/tethershot.webp?v=9e8ab802"
         }
       ]
     },
