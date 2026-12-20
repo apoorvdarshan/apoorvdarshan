@@ -2751,15 +2751,6 @@
       }
     },
     {
-      "name": "GitLab",
-      "url": "https://gitlab.com/apoorvdarshan",
-      "group": "Code & credentials",
-      "icon": {
-        "kind": "logo",
-        "src": "/brand/gitlab.svg"
-      }
-    },
-    {
       "name": "Grokipedia",
       "url": "https://grokipedia.com/page/Apoorv_Darshan",
       "group": "Code & credentials",
