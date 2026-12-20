@@ -25,7 +25,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "4K+",
-      "starCount": "606",
+      "starCount": "607",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -2433,7 +2433,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=9783ac00d1",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=a9400d7ca9",
   "uses": {
     "hardware": [
       {
@@ -2995,7 +2995,7 @@
     }
   },
   "snake": {
-    "version": "9783ac00d1",
+    "version": "a9400d7ca9",
     "width": 880,
     "height": 176
   }
