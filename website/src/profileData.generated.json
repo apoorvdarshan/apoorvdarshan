@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "51K+",
+    "totalDownloads": "52K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
     "totalSiteVisits": "16K+"
@@ -155,7 +155,7 @@
       "description": "Generate and edit images or switch models automatically on rate limits",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "800+",
+      "downloads": "1K+",
       "metric": "downloads",
       "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
     },
@@ -165,7 +165,7 @@
       "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "400+",
+      "downloads": "500+",
       "metric": "downloads",
       "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
     },
@@ -704,7 +704,7 @@
           "description": "Generate and edit images or switch models automatically on rate limits",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "800+",
+          "downloads": "1K+",
           "metric": "downloads",
           "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
         },
@@ -714,7 +714,7 @@
           "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "400+",
+          "downloads": "500+",
           "metric": "downloads",
           "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
         },
@@ -2433,7 +2433,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=e40ab83a19",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=9783ac00d1",
   "uses": {
     "hardware": [
       {
@@ -2995,7 +2995,7 @@
     }
   },
   "snake": {
-    "version": "e40ab83a19",
+    "version": "9783ac00d1",
     "width": 880,
     "height": 176
   }

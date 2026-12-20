@@ -1,146 +1,146 @@
 {
   "version": 1,
   "metric": "lifetime npm package downloads",
-  "checked_on": "2026-12-19",
-  "as_of": "2026-12-17",
+  "checked_on": "2026-12-20",
+  "as_of": "2026-12-18",
   "packages": {
     "@apoorvdarshan/opencode-extension": {
       "name": "opencode-extension",
       "created": "2026-12-17",
-      "downloads": 284,
-      "badge": "200+",
+      "downloads": 947,
+      "badge": "900+",
       "reports": [
         {
           "start": "2026-12-17",
-          "end": "2026-12-17",
-          "downloads": 284,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-17:2026-12-17/@apoorvdarshan%2Fopencode-extension"
+          "end": "2026-12-18",
+          "downloads": 947,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-17:2026-12-18/@apoorvdarshan%2Fopencode-extension"
         }
       ]
     },
     "@apoorvdarshan/opencode-image-gen": {
       "name": "opencode-extension",
       "created": "2026-12-16",
-      "downloads": 506,
+      "downloads": 522,
       "badge": "500+",
       "reports": [
         {
           "start": "2026-12-16",
-          "end": "2026-12-17",
-          "downloads": 506,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-17/@apoorvdarshan%2Fopencode-image-gen"
+          "end": "2026-12-18",
+          "downloads": 522,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-18/@apoorvdarshan%2Fopencode-image-gen"
         }
       ]
     },
     "@apoorvdarshan/opencode-fallback-chains": {
       "name": "opencode-fallback-chains",
       "created": "2026-12-16",
-      "downloads": 471,
+      "downloads": 499,
       "badge": "400+",
       "reports": [
         {
           "start": "2026-12-16",
-          "end": "2026-12-17",
-          "downloads": 471,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-17/@apoorvdarshan%2Fopencode-fallback-chains"
+          "end": "2026-12-18",
+          "downloads": 499,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-18/@apoorvdarshan%2Fopencode-fallback-chains"
         }
       ]
     },
     "coincide-mail": {
       "name": "coincide",
       "created": "2026-12-05",
-      "downloads": 2045,
+      "downloads": 2081,
       "badge": "2K+",
       "reports": [
         {
           "start": "2026-12-05",
-          "end": "2026-12-17",
-          "downloads": 2045,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-05:2026-12-17/coincide-mail"
+          "end": "2026-12-18",
+          "downloads": 2081,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-05:2026-12-18/coincide-mail"
         }
       ]
     },
     "dot-bridge": {
       "name": "dot-bridge",
       "created": "2026-11-27",
-      "downloads": 513,
+      "downloads": 535,
       "badge": "500+",
       "reports": [
         {
           "start": "2026-11-27",
-          "end": "2026-12-17",
-          "downloads": 513,
-          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-17/dot-bridge"
+          "end": "2026-12-18",
+          "downloads": 535,
+          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-18/dot-bridge"
         }
       ]
     },
     "browser-cookie-bridge": {
       "name": "browser-cookie-bridge",
       "created": "2026-08-10",
-      "downloads": 4430,
+      "downloads": 4464,
       "badge": "4K+",
       "reports": [
         {
           "start": "2026-08-10",
-          "end": "2026-12-17",
-          "downloads": 4430,
-          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-17/browser-cookie-bridge"
+          "end": "2026-12-18",
+          "downloads": 4464,
+          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-18/browser-cookie-bridge"
         }
       ]
     },
     "hash-harbor": {
       "name": "hash-harbor",
       "created": "2026-07-26",
-      "downloads": 943,
+      "downloads": 949,
       "badge": "900+",
       "reports": [
         {
           "start": "2026-07-26",
-          "end": "2026-12-17",
-          "downloads": 943,
-          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-17/hash-harbor"
+          "end": "2026-12-18",
+          "downloads": 949,
+          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-18/hash-harbor"
         }
       ]
     },
     "tethershot": {
       "name": "TetherShot",
       "created": "2026-06-10",
-      "downloads": 5484,
+      "downloads": 5519,
       "badge": "5K+",
       "reports": [
         {
           "start": "2026-06-10",
-          "end": "2026-12-17",
-          "downloads": 5484,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-17/tethershot"
+          "end": "2026-12-18",
+          "downloads": 5519,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-18/tethershot"
         }
       ]
     },
     "@apoorvdarshan/crossposter": {
       "name": "crossposter",
       "created": "2026-06-05",
-      "downloads": 5106,
+      "downloads": 5131,
       "badge": "5K+",
       "reports": [
         {
           "start": "2026-06-05",
-          "end": "2026-12-17",
-          "downloads": 5106,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-17/@apoorvdarshan%2Fcrossposter"
+          "end": "2026-12-18",
+          "downloads": 5131,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-18/@apoorvdarshan%2Fcrossposter"
         }
       ]
     },
     "@apoorvdarshan/xscore": {
       "name": "Xscore",
       "created": "2026-03-18",
-      "downloads": 545,
+      "downloads": 547,
       "badge": "500+",
       "reports": [
         {
           "start": "2026-03-18",
-          "end": "2026-12-17",
-          "downloads": 545,
-          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-17/@apoorvdarshan%2Fxscore"
+          "end": "2026-12-18",
+          "downloads": 547,
+          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-18/@apoorvdarshan%2Fxscore"
         }
       ]
     }
