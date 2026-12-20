@@ -27,7 +27,7 @@ const BRAND_MARKS = {
   'ViewSonic VX2779-HD-PRO': 'viewsonic-birds.png', Muse: 'muse.svg',
   Raycast: 'raycast-mark.svg', Cloudflare: 'cloudflare-mark.png',
   'Product Hunt': 'producthunt.svg', YouTube: 'youtube.png', Instagram: 'instagram-icon.svg',
-  'Support me on Ko-fi': 'ko-fi.png', GitLab: 'gitlab.svg', ORCID: 'orcid.svg',
+  'Ko-fi': 'ko-fi.png', GitLab: 'gitlab.svg', ORCID: 'orcid.svg',
   'Email 1': 'gmail.svg', 'Email 2': 'gmail.svg', 'Email 3': 'gmail.svg',
   'Hacker News': 'hacker-news.svg', Bluesky: 'bluesky.svg', Mastodon: 'mastodon.svg', Spotify: 'spotify.svg',
 }
