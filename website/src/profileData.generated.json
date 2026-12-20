@@ -94,7 +94,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
-      "siteVisits": "80+",
+      "siteVisits": "90+",
       "logo": "/icons/projects/abysm.webp?v=aa44e376"
     }
   ],
@@ -2191,7 +2191,7 @@
       "description": "feat: better order of validation for command running",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
-      "starCount": "593",
+      "starCount": "594",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
       "logoKind": "mask"
     },
@@ -2201,7 +2201,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "581",
+      "starCount": "582",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
