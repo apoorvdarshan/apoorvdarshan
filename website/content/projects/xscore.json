@@ -31,12 +31,8 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/Xscore"
-    },
-    {
-      "label": "Website",
-      "url": "https://xscores.apoorvdarshan.com"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2026-12-21"
 }

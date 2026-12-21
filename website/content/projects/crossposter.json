@@ -36,10 +36,6 @@
       "url": "https://github.com/apoorvdarshan/crossposter"
     },
     {
-      "label": "Website",
-      "url": "https://crossposter.apoorvdarshan.com"
-    },
-    {
       "label": "npm",
       "url": "https://www.npmjs.com/package/@apoorvdarshan/crossposter"
     },
@@ -49,7 +45,7 @@
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "screenshots": [
     {
       "file": "dashboard",
