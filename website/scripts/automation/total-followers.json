@@ -21,7 +21,6 @@
     {"id": "linkedin:company/verceltics", "name": "Verceltics on LinkedIn", "url": "https://www.linkedin.com/company/verceltics/", "source": "signed-in"},
     {"id": "instagram:compilmstudio", "name": "Compilm on Instagram", "url": "https://www.instagram.com/compilmstudio/", "source": "signed-in"},
     {"id": "x:compilmstudio", "name": "Compilm on X", "url": "https://x.com/compilmstudio", "source": "signed-in"},
-    {"id": "youtube:compilm", "name": "Compilm on YouTube", "url": "https://www.youtube.com/@compilm", "source": "youtube", "channel_id": "UCtyKuqDmfw0izF0KG_c8Imw"},
     {"id": "linkedin:company/compilm", "name": "Compilm on LinkedIn", "url": "https://www.linkedin.com/company/compilm/", "source": "signed-in"}
   ]
 }
