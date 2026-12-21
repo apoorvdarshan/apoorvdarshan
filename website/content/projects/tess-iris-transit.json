@@ -1,0 +1,39 @@
+{
+  "slug": "tess-iris-transit",
+  "name": "tess-iris-transit",
+  "title": "TESS Iris Transit",
+  "tagline": "Why did TIC 27550937 appear to dim by 1.90%? The evidence points to asteroid (7) Iris crossing the same detector columns, 313 rows away.",
+  "preprint": {
+    "title": "An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away",
+    "doi": "10.5281/zenodo.25481443",
+    "published": "2026-12-21"
+  },
+  "summary": [
+    "On December 14, 2021, NASA’s TESS telescope recorded a dip that looked like a planet passing in front of a star. A Planet Hunters volunteer, mase22, spotted a clue in 2022: the background dimmed too.",
+    "I looked along the two columns of pixels used to measure the star. TESS subtracts a little light from each column to correct for light collected while the camera reads out. A bright object at the edge can make that correction too large, making a star hundreds of rows away appear fainter.",
+    "I compared the raw images with the predicted path of Iris. As the asteroid moved from one column to the next, the larger correction switched columns with it. That explains most of this particular dip. A smaller stellar signal remains possible.",
+    "I published the preprint on Zenodo on December 21, 2026. It has not been peer reviewed. The paper describes the earlier observations and how I used AI in the research, analysis and writing."
+  ],
+  "screenshots": [
+    {
+      "file": "figure-1",
+      "width": 1750,
+      "height": 1300,
+      "caption": "The dashed line traces Iris across the star’s two columns. At right, the estimated detector effect follows the measured loss. Little of the dip remains after subtraction."
+    }
+  ],
+  "features": [
+    "In all 64 frames where Iris was predicted to be on the detector, the brightest changing pixel along the edge was within 0.70 pixel of its predicted position.",
+    "Comparing the star with nearby pixels in the same columns reduced the apparent dip from 1.90% to 0.037%.",
+    "To check whether the method would erase a real transit, I added a simulated 1.90% dip to the star’s pixels. The analysis recovered 1.88 percentage points."
+  ],
+  "stack": ["Python", "Astropy", "NumPy", "Matplotlib"],
+  "links": [
+    { "label": "Explore plot", "url": "https://apoorvdarshan.github.io/tess-iris-transit/" },
+    { "label": "Paper (PDF)", "url": "https://apoorvdarshan.github.io/tess-iris-transit/paper/iris.pdf" },
+    { "label": "Zenodo DOI", "url": "https://doi.org/10.5281/zenodo.25481443" },
+    { "label": "GitHub", "url": "https://github.com/apoorvdarshan/tess-iris-transit" }
+  ],
+  "license": "CC BY 4.0 (preprint)",
+  "updated": "2026-12-21"
+}

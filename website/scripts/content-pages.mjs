@@ -301,7 +301,7 @@ function screenshots(page) {
 <img src="${escapeHtml(src)}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async">
 ${escapeHtml(caption)}<span class="visually-hidden"> (open full image in a new tab)</span></a>`
   })
-  return section('Screenshots', `<div class="screenshots">${images.join('\n')}</div>`)
+  return section(page.preprint ? 'Figures' : 'Screenshots', `<div class="screenshots">${images.join('\n')}</div>`)
 }
 
 function buildProjectPages(content, pages) {
@@ -340,7 +340,7 @@ function buildProjectPages(content, pages) {
       heading(page.title, page.tagline, item.logo, item.logoKind, item.logoAlt).replace('</section>', `${headingCounts(item, stars)}\n<p class="heading-actions">${links.map((entry, index) => external(entry.url, entry.label).replace('<a ', `<a class="action-button${index === 0 ? ' action-button-primary' : ''}" `)).join('\n')}</p>\n</section>`),
       screenshots(page),
       `<section class="prose">\n${paragraphs(page.summary)}\n</section>`,
-      section('What it does', list(strings(page.features).map(escapeHtml))),
+      section(page.preprint ? 'Evidence' : 'What it does', list(strings(page.features).map(escapeHtml))),
       section('Details', list(facts)),
       related.length ? section(`More ${item.category ? item.category.title.toLowerCase() : 'projects'}`, list(related.map(projectLine))) : '',
       hires.length ? section('Need something like this built?', `<p>Apoorv takes contract and long-term work.</p>\n${list(hires.map((hire) => link(`/hire/${hire.slug}`, `Hire Apoorv as ${article(hire.title)} ${hire.title}`)))}`) : '',
@@ -348,15 +348,26 @@ function buildProjectPages(content, pages) {
     ].filter(Boolean).join('\n')
 
     const game = item.section === 'Games'
+    const kind = page.preprint ? 'Research' : item.category?.title.replace(/s$/, '') ?? 'Project'
     pages.push({
       path: page.path,
-      title: `${page.title} — ${clip(item.category ? `${item.category.title.replace(/s$/, '')} by Apoorv Darshan` : 'Project by Apoorv Darshan', 60)}`,
+      title: `${page.title} — ${clip(`${kind} by Apoorv Darshan`, 60)}`,
       description: clip(page.tagline, 158),
       html,
       lastmod: isoDate(page.updated) || CONTENT_UPDATED,
       schema: [
         breadcrumbSchema(trail),
-        {
+        page.preprint ? {
+          '@type': 'ScholarlyArticle',
+          headline: page.preprint.title,
+          creativeWorkStatus: 'Preprint',
+          datePublished: page.preprint.published,
+          identifier: `https://doi.org/${page.preprint.doi}`,
+          url: `${SITE_URL}${page.path}`,
+          author: { '@id': PERSON_ID },
+          description: page.tagline,
+          image: page.screenshots?.map(({ file }) => `${SITE_URL}/screenshots/${page.slug}/${file}.webp`),
+        } : {
           '@type': game ? 'VideoGame' : 'SoftwareApplication',
           name: page.title,
           description: page.tagline,

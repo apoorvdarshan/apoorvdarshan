@@ -21,6 +21,7 @@ const INTRO_TOTALS = [
 ].filter(total => total.value)
 
 const NAME_OVERRIDES = {
+  'tess-iris-transit': 'TESS Iris Transit',
   'fud-ai': 'Fud AI',
   'freeCodeCamp': 'freeCodeCamp',
   tensorflow: 'TensorFlow',

@@ -67,6 +67,17 @@ test('project screenshot links open local images with the declared dimensions', 
   }
 })
 
+test('the TESS Iris listing links to the preprint page and its DOI', () => {
+  const path = contentIndex(built).projects['tess-iris-transit']
+  assert.equal(path, '/projects/tess-iris-transit')
+  const page = built.pages.find(entry => entry.path === path)
+  const paper = page.schema.find(entry => entry['@type'] === 'ScholarlyArticle')
+  assert.equal(paper.creativeWorkStatus, 'Preprint')
+  assert.equal(paper.identifier, 'https://doi.org/10.5281/zenodo.25481443')
+  assert.ok(page.html.includes(`href="${paper.identifier}"`))
+  assert.ok(page.html.includes('href="https://apoorvdarshan.github.io/tess-iris-transit/"'))
+})
+
 test('the hiring introduction offers both contact options before the body', () => {
   for (const page of built.pages.filter(page => /^\/hire(\/|$)/.test(page.path))) {
     const intro = page.html.split('</section>')[0]
