@@ -29,6 +29,7 @@ const NAME_OVERRIDES = {
   core: '.NET Core',
   'graphql-ruby': 'GraphQL Ruby',
   'python-qrcode': 'python-qrcode',
+  'tess-193p-transit': 'TESS Comet 193P Transit',
   'tess-iris-transit': 'TESS Iris Transit',
   'fud-ai': 'Fud AI',
   'freeCodeCamp': 'freeCodeCamp',

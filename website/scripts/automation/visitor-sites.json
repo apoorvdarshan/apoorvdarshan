@@ -2,6 +2,13 @@
   "version": 1,
   "sites": [
     {
+      "id": "tess-193p-transit",
+      "name": "tess-193p-transit",
+      "link": "https://github.com/apoorvdarshan/tess-193p-transit",
+      "site": "https://apoorvdarshan.github.io/tess-193p-transit/",
+      "counter": "shared"
+    },
+    {
       "id": "tess-iris-transit",
       "name": "tess-iris-transit",
       "link": "https://github.com/apoorvdarshan/tess-iris-transit",

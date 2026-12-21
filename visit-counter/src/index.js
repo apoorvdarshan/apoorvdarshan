@@ -67,6 +67,7 @@ export const SITES = {
   'zombie-game': { start: 2, origins: ['https://apoorvdarshan.github.io'] },
   'zyro': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
   'spotify-clone': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
+  'tess-193p-transit': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
   'tess-iris-transit': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
 }
 

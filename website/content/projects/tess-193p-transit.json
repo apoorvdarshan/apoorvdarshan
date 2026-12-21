@@ -1,0 +1,39 @@
+{
+  "slug": "tess-193p-transit",
+  "name": "tess-193p-transit",
+  "title": "TESS Comet 193P Transit",
+  "tagline": "A comet made a star look fainter by adding light. The key was where that light landed on the TESS camera.",
+  "preprint": {
+    "title": "An Apparent Transit of TIC 262725099 Linked to Comet 193P/LINEAR-NEAT in TESS Background Pixels",
+    "doi": "10.5281/zenodo.25484493",
+    "published": "2026-12-21"
+  },
+  "summary": [
+    "On September 6, 2021, the star TIC 262725099 appeared to dim by about 0.22% in NASA’s TESS data. Planet Hunters volunteer mhuten noticed that the background brightened at the same time and suggested a passing asteroid.",
+    "I followed the moving light across the camera and compared it with positions calculated by NASA’s Jet Propulsion Laboratory. The path matched comet 193P/LINEAR-NEAT. The comet crossed pixels TESS uses to estimate the sky, so the usual background subtraction took too much light away from the star.",
+    "I kept the pixels measuring the star fixed and changed only the sky estimate. The dip gave way to a slight brightening. That residual remains unexplained, and the data still allow a smaller simultaneous stellar dip.",
+    "This Zenodo preprint has not been peer reviewed. It describes the earlier observation and the role of AI in the research, analysis and writing."
+  ],
+  "screenshots": [
+    {
+      "file": "figure-1",
+      "width": 2080,
+      "height": 1729,
+      "caption": "The green cross follows the predicted comet position through the sky pixels outlined in cyan. The two plots compare the measured dip with the predictions and show what changes when the sky estimate excludes the comet’s path."
+    }
+  ],
+  "features": [
+    "The strongest standardized positive residual fell within 1.30 pixels of the predicted position in all 350 images passing the edge cut.",
+    "Images from before and after the event predicted losses of 2,240 and 2,376 parts per million. TESS measured 2,197.",
+    "Excluding 13 of the 26 sky pixels changed the raw-count loss from 2,117 to −184 parts per million."
+  ],
+  "stack": ["Python", "Astropy", "NumPy", "Matplotlib"],
+  "links": [
+    { "label": "Explore plot", "url": "https://apoorvdarshan.github.io/tess-193p-transit/" },
+    { "label": "Paper (PDF)", "url": "https://apoorvdarshan.github.io/tess-193p-transit/paper/comet.pdf" },
+    { "label": "Zenodo DOI", "url": "https://doi.org/10.5281/zenodo.25484493" },
+    { "label": "GitHub", "url": "https://github.com/apoorvdarshan/tess-193p-transit" }
+  ],
+  "license": "CC BY 4.0 (preprint)",
+  "updated": "2026-12-21"
+}
