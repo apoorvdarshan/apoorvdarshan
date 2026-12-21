@@ -2,6 +2,13 @@
   "version": 1,
   "sites": [
     {
+      "id": "tess-iris-transit",
+      "name": "tess-iris-transit",
+      "link": "https://github.com/apoorvdarshan/tess-iris-transit",
+      "site": "https://apoorvdarshan.github.io/tess-iris-transit/",
+      "counter": "shared"
+    },
+    {
       "id": "billionaire-smash",
       "name": "billionaire-smash",
       "link": "https://github.com/apoorvdarshan/billionaire-smash",

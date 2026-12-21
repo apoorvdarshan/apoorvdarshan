@@ -266,7 +266,8 @@ class VisitorCountsTest(unittest.TestCase):
 
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
-        self.assertEqual(len(sites), 44)
+        self.assertEqual(len(sites), 45)
+        self.assertEqual(sites['tess-iris-transit']['site'], 'https://apoorvdarshan.github.io/tess-iris-transit/')
         self.assertEqual(sorted(key for key, site in sites.items() if site['counter'] != 'shared'),
                          ['billionaire-smash', 'eclipse-toggle'])
 

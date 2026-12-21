@@ -65,6 +65,7 @@ export const SITES = {
   'zombie-game': { start: 2, origins: ['https://zombie-game.apoorvdarshan.com'] },
   'zyro': { start: 0, origins: ['https://zyro.apoorvdarshan.com'] },
   'spotify-clone': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
+  'tess-iris-transit': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
 }
 
 export const WINDOW_MS = 6 * 60 * 60 * 1000

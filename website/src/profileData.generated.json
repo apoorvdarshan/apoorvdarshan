@@ -346,6 +346,14 @@
       "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
     },
     {
+      "name": "tess-iris-transit",
+      "url": "https://github.com/apoorvdarshan/tess-iris-transit",
+      "description": "Tracing an apparent TESS transit to asteroid (7) Iris",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/tess-iris-transit.webp?v=74ca5d8f"
+    },
+    {
       "name": "glow-agent",
       "url": "https://github.com/apoorvdarshan/glow-agent",
       "description": "AI skin map, shade try-on and PayPal checkout agent",
@@ -904,6 +912,14 @@
     {
       "name": "Web Apps & Tools",
       "items": [
+        {
+          "name": "tess-iris-transit",
+          "url": "https://github.com/apoorvdarshan/tess-iris-transit",
+          "description": "Tracing an apparent TESS transit to asteroid (7) Iris",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/tess-iris-transit.webp?v=74ca5d8f"
+        },
         {
           "name": "glow-agent",
           "url": "https://github.com/apoorvdarshan/glow-agent",
