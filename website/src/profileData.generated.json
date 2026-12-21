@@ -1466,15 +1466,6 @@
       "logo": "/icons/oss/soxoj.webp?v=6b7cfebd"
     },
     {
-      "name": "openapi-generator",
-      "url": "https://github.com/OpenAPITools/openapi-generator/pull/26053",
-      "description": "[rust] Fix compile errors for required nullable params and model form fields",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenAPITools/openapi-generator&v=4",
-      "starCount": "27k",
-      "logo": "/icons/oss/openapitools.webp?v=e5db49b9"
-    },
-    {
       "name": "Cap",
       "url": "https://github.com/CapSoftware/Cap/pull/2499",
       "description": "stop scanning every cursor event on each rendered frame",
@@ -1482,6 +1473,15 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CapSoftware/Cap&v=4",
       "starCount": "27k",
       "logo": "/icons/oss/capsoftware.webp?v=ddf2041a"
+    },
+    {
+      "name": "openapi-generator",
+      "url": "https://github.com/OpenAPITools/openapi-generator/pull/26053",
+      "description": "[rust] Fix compile errors for required nullable params and model form fields",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenAPITools/openapi-generator&v=4",
+      "starCount": "27k",
+      "logo": "/icons/oss/openapitools.webp?v=e5db49b9"
     },
     {
       "name": "CodexBar",
@@ -2223,7 +2223,7 @@
       "description": "feat: better order of validation for command running",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
-      "starCount": "594",
+      "starCount": "595",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
       "logoKind": "mask"
     },
@@ -2332,7 +2332,7 @@
       "description": "add comprehensive unit tests for the String class",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
-      "starCount": "371",
+      "starCount": "372",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
       "logoKind": "mask"
     },
@@ -2465,7 +2465,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=f4d3b05582",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=1fb1d720af",
   "uses": {
     "hardware": [
       {
@@ -2958,7 +2958,7 @@
     }
   },
   "snake": {
-    "version": "f4d3b05582",
+    "version": "1fb1d720af",
     "width": 880,
     "height": 176
   }
