@@ -1,16 +1,5 @@
 export const linkedinExperience = [
   {
-    role: 'Founder & Director',
-    company: 'Compilm',
-    logo: 'compilm',
-    dates: 'Dec 2026 – Present',
-    duration: '1 mo',
-    summary: 'Film studio for short films made entirely in code.',
-    description: [
-      'I run Compilm, a film studio for short films made entirely in code. AI writes the code for every set, light and camera move, and I direct. I also make short films for product launches.',
-    ],
-  },
-  {
     role: 'Member',
     company: 'Mensa International',
     logo: 'mensa',
