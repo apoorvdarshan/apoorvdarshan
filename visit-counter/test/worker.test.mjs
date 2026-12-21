@@ -88,7 +88,7 @@ test('a browser counts once every six hours per site, from that site only', asyn
   const start = SITES.inkwind.start
   const first = await visit(env, 'inkwind')
   assert.equal(first.status, 200)
-  assert.equal(first.headers.get('access-control-allow-origin'), 'https://inkwind.apoorvdarshan.com')
+  assert.equal(first.headers.get('access-control-allow-origin'), 'https://apoorvdarshan.github.io')
   assert.equal((await first.json()).visits, start + 1)
   assert.equal((await (await visit(env, 'inkwind')).json()).visits, start + 1, 'same browser again')
   restart()
@@ -146,8 +146,8 @@ test('every site counts a new browser once and serves later changes on reload', 
 
 test('POST from any other origin is refused and counts nothing', async () => {
   const { env } = setup()
-  for (const origin of [undefined, 'https://evil.example', 'https://nornlore.apoorvdarshan.com', 'null',
-    'https://inkwind.apoorvdarshan.com.evil.example', 'http://inkwind.apoorvdarshan.com']) {
+  for (const origin of [undefined, 'https://evil.example', 'https://pcm-notes.apoorvdarshan.com', 'null',
+    'https://apoorvdarshan.github.io.evil.example', 'http://apoorvdarshan.github.io']) {
     const response = await call(env, '/v1/inkwind', { method: 'POST', origin })
     assert.equal(response.status, 403, String(origin))
     assert.equal(response.headers.get('access-control-allow-origin'), null)
@@ -170,14 +170,14 @@ test('unknown sites, hostile paths and other methods never reach the counter', a
   const { env, calls } = setup()
   assert.equal((await call(env, '/v1/not-a-site')).status, 404)
   assert.equal((await call(env, '/v1/not-a-site', { method: 'POST', origin: 'https://evil.example' })).status, 404)
-  assert.equal((await call(env, '/v1/inkwind', { method: 'PUT', origin: 'https://inkwind.apoorvdarshan.com' })).status, 405)
+  assert.equal((await call(env, '/v1/inkwind', { method: 'PUT', origin: 'https://apoorvdarshan.github.io' })).status, 405)
   assert.equal((await call(env, '/v1', { method: 'POST', origin: 'https://apoorvdarshan.com' })).status, 405)
   let seed = 7
   for (let i = 0; i < 1000; i++) {
     seed = (seed * 1664525 + 1013904223) >>> 0
     const path = ['/v1/../inkwind', '/v1/INKWIND', '/v1/inkwind/', '/v2/inkwind', '/v1/ink%0awind', '/v1/<script>',
       '/v1//inkwind', '/api/v1/inkwind', '/v1/inkwind.', '/v1/' + 'a'.repeat(65)][seed % 10] + seed.toString(36)
-    const response = await call(env, path, { method: seed % 2 ? 'POST' : 'GET', origin: 'https://inkwind.apoorvdarshan.com' })
+    const response = await call(env, path, { method: seed % 2 ? 'POST' : 'GET', origin: 'https://apoorvdarshan.github.io' })
     assert.ok([404, 405].includes(response.status), path)
   }
   assert.equal(calls(), 0)

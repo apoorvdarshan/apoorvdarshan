@@ -38,7 +38,7 @@
     },
     {
       "label": "Website",
-      "url": "https://hash-harbor.apoorvdarshan.com"
+      "url": "https://apoorvdarshan.github.io/hash-harbor/"
     },
     {
       "label": "npm",
@@ -50,5 +50,5 @@
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2026-12-21"
 }

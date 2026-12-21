@@ -31,7 +31,7 @@ CONFIG = {'version': 1, 'sites': [
     {'id': 'eclipse-toggle', 'name': 'eclipse-toggle', 'link': 'https://github.com/apoorvdarshan/eclipse-toggle',
      'site': 'https://eclipse.apoorvdarshan.com', 'counter': ECLIPSE, 'field': 'visits'},
     {'id': 'inkwind', 'name': 'inkwind', 'link': 'https://github.com/apoorvdarshan/inkwind',
-     'site': 'https://inkwind.apoorvdarshan.com', 'counter': 'shared'},
+     'site': 'https://apoorvdarshan.github.io/inkwind/', 'counter': 'shared'},
 ]}
 
 
