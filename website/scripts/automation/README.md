@@ -294,8 +294,8 @@ last total and marks the run incomplete.
 `visitor_counts.py` reads every listed website's own visit counter on each refresh
 run (`visitor-sites.json`): the shared counter at `https://visits.apoorvdarshan.com/v1`
 (the `visit-counter/` Worker, for sites without a counter of their own) and the
-counters built into eclipse-toggle (`/api/visits`) and billionaire-smash
-(`/api/visitors`). Every counter includes the visits its site had before it
+counter built into billionaire-smash (`/api/visitors`). Eclipse joined the shared
+counter with 112 visits on 2026-12-21. Every counter includes the visits its site had before it
 existed; the shared counter's starting counts (`SITES` in
 `visit-counter/src/index.js`) are Google Search clicks before 2026-09-17 plus
 the larger of two counts since then: Cloudflare Web Analytics visits (Cloudflare
@@ -314,8 +314,8 @@ shows the same count as **Site visits** (`/badges/site-visits/v1/<label>.svg`,
 kind follows the entry, so a project that gains or loses a download tile switches
 on the next run. The README header's green **Total site visits** badge
 (`/badges/total-site-visits/v1/<label>.svg`) adds up every site on the shared
-counter, healthcare-dashboard and sidebar-menu-panel included, plus the two
-built-in counters. The same run writes that total to the résumé's Highlights
+counter, healthcare-dashboard and sidebar-menu-panel included, plus the
+billionaire-smash counter. The same run writes that total to the résumé's Highlights
 line, and the site intro reads it from the README beside the downloads,
 followers and stars totals, so all three always match (Apoorv asked for it back
 on 2026-12-16). The audit snapshot, which lists every counted site

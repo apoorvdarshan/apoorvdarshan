@@ -23,6 +23,8 @@
 export const SITES = {
   'apoorvdarshan': { start: 913, origins: ['https://apoorvdarshan.com'] },
   'ringtone-cropper': { start: 126, origins: ['https://ringtone.apoorvdarshan.com'] },
+  // Imported from the standalone Eclipse counter on 2026-12-21.
+  'eclipse-toggle': { start: 112, origins: ['https://apoorvdarshan.github.io'] },
   'inkwind': { start: 13, origins: ['https://apoorvdarshan.github.io'] },
   'github-readme-contribution-merger': { start: 33, origins: ['https://github-contribution-merger.apoorvdarshan.com'] },
   'dob-selector': { start: 3, origins: ['https://apoorvdarshan.github.io'] },

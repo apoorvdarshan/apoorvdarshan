@@ -20,9 +20,8 @@
       "id": "eclipse-toggle",
       "name": "eclipse-toggle",
       "link": "https://github.com/apoorvdarshan/eclipse-toggle",
-      "site": "https://eclipse.apoorvdarshan.com",
-      "counter": "https://eclipse.apoorvdarshan.com/api/visits",
-      "field": "visits"
+      "site": "https://apoorvdarshan.github.io/eclipse-toggle/",
+      "counter": "shared"
     },
     {
       "id": "apoorvdarshan",

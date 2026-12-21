@@ -9,7 +9,6 @@ import visitor_counts as vc
 
 NOW = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
 BSMASH = 'https://bsmash.apoorvdarshan.com/api/visitors'
-ECLIPSE = 'https://eclipse.apoorvdarshan.com/api/visits'
 README = ('# Hi\n\n<a href="x"><img alt="Total stars: 800+" src="https://apoorvdarshan.com/badges/total-stars/v1/800%2B.svg">'
           '</a> <a href="y"><img alt="Total site visits: 1" src="https://apoorvdarshan.com/badges/total-site-visits/v1/1.svg">'
           '</a>\n\n## Projects\n<ul>\n'
@@ -29,23 +28,21 @@ CONFIG = {'version': 1, 'sites': [
     {'id': 'billionaire-smash', 'name': 'billionaire-smash', 'link': 'https://github.com/apoorvdarshan/billionaire-smash',
      'site': 'https://bsmash.apoorvdarshan.com', 'counter': BSMASH, 'field': 'count'},
     {'id': 'eclipse-toggle', 'name': 'eclipse-toggle', 'link': 'https://github.com/apoorvdarshan/eclipse-toggle',
-     'site': 'https://eclipse.apoorvdarshan.com', 'counter': ECLIPSE, 'field': 'visits'},
+     'site': 'https://apoorvdarshan.github.io/eclipse-toggle/', 'counter': 'shared'},
     {'id': 'inkwind', 'name': 'inkwind', 'link': 'https://github.com/apoorvdarshan/inkwind',
      'site': 'https://apoorvdarshan.github.io/inkwind/', 'counter': 'shared'},
 ]}
 
 
 def counters(bsmash=6466, eclipse=58, shared=None, fail=()):
-    """A fake network serving the three counters; a URL in fail is down."""
+    """A fake network serving both counters; a URL in fail is down."""
     def request(url):
         if url in fail:
             raise OSError('counter down')
         if url == BSMASH:
             return json.dumps({'count': bsmash}).encode()
-        if url == ECLIPSE:
-            return json.dumps({'visits': eclipse}).encode()
         if url == vc.SHARED:
-            return json.dumps({'sites': {'inkwind': 13} if shared is None else shared}).encode()
+            return json.dumps({'sites': {'eclipse-toggle': eclipse, **({'inkwind': 13} if shared is None else shared)}}).encode()
         raise AssertionError(url)
     return request
 
@@ -120,7 +117,7 @@ class VisitorCountsTest(unittest.TestCase):
 
     def test_failed_fallen_or_invalid_readings_keep_the_last_count(self):
         self.update(counters())
-        result, problems, missing, stale = self.update(counters(bsmash=100, eclipse='58', fail={vc.SHARED}),
+        result, problems, missing, stale = self.update(counters(bsmash=100, eclipse='58', shared={}),
                                                        NOW + timedelta(days=1))
         self.assertEqual({row['id']: (row['visitors'], row['checked_on']) for row in result['sites']},
                          {'billionaire-smash': (6466, '2026-12-15'), 'eclipse-toggle': (58, '2026-12-15'),
@@ -130,9 +127,9 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors}', self.resume.read_text())
 
     def test_a_counter_never_read_is_missing_and_one_unread_for_a_week_is_stale(self):
-        result, problems, missing, stale = self.update(counters(fail={vc.SHARED}))
+        result, problems, missing, stale = self.update(counters(shared={}))
         self.assertEqual((missing, result['total']), (['inkwind'], 6524))
-        result, problems, missing, stale = self.update(counters(fail={ECLIPSE}), NOW + timedelta(days=8))
+        result, problems, missing, stale = self.update(counters(eclipse=None), NOW + timedelta(days=8))
         self.assertEqual((missing, stale), ([], ['eclipse-toggle']))
 
     def test_a_missing_readme_entry_or_duplicate_resume_entry_changes_nothing(self):
@@ -214,8 +211,8 @@ class VisitorCountsTest(unittest.TestCase):
 
     def test_every_shared_counter_site_counts_toward_the_header_total(self):
         # healthcare-dashboard has no profile entry: it adds to the total, never gets a tile or résumé count, and a
-        # site with a counter of its own (eclipse-toggle) counts once, from that counter.
-        shared = {'inkwind': 13, 'healthcare-dashboard': 1000, 'eclipse-toggle': 999}
+        # site with a counter of its own (billionaire-smash) counts once, from that counter.
+        shared = {'inkwind': 13, 'healthcare-dashboard': 1000, 'billionaire-smash': 999}
         result, problems, missing, stale = self.update(counters(shared=shared))
         self.assertEqual((problems, missing, stale), ([], [], []))
         self.assertEqual((result['total'], result['badge'], result['sites_counted']), (7537, '7K+', 4))
@@ -269,7 +266,7 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertEqual(len(sites), 45)
         self.assertEqual(sites['tess-iris-transit']['site'], 'https://apoorvdarshan.github.io/tess-iris-transit/')
         self.assertEqual(sorted(key for key, site in sites.items() if site['counter'] != 'shared'),
-                         ['billionaire-smash', 'eclipse-toggle'])
+                         ['billionaire-smash'])
 
 
     def test_a_maroon_resume_count_from_before_is_rewritten_in_plain_black(self):

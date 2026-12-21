@@ -1,12 +1,12 @@
 """Visitors of Apoorv's websites, for the README tiles and the site visits total, the site and the résumé.
 
 Every refresh run reads each site's own visit counter: the shared counter at visits.apoorvdarshan.com
-(visit-counter/ in this repository) for the sites without one of their own, and the counters built into
-eclipse-toggle and billionaire-smash. Every counter already includes the visits its site had before it existed.
+(visit-counter/ in this repository) for the sites without one of their own, and the counter built into
+billionaire-smash. Every counter already includes the visits its site had before it existed.
 A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors: as site
 visits for an app project (its README entry has a download tile), so it is never read as app users, and as visitors
 for everything else. The Total site visits figure adds up every site on the shared counter (those without a profile
-entry too) and the two built-in counters. It is written to the README header badge and the résumé's Highlights
+entry too) and the built-in counter. It is written to the README header badge and the résumé's Highlights
 line in the same run, and the site intro reads it from the README, so all three always agree. A counter that cannot be read, or that reads lower than before (a
 reset), keeps its last count, so a failure never shows a lower number.
 """
@@ -25,7 +25,7 @@ from download_badges import badge, check, project_tile
 SHOW_AT = 50
 STALE_DAYS = 7
 SHARED = 'https://visits.apoorvdarshan.com/v1'
-HOSTS = {'visits.apoorvdarshan.com', 'eclipse.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
+HOSTS = {'visits.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
 ID = re.compile(r'[a-z0-9-]{1,64}')
 # A project's README link: its repository, or for a closed-source project its own website on apoorvdarshan.com.
 LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/)')
@@ -41,8 +41,8 @@ RESUME_TOTAL = re.compile(r'(\\textbf\{)[^{}$\\]+( total site visits\})')
 # An app project's README entry has a download tile.
 DOWNLOADS = re.compile(r'<img alt="Downloads: [^"]*"')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: every "
-        'site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counters '
-        'built into eclipse-toggle and billionaire-smash. The README header, the site intro and the résumé show it as '
+        'site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counter '
+        'built into billionaire-smash. The README header, the site intro and the résumé show it as '
         'total site visits. Each '
         'counter started from the visits its site had before it (Cloudflare Web Analytics and Google Search data) '
         f'and counts a browser at most once a day. A project shows its count once it reaches {SHOW_AT} visitors; a '
