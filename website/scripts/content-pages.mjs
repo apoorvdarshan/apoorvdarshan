@@ -301,7 +301,7 @@ function screenshots(page) {
 <img src="${escapeHtml(src)}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async">
 ${escapeHtml(caption)}<span class="visually-hidden"> (open full image in a new tab)</span></a>`
   })
-  return section(page.preprint ? 'Figures' : 'Screenshots', `<div class="screenshots">${images.join('\n')}</div>`)
+  return section(page.visualHeading || (page.preprint ? 'Figures' : 'Screenshots'), `<div class="screenshots">${images.join('\n')}</div>`)
 }
 
 function buildProjectPages(content, pages) {
@@ -348,7 +348,7 @@ function buildProjectPages(content, pages) {
     ].filter(Boolean).join('\n')
 
     const game = item.section === 'Games'
-    const kind = page.preprint ? 'Research' : item.category?.title.replace(/s$/, '') ?? 'Project'
+    const kind = page.preprint ? 'Research' : item.category?.title.replace(/\b(app|game|extension|experiment)s$/i, '$1') ?? 'Project'
     pages.push({
       path: page.path,
       title: `${page.title} — ${clip(`${kind} by Apoorv Darshan`, 60)}`,
@@ -399,13 +399,13 @@ function buildProjectPages(content, pages) {
         others.length ? section('Also in this category', list(others.map((project) => `${external(project.url, DISPLAY_OVERRIDES[project.name] ?? project.name)} <span class="entry-summary">— ${escapeHtml(project.description)}</span>`))) : '',
         section('Other categories', list(CATEGORIES.filter((entry) => entry !== category && projectPages.some((page) => page.item.category === entry)).map((entry) => link(`/categories/${entry.slug}`, entry.title)), 'bullet-list plain-list inline-list')),
       ].filter(Boolean).join('\n'),
-      lastmod: CONTENT_UPDATED,
+      lastmod: members.map(page => isoDate(page.updated) || CONTENT_UPDATED).sort().at(-1),
       schema: [breadcrumbSchema(trail), { '@type': 'CollectionPage', name: category.title, url: `${SITE_URL}${path}`, about: { '@id': PERSON_ID } }],
     })
   }
 }
 
-const KIND_LABEL = { fix: 'Bug fix', feature: 'Feature', tests: 'Tests', docs: 'Documentation', refactor: 'Refactor' }
+const KIND_LABEL = { fix: 'Bug fix', feature: 'Feature', tests: 'Tests', docs: 'Documentation', refactor: 'Refactor', credit: 'Release note credit' }
 
 function prLine(pr) {
   return `${external(pr.url, `#${pr.number} ${pr.title}`)}${pr.mergedAt ? ` <span class="item-status">(merged ${escapeHtml(longDate(pr.mergedAt))})</span>` : ''}`
@@ -421,6 +421,8 @@ function buildOpenSourcePages(content, pages) {
   for (const page of contributions) {
     const trail = [['/', 'Home'], ['/open-source', 'Open source'], [page.path, page.title]]
     const merged = page.prs.map((pr) => pr.mergedAt).filter(Boolean).sort()
+    const published = isoDate(page.published) || merged[0]
+    const updated = isoDate(page.updated) || isoDate(page.published) || merged.at(-1)
     const sameLanguage = contributions.filter((other) => other !== page && page.language && other.language === page.language).slice(0, 5)
     const related = sameLanguage.length >= 3 ? sameLanguage : contributions.filter((other) => other !== page).slice(0, 5)
     const facts = [
@@ -439,12 +441,12 @@ function buildOpenSourcePages(content, pages) {
         heading(page.title, page.tagline, ownerIcon(page.repo).src, ownerIcon(page.repo).kind, ownerIcon(page.repo).alt),
         section('The problem', paragraphs(page.problem)),
         section('What changed', paragraphs(page.change)),
-        section(page.prs.length > 1 ? 'Pull requests' : 'Pull request', list(page.prs.map(prLine))),
+        section(page.kind === 'credit' ? 'Release notes and original fix' : page.prs.length > 1 ? 'Pull requests' : 'Pull request', list(page.prs.map(prLine))),
         strings(page.files, 6).length ? section('Files touched', list(strings(page.files, 6).map((file) => `<code>${escapeHtml(file)}</code>`))) : '',
         section('Details', list(facts)),
         related.length ? section(sameLanguage.length >= 3 ? `More ${page.language} contributions` : 'More contributions', list(related.map(contributionLine))) : '',
       ].filter(Boolean).join('\n'),
-      lastmod: merged.at(-1) || CONTENT_UPDATED,
+      lastmod: updated || CONTENT_UPDATED,
       schema: [
         breadcrumbSchema(trail),
         {
@@ -453,7 +455,7 @@ function buildOpenSourcePages(content, pages) {
           description: page.tagline ?? '',
           url: `${SITE_URL}${page.path}`,
           author: { '@id': PERSON_ID },
-          ...(merged.length ? { datePublished: merged[0], dateModified: merged.at(-1) } : {}),
+          ...(published ? { datePublished: published, dateModified: updated } : {}),
           about: { '@type': 'SoftwareSourceCode', name: page.repo, codeRepository: `https://github.com/${page.repo}` },
           isBasedOn: page.prs.map((pr) => pr.url),
         },
@@ -762,6 +764,8 @@ export function contentIndex({ content }) {
   for (const entry of content.listings) openSource[entry.item.url] = `/open-source/directory-listings#${entry.slug}`
   if (content.omiAreas.length && content.omiItem) openSource[content.omiItem.url] = '/open-source/omi'
   return {
+    listingCopy: Object.fromEntries([...content.projectPages, ...content.contributions]
+      .filter(page => page.listing).map(page => [page.item.url, page.listing])),
     projects: Object.fromEntries(content.projectPages.map((page) => [page.name, page.path])),
     projectKeywords: Object.fromEntries(content.projectPages.map(page => [page.name, [page.tagline, ...strings(page.platforms), ...strings(page.stack)].join(' ')])),
     openSource,

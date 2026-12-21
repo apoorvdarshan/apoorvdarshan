@@ -1,0 +1,41 @@
+{
+  "slug": "simon-says",
+  "name": "simon-says",
+  "title": "Simon Says",
+  "tagline": "A fantasy-themed browser memory game where each round adds another step to a sequence of glowing symbols.",
+  "summary": [
+    "Watch the four pads light up, then repeat the order. Each successful round adds one more step, so the challenge gradually shifts from recognizing a symbol to remembering a whole pattern.",
+    "I used a dragon, an axe, a flame and a helmet to give each pad a distinct identity. Glows and sounds reinforce each press."
+  ],
+  "features": [
+    "Start a round and replay the pattern from memory.",
+    "Follow the score above the four-part board."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/simon-says/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/simon-says"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The four illustrated pads, start control and score display."
+    }
+  ]
+}

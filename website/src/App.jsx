@@ -21,6 +21,14 @@ const INTRO_TOTALS = [
 ].filter(total => total.value)
 
 const NAME_OVERRIDES = {
+  'opencode-fallback-chains': 'OpenCode Fallback Chains',
+  'dax-in-rust': 'Dax in Rust',
+  'dtu-clone': 'DTU Clone',
+  redbull: 'Red Bull',
+  'openapi-generator': 'OpenAPI Generator',
+  core: '.NET Core',
+  'graphql-ruby': 'GraphQL Ruby',
+  'python-qrcode': 'python-qrcode',
   'tess-iris-transit': 'TESS Iris Transit',
   'fud-ai': 'Fud AI',
   'freeCodeCamp': 'freeCodeCamp',
@@ -435,9 +443,15 @@ function sectionSlug(name) {
   return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
-function projectSectionGroups() {
-  return profile.projectSections ?? []
+function withListingCopy(item) {
+  const description = contentIndex.listingCopy[item.url]
+  return description ? { ...item, description } : item
 }
+
+const projectSections = (profile.projectSections ?? []).map(group => ({
+  ...group, items: group.items.map(withListingCopy),
+}))
+const contributions = profile.openSource.map(withListingCopy)
 
 function PageHeading({ title, children }) {
   return (
@@ -637,6 +651,7 @@ function FeaturedImage({ src, alt }) {
 }
 
 function HomePage({ navigate }) {
+  const featuredUrl = contentIndex.projects[profile.featured?.name] ?? profile.featured?.url
   return (
     <>
       <section className="intro">
@@ -677,14 +692,16 @@ function HomePage({ navigate }) {
 
       {profile.featured && (
         <section className="featured">
-          <a className="featured-image" href={profile.featured.url}>
+          <a className="featured-image" href={featuredUrl}>
             <picture>
               {/\.jpe?g$/i.test(profile.featured.image) && profile.featured.imageSet && <source srcSet={profile.featured.imageSet.replaceAll('.webp', '.avif')} sizes="(max-width: 620px) calc(100vw - 40px), 740px" type="image/avif" />}
               {/\.jpe?g$/i.test(profile.featured.image) && <source srcSet={profile.featured.imageSet || profile.featured.image.replace(/\.jpe?g$/i, '.webp')} sizes="(max-width: 620px) calc(100vw - 40px), 740px" type="image/webp" />}
               <FeaturedImage src={profile.featured.image} alt={profile.featured.imageAlt} />
             </picture>
           </a>
-          <p className="featured-line"><ItemIcon item={profile.featured} className="featured-logo" /><strong><a href={profile.featured.url}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /><span className="entry-summary">{profile.featured.description}</span></p>
+          <p className="featured-line"><ItemIcon item={profile.featured} className="featured-logo" /><strong><a href={featuredUrl}>{profile.featured.name}</a></strong> <EntryMetrics item={profile.featured} /><span className="entry-summary">{profile.featured.description}</span>
+            {featuredUrl !== profile.featured.url && <span className="row-hint" aria-hidden="true">Read</span>}
+          </p>
         </section>
       )}
 
@@ -704,7 +721,7 @@ function HomePage({ navigate }) {
         <EntryList items={profile.extensions} pages={contentIndex.projects} />
       </section>
 
-      {projectSectionGroups().map((projectSection) => (
+      {projectSections.map((projectSection) => (
         <section key={projectSection.name}>
           <h2>{projectSection.name}</h2>
           <EntryList items={projectSection.items} limit={3} pages={contentIndex.projects} />
@@ -716,7 +733,7 @@ function HomePage({ navigate }) {
 
       <section>
         <h2>Open source</h2>
-        <EntryList items={profile.openSource} limit={8} pages={contentIndex.openSource} pageKey="url" />
+        <EntryList items={contributions} limit={8} pages={contentIndex.openSource} pageKey="url" />
         <p className="after-list"><InternalLink to="/open-source" onNavigate={navigate}>View all {profile.openSource.length} contributions →</InternalLink></p>
       </section>
 
@@ -734,10 +751,10 @@ const projectGroups = [
   { name: 'Mobile Apps', items: profile.apps },
   { name: 'Games', items: profile.games },
   { name: 'Chrome extensions', items: profile.extensions },
-  ...projectSectionGroups(),
+  ...projectSections,
   ...(profile.featured ? [{ name: 'Featured', items: [profile.featured] }] : []),
 ].map(group => indexGroup(group, displayName, contentIndex.projectKeywords))
-const contributionGroups = [indexGroup({ name: '', items: profile.openSource }, displayName)]
+const contributionGroups = [indexGroup({ name: '', items: contributions }, displayName)]
 
 function ArchivePage({ projects = false }) {
   const [query, setQuery] = useState('')

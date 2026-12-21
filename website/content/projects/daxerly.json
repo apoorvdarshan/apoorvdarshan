@@ -1,0 +1,42 @@
+{
+  "slug": "daxerly",
+  "name": "daxerly",
+  "title": "Daxerly",
+  "tagline": "A daily GitHub activity summary printed as a digital receipt, complete with line items, a productivity tax and a total.",
+  "summary": [
+    "I wanted to see what a day of development would look like on a thermal printer. Daxerly turns the last 24 hours of commits, pull requests, code reviews and issues into an itemized receipt.",
+    "The dollar values are playful estimates. You can save the receipt as an image, share its page or look back through your receipt history."
+  ],
+  "features": [
+    "Connect GitHub to gather the last day of activity.",
+    "Copy or download a PNG, or share a link to a single receipt."
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Prisma"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://daxerly.apoorvdarshan.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/daxerly"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1200,
+      "height": 630,
+      "caption": "The project’s promotional example shows the receipt layout and illustrative prices. The live integration uses GitHub."
+    }
+  ],
+  "visualHeading": "Sample receipt"
+}

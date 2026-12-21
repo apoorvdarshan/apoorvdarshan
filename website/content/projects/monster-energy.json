@@ -1,0 +1,41 @@
+{
+  "slug": "monster-energy",
+  "name": "monster-energy",
+  "title": "Monster Energy",
+  "tagline": "An unofficial product page that frames a single Monster Energy can with green flames and oversized type.",
+  "summary": [
+    "I kept the product in the middle of a mostly black screen. Green fire moves around the edges, leaving space for the can, headline and button to read clearly.",
+    "The design is a study in product presentation. The bright green of the can’s mark carries through to the call to action."
+  ],
+  "features": [
+    "See the product against an animated background.",
+    "View the same central composition on smaller screens."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/monster-energy/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/monster-energy"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The can, headline and green button against the animated background."
+    }
+  ]
+}

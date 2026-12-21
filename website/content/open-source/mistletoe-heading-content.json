@@ -1,0 +1,27 @@
+{
+  "slug": "mistletoe-heading-content",
+  "name": "mistletoe",
+  "repo": "miyuchina/mistletoe",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Stopping Mistletoe headings from sharing the last title",
+  "tagline": "Parsing three Markdown headings named A, B and C could make all three appear to contain the text C.",
+  "problem": [
+    "The parser temporarily stored the most recent heading on the Heading class. Reading heading.content on an earlier token found that shared value, even though the token had already parsed its own text correctly."
+  ],
+  "change": [
+    "I renamed the temporary class attribute to _content so it no longer looks like a public property on every heading. The parsed text remains available through each heading’s children, just as it is for Setext headings."
+  ],
+  "files": [
+    "mistletoe/block_token.py"
+  ],
+  "prs": [
+    {
+      "number": 284,
+      "title": "Fix Heading.content leaking the last heading's text (#212)",
+      "url": "https://github.com/miyuchina/mistletoe/pull/284",
+      "merged_at": "2026-12-13"
+    }
+  ],
+  "published": "2026-12-21"
+}

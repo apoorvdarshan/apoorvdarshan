@@ -1,0 +1,42 @@
+{
+  "slug": "zyro",
+  "name": "zyro",
+  "title": "Zyro",
+  "tagline": "A news reader that brings New York Times and Athletic headlines together in a searchable, topic-based feed.",
+  "listing": "Search news from The New York Times and The Athletic via RSS",
+  "summary": [
+    "I built Zyro as a static site. The browser reads public RSS feeds directly, so the current version works without a news API key or a server of its own. Sports coverage comes from The Athletic.",
+    "Readers can start with the latest headlines, switch to a section like science or business, or search for a subject across the feed."
+  ],
+  "features": [
+    "Browse eight sections, from general news to health.",
+    "Sort search results by recency or relevance and move through them a page at a time."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/zyro/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/zyro"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 837,
+      "caption": "The search field sits above the topic list and latest headlines."
+    }
+  ]
+}

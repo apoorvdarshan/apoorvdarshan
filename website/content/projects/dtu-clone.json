@@ -1,0 +1,41 @@
+{
+  "slug": "dtu-clone",
+  "name": "dtu-clone",
+  "title": "DTU Clone",
+  "tagline": "An unofficial cyberpunk redesign of Delhi Technological University’s website, with campus links in a mission control interface.",
+  "summary": [
+    "I kept familiar parts of the university site, including campus links, notices and search, and placed them inside a science-fiction dashboard. A startup sequence leads into a page of glowing panels.",
+    "The retina scanner, neural activity and quantum processor displays are visual effects. They give the page its control-room theme."
+  ],
+  "features": [
+    "Browse campus and alumni links alongside the dashboard.",
+    "Watch animated data streams and simulated instrument panels."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/dtu-clone/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/dtu-clone"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The DTU masthead, quick links and search box after the startup sequence."
+    }
+  ]
+}

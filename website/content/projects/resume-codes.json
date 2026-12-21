@@ -1,0 +1,42 @@
+{
+  "slug": "resume-codes",
+  "name": "resume-codes",
+  "title": "Resume Codes",
+  "tagline": "A browser résumé editor with a live preview, sample content and export to PDF or an image.",
+  "summary": [
+    "A small edit to a project description can push a résumé onto a second page. I put the editor and the preview next to each other so the effect of a change is visible as you type.",
+    "Load the sample to see the layout before filling in your own details. You can add repeated sections for jobs, education, projects, certifications and awards without signing up."
+  ],
+  "features": [
+    "Preview the document alongside the form.",
+    "Organize technical skills by language, framework, tool and library.",
+    "Export the finished résumé as a PDF or image."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/resume-codes/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/resume-codes"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The editor on the left updates the résumé preview on the right."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "random-dog-images",
+  "name": "random-dog-images",
+  "title": "Random Dog Images",
+  "tagline": "A Scooby-Doo–themed photo viewer that fetches a random dog picture from the Dog CEO API.",
+  "summary": [
+    "The main button asks the Dog CEO API for a photograph. Once the picture appears, you can save it or try again for a different dog.",
+    "I used a mystery theme for the prompt, colours and button lettering. JavaScript updates the photo in place so you can keep browsing without reloading the page."
+  ],
+  "features": [
+    "Request a random dog photograph.",
+    "Download the picture currently on screen."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/random-dog-images/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/random-dog-images"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The mystery-themed prompt before the first dog photograph appears."
+    }
+  ]
+}

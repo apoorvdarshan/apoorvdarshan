@@ -1,0 +1,32 @@
+{
+  "slug": "dotnet-core-fsharp-release-notes",
+  "name": "core",
+  "repo": "dotnet/core",
+  "kind": "credit",
+  "language": "F#",
+  "title": "My F# fix in the .NET 11 Preview 3 release notes",
+  "tagline": "The .NET team credited my Seq.empty serialization fix in the F# community contributions for .NET 11 Preview 3.",
+  "listing": "F# release notes credit for my Seq.empty serialization fix",
+  "problem": [
+    "Some serializers wrote the string “EmptyEnumerable” where a program expected an empty array. The name came from an internal F# type that the serializer treated as a union."
+  ],
+  "change": [
+    "I changed Seq.empty in the F# repository to return the standard .NET empty sequence. The F# team merged my change in March 2026.",
+    "In April, T-Gro wrote the .NET 11 Preview 3 F# release notes and linked to my pull request in the community contributions section. The two links below show the credit and the original implementation."
+  ],
+  "prs": [
+    {
+      "number": 10349,
+      "title": "T-Gro: Add F# release notes for .NET 11 Preview 3",
+      "url": "https://github.com/dotnet/core/pull/10349",
+      "merged_at": "2026-04-10"
+    },
+    {
+      "number": 19317,
+      "title": "My F# fix: Seq.empty rendering as \"EmptyEnumerable\" in serializers",
+      "url": "https://github.com/dotnet/fsharp/pull/19317",
+      "merged_at": "2026-03-04"
+    }
+  ],
+  "published": "2026-12-21"
+}

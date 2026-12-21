@@ -1,0 +1,41 @@
+{
+  "slug": "toggle-button",
+  "name": "toggle-button",
+  "title": "Toggle Button",
+  "tagline": "A Star Wars–themed switch that changes the background, portrait and biography as you move between light and dark modes.",
+  "summary": [
+    "I used the two identities of one character to make a theme change part of the story. The light view introduces Anakin Skywalker. Toggle the switch and the page introduces Darth Vader.",
+    "The control sits between the character’s name and biography, so the change in text and appearance happens in the same place."
+  ],
+  "features": [
+    "Switch between two character profiles.",
+    "Compare the artwork and typography in the two themes."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/toggle-button/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/toggle-button"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The light view shows Anakin Skywalker and the switch above his biography."
+    }
+  ]
+}

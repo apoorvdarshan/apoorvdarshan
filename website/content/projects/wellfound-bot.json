@@ -1,0 +1,26 @@
+{
+  "slug": "wellfound-bot",
+  "name": "wellfound-bot",
+  "title": "Wellfound Bot",
+  "tagline": "An archived experiment in using Python and Playwright to search Wellfound for jobs by role, pay and remote availability.",
+  "listing": "Archived Wellfound job search and application experiment",
+  "summary": [
+    "A search such as “paid remote React jobs” combines several filters that a person would normally set one at a time. This project explored how to translate that description into a search and carry the resulting job list through an application workflow.",
+    "The repository is archived. It documents a past experiment with Wellfound’s interface, which can change independently of the code."
+  ],
+  "features": [
+    "Combines role, compensation and location preferences in one search.",
+    "Separates the search stage from the application stage."
+  ],
+  "stack": [
+    "Python",
+    "Playwright"
+  ],
+  "links": [
+    {
+      "label": "GitHub archive",
+      "url": "https://github.com/apoorvdarshan/wellfound-bot"
+    }
+  ],
+  "updated": "2026-12-21"
+}

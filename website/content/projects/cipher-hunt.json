@@ -1,0 +1,22 @@
+{
+  "slug": "cipher-hunt",
+  "name": "cipher-hunt",
+  "title": "Cipher Hunt",
+  "tagline": "A collection of research tools for studying historical correspondence preserved in the DECODE database.",
+  "listing": "Historical correspondence research using the DECODE archive",
+  "summary": [
+    "Many letters in European archives survive as pages of unfamiliar symbols. Cipher Hunt brings together work on these historical documents and early modern letter writing.",
+    "The collection is a research project in progress. Its presence here does not imply that any particular manuscript has been deciphered."
+  ],
+  "stack": [
+    "Rust",
+    "Python"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/cipher-hunt"
+    }
+  ],
+  "updated": "2026-12-21"
+}

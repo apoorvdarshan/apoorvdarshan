@@ -1,0 +1,40 @@
+{
+  "slug": "eclipse-toggle",
+  "name": "eclipse-toggle",
+  "title": "Eclipse Toggle",
+  "tagline": "A Three.js theme switch that lets you drag the moon across the sun and watch the page change from night to day.",
+  "summary": [
+    "The switch doubles as a tiny solar eclipse. As the moon moves, the crescent narrows to a ring and a flash of light escapes from the edge. Daylight spreads across the page from the knob.",
+    "I tied the lighting and page theme to the same transition. Dragging slowly lets you stop halfway through the eclipse, and reversing direction brings the darkness back in from the edges. The interaction was inspired by @matteodotsui’s toggle design."
+  ],
+  "features": [
+    "Click to change themes or drag to control the eclipse directly.",
+    "Watch the glass, crescent and fabric respond to the same movement."
+  ],
+  "stack": [
+    "Three.js",
+    "TypeScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/eclipse-toggle/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/eclipse-toggle"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "A crescent inside the glass switch casts light across the dark background."
+    }
+  ]
+}

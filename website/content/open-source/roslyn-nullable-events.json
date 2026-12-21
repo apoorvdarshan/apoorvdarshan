@@ -1,0 +1,31 @@
+{
+  "slug": "roslyn-nullable-events",
+  "name": "roslyn",
+  "repo": "dotnet/roslyn",
+  "kind": "fix",
+  "language": "C#",
+  "title": "Giving nullable events their own warning in Roslyn",
+  "tagline": "The C# compiler suggested adding the required modifier to an event, even though C# rejects that modifier on events.",
+  "problem": [
+    "When a constructor left a non-nullable event uninitialized, warning CS8618 offered the same advice it gave for fields and properties. Following that advice produced another compiler error, CS0106."
+  ],
+  "change": [
+    "I added CS9404 for events. The warning still points out the missing initialization and suggests declaring the event nullable. It drops the invalid suggestion to mark the event required.",
+    "The change also updates the editor fix and tests so the compiler and editor agree about the available action."
+  ],
+  "files": [
+    "src/Analyzers/CSharp/CodeFixes/Nullable/CSharpDeclareAsNullableCodeFixProvider.cs",
+    "src/Compilers/CSharp/Portable/Errors/ErrorCode.cs",
+    "src/Compilers/CSharp/Portable/FlowAnalysis/NullableWalker.cs",
+    "src/Compilers/CSharp/Test/Semantic/Semantics/UninitializedNonNullableFieldTests.cs"
+  ],
+  "prs": [
+    {
+      "number": 82424,
+      "title": "Fix CS8618 suggesting 'required' on events",
+      "url": "https://github.com/dotnet/roslyn/pull/82424",
+      "merged_at": "2026-12-10"
+    }
+  ],
+  "published": "2026-12-21"
+}

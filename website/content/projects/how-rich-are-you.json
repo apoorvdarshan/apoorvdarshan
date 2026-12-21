@@ -1,0 +1,41 @@
+{
+  "slug": "how-rich-are-you",
+  "name": "how-rich-are-you",
+  "title": "How Rich Are You?",
+  "tagline": "A retro income calculator that pairs a playful estimate of your global income rank with a random reaction GIF.",
+  "summary": [
+    "I styled the calculator like a 1990s website, down to the visitor counter and compact tables. Choose a currency and enter your income to see where the estimate puts you.",
+    "The percentile is a rough approximation for entertainment. The reaction comes from a shuffled collection of 100 GIFs, so the same number can get a different response next time."
+  ],
+  "features": [
+    "Choose a currency from a flag-labelled list.",
+    "See the estimated rank and a reaction after each calculation."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/how-rich-are-you/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/how-rich-are-you"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "A compact income form and results panel styled like a 1990s web page."
+    }
+  ]
+}

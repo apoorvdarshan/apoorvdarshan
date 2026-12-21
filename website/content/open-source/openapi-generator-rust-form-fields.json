@@ -1,0 +1,31 @@
+{
+  "slug": "openapi-generator-rust-form-fields",
+  "name": "openapi-generator",
+  "repo": "OpenAPITools/openapi-generator",
+  "kind": "fix",
+  "language": "Java",
+  "title": "Fixing generated Rust clients in OpenAPI Generator",
+  "tagline": "Required nullable parameters and form fields containing models could produce Rust code that failed to compile.",
+  "problem": [
+    "The Rust client generator gave some parameters an Option type but used them as plain values. A generated form field could also refer to models::models::Foo, or call to_string() on a model that did not implement Display."
+  ],
+  "change": [
+    "I updated the reqwest template to check for a value before adding nullable query arrays or asynchronous multipart files. The generator now adds the models namespace once and serializes complex form values as JSON.",
+    "A small OpenAPI specification and generator tests cover the combinations that caused the compile errors."
+  ],
+  "files": [
+    "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustClientCodegen.java",
+    "modules/openapi-generator/src/main/resources/rust/reqwest/api.mustache",
+    "modules/openapi-generator/src/test/java/org/openapitools/codegen/rust/RustClientCodegenTest.java",
+    "modules/openapi-generator/src/test/resources/3_0/rust/required-nullable-and-form-params.yaml"
+  ],
+  "prs": [
+    {
+      "number": 26053,
+      "title": "[rust] Fix compile errors for required nullable params and model form fields",
+      "url": "https://github.com/OpenAPITools/openapi-generator/pull/26053",
+      "merged_at": "2026-12-17"
+    }
+  ],
+  "published": "2026-12-21"
+}

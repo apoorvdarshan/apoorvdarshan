@@ -1,0 +1,28 @@
+{
+  "slug": "axentra-os-affiliate",
+  "name": "axentra-os-affiliate",
+  "title": "Axentra OS Affiliate",
+  "tagline": "Customer relationship management features I worked on as a full-stack development intern at XIRCLS.",
+  "summary": [
+    "From November 2025 to February 2026, I worked on the CRM behind Axentra OS Affiliate. I also coordinated tasks and reviewed work for a team of five interns.",
+    "One recurring issue was keeping the dashboard in sync after someone edited a record. I connected the forms to the backend, reconciled mismatched identifiers and refreshed the relevant React Query data after saves. The product is closed source."
+  ],
+  "features": [
+    "Added filtering, pagination and recovery of deleted leads and accounts.",
+    "Worked on reminders, interactions and authentication.",
+    "Validated contact details within each user’s records."
+  ],
+  "stack": [
+    "React Query"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Visit Axentra OS",
+      "url": "https://affiliate.axentraos.com/"
+    }
+  ],
+  "updated": "2026-12-21"
+}

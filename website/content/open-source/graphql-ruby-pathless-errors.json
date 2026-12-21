@@ -1,0 +1,29 @@
+{
+  "slug": "graphql-ruby-pathless-errors",
+  "name": "graphql-ruby",
+  "repo": "rmosolgo/graphql-ruby",
+  "kind": "fix",
+  "language": "Ruby",
+  "title": "Keeping pathless errors in GraphQL Ruby responses",
+  "tagline": "A resolver could add an error to the query context and cause the new execution engine to crash while preparing the response.",
+  "problem": [
+    "GraphQL Ruby’s Execution::Next tried to place every error at a particular point in the returned data. An error added directly to the context can have no path at all. The finalizer tried to subtract a path from nil and raised NoMethodError."
+  ],
+  "change": [
+    "I skipped pathless errors only in the step that places errors inside the result. They remain in the top-level errors list, so callers still receive the message alongside successful field data.",
+    "A regression test checks that the new engine returns the same response as the original interpreter."
+  ],
+  "files": [
+    "lib/graphql/execution/finalize.rb",
+    "spec/graphql/execution/next_spec.rb"
+  ],
+  "prs": [
+    {
+      "number": 5935,
+      "title": "Execution::Next: don't crash on context errors without a path",
+      "url": "https://github.com/rmosolgo/graphql-ruby/pull/5935",
+      "merged_at": "2026-12-17"
+    }
+  ],
+  "published": "2026-12-21"
+}

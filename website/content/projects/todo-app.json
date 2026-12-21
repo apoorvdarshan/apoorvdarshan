@@ -1,0 +1,41 @@
+{
+  "slug": "todo-app",
+  "name": "todo-app",
+  "title": "Todo App",
+  "tagline": "A Harry Potter–themed task list with a glowing title, a short entry form and a delete button for each task.",
+  "summary": [
+    "I gave a two-action to-do list the look of a spell book. Type a task and add it to the list, then use the delete control beside that task to make it disappear.",
+    "The small interface is an exercise in handling new list items with plain JavaScript. CSS supplies the dark background, gold lettering and glow."
+  ],
+  "features": [
+    "Add tasks without leaving the page.",
+    "Remove one item while leaving the rest of the list intact."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/todo-app/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/todo-app"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 836,
+      "caption": "The dark task list with two example entries and their individual delete controls."
+    }
+  ]
+}

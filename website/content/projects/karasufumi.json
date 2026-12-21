@@ -1,0 +1,28 @@
+{
+  "slug": "karasufumi",
+  "name": "karasufumi",
+  "title": "Karasufumi",
+  "tagline": "An archived job search project that used a shared JSON record to keep track of outreach across Claude Code and Codex sessions.",
+  "listing": "Archived job outreach tracker for Claude Code and Codex",
+  "summary": [
+    "The hard part of continuing a search across sessions was knowing who had already been contacted. I kept the campaign history in a JSON file so either coding assistant could pick up the same record.",
+    "The project consisted of instructions for the two assistants and a Gmail connection through MCP. The campaign has ended and the repository is archived."
+  ],
+  "features": [
+    "Records contacts and outcomes in a common format.",
+    "Keeps the campaign history independent of a particular chat session."
+  ],
+  "stack": [
+    "Claude Code",
+    "Codex",
+    "Gmail MCP",
+    "JSON"
+  ],
+  "links": [
+    {
+      "label": "GitHub archive",
+      "url": "https://github.com/apoorvdarshan/karasufumi"
+    }
+  ],
+  "updated": "2026-12-21"
+}

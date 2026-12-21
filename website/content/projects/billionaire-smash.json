@@ -1,0 +1,42 @@
+{
+  "slug": "billionaire-smash",
+  "name": "billionaire-smash",
+  "title": "Billionaire Smash",
+  "tagline": "A head-to-head voting game that uses Elo ratings to rank people from the Forbes 400 by player preference.",
+  "summary": [
+    "Each round puts two portraits side by side. Pick one and the vote changes both ratings. An upset against a highly rated opponent carries more weight than a win over a lower-rated one.",
+    "Forbes supplies the roster. The leaderboard reflects player choices, so the order can look very different from a ranking by net worth."
+  ],
+  "features": [
+    "Vote between two people at a time.",
+    "See how the choices add up on a shared leaderboard."
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Turso"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://bsmash.apoorvdarshan.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/billionaire-smash"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "A voting round with two profile cards and a link to the rankings."
+    }
+  ]
+}

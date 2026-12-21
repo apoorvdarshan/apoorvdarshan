@@ -1,0 +1,31 @@
+{
+  "slug": "ctags-optscript-bitshift",
+  "name": "ctags",
+  "repo": "universal-ctags/ctags",
+  "kind": "fix",
+  "language": "C",
+  "title": "Making bit shifts predictable in Universal Ctags",
+  "tagline": "The optscript bitshift operator could return different results across machines for negative values and large shifts.",
+  "problem": [
+    "The interpreter passed signed integers straight to C’s shift operators. On one common processor, shifting 1 by 32 places in a 32-bit integer returned 1. All the original bits should have shifted out."
+  ],
+  "change": [
+    "I made the interpreter return zero when the shift spans the entire integer or more. Smaller shifts use an unsigned value so that empty positions fill with zeros. The range check also covers the most negative possible shift count.",
+    "The test script exercises the boundary cases and records the expected results."
+  ],
+  "files": [
+    "Tmain/optscript.d/relalogbits.expected",
+    "Tmain/optscript.d/relalogbits.ps",
+    "docs/news/HEAD.rst",
+    "dsl/optscript.c"
+  ],
+  "prs": [
+    {
+      "number": 4566,
+      "title": "dsl,Tmain: avoid undefined behavior in optscript's bitshift operator",
+      "url": "https://github.com/universal-ctags/ctags/pull/4566",
+      "merged_at": "2026-12-10"
+    }
+  ],
+  "published": "2026-12-21"
+}

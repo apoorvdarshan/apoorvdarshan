@@ -1,0 +1,42 @@
+{
+  "slug": "slot-machine-date-picker",
+  "name": "slot-machine-date-picker",
+  "title": "Slot Machine Date Picker",
+  "tagline": "A Bad UI Battle experiment where a slot machine gets to choose the day of your birthday.",
+  "summary": [
+    "The registration form starts innocently enough. You pick a month and year from dropdowns. To get the day you were born, you have to spin a slot machine and hope it stops on the right number.",
+    "I built the deliberately awkward control into a retro form, with spinning reels and sound effects. It turns a predictable task into a game of chance."
+  ],
+  "features": [
+    "Select the month and year directly.",
+    "Spin again if the day is wrong."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Web Audio API"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/slot-machine-date-picker/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/slot-machine-date-picker"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The slot machine occupies the middle of an otherwise ordinary registration form."
+    }
+  ]
+}

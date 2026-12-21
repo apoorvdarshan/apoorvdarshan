@@ -1,0 +1,30 @@
+{
+  "slug": "python-qrcode-ascii-output",
+  "name": "python-qrcode",
+  "repo": "lincolnloop/python-qrcode",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Saving text QR codes to a file with python-qrcode",
+  "tagline": "The qr command accepted --ascii and --output together but saved a PNG inside the requested text file.",
+  "problem": [
+    "Running qr \"text\" --ascii --output=out.txt produced an image with a .txt extension. The terminal already knew how to print a QR code as text, but the file output path always created an image."
+  ],
+  "change": [
+    "I routed text output through the existing print_ascii method with terminal formatting disabled. Image output and explicit image factories keep their previous behavior.",
+    "The test checks the saved file for text blocks and verifies that it does not start with a PNG header."
+  ],
+  "files": [
+    "CHANGES.rst",
+    "qrcode/console_scripts.py",
+    "qrcode/tests/test_script.py"
+  ],
+  "prs": [
+    {
+      "number": 430,
+      "title": "Honor --ascii when writing to a file (#428)",
+      "url": "https://github.com/lincolnloop/python-qrcode/pull/430",
+      "merged_at": "2026-12-15"
+    }
+  ],
+  "published": "2026-12-21"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "linkedin-connection-sender",
+  "name": "linkedin-connection-sender",
+  "title": "LinkedIn Connection Sender",
+  "tagline": "An archived Python project that separates finding LinkedIn profiles by country and role from sending connection requests.",
+  "listing": "Archived experiment in filtering LinkedIn connection requests",
+  "summary": [
+    "I split the work into two tools. One collected a list of potential connections using filters. The other used Playwright to handle invitations in Chrome.",
+    "I archived this experiment. LinkedIn prohibits automated invitations and can restrict accounts that use them."
+  ],
+  "features": [
+    "Filters potential connections by job role and location.",
+    "Keeps candidate collection separate from the step that sends an invitation."
+  ],
+  "stack": [
+    "Python",
+    "Playwright",
+    "Chrome"
+  ],
+  "links": [
+    {
+      "label": "GitHub archive",
+      "url": "https://github.com/apoorvdarshan/linkedin-connection-sender"
+    }
+  ],
+  "updated": "2026-12-21"
+}

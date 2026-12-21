@@ -1,0 +1,29 @@
+{
+  "slug": "kotest-gradle-task-default",
+  "name": "kotest",
+  "repo": "kotest/kotest",
+  "kind": "fix",
+  "language": "Kotlin",
+  "title": "Handling an unset Gradle task option in Kotest",
+  "tagline": "Running the kotest Gradle task failed when a project left the optional customGradleTask setting unset.",
+  "problem": [
+    "The plugin registered a task for each project, then asked Gradle to read a setting that had no default. Leaving it blank raised MissingValueException, even though explicitly setting it to false skipped the task cleanly."
+  ],
+  "change": [
+    "I changed the task condition to use getOrElse(false), matching the other places where the plugin reads this setting. Projects can now leave it unset and Gradle skips the task.",
+    "A Gradle TestKit test runs a sample project to check the task outcome."
+  ],
+  "files": [
+    "kotest-framework/kotest-framework-plugin-gradle/src/main/kotlin/io/kotest/framework/gradle/KotestPlugin.kt",
+    "kotest-framework/kotest-framework-plugin-gradle/src/test/kotlin/io/kotest/framework/gradle/KotestTaskTest.kt"
+  ],
+  "prs": [
+    {
+      "number": 6345,
+      "title": "Skip the kotest task when customGradleTask is not set",
+      "url": "https://github.com/kotest/kotest/pull/6345",
+      "merged_at": "2026-12-13"
+    }
+  ],
+  "published": "2026-12-21"
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "redbull",
+  "name": "redbull",
+  "title": "Red Bull",
+  "tagline": "An unofficial Red Bull landing page that uses a hand-drawn city scene to frame a fitness story.",
+  "summary": [
+    "I built the opening scene around a runner on a treadmill. The skyline and smaller illustrated characters fill out the world around him, while the headline asks about the visitor’s fitness goals.",
+    "The page combines custom illustrations with motion and hidden details. I used plain HTML, CSS and JavaScript to keep the layout responsive."
+  ],
+  "features": [
+    "Explore the illustrated fitness scene.",
+    "Look for small surprises among the animated elements."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/redbull/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/redbull"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "A treadmill runner and supporting characters against an illustrated skyline."
+    }
+  ]
+}

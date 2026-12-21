@@ -1,0 +1,40 @@
+{
+  "slug": "opencode-fallback-chains",
+  "name": "opencode-fallback-chains",
+  "title": "OpenCode Fallback Chains",
+  "tagline": "An OpenCode plugin that retries a prompt with the next model in a list when a provider runs out of capacity.",
+  "listing": "Automatic model retries, now part of OpenCode Extension",
+  "summary": [
+    "A model can hit its limit halfway through a coding session. I wanted to keep working without moving the conversation or typing the request again. The plugin lets each provider have its own list of backup models.",
+    "I moved the plugin into OpenCode Extension and archived the standalone package. The migration guide explains how to keep existing chains. Choosing a model from a different provider sends that provider the request and its context."
+  ],
+  "features": [
+    "Retries a request when a model hits a usage limit or becomes unavailable.",
+    "Stops as soon as a model responds.",
+    "Keeps the conversation in the same OpenCode session."
+  ],
+  "stack": [
+    "JavaScript",
+    "OpenCode"
+  ],
+  "links": [
+    {
+      "label": "Migration guide",
+      "url": "https://github.com/apoorvdarshan/opencode-extension#migration"
+    },
+    {
+      "label": "GitHub archive",
+      "url": "https://github.com/apoorvdarshan/opencode-fallback-chains"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 960,
+      "height": 224,
+      "caption": "In this example, Fable hits its limit and Opus is busy. DeepSeek Flash answers the original request."
+    }
+  ],
+  "visualHeading": "Example"
+}

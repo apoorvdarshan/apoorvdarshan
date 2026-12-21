@@ -1,0 +1,40 @@
+{
+  "slug": "spotify-clone",
+  "name": "spotify-clone",
+  "title": "Spotify Clone",
+  "tagline": "A static study of the Spotify web player layout built with HTML and CSS.",
+  "summary": [
+    "I reconstructed the music browser around three areas: the library sidebar, a scrollable collection of songs and artists, and the player bar along the bottom.",
+    "The exercise was to fit square covers, circular portraits and playback controls into one responsive layout. The controls are visual examples; the page does not stream music."
+  ],
+  "features": [
+    "Browse the layout of song, artist and chart sections.",
+    "See how Flexbox arranges the cards and player controls."
+  ],
+  "stack": [
+    "HTML",
+    "CSS"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/spotify-clone/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/spotify-clone"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "Album covers and artist portraits sit beside the library and above the player bar."
+    }
+  ]
+}

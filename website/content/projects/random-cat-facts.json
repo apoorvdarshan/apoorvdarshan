@@ -1,0 +1,41 @@
+{
+  "slug": "random-cat-facts",
+  "name": "random-cat-facts",
+  "title": "Random Cat Facts",
+  "tagline": "A one-button web app that fetches a fact about cats from catfact.ninja and displays it on a textured card.",
+  "summary": [
+    "I built the page around a single question: “Did You Know?” Pressing the button requests a fact and puts the answer in the same card. A second press replaces the answer.",
+    "I used a warm paper texture and gold lettering to give the small interface the look of a trivia card."
+  ],
+  "features": [
+    "Fetch a fact on demand.",
+    "Read another fact without navigating away."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/random-cat-facts/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/random-cat-facts"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The gold-trimmed trivia card and its reveal button."
+    }
+  ]
+}

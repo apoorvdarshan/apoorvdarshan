@@ -1,0 +1,42 @@
+{
+  "slug": "compress-image",
+  "name": "compress-image",
+  "title": "Compress Image",
+  "tagline": "A browser tool for shrinking several images at once, with a choice of image quality or target file size.",
+  "summary": [
+    "An upload form might require a photo under a specific size, while a website needs smaller images that still look sharp. I built two controls for those jobs: a size target in kilobytes and a quality slider.",
+    "The browser processes the selected images locally. You can compare the result against the original before downloading individual files or the full batch."
+  ],
+  "features": [
+    "Drop in multiple files and choose a quality level or file size.",
+    "Keep the original format or select JPEG, PNG or WebP.",
+    "Download the results together as a ZIP archive."
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Live demo",
+      "url": "https://apoorvdarshan.github.io/compress-image/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/compress-image"
+    }
+  ],
+  "updated": "2026-12-21",
+  "screenshots": [
+    {
+      "file": "preview",
+      "width": 1440,
+      "height": 831,
+      "caption": "The compression panel shows the two methods, quality slider and output format."
+    }
+  ]
+}
