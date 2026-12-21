@@ -12,7 +12,7 @@
     "totalDownloads": "52K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
-    "totalSiteVisits": "16K+"
+    "totalSiteVisits": "17K+"
   },
   "technologies": [],
   "apps": [
@@ -24,7 +24,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "20K+",
       "metric": "downloads",
-      "siteVisits": "4K+",
+      "siteVisits": "5K+",
       "starCount": "607",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
@@ -83,7 +83,7 @@
       "starBadgeUrl": "",
       "downloads": "10+",
       "metric": "downloads",
-      "siteVisits": "70+",
+      "siteVisits": "80+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     },
     {
@@ -1754,7 +1754,7 @@
       "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=4",
-      "starCount": "5.7k",
+      "starCount": "5.6k",
       "logo": "/icons/oss/tortoise.webp?v=ca9bd00c"
     },
     {
@@ -2228,7 +2228,7 @@
       "description": "fix: redirected bank URLs reported by link checker",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=4",
-      "starCount": "558",
+      "starCount": "559",
       "logo": "/icons/oss/guibranco.webp?v=5b44afae"
     },
     {
@@ -2365,7 +2365,7 @@
       "description": "fix: preserve time and timezone for regex-extracted dates",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adbar/htmldate&v=4",
-      "starCount": "162",
+      "starCount": "163",
       "logo": "/icons/oss/adbar.webp?v=1050833d"
     },
     {
@@ -2433,7 +2433,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=a9400d7ca9",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=f4d3b05582",
   "uses": {
     "hardware": [
       {
@@ -2926,7 +2926,7 @@
     }
   },
   "snake": {
-    "version": "a9400d7ca9",
+    "version": "f4d3b05582",
     "width": 880,
     "height": 176
   }

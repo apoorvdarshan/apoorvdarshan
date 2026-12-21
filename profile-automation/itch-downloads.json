@@ -10,16 +10,16 @@
       "game_id": 5487611,
       "downloads": 5,
       "badge": "10+",
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "source": "https://api.itch.io/profile/games",
       "config_sha256": "d9676446cf9d60fff3330ad7a057eaa5151c5415b864ecc808f436da24bd003c",
       "android_package": "com.apoorvdarshan.lastbustobellwick",
-      "android_first_time": 8,
-      "android_as_of": "2026-12-15",
+      "android_first_time": 9,
+      "android_as_of": "2026-12-16",
       "ios_app_id": "6842866071",
-      "ios_first_time": 1,
-      "ios_as_of": "2026-12-17",
-      "display_total": 14
+      "ios_first_time": 2,
+      "ios_as_of": "2026-12-18",
+      "display_total": 16
     }
   }
 }

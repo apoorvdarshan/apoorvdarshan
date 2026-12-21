@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-21",
   "baseline_note": "Complete lifetime daily history verified in App Store Connect Analytics UI, range 2024-01-01 through 2026-10-09. Every overlapping API day matched exactly. Future API report revisions replace date partitions.",
   "apps": {
     "6758935726": {
@@ -3009,18 +3009,28 @@
         },
         "2026-12-18": {
           "revision": [
-            "2026-12-19",
+            "2026-12-20",
             0,
-            "d5ddd6f5-fa33-4a3d-9113-613104bfef0a"
+            "bab69f8f-e1d5-476f-84d8-f0eeb20474b5"
           ],
           "counts": {
             "first_time": 48,
             "redownload": 2
           }
+        },
+        "2026-12-19": {
+          "revision": [
+            "2026-12-20",
+            0,
+            "bab69f8f-e1d5-476f-84d8-f0eeb20474b5"
+          ],
+          "counts": {
+            "first_time": 56,
+            "redownload": 7
+          }
         }
       },
       "seen_instances": {
-        "8779847f-cc11-4488-8a2c-6000d48f925b": "2026-11-15",
         "153dac54-39bd-4b17-9829-19a699eaf8b7": "2026-11-16",
         "e0b69d3e-3b70-42d6-8d7e-f70d6e68596d": "2026-11-17",
         "d6ea56e6-aaa5-4c15-b6f8-5fac3b4cbf31": "2026-11-18",
@@ -3054,12 +3064,13 @@
         "606c5a0c-5dcd-41cf-bafb-33bc6b2b4772": "2026-12-16",
         "4be35b35-2183-483a-9693-6c7cb17b4584": "2026-12-17",
         "2212fabf-6b43-4e3a-ba0e-ef17751001d7": "2026-12-18",
-        "d5ddd6f5-fa33-4a3d-9113-613104bfef0a": "2026-12-19"
+        "d5ddd6f5-fa33-4a3d-9113-613104bfef0a": "2026-12-19",
+        "bab69f8f-e1d5-476f-84d8-f0eeb20474b5": "2026-12-20"
       },
       "imported_snapshots": [
         "b4b459db-4b7a-490a-a2a8-dd2044de2b90"
       ],
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "bootstrap": {
         "verified_on": "2026-10-11",
         "through": "2026-10-09",
@@ -3071,7 +3082,7 @@
         ],
         "api_overlap": "All available days through 2026-10-09 matched exactly"
       },
-      "complete_through": "2026-12-17"
+      "complete_through": "2026-12-18"
     },
     "6792598227": {
       "history_start": "2026-07-24",
@@ -4352,18 +4363,28 @@
         },
         "2026-12-18": {
           "revision": [
-            "2026-12-19",
+            "2026-12-20",
             0,
-            "debe04fd-fc2d-44fc-aec4-ba601aee2298"
+            "40ea1c09-c454-42b0-9e42-b193fd2d9744"
           ],
           "counts": {
             "first_time": 0,
             "redownload": 0
           }
+        },
+        "2026-12-19": {
+          "revision": [
+            "2026-12-20",
+            0,
+            "40ea1c09-c454-42b0-9e42-b193fd2d9744"
+          ],
+          "counts": {
+            "first_time": 4,
+            "redownload": 0
+          }
         }
       },
       "seen_instances": {
-        "d7ff4497-8c46-4a14-a1ac-217132625176": "2026-11-15",
         "2b6c91fa-416b-4f0d-bd36-845837958f12": "2026-11-16",
         "635fbc80-0fdb-4104-9517-f77fc8fe4694": "2026-11-17",
         "307f688e-93ea-4631-9e8e-d4efcfc550e5": "2026-11-18",
@@ -4396,12 +4417,13 @@
         "a7ab5b9b-3674-463b-80fd-cec65d8e4fe0": "2026-12-16",
         "f476f843-a607-4d7b-ab1e-c96d4239bd8f": "2026-12-17",
         "9fbc7497-dcb8-4ec4-b12a-ec66c31e0862": "2026-12-18",
-        "debe04fd-fc2d-44fc-aec4-ba601aee2298": "2026-12-19"
+        "debe04fd-fc2d-44fc-aec4-ba601aee2298": "2026-12-19",
+        "40ea1c09-c454-42b0-9e42-b193fd2d9744": "2026-12-20"
       },
       "imported_snapshots": [
         "58665f04-552d-41a3-b203-db2b4d5ce4c1"
       ],
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "bootstrap": {
         "verified_on": "2026-10-11",
         "through": "2026-10-09",
@@ -4413,7 +4435,7 @@
         ],
         "api_overlap": "All available days through 2026-10-09 matched exactly"
       },
-      "complete_through": "2026-12-17"
+      "complete_through": "2026-12-18"
     },
     "6761645656": {
       "history_start": "2026-04-08",
@@ -7168,18 +7190,28 @@
         },
         "2026-12-18": {
           "revision": [
-            "2026-12-19",
+            "2026-12-20",
             0,
-            "fa267305-32db-40b4-90e8-feb0ce8eda2d"
+            "f4cc2714-0627-4a37-879c-834fd6403ecf"
           ],
           "counts": {
             "first_time": 1,
             "redownload": 0
           }
+        },
+        "2026-12-19": {
+          "revision": [
+            "2026-12-20",
+            0,
+            "f4cc2714-0627-4a37-879c-834fd6403ecf"
+          ],
+          "counts": {
+            "first_time": 0,
+            "redownload": 0
+          }
         }
       },
       "seen_instances": {
-        "b1e427fc-83d3-4f0e-806d-a41ccca81404": "2026-11-15",
         "ff7da2b1-7e8b-4790-bb69-787af022b451": "2026-11-16",
         "83be686b-d456-4a7d-a1b5-dfd7b442182a": "2026-11-17",
         "9475959b-6cee-4fb4-9ff7-1bfb116608eb": "2026-11-18",
@@ -7213,12 +7245,13 @@
         "0d37b8de-5aa9-40c8-8ce0-d040724b86c7": "2026-12-16",
         "a285ad19-5a8b-44c3-a7ea-76e2e13efd70": "2026-12-17",
         "7b1cd81f-e8a8-4b37-af0a-9ca7d4ed03b5": "2026-12-18",
-        "fa267305-32db-40b4-90e8-feb0ce8eda2d": "2026-12-19"
+        "fa267305-32db-40b4-90e8-feb0ce8eda2d": "2026-12-19",
+        "f4cc2714-0627-4a37-879c-834fd6403ecf": "2026-12-20"
       },
       "imported_snapshots": [
         "a8b580cd-9636-46c4-b0e3-246491587d8a"
       ],
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "bootstrap": {
         "verified_on": "2026-10-11",
         "through": "2026-10-09",
@@ -7230,7 +7263,7 @@
         ],
         "api_overlap": "All available days through 2026-10-09 matched exactly"
       },
-      "complete_through": "2026-12-17"
+      "complete_through": "2026-12-18"
     },
     "6783505799": {
       "history_start": "2026-07-16",
@@ -8170,7 +8203,6 @@
         }
       },
       "seen_instances": {
-        "a3ab56d6-474c-4505-9dcb-896d21b69844": "2026-11-15",
         "3b6c54f4-b17c-43c9-a567-057b07b8231c": "2026-11-16",
         "efa7d8fd-7781-4017-a1aa-ca85ee855a66": "2026-11-17",
         "60b52515-19c3-4b54-80a0-762ad42270e4": "2026-11-21",
@@ -8204,7 +8236,7 @@
       "imported_snapshots": [
         "56009b87-9e9e-46cc-ad9b-525e05620725"
       ],
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "bootstrap": {
         "verified_on": "2026-10-11",
         "through": "2026-10-09",
@@ -10223,18 +10255,28 @@
         },
         "2026-12-18": {
           "revision": [
-            "2026-12-19",
+            "2026-12-20",
             0,
-            "75ea6e11-9378-468a-8606-9f181c7324e2"
+            "ea463a75-d807-444d-b231-33db45b7961e"
           ],
           "counts": {
             "first_time": 8,
             "redownload": 1
           }
+        },
+        "2026-12-19": {
+          "revision": [
+            "2026-12-20",
+            0,
+            "ea463a75-d807-444d-b231-33db45b7961e"
+          ],
+          "counts": {
+            "first_time": 9,
+            "redownload": 1
+          }
         }
       },
       "seen_instances": {
-        "95cb7f17-0862-4e1d-9660-14ac005989c9": "2026-11-15",
         "3886c779-bc05-4884-832f-8b2a449db679": "2026-11-16",
         "4400659d-f716-46bc-8dfa-f30cb262ee6a": "2026-11-17",
         "191915f6-3de0-4b11-a16b-9f3bee805328": "2026-11-18",
@@ -10268,12 +10310,13 @@
         "71b15125-70ca-4b7f-b31b-2f5a0df5ea56": "2026-12-16",
         "a1133c4a-99c3-41a7-b759-c72d73d30a9c": "2026-12-17",
         "2c78ae48-c254-45a6-83ab-602d673a0da4": "2026-12-18",
-        "75ea6e11-9378-468a-8606-9f181c7324e2": "2026-12-19"
+        "75ea6e11-9378-468a-8606-9f181c7324e2": "2026-12-19",
+        "ea463a75-d807-444d-b231-33db45b7961e": "2026-12-20"
       },
       "imported_snapshots": [
         "35aef1bf-c67b-4dba-8d86-9f742b06bfcc"
       ],
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "bootstrap": {
         "verified_on": "2026-10-11",
         "through": "2026-10-09",
@@ -10285,7 +10328,7 @@
         ],
         "api_overlap": "All available days through 2026-10-09 matched exactly"
       },
-      "complete_through": "2026-12-17"
+      "complete_through": "2026-12-18"
     },
     "6760978934": {
       "history_start": "2026-03-28",
@@ -11654,9 +11697,9 @@
         },
         "2026-12-18": {
           "revision": [
-            "2026-12-19",
+            "2026-12-20",
             0,
-            "f3cac163-000a-4397-92e2-b696238a34ba"
+            "49fb8bde-2961-4f76-9163-6e126e32c58a"
           ],
           "counts": {
             "first_time": 1,
@@ -11665,7 +11708,6 @@
         }
       },
       "seen_instances": {
-        "90f0c3c6-598c-44c6-b0fd-714602854ffe": "2026-11-15",
         "bb562d16-a399-43e0-8068-faf7edb69bcc": "2026-11-16",
         "88b5c24f-03ef-4fa6-9819-c67f29041902": "2026-11-17",
         "df631ce0-0514-45a9-be06-4be1c80be815": "2026-11-18",
@@ -11692,12 +11734,13 @@
         "b216be93-36e3-4b98-8aa2-672b2aebe8f3": "2026-12-13",
         "3363cc65-5d9d-43d5-897b-95fc5da3bfae": "2026-12-17",
         "aa6c84e0-c0e7-4723-b508-29a9a912257c": "2026-12-18",
-        "f3cac163-000a-4397-92e2-b696238a34ba": "2026-12-19"
+        "f3cac163-000a-4397-92e2-b696238a34ba": "2026-12-19",
+        "49fb8bde-2961-4f76-9163-6e126e32c58a": "2026-12-20"
       },
       "imported_snapshots": [
         "6b30a504-1c3b-4532-b58e-e08d1a974084"
       ],
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "bootstrap": {
         "verified_on": "2026-10-11",
         "through": "2026-10-09",
@@ -11709,7 +11752,7 @@
         ],
         "api_overlap": "All available days through 2026-10-09 matched exactly"
       },
-      "complete_through": "2026-12-17"
+      "complete_through": "2026-12-18"
     },
     "6842866071": {
       "history_start": "2026-12-16",
@@ -11736,24 +11779,36 @@
         },
         "2026-12-18": {
           "revision": [
-            "2026-12-19",
+            "2026-12-20",
             0,
-            "d9a805b8-0950-424f-85bc-ec1ffddd2816"
+            "adfe3321-2fb2-4900-8df6-9b9919280b52"
           ],
           "counts": {
             "first_time": 1,
             "redownload": 0
           }
+        },
+        "2026-12-19": {
+          "revision": [
+            "2026-12-20",
+            0,
+            "adfe3321-2fb2-4900-8df6-9b9919280b52"
+          ],
+          "counts": {
+            "first_time": 2,
+            "redownload": 0
+          }
         }
       },
       "seen_instances": {
-        "d9a805b8-0950-424f-85bc-ec1ffddd2816": "2026-12-19"
+        "d9a805b8-0950-424f-85bc-ec1ffddd2816": "2026-12-19",
+        "adfe3321-2fb2-4900-8df6-9b9919280b52": "2026-12-20"
       },
       "imported_snapshots": [
         "cde302fa-f2d4-47df-baae-572e8cd8827a"
       ],
-      "checked_on": "2026-12-20",
-      "complete_through": "2026-12-17"
+      "checked_on": "2026-12-21",
+      "complete_through": "2026-12-18"
     }
   }
 }

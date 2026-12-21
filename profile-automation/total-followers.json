@@ -1,11 +1,11 @@
 {
   "version": 1,
   "metric": "total followers across Apoorv Darshan's social accounts and his products' accounts",
-  "total": 15472,
+  "total": 15474,
   "badge": "15K+",
   "accounts_counted": 22,
-  "updated_on": "2026-12-20",
-  "public_checked_on": "2026-12-20",
+  "updated_on": "2026-12-21",
+  "public_checked_on": "2026-12-21",
   "signed_in_checked_at": "2026-12-16T23:50:00Z",
   "note": "Sum of the latest follower count of every account listed here: Apoorv Darshan's social accounts and the accounts of his products (Fud AI, Verceltics and Compilm). Someone who follows on two platforms counts twice. Public accounts are read from their public APIs once a day; the others are read signed in on Apoorv's Mac once a day. An account that cannot be read keeps its last count.",
   "accounts": [
@@ -29,8 +29,8 @@
       "id": "github:apoorvdarshan",
       "name": "GitHub",
       "url": "https://github.com/apoorvdarshan",
-      "followers": 219,
-      "checked_on": "2026-12-20",
+      "followers": 218,
+      "checked_on": "2026-12-21",
       "read": "public API"
     },
     {
@@ -78,7 +78,7 @@
       "name": "YouTube",
       "url": "https://www.youtube.com/@apoorvdarshan",
       "followers": 19,
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "read": "public API"
     },
     {
@@ -93,8 +93,16 @@
       "id": "mastodon:apoorvcodes",
       "name": "Mastodon",
       "url": "https://mastodon.social/@apoorvcodes",
+      "followers": 10,
+      "checked_on": "2026-12-21",
+      "read": "public API"
+    },
+    {
+      "id": "bluesky:apoorvdarshan.com",
+      "name": "Bluesky",
+      "url": "https://bsky.app/profile/apoorvdarshan.com",
       "followers": 9,
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "read": "public API"
     },
     {
@@ -104,14 +112,6 @@
       "followers": 9,
       "checked_on": "2026-12-16",
       "read": "signed in on the Mac"
-    },
-    {
-      "id": "bluesky:apoorvdarshan.com",
-      "name": "Bluesky",
-      "url": "https://bsky.app/profile/apoorvdarshan.com",
-      "followers": 7,
-      "checked_on": "2026-12-20",
-      "read": "public API"
     },
     {
       "id": "instagram:compilmstudio",
@@ -142,7 +142,7 @@
       "name": "Compilm on YouTube",
       "url": "https://www.youtube.com/@compilm",
       "followers": 2,
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "read": "public API"
     },
     {
@@ -174,7 +174,7 @@
       "name": "Twitch",
       "url": "https://www.twitch.tv/apoorvv",
       "followers": 1,
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "read": "public API"
     },
     {
@@ -182,7 +182,7 @@
       "name": "daily.dev",
       "url": "https://daily.dev/apoorvdarshan",
       "followers": 0,
-      "checked_on": "2026-12-20",
+      "checked_on": "2026-12-21",
       "read": "public API"
     }
   ],
