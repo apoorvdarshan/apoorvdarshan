@@ -1,9 +1,9 @@
 {
   "version": 1,
   "metric": "total followers across Apoorv Darshan's social accounts and his products' accounts",
-  "total": 15472,
+  "total": 15470,
   "badge": "15K+",
-  "accounts_counted": 21,
+  "accounts_counted": 20,
   "updated_on": "2026-12-21",
   "public_checked_on": "2026-12-21",
   "signed_in_checked_at": "2026-12-16T23:50:00Z",
@@ -122,14 +122,6 @@
       "read": "signed in on the Mac"
     },
     {
-      "id": "linkedin:company/compilm",
-      "name": "Compilm on LinkedIn",
-      "url": "https://www.linkedin.com/company/compilm/",
-      "followers": 2,
-      "checked_on": "2026-12-15",
-      "read": "signed in on the Mac"
-    },
-    {
       "id": "x:compilmstudio",
       "name": "Compilm on X",
       "url": "https://x.com/compilmstudio",
@@ -178,5 +170,5 @@
       "read": "public API"
     }
   ],
-  "config_sha256": "0d1c713dd895cf1d8fa2aef522124af509b4d60e55b4ec56e7cb8615430987fe"
+  "config_sha256": "206e72008afaff0ebc54ed383cee86a375aa1bde79b7acb75d7cfff9562bf365"
 }
