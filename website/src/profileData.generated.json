@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "52K+",
+    "totalDownloads": "53K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
     "totalSiteVisits": "17K+"
@@ -81,7 +81,7 @@
       "description": "First-person horror on a night bus. Decide who gets aboard.",
       "status": "closed source",
       "starBadgeUrl": "",
-      "downloads": "10+",
+      "downloads": "20+",
       "metric": "downloads",
       "siteVisits": "80+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
@@ -317,7 +317,7 @@
       "description": "Capture iPhone and Android screenshots on Mac",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
-      "downloads": "5K+",
+      "downloads": "6K+",
       "metric": "downloads",
       "siteVisits": "200+",
       "starCount": "30",
@@ -329,7 +329,7 @@
       "description": "Move sessions between browsers and Codex on Mac",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
-      "downloads": "4K+",
+      "downloads": "5K+",
       "metric": "downloads",
       "siteVisits": "60+",
       "starCount": "16",
@@ -887,7 +887,7 @@
           "description": "Capture iPhone and Android screenshots on Mac",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/TetherShot&v=4",
-          "downloads": "5K+",
+          "downloads": "6K+",
           "metric": "downloads",
           "siteVisits": "200+",
           "starCount": "30",
@@ -899,7 +899,7 @@
           "description": "Move sessions between browsers and Codex on Mac",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
-          "downloads": "4K+",
+          "downloads": "5K+",
           "metric": "downloads",
           "siteVisits": "60+",
           "starCount": "16",
@@ -1556,7 +1556,7 @@
       "description": "fix(store): exclude adapter-matched tensors from unused",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tracel-ai/burn&v=4",
-      "starCount": "16k",
+      "starCount": "17k",
       "logo": "/icons/oss/tracel-ai.webp?v=bb81aea7"
     },
     {
@@ -2168,7 +2168,7 @@
       "description": "fix: don't convert %c percent formatting to f-strings",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=ikamensh/flynt&v=4",
-      "starCount": "733",
+      "starCount": "732",
       "logo": "/icons/oss/ikamensh.webp?v=1caccfc7"
     },
     {
@@ -2214,7 +2214,7 @@
       "description": "Fix crashes on blank lines with trailing whitespace",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PyCQA/docformatter&v=4",
-      "starCount": "602",
+      "starCount": "601",
       "logo": "/icons/oss/pycqa.webp?v=cd936677"
     },
     {
@@ -2223,7 +2223,7 @@
       "description": "feat: better order of validation for command running",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
-      "starCount": "595",
+      "starCount": "594",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
       "logoKind": "mask"
     },
@@ -2260,7 +2260,7 @@
       "description": "fix: redirected bank URLs reported by link checker",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=4",
-      "starCount": "559",
+      "starCount": "560",
       "logo": "/icons/oss/guibranco.webp?v=5b44afae"
     },
     {
@@ -2332,7 +2332,7 @@
       "description": "add comprehensive unit tests for the String class",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
-      "starCount": "372",
+      "starCount": "371",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
       "logoKind": "mask"
     },
@@ -2465,7 +2465,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=1fb1d720af",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=fd26d9c866",
   "uses": {
     "hardware": [
       {
@@ -2958,7 +2958,7 @@
     }
   },
   "snake": {
-    "version": "1fb1d720af",
+    "version": "fd26d9c866",
     "width": 880,
     "height": 176
   }

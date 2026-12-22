@@ -1,70 +1,70 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 52908,
-  "badge": "52K+",
+  "total": 53734,
+  "badge": "53K+",
   "projects_counted": 21,
-  "updated_on": "2026-12-21",
+  "updated_on": "2026-12-22",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 20821,
+      "downloads": 20928,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 5857,
+      "downloads": 6225,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "crossposter",
       "link": "https://github.com/apoorvdarshan/crossposter",
-      "downloads": 5138,
+      "downloads": 5140,
       "source": "npm downloads"
     },
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 4953,
+      "downloads": 5090,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "store-release",
       "link": "https://github.com/apoorvdarshan/store-release",
-      "downloads": 3403,
+      "downloads": 3446,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2301,
+      "downloads": 2320,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
-      "downloads": 1703,
+      "downloads": 1704,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1636,
+      "downloads": 1663,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "opencode-extension",
       "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1558,
+      "downloads": 1619,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "streaming-autopause",
       "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1488,
+      "downloads": 1514,
       "source": "Chrome Web Store installs"
     },
     {
@@ -76,25 +76,25 @@
     {
       "name": "scowld",
       "link": "https://github.com/apoorvdarshan/scowld",
-      "downloads": 989,
+      "downloads": 998,
       "source": "App Store first-time downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 563,
+      "downloads": 569,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "Xscore",
       "link": "https://github.com/apoorvdarshan/Xscore",
-      "downloads": 548,
+      "downloads": 549,
       "source": "npm downloads"
     },
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 510,
+      "downloads": 521,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -106,7 +106,7 @@
     {
       "name": "pcm-notes",
       "link": "https://github.com/apoorvdarshan/pcm-notes",
-      "downloads": 138,
+      "downloads": 142,
       "source": "App Store first-time downloads"
     },
     {
@@ -118,7 +118,7 @@
     {
       "name": "Last Bus to Bellwick",
       "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 16,
+      "downloads": 20,
       "source": "itch.io downloads + App Store + Google Play first-time downloads"
     },
     {
