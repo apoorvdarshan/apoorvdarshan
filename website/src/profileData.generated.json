@@ -346,6 +346,14 @@
       "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
     },
     {
+      "name": "tess-asteroid-dips",
+      "url": "https://github.com/apoorvdarshan/tess-asteroid-dips",
+      "description": "Checking TESS planet candidates for passing asteroids",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/tess-asteroid-dips.webp?v=743ff6a8"
+    },
+    {
       "name": "tess-193p-transit",
       "url": "https://github.com/apoorvdarshan/tess-193p-transit",
       "description": "Tracing a TESS dip to comet 193P in sky pixels",
@@ -920,6 +928,14 @@
     {
       "name": "Web Apps & Tools",
       "items": [
+        {
+          "name": "tess-asteroid-dips",
+          "url": "https://github.com/apoorvdarshan/tess-asteroid-dips",
+          "description": "Checking TESS planet candidates for passing asteroids",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/tess-asteroid-dips.webp?v=743ff6a8"
+        },
         {
           "name": "tess-193p-transit",
           "url": "https://github.com/apoorvdarshan/tess-193p-transit",

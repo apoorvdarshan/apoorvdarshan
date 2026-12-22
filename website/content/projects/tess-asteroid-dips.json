@@ -1,0 +1,63 @@
+{
+  "slug": "tess-asteroid-dips",
+  "name": "tess-asteroid-dips",
+  "title": "TESS Asteroid Dips",
+  "tagline": "A star that dims once may have a planet, or an asteroid may have drifted past. I checked a public list of candidates to see which.",
+  "preprint": {
+    "title": "Passing Asteroids among TESS Single-Transit Community Candidates",
+    "doi": "10.5281/zenodo.25523172",
+    "published": "2026-12-22"
+  },
+  "summary": [
+    "NASA’s TESS finds planets by watching for stars that dim. Some candidates dimmed only once, so there is no second dip to confirm them. An asteroid can fake this: it adds light to the pixels used to measure the sky, the software subtracts too much, and the star seems to fade.",
+    "I measured each candidate’s dip again with other sky pixels and looked for a moving light at the same moment. In the group used to develop the test, 92 of 185 dips were flagged. I then froze the rules and ran them on candidates the test had not seen. It flagged 9 of 152, and none of 157 dips from known planets.",
+    "All 101 flagged dips line up with a known Solar System object in position, speed and direction. A flag does not rule out a planet, because a real one can cross its star while an asteroid passes. The two groups were put together differently, so neither share applies to TESS candidates in general.",
+    "This Zenodo preprint has not been peer reviewed. It describes its limits, the earlier warnings about some of these stars, and the role of AI in the research, analysis and writing."
+  ],
+  "screenshots": [
+    {
+      "file": "figure-1",
+      "width": 1760,
+      "height": 1078,
+      "caption": "Asteroid 9531 Jean-Luc crosses the sky pixels outlined in cyan as TIC 434095530 appears to fade. With the sky measured in other pixels, the dip is gone."
+    },
+    {
+      "file": "figure-2",
+      "width": 1760,
+      "height": 726,
+      "caption": "How much of each dip is left with other sky pixels. Flagged dips, in orange, fall near zero. Dips from known planets keep their depth."
+    }
+  ],
+  "features": [
+    "Look up any of the tested stars by its TIC number and see how its dip was classified.",
+    "The rules and three predictions were written down before the held-out and known-planet pixels were retrieved. All three predictions held.",
+    "In raw detector counts, 61 of the 101 flagged dips disappear when only the sky pixels change."
+  ],
+  "stack": [
+    "Python",
+    "Astropy",
+    "NumPy",
+    "pandas",
+    "Matplotlib"
+  ],
+  "links": [
+    {
+      "label": "Look up a star",
+      "url": "https://apoorvdarshan.github.io/tess-asteroid-dips/"
+    },
+    {
+      "label": "Paper (PDF)",
+      "url": "https://apoorvdarshan.github.io/tess-asteroid-dips/paper/asteroids.pdf"
+    },
+    {
+      "label": "Zenodo DOI",
+      "url": "https://doi.org/10.5281/zenodo.25523172"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/tess-asteroid-dips"
+    }
+  ],
+  "license": "CC BY 4.0 (preprint)",
+  "updated": "2026-12-22"
+}

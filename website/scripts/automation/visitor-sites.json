@@ -2,6 +2,13 @@
   "version": 1,
   "sites": [
     {
+      "id": "tess-asteroid-dips",
+      "name": "tess-asteroid-dips",
+      "link": "https://github.com/apoorvdarshan/tess-asteroid-dips",
+      "site": "https://apoorvdarshan.github.io/tess-asteroid-dips/",
+      "counter": "shared"
+    },
+    {
       "id": "tess-193p-transit",
       "name": "tess-193p-transit",
       "link": "https://github.com/apoorvdarshan/tess-193p-transit",

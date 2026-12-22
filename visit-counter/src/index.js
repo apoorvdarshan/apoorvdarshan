@@ -68,6 +68,7 @@ export const SITES = {
   'zyro': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
   'spotify-clone': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
   'tess-193p-transit': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
+  'tess-asteroid-dips': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
   'tess-iris-transit': { start: 0, origins: ['https://apoorvdarshan.github.io'] },
 }
 
