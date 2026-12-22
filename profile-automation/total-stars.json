@@ -1,16 +1,16 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 981,
+  "total": 985,
   "badge": "900+",
-  "repositories_counted": 95,
-  "updated_on": "2026-12-21",
+  "repositories_counted": 96,
+  "updated_on": "2026-12-22",
   "note": "Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are not counted: their stars belong to the projects they copy. Repositories without stars are counted but not listed. Refreshed on every profile refresh run; a failed or implausible reading keeps the last total.",
   "repositories": [
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "stars": 607
+      "stars": 610
     },
     {
       "name": "verceltics",
@@ -464,6 +464,11 @@
     {
       "name": "tess-193p-transit",
       "url": "https://github.com/apoorvdarshan/tess-193p-transit",
+      "stars": 1
+    },
+    {
+      "name": "tess-asteroid-dips",
+      "url": "https://github.com/apoorvdarshan/tess-asteroid-dips",
       "stars": 1
     },
     {

@@ -25,7 +25,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "5K+",
-      "starCount": "607",
+      "starCount": "610",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -331,7 +331,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
       "downloads": "5K+",
       "metric": "downloads",
-      "siteVisits": "60+",
+      "siteVisits": "70+",
       "starCount": "16",
       "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
     },
@@ -432,6 +432,7 @@
       "description": "Preview Open Graph images, titles and descriptions as you edit",
       "status": "",
       "starBadgeUrl": "",
+      "visitors": "50+",
       "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
       "logoKind": "mask"
     },
@@ -909,7 +910,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
           "downloads": "5K+",
           "metric": "downloads",
-          "siteVisits": "60+",
+          "siteVisits": "70+",
           "starCount": "16",
           "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
         },
@@ -1015,6 +1016,7 @@
           "description": "Preview Open Graph images, titles and descriptions as you edit",
           "status": "",
           "starBadgeUrl": "",
+          "visitors": "50+",
           "logo": "/icons/projects/opengraph-studio.webp?v=3d68c30f",
           "logoKind": "mask"
         },
@@ -1348,7 +1350,7 @@
       "description": "Use RegExp.exec() for non-global regex matches",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=langgenius/dify&v=4",
-      "starCount": "163k",
+      "starCount": "164k",
       "logo": "/icons/oss/langgenius.webp?v=fda60e33",
       "logoKind": "swap",
       "logoAlt": "/icons/oss/langgenius.alt.webp?v=a2e74745"
@@ -1879,6 +1881,15 @@
       "logo": "/icons/oss/kotest.webp?v=a7362816"
     },
     {
+      "name": "autopep8",
+      "url": "https://github.com/hhatto/autopep8/pull/813",
+      "description": "Fix AssertionError crash on long line fragment with trailing comment (#784)",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=hhatto/autopep8&v=4",
+      "starCount": "4.7k",
+      "logo": "https://github.com/hhatto.png?size=96"
+    },
+    {
       "name": "returns",
       "url": "https://github.com/dry-python/returns/pull/2446",
       "description": "Fix partial plugin keyword-only argument binding",
@@ -2166,7 +2177,7 @@
       "description": "fix: nested generic dataclass deserialization",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=yukinarit/pyserde&v=4",
-      "starCount": "855",
+      "starCount": "856",
       "logo": "/icons/oss/yukinarit.webp?v=0dc04502"
     },
     {
@@ -2339,7 +2350,7 @@
       "description": "fix: markdown parser crash on emphasized text inside HTML tags",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=moinwiki/moin&v=4",
-      "starCount": "377",
+      "starCount": "378",
       "logo": "/icons/oss/moinwiki.webp?v=8e45b61b"
     },
     {
