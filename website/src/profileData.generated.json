@@ -25,7 +25,7 @@
       "downloads": "20K+",
       "metric": "downloads",
       "siteVisits": "5K+",
-      "starCount": "610",
+      "starCount": "611",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -1322,7 +1322,7 @@
       "description": "fix(curriculum): correct example for ochenta y uno gender rule",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=freeCodeCamp/freeCodeCamp&v=4",
-      "starCount": "460k",
+      "starCount": "461k",
       "logo": "/icons/oss/freecodecamp.webp?v=a0c7ffc8",
       "logoKind": "mask"
     },
@@ -1370,7 +1370,7 @@
       "description": "Add Coincide to IDEs",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-mac&v=4",
-      "starCount": "121k",
+      "starCount": "122k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
     },
     {
@@ -2150,7 +2150,7 @@
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
-      "starCount": "970",
+      "starCount": "971",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
     },
     {
@@ -2314,7 +2314,7 @@
       "description": "fix: Version.difference with local variants of the same version",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-poetry/poetry-core&v=4",
-      "starCount": "483",
+      "starCount": "482",
       "logo": "/icons/oss/python-poetry.webp?v=60d2fc6a"
     },
     {

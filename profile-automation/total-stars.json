@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 985,
+  "total": 986,
   "badge": "900+",
   "repositories_counted": 96,
   "updated_on": "2026-12-22",
@@ -10,7 +10,7 @@
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "stars": 610
+      "stars": 611
     },
     {
       "name": "verceltics",
