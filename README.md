@@ -5,7 +5,7 @@
 <p align="center">👋 <strong>I build things people actually use: apps, tools, and open-source fixes.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 54K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/54K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 900+" src="https://apoorvdarshan.com/badges/total-stars/v3/900%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 17K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/17K%2B.svg"></a> <a href="https://visits.apoorvdarshan.com/github/profile-views"><img alt="GitHub profile views" src="https://visits.apoorvdarshan.com/github/profile-views.svg"></a>
+  <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 54K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/54K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 900+" src="https://apoorvdarshan.com/badges/total-stars/v3/900%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 18K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/18K%2B.svg"></a> <a href="https://visits.apoorvdarshan.com/github/profile-views"><img alt="GitHub profile views" src="https://visits.apoorvdarshan.com/github/profile-views.svg"></a>
 </p>
 
 <p align="center">
@@ -277,8 +277,8 @@
 
 <a href="https://github.com/apoorvdarshan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=af1ff8bfca" />
-    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=af1ff8bfca" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=7a40442a26" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=7a40442a26" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
   </picture>
 </a>
 

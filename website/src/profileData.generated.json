@@ -12,7 +12,7 @@
     "totalDownloads": "54K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
-    "totalSiteVisits": "17K+"
+    "totalSiteVisits": "18K+"
   },
   "technologies": [],
   "apps": [
@@ -25,7 +25,7 @@
       "downloads": "21K+",
       "metric": "downloads",
       "siteVisits": "5K+",
-      "starCount": "612",
+      "starCount": "613",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -1442,7 +1442,7 @@
       "description": "2 merged PRs: Add Browser Cookie Bridge; Add TetherShot",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=serhii-londar/open-source-mac-os-apps&v=4",
-      "starCount": "52k",
+      "starCount": "53k",
       "logo": "/icons/oss/serhii-londar.webp?v=570f66be"
     },
     {
@@ -1757,7 +1757,7 @@
       "description": "Use stdlib JSON when Response.json() receives kwargs",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lexiforest/curl_cffi&v=4",
-      "starCount": "7k",
+      "starCount": "7.1k",
       "logo": "/icons/oss/lexiforest.webp?v=9ee8fa51"
     },
     {
@@ -2158,7 +2158,7 @@
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
-      "starCount": "971",
+      "starCount": "972",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
     },
     {
@@ -2268,7 +2268,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "583",
+      "starCount": "584",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
@@ -2377,7 +2377,7 @@
       "description": "fix: inconsistent spectral_points reporting",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=4",
-      "starCount": "293",
+      "starCount": "294",
       "logo": "/icons/oss/radis.webp?v=70a043e8"
     },
     {
@@ -2450,7 +2450,7 @@
       "description": "Add Coincide",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=4",
-      "starCount": "84",
+      "starCount": "85",
       "logo": "/icons/oss/pierrunoyt.webp?v=525a0a77",
       "logoKind": "mask"
     },
@@ -2460,7 +2460,7 @@
       "description": "add Scowld to open-source companions",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=4",
-      "starCount": "69",
+      "starCount": "70",
       "logo": "/icons/oss/tomasz-buczek.webp?v=4dd4f733"
     },
     {
@@ -2469,7 +2469,7 @@
       "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
-      "starCount": "52",
+      "starCount": "53",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
     {
@@ -2500,7 +2500,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=af1ff8bfca",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=7a40442a26",
   "uses": {
     "hardware": [
       {
@@ -3005,7 +3005,7 @@
     }
   },
   "snake": {
-    "version": "af1ff8bfca",
+    "version": "7a40442a26",
     "width": 880,
     "height": 176
   }
