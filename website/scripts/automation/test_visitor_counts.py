@@ -263,13 +263,21 @@ class VisitorCountsTest(unittest.TestCase):
 
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
-        self.assertEqual(len(sites), 47)
+        self.assertEqual(len(sites), 48)
         self.assertEqual(sites['tess-asteroid-dips']['site'], 'https://tess-asteroid-dips.apoorvdarshan.com/')
         self.assertEqual(sites['tess-193p-transit']['site'], 'https://tess-193p-transit.apoorvdarshan.com/')
         self.assertEqual(sites['tess-iris-transit']['site'], 'https://tess-iris-transit.apoorvdarshan.com/')
         self.assertEqual(sorted(key for key, site in sites.items() if site['counter'] != 'shared'),
                          ['billionaire-smash'])
 
+
+    def test_a_project_linked_to_rive_realm_gets_its_tile(self):
+        sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
+        readme = (Path(vc.__file__).resolve().parents[3] / 'README.md').read_text()
+        shown, unit = vc.set_tile(readme, sites['the-moon-is-late'], '50+')
+        self.assertEqual(unit, 'visitors')
+        row = next(line for line in shown.splitlines() if '>The Moon Is Late</a></strong>' in line)
+        self.assertRegex(row, r'<em>\(closed source\)</em> <img alt="Visitors: 50\+"[^>]*> - ')
 
     def test_a_maroon_resume_count_from_before_is_rewritten_in_plain_black(self):
         site = CONFIG['sites'][0]
