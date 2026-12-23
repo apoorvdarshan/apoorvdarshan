@@ -1,0 +1,59 @@
+{
+  "slug": "the-moon-is-late",
+  "name": "The Moon Is Late",
+  "title": "The Moon Is Late",
+  "tagline": "A one-button browser game where you tow the sleeping moon home to the sky behind a scooter.",
+  "summary": [
+    "The moon fell asleep in a rice field and the night sky is waiting for it. You pull it on a rope like a sleepy kite: hold to ride faster and it floats up, let go and it sinks. Bump it on too many roofs and wires and it wakes up too early.",
+    "A ride takes about three minutes and crosses a rice field, a village and a hill while the evening turns to night. There are 263 stars to catch, and four friends who climb aboard and join the moon in the ending. At the hilltop shrine you finally have to wake it.",
+    "The game is made in Rive. The characters, houses, plants and screens are Rive vector artboards with their own state machines, and the physics, rope, sky and sound mix are scripts inside the same file. It is based on the Compilm short film of the same name."
+  ],
+  "features": [
+    "One control for everything: touch, mouse, space bar or a game controller",
+    "Three stages with their own obstacles, from power lines to rooftops and storm clouds",
+    "A simulated rope, and a moon that breathes, snores, stirs, gasps and yawns",
+    "A sky that moves from sunset to night, with the moon reflected in the village canal",
+    "Four friends to find: a frog, a cat, a nightcap and fireflies",
+    "Stars that play a lullaby as you catch them and fill the sky at the end",
+    "Lays itself out for phones, tablets and wide screens"
+  ],
+  "stack": [
+    "Rive",
+    "AnimaScript",
+    "Rive CLI"
+  ],
+  "platforms": [
+    "Web"
+  ],
+  "links": [
+    {
+      "label": "Play on Rive Realm",
+      "url": "https://rive.app/realm/posts/the-moon-is-late-uplfz6"
+    },
+    {
+      "label": "The film",
+      "url": "https://compilm.com/films/moon/"
+    }
+  ],
+  "updated": "2026-12-23",
+  "screenshots": [
+    {
+      "file": "field",
+      "caption": "The rice field",
+      "width": 1360,
+      "height": 765
+    },
+    {
+      "file": "village",
+      "caption": "The village",
+      "width": 1360,
+      "height": 765
+    },
+    {
+      "file": "sky",
+      "caption": "Home, with all four friends",
+      "width": 1360,
+      "height": 765
+    }
+  ]
+}

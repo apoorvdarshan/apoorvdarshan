@@ -32,7 +32,7 @@ const BRAND_MARKS = {
   'Hacker News': 'hacker-news.svg', Bluesky: 'bluesky.svg', Mastodon: 'mastodon.svg', Spotify: 'spotify.svg',
 }
 const THEMED_MARKS = {
-  TryCua: 'cua', GitHub: 'github', 'itch.io': 'itch',
+  TryCua: 'cua', GitHub: 'github', 'itch.io': 'itch', Rive: 'rive',
 }
 
 // Website-only icon for a README badge: a one-colour path (drawn in the text

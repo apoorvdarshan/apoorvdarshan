@@ -76,6 +76,14 @@
   ],
   "games": [
     {
+      "name": "The Moon Is Late",
+      "url": "https://rive.app/realm/posts/the-moon-is-late-uplfz6",
+      "description": "One-button browser game: tow the sleeping moon home by scooter. Made in Rive.",
+      "status": "closed source",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/the-moon-is-late.webp?v=18c22458"
+    },
+    {
       "name": "Last Bus to Bellwick",
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
       "description": "First-person horror on a night bus. Decide who gets aboard.",
@@ -2808,6 +2816,16 @@
         "kind": "swap",
         "src": "/brand/itch-black.svg",
         "alt": "/brand/itch-white.svg"
+      }
+    },
+    {
+      "name": "Rive",
+      "url": "https://rive.app/@apoorvdarshan/",
+      "group": "Social & Media",
+      "icon": {
+        "kind": "swap",
+        "src": "/brand/rive-black.svg",
+        "alt": "/brand/rive-white.svg"
       }
     },
     {

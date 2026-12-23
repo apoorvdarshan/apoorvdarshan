@@ -43,6 +43,7 @@
     "pcm-notes": {
       "src": "appstore:6792598227"
     },
+    "the-moon-is-late": { "src": "repo:website/content/icon-sources/the-moon-is-late.png", "clear": false },
     "last-bus-to-bellwick": {
       "src": "github:apoorvdarshan/marketing-calendar/icons/Bellwick.png"
     },
