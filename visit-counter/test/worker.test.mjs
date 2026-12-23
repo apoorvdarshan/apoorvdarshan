@@ -88,7 +88,7 @@ test('a browser counts once every six hours per site, from that site only', asyn
   const start = SITES.inkwind.start
   const first = await visit(env, 'inkwind')
   assert.equal(first.status, 200)
-  assert.equal(first.headers.get('access-control-allow-origin'), 'https://apoorvdarshan.github.io')
+  assert.equal(first.headers.get('access-control-allow-origin'), 'https://inkwind.apoorvdarshan.com')
   assert.equal((await first.json()).visits, start + 1)
   assert.equal((await (await visit(env, 'inkwind')).json()).visits, start + 1, 'same browser again')
   restart()
