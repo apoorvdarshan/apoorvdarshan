@@ -5,19 +5,20 @@
   "tagline": "Local web page with every App Store and Google Play review of your apps, translated, with the reply you gave.",
   "summary": [
     "Each review shows who wrote it, the rating, the date, the reply and any GitHub issue opened for it. App Store reviews also show the country, and Google Play reviews show the phone and app version. Foreign reviews appear in your language with the original beside them.",
-    "The top of the page is a music staff: five lines for five stars, one note per review. Reviews that arrived together stack up like a chord, and a hollow note is still waiting for a reply.",
+    "One rating at the top adds up both stores and every country, and each store and app shows its own. People who tapped stars without writing anything have their own tab: Google Play ratings one by one, and App Store totals for each country.",
     "A coding agent can run once a day with the prompt in the repository. It answers new reviews in the reviewer's language, opens a GitHub issue for bugs and complaints, and translates what came in. The script itself refuses to overwrite a reply, link a private repository, promise a date or open a second issue for the same review.",
     "It is a Python 3 server with no third-party packages at localhost:6767. It reads the App Store Connect and Google Play APIs with your own keys, plus Google's monthly review files for older reviews. Keys and reviews stay on your computer, outside the repository. The screenshots use made-up apps."
   ],
   "features": [
     "App Store and Google Play reviews of all your apps in one list",
+    "All star ratings added up, per app, per store and together",
     "The full Google Play history, not only the last 7 days",
     "Translations of reviews and replies, with the original text",
     "Filters by app, store, country and stars, and a search that covers names and translations",
     "Reply from the page with templates, a character count and a confirm step",
     "Daily agent prompt for replies, GitHub issues and translations",
     "Keys read from a file or a password manager command",
-    "Carbon black dark theme, a light theme, and layouts for tablets and phones"
+    "Dark and light themes, and layouts for tablets and phones"
   ],
   "stack": [
     "Python 3",
@@ -42,7 +43,13 @@
   "screenshots": [
     {
       "file": "desk",
-      "caption": "Every review as a note on the staff, with a reply that links its issue (demo data)",
+      "caption": "All reviews in one list, with a reply that links its issue (demo data)",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "stars",
+      "caption": "Star ratings without words, by country and by number of stars (demo data)",
       "width": 1440,
       "height": 900
     },
