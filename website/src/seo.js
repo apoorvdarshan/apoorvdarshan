@@ -44,7 +44,7 @@ export const SOCIAL_PROFILES = [
   'https://dev.to/apoorvdarshan',
   'https://www.indiehackers.com/apoorvdarshan',
   'https://apoorvdarshan.itch.io/',
-  'https://rive.app/@apoorvdarshan/',
+  'https://rive.app/realm?creator=apoorvdarshan',
   'https://www.twitch.tv/apoorvv',
   'https://www.instagram.com/apoorvxi',
 ]
