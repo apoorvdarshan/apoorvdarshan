@@ -2,26 +2,33 @@
   "slug": "dax-in-rust",
   "name": "dax-in-rust",
   "title": "Dax in Rust",
-  "tagline": "A Rust program that paints Dax’s watercolour avatar from hand-traced shapes, simulated paper grain and transparent washes.",
+  "tagline": "A Rust program, rewritten in Blood, that paints Dax’s watercolour avatar from hand-traced shapes, simulated paper grain and transparent washes.",
   "summary": [
     "I traced the portrait by eye from Dax’s 200-pixel avatar. The original image is in the repository for comparison. The program draws each stroke from coordinates and never loads the reference picture.",
-    "The paper is part of the render. Pigment settles into its valleys, collects at the edges of each wash and skips over raised grains. Even the PNG encoder is written in Rust, so the project has no external crates."
+    "The paper is part of the render. Pigment settles into its valleys, collects at the edges of each wash and skips over raised grains. Even the PNG encoder is hand-written, so the Rust version has no external crates.",
+    "The Blood version is the same program in a second language, using only its standard library. At 200 pixels the two PNG files are identical byte for byte. At 1000 pixels, one of the three million colour values differs, by 1."
   ],
   "features": [
     "Build a textured sheet of paper and light it from the upper left.",
     "Layer the portrait over the paper using translucent glazes.",
-    "Write the finished picture to a PNG file."
+    "Write the finished picture to a PNG file.",
+    "Paint the same portrait from Rust or from Blood."
   ],
   "stack": [
-    "Rust"
+    "Rust",
+    "Blood"
   ],
   "links": [
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/dax-in-rust"
+    },
+    {
+      "label": "Blood version",
+      "url": "https://github.com/apoorvdarshan/dax-in-rust/tree/main/blood"
     }
   ],
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "screenshots": [
     {
       "file": "preview",
