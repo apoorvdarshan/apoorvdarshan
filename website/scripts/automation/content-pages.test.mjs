@@ -75,7 +75,7 @@ test('the TESS Iris listing links to the preprint page and its DOI', () => {
   assert.equal(paper.creativeWorkStatus, 'Preprint')
   assert.equal(paper.identifier, 'https://doi.org/10.5281/zenodo.25481443')
   assert.ok(page.html.includes(`href="${paper.identifier}"`))
-  assert.ok(page.html.includes('href="https://apoorvdarshan.github.io/tess-iris-transit/"'))
+  assert.ok(page.html.includes('href="https://tess-iris-transit.apoorvdarshan.com/"'))
 })
 
 test('the hiring introduction offers both contact options before the body', () => {

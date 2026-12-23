@@ -43,11 +43,11 @@
   "links": [
     {
       "label": "Look up a star",
-      "url": "https://apoorvdarshan.github.io/tess-asteroid-dips/"
+      "url": "https://tess-asteroid-dips.apoorvdarshan.com/"
     },
     {
       "label": "Paper (PDF)",
-      "url": "https://apoorvdarshan.github.io/tess-asteroid-dips/paper/asteroids.pdf"
+      "url": "https://tess-asteroid-dips.apoorvdarshan.com/paper/asteroids.pdf"
     },
     {
       "label": "Zenodo DOI",
@@ -59,5 +59,5 @@
     }
   ],
   "license": "CC BY 4.0 (preprint)",
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }

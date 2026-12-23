@@ -26,15 +26,15 @@
     "Cloudflare Workers"
   ],
   "license": "MIT",
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "links": [
     {
       "label": "Website",
-      "url": "https://apoorvdarshan.github.io/inkwind/"
+      "url": "https://inkwind.apoorvdarshan.com/"
     },
     {
       "label": "How to use the guide points",
-      "url": "https://apoorvdarshan.github.io/inkwind/use/"
+      "url": "https://inkwind.apoorvdarshan.com/use/"
     },
     {
       "label": "GitHub",

@@ -22,14 +22,14 @@
   "links": [
     {
       "label": "Live demo",
-      "url": "https://apoorvdarshan.github.io/random-cat-facts/"
+      "url": "https://random-cat-facts.apoorvdarshan.com/"
     },
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/random-cat-facts"
     }
   ],
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "screenshots": [
     {
       "file": "preview",

@@ -28,9 +28,9 @@ CONFIG = {'version': 1, 'sites': [
     {'id': 'billionaire-smash', 'name': 'billionaire-smash', 'link': 'https://github.com/apoorvdarshan/billionaire-smash',
      'site': 'https://bsmash.apoorvdarshan.com', 'counter': BSMASH, 'field': 'count'},
     {'id': 'eclipse-toggle', 'name': 'eclipse-toggle', 'link': 'https://github.com/apoorvdarshan/eclipse-toggle',
-     'site': 'https://apoorvdarshan.github.io/eclipse-toggle/', 'counter': 'shared'},
+     'site': 'https://eclipse.apoorvdarshan.com/', 'counter': 'shared'},
     {'id': 'inkwind', 'name': 'inkwind', 'link': 'https://github.com/apoorvdarshan/inkwind',
-     'site': 'https://apoorvdarshan.github.io/inkwind/', 'counter': 'shared'},
+     'site': 'https://inkwind.apoorvdarshan.com/', 'counter': 'shared'},
 ]}
 
 
@@ -264,9 +264,9 @@ class VisitorCountsTest(unittest.TestCase):
     def test_the_checked_in_site_list_is_valid(self):
         sites = vc.validate(json.loads(Path(vc.__file__).with_name('visitor-sites.json').read_text()))
         self.assertEqual(len(sites), 47)
-        self.assertEqual(sites['tess-asteroid-dips']['site'], 'https://apoorvdarshan.github.io/tess-asteroid-dips/')
-        self.assertEqual(sites['tess-193p-transit']['site'], 'https://apoorvdarshan.github.io/tess-193p-transit/')
-        self.assertEqual(sites['tess-iris-transit']['site'], 'https://apoorvdarshan.github.io/tess-iris-transit/')
+        self.assertEqual(sites['tess-asteroid-dips']['site'], 'https://tess-asteroid-dips.apoorvdarshan.com/')
+        self.assertEqual(sites['tess-193p-transit']['site'], 'https://tess-193p-transit.apoorvdarshan.com/')
+        self.assertEqual(sites['tess-iris-transit']['site'], 'https://tess-iris-transit.apoorvdarshan.com/')
         self.assertEqual(sorted(key for key, site in sites.items() if site['counter'] != 'shared'),
                          ['billionaire-smash'])
 

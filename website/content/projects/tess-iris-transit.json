@@ -29,11 +29,11 @@
   ],
   "stack": ["Python", "Astropy", "NumPy", "Matplotlib"],
   "links": [
-    { "label": "Explore plot", "url": "https://apoorvdarshan.github.io/tess-iris-transit/" },
-    { "label": "Paper (PDF)", "url": "https://apoorvdarshan.github.io/tess-iris-transit/paper/iris.pdf" },
+    { "label": "Explore plot", "url": "https://tess-iris-transit.apoorvdarshan.com/" },
+    { "label": "Paper (PDF)", "url": "https://tess-iris-transit.apoorvdarshan.com/paper/iris.pdf" },
     { "label": "Zenodo DOI", "url": "https://doi.org/10.5281/zenodo.25481443" },
     { "label": "GitHub", "url": "https://github.com/apoorvdarshan/tess-iris-transit" }
   ],
   "license": "CC BY 4.0 (preprint)",
-  "updated": "2026-12-21"
+  "updated": "2026-12-23"
 }
