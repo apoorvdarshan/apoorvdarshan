@@ -65,6 +65,10 @@
       "src": "github:apoorvdarshan/coincide/App/Assets.xcassets/AppIcon.appiconset/icon_256x256.png",
       "clear": true
     },
+    "review-desk": {
+      "src": "github:apoorvdarshan/review-desk/icons/logo.svg",
+      "clear": false
+    },
     "job-calendar": {
       "src": "github:apoorvdarshan/job-calendar/icons/logo.png"
     },

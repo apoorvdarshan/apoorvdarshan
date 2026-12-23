@@ -245,6 +245,14 @@
       "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
     },
     {
+      "name": "review-desk",
+      "url": "https://github.com/apoorvdarshan/review-desk",
+      "description": "App Store and Play Store reviews on one local page, with AI replies",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/review-desk.webp?v=37681004"
+    },
+    {
       "name": "cipher-hunt",
       "url": "https://github.com/apoorvdarshan/cipher-hunt",
       "description": "Rust solver and tools for reading unsolved historical ciphers",
@@ -823,6 +831,14 @@
     {
       "name": "Apps & Utilities",
       "items": [
+        {
+          "name": "review-desk",
+          "url": "https://github.com/apoorvdarshan/review-desk",
+          "description": "App Store and Play Store reviews on one local page, with AI replies",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/review-desk.webp?v=37681004"
+        },
         {
           "name": "cipher-hunt",
           "url": "https://github.com/apoorvdarshan/cipher-hunt",
