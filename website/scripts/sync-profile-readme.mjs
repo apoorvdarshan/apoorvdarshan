@@ -21,7 +21,7 @@ const APP_ICONS = {
   OpenCode: 'opencode.png', Browse: 'browse-extension.png', Darkline: 'darkline-small.png', CodexBar: 'codexbar.png',
   Hex: 'hex.svg', TrustMRR: 'trustmrr.png',
   Upwork: 'upwork.png', Contra: 'contra.png', Credly: 'credly.png',
-  'Schedule a Meeting': 'cal.png', 'daily.dev': 'daily-dev.png',
+  'daily.dev': 'daily-dev.png',
 }
 const BRAND_MARKS = {
   'ViewSonic VX2779-HD-PRO': 'viewsonic-birds.png', Muse: 'muse.svg',

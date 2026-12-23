@@ -16,7 +16,7 @@ test('Connect preserves badge destinations and ships the icons for both themes',
   assert.deepEqual([...new Set(connect.map(item => item.group))], headings)
   for (const { name, url, icon } of connect) {
     assert.ok(icon?.src || icon?.d, `Missing icon for ${name}`)
-    if (new URL(url).hostname === 'cal.com') assert.equal(icon.src, '/brand/cal.png')
+    if (new URL(url).hostname === 'call.x.com') assert.equal(icon.d, connect.find(item => item.name === 'X').icon.d)
     if (icon.kind === 'swap') assert.ok(icon.alt && icon.alt !== icon.src, name)
     for (const src of [icon.src, icon.alt, icon.colorSrc]) {
       if (src?.startsWith('/brand/')) assert.ok((await readFile(new URL(`../../public${src}`, import.meta.url))).length, name)

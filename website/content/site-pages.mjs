@@ -7,11 +7,11 @@
 
 export const CONTENT_UPDATED = '2026-12-07'
 // Last change to the hire, services, about and contact pages in this file.
-export const SITE_PAGES_UPDATED = '2026-12-18'
+export const SITE_PAGES_UPDATED = '2026-12-24'
 
 export const CONTACT = {
   email: 'apoorv@fud-ai.app',
-  booking: 'https://cal.com/apoorvdarshan',
+  booking: 'https://call.x.com/book/e4tvm7l6aayo-u5tbdASa4TPn',
   github: 'https://github.com/apoorvdarshan',
   linkedin: 'https://www.linkedin.com/in/apoorvdarshan/',
   upwork: 'https://www.upwork.com/freelancers/apoorvdarshan',

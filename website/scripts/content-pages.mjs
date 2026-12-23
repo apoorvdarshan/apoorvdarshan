@@ -708,7 +708,7 @@ ${list(strings(service.includes).map(escapeHtml), 'bullet-list plain-list compac
       `<section class="prose">\n${paragraphs(CONTACT_PAGE.paragraphs)}\n</section>`,
       section('Ways to reach me', list([
         `Email: ${link(`mailto:${CONTACT.email}`, CONTACT.email)}`,
-        `Call: ${external(CONTACT.booking, 'book a time on cal.com')}`,
+        `Call: ${external(CONTACT.booking, 'book a time on X Calls')}`,
         `GitHub: ${external(CONTACT.github, 'github.com/apoorvdarshan')}`,
         `LinkedIn: ${external(CONTACT.linkedin, 'linkedin.com/in/apoorvdarshan')}`,
         `Upwork: ${external(CONTACT.upwork, 'upwork.com/freelancers/apoorvdarshan')}`,
