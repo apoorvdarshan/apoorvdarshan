@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "53K+",
+    "totalDownloads": "54K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
     "totalSiteVisits": "17K+"
@@ -22,7 +22,7 @@
       "description": "AI calorie tracker for iOS and Android",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
-      "downloads": "20K+",
+      "downloads": "21K+",
       "metric": "downloads",
       "siteVisits": "5K+",
       "starCount": "611",
@@ -46,9 +46,9 @@
       "description": "iOS voice companion with an animated avatar and offline AI",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/scowld&v=4",
-      "downloads": "900+",
+      "downloads": "1K+",
       "metric": "downloads",
-      "siteVisits": "100+",
+      "siteVisits": "200+",
       "starCount": "42",
       "logo": "/icons/projects/scowld.webp?v=8852e370"
     },
@@ -341,7 +341,7 @@
       "description": "Local torrent streamer/downloader with a browser UI",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "900+",
+      "downloads": "1K+",
       "metric": "downloads",
       "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
     },
@@ -920,7 +920,7 @@
           "description": "Local torrent streamer/downloader with a browser UI",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "900+",
+          "downloads": "1K+",
           "metric": "downloads",
           "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
         }
@@ -2033,7 +2033,7 @@
       "description": "2 merged PRs: Add Coincide to AI; Add TetherShot",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=4",
-      "starCount": "1.8k",
+      "starCount": "1.9k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
     },
     {
@@ -2159,7 +2159,7 @@
       "description": "2 merged PRs: Fix null pointer dereference in…; Fix configuration file parsing bugs…",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=4",
-      "starCount": "924",
+      "starCount": "925",
       "logo": "/icons/oss/ccextractor.webp?v=b5b5d1f2"
     },
     {
@@ -2452,7 +2452,7 @@
       "description": "add Scowld to open-source companions",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tomasz-buczek/awesome-ai-companions&v=4",
-      "starCount": "68",
+      "starCount": "69",
       "logo": "/icons/oss/tomasz-buczek.webp?v=4dd4f733"
     },
     {
@@ -2492,7 +2492,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=fd26d9c866",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=af1ff8bfca",
   "uses": {
     "hardware": [
       {
@@ -2985,7 +2985,7 @@
     }
   },
   "snake": {
-    "version": "fd26d9c866",
+    "version": "af1ff8bfca",
     "width": 880,
     "height": 176
   }
