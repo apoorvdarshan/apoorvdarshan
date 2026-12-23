@@ -31,11 +31,15 @@
       "url": "https://rive.app/realm/posts/the-moon-is-late-uplfz6"
     },
     {
+      "label": "Play on its own site",
+      "url": "https://the-moon-is-late.apoorvdarshan.com/"
+    },
+    {
       "label": "The film",
       "url": "https://compilm.com/films/moon/"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "screenshots": [
     {
       "file": "field",

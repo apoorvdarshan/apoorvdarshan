@@ -60,6 +60,7 @@ export const SITES = {
   'redbull': { start: 0, origins: ['https://redbull.apoorvdarshan.com', 'https://apoorvdarshan.github.io'] },
   'resume-codes': { start: 0, origins: ['https://resume-codes.apoorvdarshan.com', 'https://apoorvdarshan.github.io'] },
   'sidebar-menu-panel': { start: 0, origins: ['https://sidebar-menu-panel.apoorvdarshan.com', 'https://apoorvdarshan.github.io'] },
+  'the-moon-is-late': { start: 0, origins: ['https://the-moon-is-late.apoorvdarshan.com'] },
   'simon-says': { start: 0, origins: ['https://simon-says.apoorvdarshan.com', 'https://apoorvdarshan.github.io'] },
   'slot-machine-date-picker': { start: 0, origins: ['https://slot-machine-date-picker.apoorvdarshan.com', 'https://apoorvdarshan.github.io'] },
   'todo-app': { start: 0, origins: ['https://todo-app.apoorvdarshan.com', 'https://apoorvdarshan.github.io'] },
