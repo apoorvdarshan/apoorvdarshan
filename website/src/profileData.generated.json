@@ -25,7 +25,7 @@
       "downloads": "21K+",
       "metric": "downloads",
       "siteVisits": "5K+",
-      "starCount": "611",
+      "starCount": "612",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -1601,7 +1601,7 @@
       "description": "fix: remove return statements from finally blocks",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=prowler-cloud/prowler&v=4",
-      "starCount": "15k",
+      "starCount": "16k",
       "logo": "/icons/oss/prowler-cloud.webp?v=12a479a0",
       "logoKind": "mask"
     },
@@ -2260,7 +2260,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "582",
+      "starCount": "583",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
@@ -2269,7 +2269,7 @@
       "description": "fix: reset IMAP state to AUTH after unselect_folder()",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=mjs/imapclient&v=4",
-      "starCount": "568",
+      "starCount": "569",
       "logo": "/icons/oss/mjs.webp?v=31e51856"
     },
     {
