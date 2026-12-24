@@ -5,14 +5,14 @@
   "tagline": "Local web page with every App Store and Google Play review of your apps, translated, with the reply you gave.",
   "summary": [
     "Each review shows who wrote it, the rating, the date, the reply and any GitHub issue opened for it. App Store reviews also show the country, and Google Play reviews show the phone and app version. Foreign reviews appear in your language with the original beside them.",
-    "The side panel lists each app with its App Store rating, its Google Play rating and the total. Clicking a number shows just those reviews. Above the reviews, each app has a card in the colour of its icon; pressing it makes a picture of the rating to share. People who tapped stars without writing anything have their own tab: Google Play ratings one by one, and App Store totals for each country.",
+    "The side panel lists each app with its App Store rating, its Google Play rating and the total, then how many people gave each number of stars and which countries they are in. Clicking a number shows just those reviews. Each app, and all of them together, has a glass card with the average, the stars and the top countries that can be copied, saved or posted to X. People who tapped stars without writing anything have their own tab.",
     "A coding agent can run once a day with the prompt in the repository. It answers new reviews in the reviewer's language, opens a GitHub issue for bugs and complaints, and translates what came in. The script itself refuses to overwrite a reply, link a private repository, promise a date or open a second issue for the same review.",
     "It is a Python 3 server with no third-party packages at localhost:6767. It reads the App Store Connect and Google Play APIs with your own keys, plus Google's monthly review files for older reviews. Keys and reviews stay on your computer, outside the repository. The screenshots use made-up apps."
   ],
   "features": [
     "Whole reviews from the App Store and Google Play, with your reply under each",
     "App Store, Google Play and total rating for each app and for all apps together",
-    "A rating card for each app to copy or save as a picture",
+    "A liquid glass rating card for one app or all of them, to copy, save or share on X",
     "The full Google Play history, not only the last 7 days",
     "Translations of reviews and replies, with the original text",
     "One-click sorting by newest, oldest, worst, best or longest",
