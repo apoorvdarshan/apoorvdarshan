@@ -4,7 +4,10 @@
       "name": "opencode-extension",
       "repo": "apoorvdarshan/opencode-extension",
       "asset_pattern": "(?:apoorvdarshan-)?opencode-(?:extension|image-gen)(?:-v?[0-9][0-9A-Za-z.-]*)?\\.(?:tgz|zip|tar\\.gz)",
-      "npm": ["@apoorvdarshan/opencode-extension", "@apoorvdarshan/opencode-image-gen"]
+      "npm": [
+        "@apoorvdarshan/opencode-extension",
+        "@apoorvdarshan/opencode-image-gen"
+      ]
     },
     {
       "name": "opencode-fallback-chains",
@@ -41,7 +44,8 @@
     {
       "name": "DesktopWorm",
       "repo": "apoorvdarshan/DesktopWorm",
-      "asset_pattern": "DesktopWorm-.*\\.zip$"
+      "asset_pattern": "DesktopWorm-.*\\.zip$",
+      "homebrew": "apoorvdarshan/tap/desktopworm"
     },
     {
       "name": "browser-cookie-bridge",
@@ -80,6 +84,38 @@
       "repo": "apoorvdarshan/store-release",
       "asset_pattern": "store_release-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",
       "pypi": "store-release"
+    },
+    {
+      "name": "fud-mail",
+      "repo": "apoorvdarshan/fud-mail",
+      "asset_pattern": "fud-mail-[0-9]+\\.[0-9]+\\.[0-9]+\\.tgz",
+      "npm": "fud-mail"
+    },
+    {
+      "name": "review-desk",
+      "repo": "apoorvdarshan/review-desk",
+      "asset_pattern": "review_desk-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",
+      "pypi": "review-desk",
+      "homebrew": "apoorvdarshan/tap/review-desk"
+    },
+    {
+      "name": "job-calendar",
+      "repo": "apoorvdarshan/job-calendar",
+      "asset_pattern": "job_calendar-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",
+      "pypi": "job-calendar"
+    },
+    {
+      "name": "marketing-calendar",
+      "repo": "apoorvdarshan/marketing-calendar",
+      "asset_pattern": "marketing_calendar-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",
+      "pypi": "marketing-calendar"
+    },
+    {
+      "name": "github-readme-contribution-merger",
+      "repo": "apoorvdarshan/github-readme-contribution-merger",
+      "asset_pattern": "github-contribution-merger-[0-9]+\\.[0-9]+\\.[0-9]+\\.tgz",
+      "npm": "github-contribution-merger",
+      "docker": "apoorvdarshan/github-contribution-merger"
     }
   ],
   "extensions": [

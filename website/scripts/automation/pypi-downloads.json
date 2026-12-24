@@ -1,5 +1,8 @@
 {
   "projects": [
-    {"name": "store-release", "project": "store-release", "owner": "apoorvdarshan", "link": "https://github.com/apoorvdarshan/store-release"}
+    {"name": "store-release", "project": "store-release", "owner": "apoorvdarshan", "link": "https://github.com/apoorvdarshan/store-release"},
+    {"name": "review-desk", "project": "review-desk", "owner": "apoorvdarshan", "link": "https://github.com/apoorvdarshan/review-desk"},
+    {"name": "job-calendar", "project": "job-calendar", "owner": "apoorvdarshan", "link": "https://github.com/apoorvdarshan/job-calendar"},
+    {"name": "marketing-calendar", "project": "marketing-calendar", "owner": "apoorvdarshan", "link": "https://github.com/apoorvdarshan/marketing-calendar"}
   ]
 }

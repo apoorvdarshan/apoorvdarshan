@@ -25,11 +25,12 @@ BREAKDOWN = {
     'github_release_downloads': 'GitHub release downloads',
     'npm_downloads': 'npm downloads',
     'pypi_downloads': 'PyPI downloads',
+    'docker_pulls': 'Docker Hub pulls',
     'store_first_time_downloads': 'App Store + Google Play first-time downloads',
     'chrome_installs': 'Chrome Web Store installs',
 }
 NOTE = ('Sum of the exact counts behind the README download tiles, one per project: first-time App Store '
-        'and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io '
+        'and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io '
         'download events. Repeat, CI and automated downloads are included, so this is not a count of unique '
         'users. The per-source snapshots in this folder have the details.')
 

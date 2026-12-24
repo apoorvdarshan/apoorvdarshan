@@ -2,6 +2,7 @@
 
 npm + release assets count requests, not unique installs. Homebrew casks fetch
 these same release assets, so Homebrew is attribution, never an additional sum.
+Docker Hub pulls are separate files, so they are added.
 """
 from datetime import datetime, timezone
 import hashlib
@@ -19,7 +20,7 @@ from download_badges import RESUME_DOWNLOADS, badge, check, project_tile, resume
 
 def fetch(url, github=False, chrome=False):
     parsed = urlparse(url)
-    check(parsed.scheme == 'https' and parsed.hostname in ('api.github.com', 'chromewebstore.googleapis.com'), 'Unexpected distribution API URL')
+    check(parsed.scheme == 'https' and parsed.hostname in ('api.github.com', 'chromewebstore.googleapis.com', 'hub.docker.com'), 'Unexpected distribution API URL')
     headers = {'User-Agent': 'apoorvdarshan-profile-metrics', 'Accept-Language': 'en-US,en;q=0.9'}
     if chrome:
         check(url.startswith('https://chromewebstore.googleapis.com/v2/publishers/'), 'Unexpected authenticated host')
@@ -79,6 +80,18 @@ def release_count(item, request=fetch):
     return {'count': sum(a['downloads'] for a in assets), 'assets': assets,
             'metric': 'downloads of available stable release assets',
             'url': f'https://github.com/{item["repo"]}/releases'}
+
+
+def docker_pulls(image, request=fetch):
+    """Lifetime pulls of a public image, from Docker Hub's keyless API."""
+    check(re.fullmatch('[a-z0-9]+/[a-z0-9._-]+', image), 'Invalid Docker image')
+    url = f'https://hub.docker.com/v2/repositories/{image}/'
+    data = json.loads(request(url))
+    check(isinstance(data, dict) and f'{data.get("namespace")}/{data.get("name")}' == image,
+          'Docker Hub returned a different image')
+    count = data.get('pull_count')
+    check(type(count) is int and count >= 0, 'Invalid Docker pull count')
+    return {'image': image, 'count': count, 'url': url}
 
 
 def chrome_installs(item, publisher, today, request=fetch):
@@ -194,6 +207,8 @@ def main():
                 else:
                     if kind == 'releases':
                         result = release_count(item)
+                        if item.get('docker'):
+                            result['docker'] = docker_pulls(item['docker'])
                     else:
                         check(re.fullmatch('[a-z0-9-]+', item['slug']), 'Invalid store slug')
                         result = chrome_installs(item, config['chrome_publisher'], today)
@@ -213,12 +228,21 @@ def main():
             if item.get('pypi'):
                 if pypi is None:
                     pypi = json.loads((snapshot_path.parent / 'pypi-downloads.json').read_text())
-                project = pypi['projects'][item['pypi']]
-                number = project['downloads']
-                check(type(number) is int and number >= 0, 'Invalid saved PyPI count')
+                project = pypi['projects'].get(item['pypi'])
+                if project is None:
+                    # A new project has no PyPI total for its first days; its GitHub downloads count meanwhile.
+                    check(item['pypi'] in pypi.get('pending', {}), 'Missing PyPI count: ' + item['pypi'])
+                    result.pop('pypi_as_of', None)
+                else:
+                    number = project['downloads']
+                    check(type(number) is int and number >= 0, 'Invalid saved PyPI count')
+                    total += number
+                    breakdown['pypi_downloads'] = number
+                    result['pypi_as_of'] = project['checked_on']
+            if item.get('docker'):
+                number = result['docker']['count']
                 total += number
-                breakdown['pypi_downloads'] = number
-                result['pypi_as_of'] = project['checked_on']
+                breakdown['docker_pulls'] = number
             if item.get('mobile'):
                 c = next(c for c in mobile_configs if c['name'] == item['name'])
                 row = ios['apps'][c['id']]

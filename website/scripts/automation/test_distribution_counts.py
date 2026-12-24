@@ -133,6 +133,44 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(row['breakdown'], {'github_release_downloads': 30, 'pypi_downloads': 2700})
             self.assertIn('Downloads: 2K+', readme.read_text())
 
+    def test_docker_pulls_are_added_and_a_new_pypi_project_waits_for_its_total(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            audit = root / 'profile-automation'
+            audit.mkdir()
+            item = {'repo': 'owner/app', 'name': 'app', 'asset_pattern': '.*', 'pypi': 'app', 'docker': 'owner/app'}
+            (root / 'distribution-counts.json').write_text(json.dumps({'releases': [item], 'extensions': []}))
+            (root / 'ios-downloads.json').write_text(json.dumps({'apps': []}))
+            (audit / 'npm-downloads.json').write_text(json.dumps({'as_of': '2026-10-10', 'packages': {}}))
+            pypi = audit / 'pypi-downloads.json'
+            pypi.write_text(json.dumps({'projects': {}, 'pending': {'app': 'waiting'}}))
+            readme, resume = root / 'README.md', root / 'resume.tex'
+            readme.write_text('<li><strong><a href="https://github.com/owner/app">app</a></strong> - Description</li>')
+            resume.write_text(r'\resumeProjectHeading{\textbf{\href{https://github.com/owner/app}{app}} \textnormal{ -- Description}}{}')
+            env = {'PROFILE_README_PATH': str(readme), 'PROFILE_RESUME_PATH': str(resume), 'DISTRIBUTION_FORCE': 'true'}
+            with patch.object(d, '__file__', str(root / 'distribution_counts.py')), patch.dict(os.environ, env), \
+                 patch.object(d, 'release_count', side_effect=lambda item: {'count': 3}), \
+                 patch.object(d, 'docker_pulls', return_value={'image': 'owner/app', 'count': 40}):
+                d.main()
+                read = lambda: json.loads((audit / 'distribution-counts.json').read_text())['sources']['releases:owner/app']
+                self.assertEqual(read()['breakdown'], {'github_release_downloads': 3, 'docker_pulls': 40})
+                self.assertIn('Downloads: 40+', readme.read_text())
+                pypi.write_text(json.dumps({'projects': {'app': {'downloads': 60, 'checked_on': '2026-10-11'}}}))
+                d.main()
+                self.assertEqual(read()['display_total'], 103)
+                pypi.write_text(json.dumps({'projects': {}}))
+                with self.assertRaises(ValueError):
+                    d.main()
+
+    def test_docker_pulls_check_the_image_and_count(self):
+        answer = {'namespace': 'owner', 'name': 'app', 'pull_count': 12}
+        self.assertEqual(d.docker_pulls('owner/app', lambda url: json.dumps(answer))['count'], 12)
+        for bad in [{**answer, 'name': 'other'}, {**answer, 'pull_count': -1}, {**answer, 'pull_count': '12'}, []]:
+            with self.assertRaises(ValueError):
+                d.docker_pulls('owner/app', lambda url: json.dumps(bad))
+        with self.assertRaises(ValueError):
+            d.docker_pulls('../app', lambda url: json.dumps(answer))
+
     def test_zero_downloads_shows_no_count_anywhere(self):
         item = {'name': 'app', 'repo': 'owner/app'}
         readme = '<li>X <strong><a href="https://github.com/owner/app">app</a></strong> - An app</li>\n'

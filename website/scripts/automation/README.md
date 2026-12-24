@@ -98,7 +98,7 @@ Source: [npm download-count API](https://github.com/npm/registry/blob/main/docs/
 
 ## Daily PyPI downloads
 
-`pypi_downloads.py` refreshes the projects in `pypi-downloads.json` (currently store-release) once per UTC day in the six-hour workflow. It uses only public endpoints: no PyPI token, pepy API key, cookie or 2FA bypass. `refresh_pypi_downloads` in manual dispatch (or local `PYPI_DOWNLOADS_FORCE=true`) forces a fresh check.
+`pypi_downloads.py` refreshes the projects in `pypi-downloads.json` (store-release, review-desk, job-calendar and marketing-calendar) once per UTC day in the six-hour workflow. It uses only public endpoints: no PyPI token, pepy API key, cookie or 2FA bypass. `refresh_pypi_downloads` in manual dispatch (or local `PYPI_DOWNLOADS_FORCE=true`) forces a fresh check.
 
 The metric is **lifetime PyPI downloads**: every file and version since the first upload, including mirrors, CI and repeat downloads, like the npm metric. It is not unique users.
 
@@ -194,9 +194,9 @@ Installs count every store install request, including automated ones; uninstalls
 not subtracted.
 
 These repositories have stable release assets: Fud AI and Verceltics (APK only),
-store-release (wheel and sdist only), LithosAI Bar, DesktopWorm, Browser Cookie
-Bridge, Hash Harbor, TetherShot, Coincide, Dot Bridge, MacBook 24x7 Agents and
-the two OpenCode plugins. Both releases and assets are paginated. Allowlisted distributables exclude signatures/checksums,
+store-release, Review desk and the two calendars (wheel and sdist only), LithosAI Bar,
+DesktopWorm, Browser Cookie Bridge, Hash Harbor, TetherShot, Coincide, Dot Bridge,
+MacBook 24x7 Agents, Fud Mail, the contribution merger and the two OpenCode plugins. Both releases and assets are paginated. Allowlisted distributables exclude signatures/checksums,
 source auto-archives, draft/prerelease assets and publishing-only Android AAB files.
 Counts cover assets still available on GitHub; deleted assets cannot be recovered.
 
@@ -204,12 +204,15 @@ For mapped projects, npm or PyPI downloads plus GitHub asset requests form a **d
 event total**, not unique users or successful installs. A single npm installation
 can fetch a release binary too (for example Hash Harbor); both are file downloads.
 Fud AI and Verceltics add APK download events to their independently verified
-iOS + Android first-time store subtotals. store-release (`pypi` in the config) adds
-its GitHub wheel/sdist downloads to the pepy PyPI total. The store snapshots in `resume/` keep their original metric.
+iOS + Android first-time store subtotals. Projects with `pypi` in the config add
+their GitHub wheel/sdist downloads to the pepy PyPI total; until pepy has a new
+project's first total, only its GitHub downloads count. Projects with `docker` add
+the image's lifetime pull count from Docker Hub's public API, which includes repeat
+and automated pulls. The store snapshots in `resume/` keep their original metric.
 Chrome installs are a separate lifetime total per extension and only go up.
 
-TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge and MacBook 24x7 Agents are
-in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
+TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge, DesktopWorm, Review desk and
+MacBook 24x7 Agents are in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
 in GitHub counts. There is no extra Homebrew total to add. Homebrew analytics
 are optional reporting over rolling windows, not a complete lifetime counter:
 https://docs.brew.sh/Analytics . Crossposter's README mentions brew, but the tap

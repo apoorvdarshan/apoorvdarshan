@@ -1,6 +1,8 @@
 {
   "maintainer": "apoorvdarshan",
   "packages": [
+    {"name": "fud-mail", "package": "fud-mail", "created": "2026-12-24", "link": "https://github.com/apoorvdarshan/fud-mail", "distribution_only": true},
+    {"name": "github-readme-contribution-merger", "package": "github-contribution-merger", "created": "2026-12-24", "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger", "distribution_only": true},
     {"name": "opencode-extension", "package": "@apoorvdarshan/opencode-extension", "created": "2026-12-17", "link": "https://github.com/apoorvdarshan/opencode-extension", "distribution_only": true},
     {"name": "opencode-extension", "package": "@apoorvdarshan/opencode-image-gen", "created": "2026-12-16", "link": "https://github.com/apoorvdarshan/opencode-image-gen", "distribution_only": true},
     {"name": "opencode-fallback-chains", "package": "@apoorvdarshan/opencode-fallback-chains", "created": "2026-12-16", "link": "https://github.com/apoorvdarshan/opencode-fallback-chains", "distribution_only": true},

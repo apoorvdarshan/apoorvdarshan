@@ -6,7 +6,7 @@
   "summary": [
     "Choose two to ten accounts and paste the resulting URL into a profile, README or HTML page. It works for teams and for people who use separate accounts, without a signup or API key.",
     "A single endpoint, /api/merge, returns the SVG. It reads the last 12 months of contributions for each user from GitHub's GraphQL API and merges them by date. Sum mode shows combined totals. Overlay mode colors each day by its dominant contributor. The heatmap includes month and day labels, tooltips and a legend. Responses are cached at three levels with a five-minute lifetime.",
-    "The service is written in TypeScript and runs as a serverless function, with no external runtime dependencies beyond the platform's own package. The frontend is a single HTML file with plain CSS and JavaScript. It can be self-hosted with a GitHub personal access token that needs no special scopes."
+    "The service is written in TypeScript with no runtime dependencies, and the frontend is a single HTML file with plain CSS and JavaScript. npx github-contribution-merger writes the SVG file on your own computer. You can host the whole thing yourself with Docker, Node.js or Cloudflare Workers, using a GitHub personal access token without any scopes."
   ],
   "features": [
     "Merge 2 to 10 users into one contribution graph",
@@ -15,6 +15,7 @@
     "Eight built-in themes in light and dark variants",
     "Interactive builder to configure and preview the graph",
     "Copyable Markdown and HTML embed snippets",
+    "Command line on npm, and a Docker image for Intel and ARM",
     "Three layers of caching with a five-minute lifetime"
   ],
   "stack": [
@@ -36,8 +37,16 @@
     {
       "label": "Website",
       "url": "https://github-contribution-merger.apoorvdarshan.com"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/github-contribution-merger"
+    },
+    {
+      "label": "Docker Hub",
+      "url": "https://hub.docker.com/r/apoorvdarshan/github-contribution-merger"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2026-12-24"
 }

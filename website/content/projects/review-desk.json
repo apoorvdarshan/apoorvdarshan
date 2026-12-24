@@ -7,7 +7,7 @@
     "Each review shows who wrote it, the rating, the date, the reply and any GitHub issue opened for it. App Store reviews also show the country, and Google Play reviews show the phone and app version. Foreign reviews appear in your language with the original beside them.",
     "The side panel lists each app with its App Store rating, its Google Play rating and the total, then how many people gave each number of stars and which countries they are in. Clicking a number shows just those reviews. Each app, and all of them together, has a glass card with the average, the stars and the top countries that can be copied, saved or posted to X. People who tapped stars without writing anything have their own tab.",
     "A coding agent can run once a day with the prompt in the repository. It answers new reviews in the reviewer's language, opens a GitHub issue for bugs and complaints, and translates what came in. The script itself refuses to overwrite a reply, link a private repository, promise a date or open a second issue for the same review.",
-    "It is a Python 3 server with no third-party packages at localhost:6767. It reads the App Store Connect and Google Play APIs with your own keys, plus Google's monthly review files for older reviews. Keys and reviews stay on your computer, outside the repository. The screenshots use made-up apps."
+    "Install it with Homebrew, pip or uv, then run review-desk. It is a Python 3 server with no third-party packages at localhost:6767. It reads the App Store Connect and Google Play APIs with your own keys, plus Google's monthly review files for older reviews. Keys and reviews stay on your computer, outside the repository. The screenshots use made-up apps."
   ],
   "features": [
     "Whole reviews from the App Store and Google Play, with your reply under each",
@@ -19,6 +19,7 @@
     "Filters by app, store, time, stars and country, and a search that covers names and translations",
     "Reply from the page with templates, a character count and a confirm step",
     "Daily agent prompt for replies, GitHub issues and translations",
+    "One review-desk command for the page, the setup and the agent",
     "Keys read from a file or a password manager command",
     "Dark and light themes, and layouts for tablets and phones"
   ],
@@ -38,6 +39,14 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/review-desk"
+    },
+    {
+      "label": "PyPI",
+      "url": "https://pypi.org/project/review-desk/"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
     }
   ],
   "license": "MIT",

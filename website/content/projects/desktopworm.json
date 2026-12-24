@@ -6,7 +6,7 @@
   "summary": [
     "Move the cursor slowly and the worm crawls toward it as if it sensed a weak chemical attractant. Move quickly nearby and it reverses direction.",
     "The model uses the complete hermaphrodite connectome from OpenWorm c302: all 302 neurons, 5,806 neuron-to-neuron edges, all 95 body-wall muscles and 926 neuron-to-muscle edges, with chemical synapses and gap junctions. A floating Living Connectome window shows every neuron in a nervous-system schematic with live activity. The body is an articulated 40-point centerline that moves with a head-to-tail curvature wave.",
-    "The project is explicit about what is real and what is modelled. Neuron identities, edges, weights and muscle lists come from c302 data. The neural dynamics, cursor-to-sensory conversion, body mechanics and rendering are modelling choices, and neuron positions are a schematic, not microscopy coordinates. It is described as a connectome-constrained interactive visualization, not a faithful digital organism. The release is Developer ID signed but not yet notarized."
+    "The project is explicit about what is real and what is modelled. Neuron identities, edges, weights and muscle lists come from c302 data. The neural dynamics, cursor-to-sensory conversion, body mechanics and rendering are modelling choices, and neuron positions are a schematic, not microscopy coordinates. It is described as a connectome-constrained interactive visualization, not a faithful digital organism. The app is signed and notarized by Apple, and Homebrew installs it with brew install --cask apoorvdarshan/tap/desktopworm."
   ],
   "features": [
     "Worm that crawls over the desktop in a transparent overlay",
@@ -35,8 +35,12 @@
     {
       "label": "Download",
       "url": "https://github.com/apoorvdarshan/DesktopWorm/releases/latest"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2026-12-24"
 }

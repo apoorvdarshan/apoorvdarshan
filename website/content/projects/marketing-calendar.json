@@ -5,7 +5,7 @@
   "tagline": "A local web page that shows every scheduled marketing post with its text, preview and whether it went out.",
   "summary": [
     "Pick a date to check the app, platform, scheduled time and exact copy, or preview the video. The calendar records the outcome after your agent publishes the post. It cannot publish directly.",
-    "It runs at localhost:6464 and needs only Python 3, with no packages. Posts live in a JSON Lines file outside the repository. Agents add or update a post by calling add.py with a JSON object, matched on product, platform, date and title. Runs of add.py take turns through a lock file and replace the file in one step, so concurrent reports do not overwrite each other.",
+    "Run it with uvx marketing-calendar, or install it with pip. It opens at localhost:6464 and needs only Python 3, with no other packages. Posts live in a JSON Lines file on your computer. Agents add or update a post by calling marketing-calendar add with a JSON object, matched on product, platform, date and title. Runs of add take turns through a lock file and replace the file in one step, so concurrent reports do not overwrite each other.",
     "The page tracks statuses such as scheduled, automation, posted, failed and missed. A post that was waiting on an automation is marked missed when no result arrives 30 minutes after its time. Failed and unconfirmed posts offer a ready prompt to paste to an agent. A launchd template keeps the server running on macOS."
   ],
   "features": [
@@ -33,8 +33,12 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/marketing-calendar"
+    },
+    {
+      "label": "PyPI",
+      "url": "https://pypi.org/project/marketing-calendar/"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2026-12-24"
 }
