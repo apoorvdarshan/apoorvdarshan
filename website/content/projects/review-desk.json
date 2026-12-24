@@ -5,13 +5,14 @@
   "tagline": "Local web page with every App Store and Google Play review of your apps, translated, with the reply you gave.",
   "summary": [
     "Each review shows who wrote it, the rating, the date, the reply and any GitHub issue opened for it. App Store reviews also show the country, and Google Play reviews show the phone and app version. Foreign reviews appear in your language with the original beside them.",
-    "One rating at the top adds up both stores and every country, and each store and app shows its own. People who tapped stars without writing anything have their own tab: Google Play ratings one by one, and App Store totals for each country.",
+    "A glass panel lists each app with its App Store rating, its Google Play rating and the total. Clicking a number shows just those reviews. People who tapped stars without writing anything have their own tab: Google Play ratings one by one, and App Store totals for each country.",
     "A coding agent can run once a day with the prompt in the repository. It answers new reviews in the reviewer's language, opens a GitHub issue for bugs and complaints, and translates what came in. The script itself refuses to overwrite a reply, link a private repository, promise a date or open a second issue for the same review.",
     "It is a Python 3 server with no third-party packages at localhost:6767. It reads the App Store Connect and Google Play APIs with your own keys, plus Google's monthly review files for older reviews. Keys and reviews stay on your computer, outside the repository. The screenshots use made-up apps."
   ],
   "features": [
-    "App Store and Google Play reviews of all your apps in one list",
-    "All star ratings added up, per app, per store and together",
+    "Whole reviews from the App Store and Google Play, with your reply under each",
+    "App Store, Google Play and total rating for each app and for all apps together",
+    "A picture of your ratings to copy or save, for all apps or one",
     "The full Google Play history, not only the last 7 days",
     "Translations of reviews and replies, with the original text",
     "Filters by app, store, country and stars, and a search that covers names and translations",
@@ -43,7 +44,7 @@
   "screenshots": [
     {
       "file": "desk",
-      "caption": "All reviews in one list, with a reply that links its issue (demo data)",
+      "caption": "Ratings per app and store, next to the reviews and replies (demo data)",
       "width": 1440,
       "height": 900
     },
@@ -55,7 +56,7 @@
     },
     {
       "file": "translated",
-      "caption": "A translated review with the original beside it, in the light theme (demo data)",
+      "caption": "Translated reviews with the original under each, in the light theme (demo data)",
       "width": 1440,
       "height": 900
     }
