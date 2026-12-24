@@ -1,22 +1,22 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 54141,
+  "total": 54473,
   "badge": "54K+",
   "projects_counted": 21,
-  "updated_on": "2026-12-23",
+  "updated_on": "2026-12-24",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 21033,
+      "downloads": 21158,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6285,
+      "downloads": 6296,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -28,61 +28,61 @@
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 5120,
+      "downloads": 5127,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "store-release",
       "link": "https://github.com/apoorvdarshan/store-release",
-      "downloads": 3486,
+      "downloads": 3510,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2332,
+      "downloads": 2388,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "opencode-extension",
+      "link": "https://github.com/apoorvdarshan/opencode-extension",
+      "downloads": 1727,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
-      "downloads": 1708,
+      "downloads": 1716,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
-    },
-    {
-      "name": "opencode-extension",
-      "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1696,
-      "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1691,
+      "downloads": 1712,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "streaming-autopause",
       "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1541,
+      "downloads": 1562,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "scowld",
       "link": "https://github.com/apoorvdarshan/scowld",
-      "downloads": 1004,
+      "downloads": 1012,
       "source": "App Store first-time downloads"
     },
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 1001,
+      "downloads": 1007,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 573,
+      "downloads": 579,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -94,7 +94,7 @@
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 529,
+      "downloads": 535,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -118,7 +118,7 @@
     {
       "name": "Last Bus to Bellwick",
       "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 22,
+      "downloads": 24,
       "source": "itch.io downloads + App Store + Google Play first-time downloads"
     },
     {

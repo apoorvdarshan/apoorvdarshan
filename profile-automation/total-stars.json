@@ -1,10 +1,10 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 988,
+  "total": 990,
   "badge": "900+",
-  "repositories_counted": 96,
-  "updated_on": "2026-12-23",
+  "repositories_counted": 97,
+  "updated_on": "2026-12-24",
   "note": "Sum of the GitHub stars on every public repository Apoorv Darshan owns, archived ones included. Forks are not counted: their stars belong to the projects they copy. Repositories without stars are counted but not listed. Refreshed on every profile refresh run; a failed or implausible reading keeps the last total.",
   "repositories": [
     {
@@ -102,6 +102,11 @@
       "stars": 3
     },
     {
+      "name": "macbook-24x7-agents",
+      "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
+      "stars": 3
+    },
+    {
       "name": "peek-a-pupil",
       "url": "https://github.com/apoorvdarshan/peek-a-pupil",
       "stars": 3
@@ -187,11 +192,6 @@
       "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
       "stars": 2,
       "archived": true
-    },
-    {
-      "name": "macbook-24x7-agents",
-      "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
-      "stars": 2
     },
     {
       "name": "monster-energy",
@@ -423,6 +423,11 @@
     {
       "name": "resume-codes",
       "url": "https://github.com/apoorvdarshan/resume-codes",
+      "stars": 1
+    },
+    {
+      "name": "review-desk",
+      "url": "https://github.com/apoorvdarshan/review-desk",
       "stars": 1
     },
     {

@@ -2174,7 +2174,7 @@
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
-      "starCount": "972",
+      "starCount": "973",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
     },
     {
@@ -2274,7 +2274,7 @@
       "description": "feat: better order of validation for command running",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
-      "starCount": "594",
+      "starCount": "593",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
       "logoKind": "mask"
     },
@@ -2516,7 +2516,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=7a40442a26",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=332996a063",
   "uses": {
     "hardware": [
       {
@@ -3021,7 +3021,7 @@
     }
   },
   "snake": {
-    "version": "7a40442a26",
+    "version": "332996a063",
     "width": 880,
     "height": 176
   }
