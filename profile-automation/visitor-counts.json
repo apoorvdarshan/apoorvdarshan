@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 18171,
+  "total": 18369,
   "badge": "18K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -12,7 +12,7 @@
       "id": "billionaire-smash",
       "name": "billionaire-smash",
       "url": "https://bsmash.apoorvdarshan.com",
-      "visitors": 6769,
+      "visitors": 6770,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "the site's own counter"
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 5578,
+      "visitors": 5678,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -30,7 +30,7 @@
       "id": "verceltics",
       "name": "verceltics",
       "url": "https://verceltics.com",
-      "visitors": 1741,
+      "visitors": 1756,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -39,7 +39,7 @@
       "id": "coincide",
       "name": "coincide",
       "url": "https://coincide.dev",
-      "visitors": 1111,
+      "visitors": 1131,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -48,16 +48,7 @@
       "id": "apoorvdarshan",
       "name": "apoorvdarshan",
       "url": "https://apoorvdarshan.com",
-      "visitors": 1057,
-      "shown": true,
-      "checked_on": "2026-12-24",
-      "counter": "shared counter"
-    },
-    {
-      "id": "tethershot",
-      "name": "TetherShot",
-      "url": "https://tethershot.apoorvdarshan.com",
-      "visitors": 242,
+      "visitors": 1061,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -66,7 +57,16 @@
       "id": "compilm",
       "name": "Compilm",
       "url": "https://compilm.com",
-      "visitors": 228,
+      "visitors": 243,
+      "shown": true,
+      "checked_on": "2026-12-24",
+      "counter": "shared counter"
+    },
+    {
+      "id": "tethershot",
+      "name": "TetherShot",
+      "url": "https://tethershot.apoorvdarshan.com",
+      "visitors": 243,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -75,7 +75,7 @@
       "id": "scowld",
       "name": "scowld",
       "url": "https://scowld.xyz",
-      "visitors": 208,
+      "visitors": 217,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -84,7 +84,7 @@
       "id": "ringtone-cropper",
       "name": "ringtone-cropper",
       "url": "https://ringtone.apoorvdarshan.com",
-      "visitors": 140,
+      "visitors": 142,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -93,7 +93,7 @@
       "id": "eclipse-toggle",
       "name": "eclipse-toggle",
       "url": "https://eclipse.apoorvdarshan.com/",
-      "visitors": 123,
+      "visitors": 128,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -102,7 +102,7 @@
       "id": "pcm-notes",
       "name": "pcm-notes",
       "url": "https://pcm-notes.apoorvdarshan.com",
-      "visitors": 99,
+      "visitors": 102,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -120,7 +120,7 @@
       "id": "last-bus-to-bellwick",
       "name": "Last Bus to Bellwick",
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com",
-      "visitors": 82,
+      "visitors": 87,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -138,7 +138,16 @@
       "id": "opengraph-studio",
       "name": "opengraph-studio",
       "url": "https://opengraph.apoorvdarshan.com",
-      "visitors": 51,
+      "visitors": 53,
+      "shown": true,
+      "checked_on": "2026-12-24",
+      "counter": "shared counter"
+    },
+    {
+      "id": "quit-all",
+      "name": "quit-all",
+      "url": "https://quit-all.com",
+      "visitors": 50,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -153,10 +162,10 @@
       "counter": "shared counter"
     },
     {
-      "id": "quit-all",
-      "name": "quit-all",
-      "url": "https://quit-all.com",
-      "visitors": 49,
+      "id": "uopeople-journey",
+      "name": "uopeople-journey",
+      "url": "https://uopeople.apoorvdarshan.com/",
+      "visitors": 42,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -165,15 +174,6 @@
       "id": "glow-agent",
       "name": "glow-agent",
       "url": "https://glow.apoorvdarshan.com",
-      "visitors": 41,
-      "shown": false,
-      "checked_on": "2026-12-24",
-      "counter": "shared counter"
-    },
-    {
-      "id": "uopeople-journey",
-      "name": "uopeople-journey",
-      "url": "https://uopeople.apoorvdarshan.com/",
       "visitors": 41,
       "shown": false,
       "checked_on": "2026-12-24",
@@ -210,7 +210,7 @@
       "id": "the-moon-is-late",
       "name": "The Moon Is Late",
       "url": "https://the-moon-is-late.apoorvdarshan.com/",
-      "visitors": 27,
+      "visitors": 29,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -219,7 +219,7 @@
       "id": "zombie-game",
       "name": "zombie-game",
       "url": "https://zombie-game.apoorvdarshan.com/",
-      "visitors": 25,
+      "visitors": 28,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -229,6 +229,15 @@
       "name": "tess-iris-transit",
       "url": "https://tess-iris-transit.apoorvdarshan.com/",
       "visitors": 22,
+      "shown": false,
+      "checked_on": "2026-12-24",
+      "counter": "shared counter"
+    },
+    {
+      "id": "dob-selector",
+      "name": "dob-selector",
+      "url": "https://dob-selector.apoorvdarshan.com/",
+      "visitors": 20,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -255,16 +264,7 @@
       "id": "how-rich-are-you",
       "name": "how-rich-are-you",
       "url": "https://how-rich-are-you.apoorvdarshan.com/",
-      "visitors": 18,
-      "shown": false,
-      "checked_on": "2026-12-24",
-      "counter": "shared counter"
-    },
-    {
-      "id": "dob-selector",
-      "name": "dob-selector",
-      "url": "https://dob-selector.apoorvdarshan.com/",
-      "visitors": 14,
+      "visitors": 19,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -297,6 +297,15 @@
       "counter": "shared counter"
     },
     {
+      "id": "headshot-tracker",
+      "name": "headshot-tracker",
+      "url": "https://headshot-tracker.apoorvdarshan.com/",
+      "visitors": 9,
+      "shown": false,
+      "checked_on": "2026-12-24",
+      "counter": "shared counter"
+    },
+    {
       "id": "simon-says",
       "name": "simon-says",
       "url": "https://simon-says.apoorvdarshan.com/",
@@ -309,15 +318,6 @@
       "id": "doodle-beats",
       "name": "doodle-beats",
       "url": "https://doodle-beats.apoorvdarshan.com/",
-      "visitors": 8,
-      "shown": false,
-      "checked_on": "2026-12-24",
-      "counter": "shared counter"
-    },
-    {
-      "id": "headshot-tracker",
-      "name": "headshot-tracker",
-      "url": "https://headshot-tracker.apoorvdarshan.com/",
       "visitors": 8,
       "shown": false,
       "checked_on": "2026-12-24",
@@ -378,6 +378,15 @@
       "counter": "shared counter"
     },
     {
+      "id": "redbull",
+      "name": "redbull",
+      "url": "https://redbull.apoorvdarshan.com/",
+      "visitors": 6,
+      "shown": false,
+      "checked_on": "2026-12-24",
+      "counter": "shared counter"
+    },
+    {
       "id": "slot-machine-date-picker",
       "name": "slot-machine-date-picker",
       "url": "https://slot-machine-date-picker.apoorvdarshan.com/",
@@ -408,15 +417,6 @@
       "id": "monster-energy",
       "name": "monster-energy",
       "url": "https://monster-energy.apoorvdarshan.com/",
-      "visitors": 5,
-      "shown": false,
-      "checked_on": "2026-12-24",
-      "counter": "shared counter"
-    },
-    {
-      "id": "redbull",
-      "name": "redbull",
-      "url": "https://redbull.apoorvdarshan.com/",
       "visitors": 5,
       "shown": false,
       "checked_on": "2026-12-24",

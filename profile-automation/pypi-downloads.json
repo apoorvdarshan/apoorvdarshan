@@ -15,5 +15,10 @@
       "pypi": "https://pypi.org/project/store-release/",
       "config_sha256": "3eb421cd136020816001553c52b7d3fae52799999259d1d8a93b1f2ec84a890d"
     }
+  },
+  "pending": {
+    "review-desk": "on PyPI since 2026-12-24; waiting for pepy.tech to add its downloads",
+    "job-calendar": "on PyPI since 2026-12-24; waiting for pepy.tech to add its downloads",
+    "marketing-calendar": "on PyPI since 2026-12-24; waiting for pepy.tech to add its downloads"
   }
 }

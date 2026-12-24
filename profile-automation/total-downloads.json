@@ -1,11 +1,11 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 54473,
+  "total": 54949,
   "badge": "54K+",
-  "projects_counted": 21,
+  "projects_counted": 22,
   "updated_on": "2026-12-24",
-  "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
+  "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
@@ -16,7 +16,13 @@
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6296,
+      "downloads": 6321,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "browser-cookie-bridge",
+      "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
+      "downloads": 5140,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -24,12 +30,6 @@
       "link": "https://github.com/apoorvdarshan/crossposter",
       "downloads": 5140,
       "source": "npm downloads"
-    },
-    {
-      "name": "browser-cookie-bridge",
-      "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 5127,
-      "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "store-release",
@@ -40,13 +40,13 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2388,
+      "downloads": 2765,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "opencode-extension",
       "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1727,
+      "downloads": 1769,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -76,25 +76,25 @@
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 1007,
+      "downloads": 1008,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 579,
+      "downloads": 582,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "Xscore",
       "link": "https://github.com/apoorvdarshan/Xscore",
-      "downloads": 550,
+      "downloads": 551,
       "source": "npm downloads"
     },
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 535,
+      "downloads": 546,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -124,13 +124,19 @@
     {
       "name": "DesktopWorm",
       "link": "https://github.com/apoorvdarshan/DesktopWorm",
-      "downloads": 6,
+      "downloads": 7,
       "source": "GitHub release downloads"
     },
     {
       "name": "lithosai-bar",
       "link": "https://github.com/apoorvdarshan/lithosai-bar",
       "downloads": 6,
+      "source": "GitHub release downloads"
+    },
+    {
+      "name": "macbook-24x7-agents",
+      "link": "https://github.com/apoorvdarshan/macbook-24x7-agents",
+      "downloads": 2,
       "source": "GitHub release downloads"
     }
   ]

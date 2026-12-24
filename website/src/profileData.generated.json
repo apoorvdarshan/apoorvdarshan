@@ -60,6 +60,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
+      "siteVisits": "50+",
       "logo": "/icons/projects/quit-all.webp?v=5c2bd020"
     },
     {
@@ -70,7 +71,7 @@
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
-      "siteVisits": "90+",
+      "siteVisits": "100+",
       "logo": "/icons/projects/pcm-notes.webp?v=00e3cb25"
     }
   ],
@@ -209,6 +210,8 @@
       "description": "Run agents with the lid closed and display off; reversible",
       "status": "",
       "starBadgeUrl": "",
+      "downloads": "2",
+      "metric": "downloads",
       "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
     },
     {
@@ -323,7 +326,7 @@
       "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "6",
+      "downloads": "7",
       "metric": "downloads",
       "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
     },
@@ -791,6 +794,8 @@
           "description": "Run agents with the lid closed and display off; reversible",
           "status": "",
           "starBadgeUrl": "",
+          "downloads": "2",
+          "metric": "downloads",
           "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
         },
         {
@@ -910,7 +915,7 @@
           "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "6",
+          "downloads": "7",
           "metric": "downloads",
           "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
         },
@@ -1800,7 +1805,7 @@
       "description": "8 merged PRs: Add Verceltics project; Add Fud AI project; Add Nornlore project",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=4",
-      "starCount": "6.1k",
+      "starCount": "6k",
       "logo": "/icons/oss/up-for-grabs.webp?v=4602e3fd"
     },
     {
@@ -2043,15 +2048,6 @@
       "logoKind": "mask"
     },
     {
-      "name": "voluptuous",
-      "url": "https://github.com/alecthomas/voluptuous/pull/546",
-      "description": "add __repr__ to Invalid so it surfaces the path and error type",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=alecthomas/voluptuous&v=4",
-      "starCount": "1.9k",
-      "logo": "/icons/oss/alecthomas.webp?v=df03e380"
-    },
-    {
       "name": "awesome-swift-macos-apps",
       "url": "https://github.com/jaywcjlove/awesome-swift-macos-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
       "description": "2 merged PRs: Add Coincide to AI; Add TetherShot",
@@ -2059,6 +2055,15 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=4",
       "starCount": "1.9k",
       "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
+    },
+    {
+      "name": "voluptuous",
+      "url": "https://github.com/alecthomas/voluptuous/pull/546",
+      "description": "add __repr__ to Invalid so it surfaces the path and error type",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=alecthomas/voluptuous&v=4",
+      "starCount": "1.9k",
+      "logo": "/icons/oss/alecthomas.webp?v=df03e380"
     },
     {
       "name": "simplejson",
@@ -2284,7 +2289,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "584",
+      "starCount": "583",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
