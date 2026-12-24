@@ -228,7 +228,7 @@ def main():
                 breakdown['store_first_time_downloads'] = number
             if item.get('homebrew'):
                 result['homebrew'] = {'package': item['homebrew'], 'counted_via': 'github_release_downloads',
-                                      'note': 'Cask fetches the same GitHub assets; never add Homebrew installs again.'}
+                                      'note': 'Homebrew fetches the same GitHub assets; never add Homebrew installs again.'}
             label = badge(total)
             result.update(display_total=total, badge=label, breakdown=breakdown)
             readme, resume = update_copy(readme, resume, item, label)

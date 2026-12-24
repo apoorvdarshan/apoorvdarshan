@@ -193,10 +193,10 @@ workflow step `cws-auth` gets a short-lived `chromewebstore.readonly` token thro
 Installs count every store install request, including automated ones; uninstalls are
 not subtracted.
 
-Ten repositories have stable release assets: Fud AI and Verceltics (APK only),
+These repositories have stable release assets: Fud AI and Verceltics (APK only),
 store-release (wheel and sdist only), LithosAI Bar, DesktopWorm, Browser Cookie
-Bridge, Hash Harbor, TetherShot, Coincide and Dot Bridge. Both releases and
-assets are paginated. Allowlisted distributables exclude signatures/checksums,
+Bridge, Hash Harbor, TetherShot, Coincide, Dot Bridge, MacBook 24x7 Agents and
+the two OpenCode plugins. Both releases and assets are paginated. Allowlisted distributables exclude signatures/checksums,
 source auto-archives, draft/prerelease assets and publishing-only Android AAB files.
 Counts cover assets still available on GitHub; deleted assets cannot be recovered.
 
@@ -208,8 +208,8 @@ iOS + Android first-time store subtotals. store-release (`pypi` in the config) a
 its GitHub wheel/sdist downloads to the pepy PyPI total. The store snapshots in `resume/` keep their original metric.
 Chrome installs are a separate lifetime total per extension and only go up.
 
-TetherShot and Browser Cookie Bridge are in `apoorvdarshan/homebrew-tap`. Their
-casks fetch the same GitHub release DMGs, so those fetches are already represented
+TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge and MacBook 24x7 Agents are
+in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
 in GitHub counts. There is no extra Homebrew total to add. Homebrew analytics
 are optional reporting over rolling windows, not a complete lifetime counter:
 https://docs.brew.sh/Analytics . Crossposter's README mentions brew, but the tap

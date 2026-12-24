@@ -70,6 +70,12 @@
       "mobile": true
     },
     {
+      "name": "macbook-24x7-agents",
+      "repo": "apoorvdarshan/macbook-24x7-agents",
+      "asset_pattern": "macbook-24x7-agents-[0-9]+\\.[0-9]+\\.[0-9]+\\.tar\\.gz",
+      "homebrew": "apoorvdarshan/tap/macbook-24x7-agents"
+    },
+    {
       "name": "store-release",
       "repo": "apoorvdarshan/store-release",
       "asset_pattern": "store_release-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",
