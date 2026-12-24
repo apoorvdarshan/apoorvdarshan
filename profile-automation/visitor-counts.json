@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 18369,
+  "total": 18393,
   "badge": "18K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 5678,
+      "visitors": 5692,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -30,7 +30,7 @@
       "id": "verceltics",
       "name": "verceltics",
       "url": "https://verceltics.com",
-      "visitors": 1756,
+      "visitors": 1759,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -75,7 +75,7 @@
       "id": "scowld",
       "name": "scowld",
       "url": "https://scowld.xyz",
-      "visitors": 217,
+      "visitors": 219,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -147,7 +147,7 @@
       "id": "quit-all",
       "name": "quit-all",
       "url": "https://quit-all.com",
-      "visitors": 50,
+      "visitors": 51,
       "shown": true,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -225,19 +225,19 @@
       "counter": "shared counter"
     },
     {
-      "id": "tess-iris-transit",
-      "name": "tess-iris-transit",
-      "url": "https://tess-iris-transit.apoorvdarshan.com/",
+      "id": "dob-selector",
+      "name": "dob-selector",
+      "url": "https://dob-selector.apoorvdarshan.com/",
       "visitors": 22,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
     },
     {
-      "id": "dob-selector",
-      "name": "dob-selector",
-      "url": "https://dob-selector.apoorvdarshan.com/",
-      "visitors": 20,
+      "id": "tess-iris-transit",
+      "name": "tess-iris-transit",
+      "url": "https://tess-iris-transit.apoorvdarshan.com/",
+      "visitors": 22,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
@@ -270,18 +270,18 @@
       "counter": "shared counter"
     },
     {
-      "id": "drawtica",
-      "name": "drawtica",
-      "url": "https://drawtica.apoorvdarshan.com/",
-      "visitors": 14,
+      "id": "healthcare-dashboard",
+      "name": "healthcare-dashboard",
+      "url": "https://visits.apoorvdarshan.com/v1/healthcare-dashboard",
+      "visitors": 15,
       "shown": false,
       "checked_on": "2026-12-24",
       "counter": "shared counter"
     },
     {
-      "id": "healthcare-dashboard",
-      "name": "healthcare-dashboard",
-      "url": "https://visits.apoorvdarshan.com/v1/healthcare-dashboard",
+      "id": "drawtica",
+      "name": "drawtica",
+      "url": "https://drawtica.apoorvdarshan.com/",
       "visitors": 14,
       "shown": false,
       "checked_on": "2026-12-24",
@@ -369,6 +369,15 @@
       "counter": "shared counter"
     },
     {
+      "id": "slot-machine-date-picker",
+      "name": "slot-machine-date-picker",
+      "url": "https://slot-machine-date-picker.apoorvdarshan.com/",
+      "visitors": 7,
+      "shown": false,
+      "checked_on": "2026-12-24",
+      "counter": "shared counter"
+    },
+    {
       "id": "bmw",
       "name": "bmw",
       "url": "https://bmw.apoorvdarshan.com/",
@@ -381,15 +390,6 @@
       "id": "redbull",
       "name": "redbull",
       "url": "https://redbull.apoorvdarshan.com/",
-      "visitors": 6,
-      "shown": false,
-      "checked_on": "2026-12-24",
-      "counter": "shared counter"
-    },
-    {
-      "id": "slot-machine-date-picker",
-      "name": "slot-machine-date-picker",
-      "url": "https://slot-machine-date-picker.apoorvdarshan.com/",
       "visitors": 6,
       "shown": false,
       "checked_on": "2026-12-24",
