@@ -162,6 +162,28 @@ class DistributionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     d.main()
 
+    def test_extension_release_downloads_are_added_to_chrome_installs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            audit = root / 'profile-automation'
+            audit.mkdir()
+            item = {'repo': 'owner/ext', 'name': 'ext', 'id': 'a' * 32, 'slug': 'ext', 'asset_pattern': '.*'}
+            (root / 'distribution-counts.json').write_text(json.dumps({'releases': [], 'extensions': [item], 'chrome_publisher': 'p'}))
+            (root / 'ios-downloads.json').write_text(json.dumps({'apps': []}))
+            (audit / 'npm-downloads.json').write_text(json.dumps({'as_of': '2026-10-10', 'packages': {}}))
+            readme, resume = root / 'README.md', root / 'resume.tex'
+            readme.write_text('<li><strong><a href="https://github.com/owner/ext">ext</a></strong> - Description</li>')
+            resume.write_text(r'\resumeProjectHeading{\textbf{\href{https://github.com/owner/ext}{ext}} \textnormal{ -- Description}}{}')
+            env = {'PROFILE_README_PATH': str(readme), 'PROFILE_RESUME_PATH': str(resume), 'DISTRIBUTION_FORCE': 'true'}
+            with patch.object(d, '__file__', str(root / 'distribution_counts.py')), patch.dict(os.environ, env), \
+                 patch.object(d, 'chrome_installs', return_value={'count': 97}), \
+                 patch.object(d, 'release_count', return_value={'count': 3}):
+                d.main()
+            row = json.loads((audit / 'distribution-counts.json').read_text())['sources']['extensions:owner/ext']
+            self.assertEqual(row['display_total'], 100)
+            self.assertEqual(row['breakdown'], {'chrome_installs': 97, 'github_release_downloads': 3})
+            self.assertIn('Downloads: 100', readme.read_text())
+
     def test_docker_pulls_check_the_image_and_count(self):
         answer = {'namespace': 'owner', 'name': 'app', 'pull_count': 12}
         self.assertEqual(d.docker_pulls('owner/app', lambda url: json.dumps(answer))['count'], 12)

@@ -37,11 +37,19 @@
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com/"
     },
     {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/last-bus-to-bellwick/id6842866071"
+    },
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.apoorvdarshan.lastbustobellwick"
+    },
+    {
       "label": "itch.io",
       "url": "https://apoorvdarshan.itch.io/last-bus-to-bellwick"
     }
   ],
-  "updated": "2026-12-18",
+  "updated": "2026-12-26",
   "screenshots": [
     {
       "file": "cab",

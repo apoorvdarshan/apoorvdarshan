@@ -130,6 +130,7 @@
     {
       "name": "streaming-autopause",
       "repo": "apoorvdarshan/streaming-autopause",
+      "asset_pattern": "streaming-autopause-[0-9]+\\.[0-9]+\\.[0-9]+\\.zip",
       "id": "nafnjeielmlkeinkmbfppfecpfebgcbl",
       "slug": "streaming-auto-pauseresum"
     }

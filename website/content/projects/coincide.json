@@ -35,11 +35,19 @@
       "url": "https://github.com/apoorvdarshan/coincide"
     },
     {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/coincide-mail"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
+    },
+    {
       "label": "Website",
       "url": "https://coincide.dev"
     }
   ],
-  "updated": "2026-12-18",
+  "updated": "2026-12-26",
   "screenshots": [
     {
       "file": "overview",

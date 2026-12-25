@@ -35,9 +35,17 @@
       "url": "https://github.com/apoorvdarshan/dot-bridge"
     },
     {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/dot-bridge"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
+    },
+    {
       "label": "Releases",
       "url": "https://github.com/apoorvdarshan/dot-bridge/releases"
     }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-26"
 }

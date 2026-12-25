@@ -212,6 +212,8 @@ def main():
                     else:
                         check(re.fullmatch('[a-z0-9-]+', item['slug']), 'Invalid store slug')
                         result = chrome_installs(item, config['chrome_publisher'], today)
+                        if item.get('asset_pattern'):
+                            result['github'] = release_count(item)
                     result.update(checked_on=today, config_sha256=fingerprint)
             except Exception as error:
                 errors.append(f'{key}: {type(error).__name__}: {error}')
@@ -220,6 +222,10 @@ def main():
                 result = dict(previous)
             total = result['count']
             breakdown = {'github_release_downloads': total} if kind == 'releases' else {'chrome_installs': total}
+            if kind == 'extensions' and item.get('asset_pattern'):
+                number = result['github']['count']
+                total += number
+                breakdown['github_release_downloads'] = number
             if item.get('npm'):
                 number = npm_total(item['npm'], npm['packages'])
                 total += number

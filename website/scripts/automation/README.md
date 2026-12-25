@@ -210,6 +210,7 @@ project's first total, only its GitHub downloads count. Projects with `docker` a
 the image's lifetime pull count from Docker Hub's public API, which includes repeat
 and automated pulls. The store snapshots in `resume/` keep their original metric.
 Chrome installs are a separate lifetime total per extension and only go up.
+An extension with `asset_pattern` in the config (Streaming Autopause) adds its GitHub release zip downloads.
 
 TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge, DesktopWorm, Review desk and
 MacBook 24x7 Agents are in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
