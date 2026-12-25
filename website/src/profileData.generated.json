@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "54K+",
+    "totalDownloads": "56K+",
     "totalFollowers": "15K+",
     "totalStars": "900+",
     "totalSiteVisits": "18K+"
@@ -202,6 +202,8 @@
       "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
       "status": "",
       "starBadgeUrl": "",
+      "downloads": "1",
+      "metric": "downloads",
       "logo": "/icons/projects/fud-mail.webp?v=833cc79b"
     },
     {
@@ -210,7 +212,7 @@
       "description": "Run agents with the lid closed and display off; reversible",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "2",
+      "downloads": "4",
       "metric": "downloads",
       "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
     },
@@ -253,6 +255,8 @@
       "description": "App Store and Play Store reviews on one local page, with AI replies",
       "status": "",
       "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
       "logo": "/icons/projects/review-desk.webp?v=37681004"
     },
     {
@@ -281,6 +285,8 @@
       "description": "Local calendar of job applications, founder messages and follow-ups",
       "status": "",
       "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
       "logo": "/icons/projects/job-calendar.webp?v=87108f78"
     },
     {
@@ -289,6 +295,8 @@
       "description": "Local calendar of scheduled marketing posts with previews and status",
       "status": "",
       "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
       "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
     },
     {
@@ -315,7 +323,7 @@
       "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "6",
+      "downloads": "7",
       "metric": "downloads",
       "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
       "logoKind": "mask"
@@ -326,7 +334,7 @@
       "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "7",
+      "downloads": "10+",
       "metric": "downloads",
       "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
     },
@@ -470,6 +478,9 @@
       "description": "Combine contribution graphs into one SVG",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
+      "downloads": "50+",
+      "metric": "downloads",
+      "siteVisits": "50+",
       "starCount": "17",
       "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
     },
@@ -786,6 +797,8 @@
           "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
           "status": "",
           "starBadgeUrl": "",
+          "downloads": "1",
+          "metric": "downloads",
           "logo": "/icons/projects/fud-mail.webp?v=833cc79b"
         },
         {
@@ -794,7 +807,7 @@
           "description": "Run agents with the lid closed and display off; reversible",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "2",
+          "downloads": "4",
           "metric": "downloads",
           "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
         },
@@ -842,6 +855,8 @@
           "description": "App Store and Play Store reviews on one local page, with AI replies",
           "status": "",
           "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
           "logo": "/icons/projects/review-desk.webp?v=37681004"
         },
         {
@@ -870,6 +885,8 @@
           "description": "Local calendar of job applications, founder messages and follow-ups",
           "status": "",
           "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
           "logo": "/icons/projects/job-calendar.webp?v=87108f78"
         },
         {
@@ -878,6 +895,8 @@
           "description": "Local calendar of scheduled marketing posts with previews and status",
           "status": "",
           "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
           "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
         },
         {
@@ -904,7 +923,7 @@
           "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "6",
+          "downloads": "7",
           "metric": "downloads",
           "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
           "logoKind": "mask"
@@ -915,7 +934,7 @@
           "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "7",
+          "downloads": "10+",
           "metric": "downloads",
           "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
         },
@@ -1064,6 +1083,9 @@
           "description": "Combine contribution graphs into one SVG",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
+          "downloads": "50+",
+          "metric": "downloads",
+          "siteVisits": "50+",
           "starCount": "17",
           "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
         },
@@ -1860,7 +1882,7 @@
       "description": "docs: add Scowld mobile AI companion",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&v=4",
-      "starCount": "5.1k",
+      "starCount": "5.2k",
       "logo": "/icons/oss/tonyzedginidze.webp?v=085b0ba4"
     },
     {
@@ -1887,7 +1909,7 @@
       "description": "add Coincide to Desktop and Web",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=agentclientprotocol/agent-client-protocol&v=4",
-      "starCount": "4.9k",
+      "starCount": "5k",
       "logo": "/icons/oss/agentclientprotocol.webp?v=f8ed33f1",
       "logoKind": "mask"
     },
@@ -2398,7 +2420,7 @@
       "description": "fix: inconsistent spectral_points reporting",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=4",
-      "starCount": "294",
+      "starCount": "295",
       "logo": "/icons/oss/radis.webp?v=70a043e8"
     },
     {
@@ -2521,7 +2543,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=332996a063",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=afadf4462c",
   "uses": {
     "hardware": [
       {
@@ -3026,7 +3048,7 @@
     }
   },
   "snake": {
-    "version": "332996a063",
+    "version": "afadf4462c",
     "width": 880,
     "height": 176
   }
