@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26 — Pages without a framework in the browser
+
+- React now runs only at build time. A page script of about 7 KB replaces the
+  385 KB bundle; search, live counts and the visitor count work as before.
+- Links fetch their page when pointed at or touched, the opening photo has small
+  AVIF copies, and the activity graph loads as it nears the screen.
+- Unknown addresses answer with status 404 instead of 200.
+
 ## 2026-12-07 — Content pages
 
 - Added static pages for projects, open-source contributions, Omi work, hiring,

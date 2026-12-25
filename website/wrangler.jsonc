@@ -14,7 +14,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "run_worker_first": ["/resume", "/resume/", "/badges/downloads/*", "/badges/users/*", "/badges/total-downloads/*", "/badges/total-followers/*", "/badges/total-stars/*", "/badges/visitors/*", "/badges/site-visits/*", "/badges/total-site-visits/*", "/badges/scorecard/*"]
   }
 }

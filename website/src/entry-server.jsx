@@ -1,7 +1,6 @@
 // Renders an app route to HTML at build time; see scripts/prerender.mjs.
-import { renderToString } from 'react-dom/server'
-import App from './App.jsx'
+import { renderToStaticMarkup } from 'react-dom/server'
+import App, { NOT_FOUND } from './App.jsx'
 
-export function render(path) {
-  return renderToString(<App initialPath={path} />)
-}
+export const render = (path) => renderToStaticMarkup(<App path={path} />)
+export { NOT_FOUND }

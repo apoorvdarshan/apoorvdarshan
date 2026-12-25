@@ -1,7 +1,6 @@
 // Touch screens have no hover, so there an entry's icon or logo turns to colour while
 // the entry passes the middle of the screen, and for a moment after it is tapped.
-// The app calls this from main.jsx; scripts/content-pages.mjs inlines it into the
-// static write-up pages, so it must stay self-contained.
+// Installed on every page by client.js.
 export function installLogoLight() {
   const SELECTOR = '.icon-list li, .org-list li, .book-list li, .brand-tile, .featured, .content-heading'
   const timers = new WeakMap()

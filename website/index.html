@@ -32,22 +32,21 @@
       @media (prefers-reduced-motion: reduce) { #page-progress, .img-gate img { transition: none !important; } }
       @keyframes progress-show { from { opacity: 0; } to { opacity: 1; } }
     </style>
-    <!-- APIs the page calls on load: live star counts and the visitor count. -->
-    <link rel="preconnect" href="https://github-star-badge.apoorvdarshan.com" crossorigin />
-    <link rel="preconnect" href="https://visits.apoorvdarshan.com" crossorigin />
+    <!-- Lets the browser prepare a page of this site while its link is being pointed at
+         or pressed, so it opens at once. src/client.js covers browsers without this. -->
+    <script type="speculationrules">
+      {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/resume","/resume/*","/resume\\?*","/screenshots/*","/*.*"]}},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}
+    </script>
     <title>Apoorv Darshan — Agentic Engineer</title>
   </head>
   <body>
     <div id="page-progress" aria-hidden="true"></div>
     <script>
-      // Page progress. A thin bar at the top fills by how many tracked items have
-      // finished: the fonts, the images being shown (each must decode), and whatever
-      // the app registers with window.__splashHold (live counts and
-      // the visitor count; the snake is tracked as an image). It only moves forward, appears only after 150 ms (so a
-      // ready page never flashes it) and fades at 100% or after 8 s. In-app page
-      // changes call window.__pageProgress(). Images stay transparent until they have
-      // decoded and then fade in whole (the img-gate class, so without JavaScript
-      // images show normally).
+      // Page progress. A thin bar at the top fills as the page's own files and the
+      // images on screen finish (each must decode). It only moves forward, appears only
+      // after 150 ms (so a ready page never flashes it) and fades at 100% or after 8 s.
+      // Images stay transparent until they have decoded and then fade in whole (the
+      // img-gate class, so without JavaScript images show normally).
       (() => {
         const root = document.documentElement
         const bar = document.getElementById('page-progress')
@@ -77,7 +76,7 @@
           }
         }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] })
 
-        let run = 0, total = 0, done = 0, shown = 0, active = true
+        let total = 0, done = 0, shown = 0
         const tracked = new WeakSet()
         const holds = new Set()
         const paint = (value) => {
@@ -86,13 +85,8 @@
           bar.style.transform = 'scaleX(' + value + ')'
         }
         const track = (promise) => {
-          const id = run
           total++
-          return Promise.resolve(promise).catch(() => {}).then(() => {
-            if (id !== run) return
-            done++
-            paint(done / total)
-          })
+          holds.add(promise.catch(() => {}).then(() => { done++; paint(done / total) }))
         }
         // Images that are loading now: eager ones and lazy ones on screen.
         const scan = () => {
@@ -104,65 +98,34 @@
               if (!box.width || box.bottom < 0 || box.top > innerHeight) continue
             }
             tracked.add(image)
-            holds.add(track(decoded(image)))
+            track(decoded(image))
           }
         }
-        window.__splashHold = (promise) => { if (active) holds.add(track(promise)) }
-        let appReady
-        const appMounted = new Promise((resolve) => { appReady = resolve })
-        window.__splashAppReady = () => appReady()
-        const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-        const settle = async (id) => {
-          while (id === run) {
-            scan()
-            const before = total
-            await Promise.all([...holds])
-            await frames()
-            scan()
-            if (id !== run || (total === before && done === total)) return
-          }
+        let over = false
+        const end = () => {
+          if (over) return
+          over = true
+          paint(1)
+          setTimeout(() => {
+            root.classList.add('page-progress-out')
+            setTimeout(() => root.classList.remove('page-progressing', 'page-progress-out'), 320)
+          }, 160)
         }
-        const start = (id) => {
-          let over = false
-          const end = () => {
-            if (over || id !== run) return
-            over = true
-            active = false
-            paint(1)
-            setTimeout(() => {
-              if (id !== run) return
-              root.classList.add('page-progress-out')
-              setTimeout(() => { if (id === run) root.classList.remove('page-progressing', 'page-progress-out') }, 320)
-            }, 160)
-          }
-          settle(id).then(end, end)
-          setTimeout(end, 8000)
-        }
-        document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(end, 8000)
+        track(new Promise((resolve) => (document.readyState === 'complete' ? resolve() : addEventListener('load', resolve, { once: true }))))
+        document.addEventListener('DOMContentLoaded', async () => {
           gateAll(document.body)
-          if (!document.querySelector('script[type="module"]')) appReady()
+          for (let before = -1; before !== total;) {
+            scan()
+            before = total
+            await Promise.all(holds)
+            scan()
+          }
+          end()
         }, { once: true })
-        holds.add(track(new Promise((resolve) => (document.readyState === 'complete' ? resolve() : addEventListener('load', resolve, { once: true })))))
-        holds.add(track(appMounted))
-        if (document.fonts) holds.add(track(document.fonts.ready))
-        start(0)
-
-        window.__pageProgress = () => {
-          const id = ++run
-          total = done = shown = 0
-          holds.clear()
-          active = true
-          bar.style.transition = 'none'
-          bar.style.transform = 'scaleX(0)'
-          void bar.offsetWidth
-          bar.style.transition = ''
-          root.classList.remove('page-progress-out')
-          root.classList.add('page-progressing')
-          frames().then(() => start(id))
-        }
       })()
     </script>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

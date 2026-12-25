@@ -16,6 +16,15 @@ The build produces `dist/`; `npm run dev` serves a local preview. No credentials
 are required for tests. CI runs manually. Pushes to main deploy separately. Build reads public profile
 metadata; a network failure may require a retry.
 
+## What visitors download
+
+Every page is one finished HTML file. React renders the app routes at build time
+(`src/App.jsx`, `scripts/prerender.mjs`) and is never sent to the browser.
+`src/client.js` does everything interactive: search, live counts, the visitor
+count, page prefetching and touch highlights. `scripts/inline-assets.mjs` puts it
+and the stylesheet inside each page and fails the build if the script grows past
+16 KB. After a build, `node --test scripts/page-script.test.mjs` checks the pages.
+
 ## Content pages
 
 `scripts/content-pages.mjs` builds static pages from `content/`:
@@ -33,14 +42,15 @@ metadata; a network failure may require a retry.
   Omi pages out of the build.
 
 `npm run content-index` writes `src/contentIndex.generated.json`, which the
-React pages use to link a README entry to its page. `npm run build` then writes
+app routes use to link a README entry to its page. `npm run build` then writes
 the pages and `sitemap.xml` into `dist/`. The pages are plain HTML that reuse
-the built stylesheet and do not load the React bundle. Text in the JSON files is
+the built stylesheet and page script. Text in the JSON files is
 escaped, so it must be plain text. Describe only what the project README or the
 pull request shows.
 
 ## Interfaces
-- `/`: HTML SPA and generated routes, with public profile data.
+- `/`, `/experience`, `/education`, `/projects`, `/open-source`: pages rendered by React at build time.
+- Unknown addresses: `404.html` with status 404.
 - `/projects/<slug>`, `/categories/<slug>`, `/open-source/<slug>`,
   `/open-source/omi/<area>`, `/hire`, `/hire/<service>`, `/about`, `/contact`,
   `/recognition`, `/uses`, `/reading`: static content pages.

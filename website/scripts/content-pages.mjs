@@ -7,14 +7,13 @@
 //                                            (run after `vite build`, before
 //                                            generate-route-pages.mjs)
 //
-// The pages are plain HTML that reuse the built stylesheet. They do not load the
-// React bundle, so their content is in the document a crawler downloads.
+// The pages are plain HTML that reuse the built stylesheet and the small page script,
+// so their content is in the document a crawler downloads.
 
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { installLogoLight } from '../src/logoLight.js'
 import { JOB_TITLE, SEO_BY_PATH, SITE_URL, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT, SOCIAL_PROFILES } from '../src/seo.js'
 import {
   ABOUT_PAGE, CATEGORIES, CONTACT, CONTACT_PAGE, CONTENT_UPDATED, HIRE_HUB, HIRE_PAGES, PRIVACY_PAGE,
@@ -838,8 +837,7 @@ ${page.html}
 <a class="footer-name" href="/">Apoorv Darshan</a><a href="/projects">Projects</a><a href="/open-source">Open source</a><a href="/hire">Hire</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>
 <a class="back-top" href="#content">Back to top ↑</a>
 </div></footer>
-</div></div>
-<script>(${installLogoLight})();document.addEventListener('touchstart',()=>{},{passive:true})</script>`
+</div></div>`
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)

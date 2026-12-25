@@ -40,6 +40,12 @@ function pageHtml(path) {
 
 await writeFile(htmlPath, pageHtml('/'))
 
+// Unknown addresses (not_found_handling in wrangler.jsonc); scripts/prerender.mjs adds the text.
+await writeFile(new URL('../dist/404.html', import.meta.url), baseHtml
+  .replace(/<title>.*?<\/title>/, '<title>Page not found — Apoorv Darshan</title>')
+  .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex" />')
+  .replace(/\s*<!-- SEO:[a-z-]+ -->/g, ''))
+
 for (const path of Object.keys(SEO_BY_PATH).filter((route) => route !== '/')) {
   const directory = new URL(`../dist${path}/`, import.meta.url)
   const html = pageHtml(path)
