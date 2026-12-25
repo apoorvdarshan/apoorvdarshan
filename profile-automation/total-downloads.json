@@ -1,8 +1,8 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 56476,
-  "badge": "56K+",
+  "total": 57263,
+  "badge": "57K+",
   "projects_counted": 27,
   "updated_on": "2026-12-25",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
@@ -10,25 +10,25 @@
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 21385,
-      "source": "GitHub release downloads + App Store + Google Play first-time downloads"
+      "downloads": 21407,
+      "source": "GitHub release downloads + npm downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6321,
+      "downloads": 6330,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 5141,
+      "downloads": 5151,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "crossposter",
       "link": "https://github.com/apoorvdarshan/crossposter",
-      "downloads": 5140,
+      "downloads": 5144,
       "source": "npm downloads"
     },
     {
@@ -40,13 +40,13 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2771,
+      "downloads": 2821,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "opencode-extension",
       "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1769,
+      "downloads": 1795,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -76,25 +76,25 @@
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 1008,
+      "downloads": 1009,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 582,
+      "downloads": 587,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "Xscore",
       "link": "https://github.com/apoorvdarshan/Xscore",
-      "downloads": 551,
+      "downloads": 554,
       "source": "npm downloads"
     },
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 546,
+      "downloads": 552,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -110,10 +110,22 @@
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
+      "name": "github-readme-contribution-merger",
+      "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
+      "downloads": 374,
+      "source": "GitHub release downloads + npm downloads + Docker Hub pulls"
+    },
+    {
       "name": "review-desk",
       "link": "https://github.com/apoorvdarshan/review-desk",
       "downloads": 374,
       "source": "GitHub release downloads + PyPI downloads"
+    },
+    {
+      "name": "fud-mail",
+      "link": "https://github.com/apoorvdarshan/fud-mail",
+      "downloads": 334,
+      "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "quit-all",
@@ -132,12 +144,6 @@
       "link": "https://github.com/apoorvdarshan/abysm",
       "downloads": 111,
       "source": "App Store first-time downloads"
-    },
-    {
-      "name": "github-readme-contribution-merger",
-      "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "downloads": 56,
-      "source": "GitHub release downloads + npm downloads + Docker Hub pulls"
     },
     {
       "name": "Last Bus to Bellwick",
@@ -162,12 +168,6 @@
       "link": "https://github.com/apoorvdarshan/macbook-24x7-agents",
       "downloads": 4,
       "source": "GitHub release downloads"
-    },
-    {
-      "name": "fud-mail",
-      "link": "https://github.com/apoorvdarshan/fud-mail",
-      "downloads": 1,
-      "source": "GitHub release downloads + npm downloads"
     }
   ]
 }
