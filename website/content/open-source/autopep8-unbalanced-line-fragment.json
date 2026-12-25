@@ -1,0 +1,29 @@
+{
+  "slug": "autopep8-unbalanced-line-fragment",
+  "name": "autopep8",
+  "repo": "hhatto/autopep8",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Fixing an autopep8 crash on long lines inside a multi-line statement",
+  "tagline": "Made experimental line shortening leave a line alone when its brackets don't balance, instead of stopping on an assertion.",
+  "problem": [
+    "With --experimental, autopep8 could stop with AssertionError: assert self._bracket_depth >= 0 on an over-length line that was part of a larger multi-line statement containing a trailing comment. The reported case, issue 784, was a table definition with one long Column(...) line followed by a line ending in a comment. Removing the comment sent the line through a different fix, so the crash seemed to depend on the comment.",
+    "The cause was the brackets. The physical line being shortened can be only a fragment of the full statement, so it may close a bracket that was opened on an earlier line. The experimental reflow code assumes every closing bracket has an opening one in the same run of tokens. On a fragment, its running bracket depth went below zero and the assertion ended the whole run."
+  ],
+  "change": [
+    "The pull request added a helper, _tokens_have_balanced_brackets, to autopep8.py. It walks the tokens, counts round, square and curly brackets, and reports whether they open and close cleanly. _shorten_line_at_tokens_new now calls it before reflowing. If the brackets don't balance, it returns with only the unchanged line as a candidate. Balanced lines are handled as before.",
+    "A regression test, test_e501_experimental_with_unbalanced_multiline_fragment, uses the table definition from the issue. It checks that autopep8 finishes, wraps the long Column(...) line and keeps the commented line as it was."
+  ],
+  "files": [
+    "autopep8.py",
+    "test/test_autopep8.py"
+  ],
+  "prs": [
+    {
+      "number": 813,
+      "title": "Fix AssertionError crash on long line fragment with trailing comment (#784)",
+      "url": "https://github.com/hhatto/autopep8/pull/813",
+      "merged_at": "2026-12-22"
+    }
+  ]
+}

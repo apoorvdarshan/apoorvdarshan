@@ -1,6 +1,6 @@
 # Profile site — AGENTS.md
 
-Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdarshan.com): a Vite React SPA on Cloudflare Workers static assets, with a small Worker for `/resume`.
+Guidance for agents working on `apoorvdarshan/apoorvdarshan` (https://apoorvdarshan.com): static pages rendered by React at build time; browser code lives in `src/client.js`. Hosted on Cloudflare Workers static assets, with a small Worker for `/resume`.
 
 ## Resume public download
 
