@@ -33,7 +33,9 @@
     {
       "name": "fud-ai",
       "repo": "apoorvdarshan/fud-ai",
-      "asset_pattern": ".*\\.apk$",
+      "asset_pattern": "(?:.*\\.apk|fud-ai-(?:macos|linux|windows)-(?:arm64|x64)\\.(?:tar\\.gz|zip))$",
+      "npm": "fud-ai",
+      "homebrew": "apoorvdarshan/tap/fud-ai",
       "mobile": true
     },
     {
