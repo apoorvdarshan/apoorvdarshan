@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 57263,
+  "total": 57294,
   "badge": "57K+",
   "projects_counted": 27,
   "updated_on": "2026-12-25",
@@ -64,8 +64,8 @@
     {
       "name": "streaming-autopause",
       "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1587,
-      "source": "Chrome Web Store installs"
+      "downloads": 1618,
+      "source": "Chrome Web Store installs + GitHub release downloads"
     },
     {
       "name": "scowld",

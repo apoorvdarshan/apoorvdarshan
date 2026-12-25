@@ -1235,17 +1235,32 @@
       }
     },
     "extensions:apoorvdarshan/streaming-autopause": {
-      "count": 1587,
+      "count": 1615,
       "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
       "history_start": "2026-07-05",
-      "days": 168,
+      "days": 169,
       "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl",
+      "github": {
+        "count": 3,
+        "assets": [
+          {
+            "id": 894670572,
+            "name": "streaming-autopause-2.0.2.zip",
+            "tag": "v2.0.2",
+            "downloads": 3,
+            "url": "https://github.com/apoorvdarshan/streaming-autopause/releases/download/v2.0.2/streaming-autopause-2.0.2.zip"
+          }
+        ],
+        "metric": "downloads of available stable release assets",
+        "url": "https://github.com/apoorvdarshan/streaming-autopause/releases"
+      },
       "checked_on": "2026-12-25",
-      "config_sha256": "4fb6428becfe54894cbcab773e4f5b3f2e5569c55496c6e9bc256860b72d1c44",
-      "display_total": 1587,
+      "config_sha256": "8095aab2e43ff7e1e4e63281d508d33232e7a8cb8465102d1d69ac815a49d8c7",
+      "display_total": 1618,
       "badge": "1K+",
       "breakdown": {
-        "chrome_installs": 1587
+        "chrome_installs": 1615,
+        "github_release_downloads": 3
       }
     },
     "releases:apoorvdarshan/dot-bridge": {
