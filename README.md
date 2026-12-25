@@ -309,7 +309,7 @@
 ## Reading
 
 <p>
-  <a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/" aria-label="Harry Potter and the Chamber of Secrets"><img src="website/public/icons/books/harry-potter-and-the-chamber-of-secrets.webp" alt="" width="42" height="70" align="left"></a>
+  <a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/" aria-label="Harry Potter and the Chamber of Secrets"><img src="website/public/icons/books/harry-potter-and-the-chamber-of-secrets.webp" alt="" width="46" height="70" align="left"></a>
   <strong><a href="https://www.jkrowling.com/book/harry-potter-chamber-secrets/">Harry Potter and the Chamber of Secrets</a></strong><br>
   J.K. Rowling<br>
   <img src=".github/reading.svg" alt="" width="14" height="14" align="absmiddle"> <em>Currently reading</em>
@@ -317,7 +317,7 @@
 </p>
 
 <p>
-  <a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/" aria-label="Harry Potter and the Philosopher's Stone"><img src="website/public/icons/books/harry-potter-and-the-philosopher-s-stone.webp" alt="" width="42" height="70" align="left"></a>
+  <a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/" aria-label="Harry Potter and the Philosopher's Stone"><img src="website/public/icons/books/harry-potter-and-the-philosopher-s-stone.webp" alt="" width="46" height="70" align="left"></a>
   <strong><a href="https://www.jkrowling.com/book/harry-potter-philosophers-stone/">Harry Potter and the Philosopher's Stone</a></strong><br>
   J.K. Rowling<br>
   <img src=".github/finished.svg" alt="" width="14" height="14" align="absmiddle"> <em>Finished Dec 2026</em>

@@ -365,7 +365,7 @@ function ReadmeDetails() {
             {profile.books.map(({ name, url, description, status, cover }) => (
               <li key={url}>
                 {cover
-                  ? <img className="book-cover" src={cover} alt="" width="132" height="220" loading="lazy" decoding="async" />
+                  ? <img className="book-cover" src={cover} alt="" width="132" height="202" loading="lazy" decoding="async" />
                   : <span className="book-cover book-cover-blank" aria-hidden="true" />}
                 <span className="entry-body">
                   <ExternalLink href={url}>{typeset(name)}</ExternalLink>

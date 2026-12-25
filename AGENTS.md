@@ -73,7 +73,7 @@ Keep the rest in order in a single `<details>` block with a descriptive
 ## Reading
 
 - Keep current books first, then completed books by finish date, newest first.
-- Copy an existing book paragraph. Link the real 42 × 70 cover and bold title
+- Copy an existing book paragraph. Link the real 46 × 70 cover and bold title
   to the verified book page. Use separate lines for title, author and status.
   Keep the status icon and `<em>Currently reading</em>` or `<em>Finished Dec 2026</em>`
   with the actual finish month and year. Clear the floated cover after each book.

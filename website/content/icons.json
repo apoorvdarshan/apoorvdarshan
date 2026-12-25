@@ -311,10 +311,10 @@
   },
   "books": {
     "harry-potter-and-the-chamber-of-secrets": {
-      "src": "https://covers.openlibrary.org/b/id/15158664-L.jpg"
+      "src": "https://media.bloomsbury.com/rep/bj/9781408855669.jpg"
     },
     "harry-potter-and-the-philosopher-s-stone": {
-      "src": "https://covers.openlibrary.org/b/id/15155833-L.jpg"
+      "src": "https://covers.openlibrary.org/b/id/8535565-L.jpg"
     }
   },
   "oss": {

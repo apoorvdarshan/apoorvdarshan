@@ -17,7 +17,7 @@ import sharp from 'sharp'
 const ROOT = new URL('../', import.meta.url)
 const REPO = new URL('../../', import.meta.url)
 const OUT = new URL('public/icons/', ROOT)
-const SIZES = { projects: [96, 96], oss: [96, 96], orgs: [128, 128], books: [300, 500] }
+const SIZES = { projects: [96, 96], oss: [96, 96], orgs: [128, 128], books: [326, 500] }
 const force = process.argv.includes('--force')
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).split(',')
 
