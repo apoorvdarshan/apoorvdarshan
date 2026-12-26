@@ -24,8 +24,8 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "21K+",
       "metric": "downloads",
-      "siteVisits": "5K+",
-      "starCount": "618",
+      "siteVisits": "6K+",
+      "starCount": "621",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -2210,7 +2210,7 @@
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
-      "starCount": "975",
+      "starCount": "976",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
     },
     {
@@ -2374,7 +2374,7 @@
       "description": "fix: Version.difference with local variants of the same version",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python-poetry/poetry-core&v=4",
-      "starCount": "482",
+      "starCount": "483",
       "logo": "/icons/oss/python-poetry.webp?v=60d2fc6a"
     },
     {
@@ -2521,7 +2521,7 @@
       "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
-      "starCount": "53",
+      "starCount": "54",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
     {
