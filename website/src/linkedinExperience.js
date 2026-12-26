@@ -19,7 +19,7 @@ export const linkedinExperience = [
     duration: '11 mos',
     summary: 'Indie developer building my own products, led by Fud AI.',
     description: [
-      "I'm an indie developer building my own products, led by Fud AI, an open-source AI calorie tracker for iOS and Android. I design, build and ship mobile apps, web apps and games end to end, solo.",
+      "I'm an indie developer building my own products, led by Fud AI, an open-source AI calorie tracker for iOS, Android and desktop. I design, build and ship mobile apps, web apps and games end to end, solo.",
     ],
   },
   {
