@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 19137,
+  "total": 19144,
   "badge": "19K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 6165,
+      "visitors": 6170,
       "shown": true,
       "checked_on": "2026-12-26",
       "counter": "shared counter"
@@ -30,7 +30,7 @@
       "id": "verceltics",
       "name": "verceltics",
       "url": "https://verceltics.com",
-      "visitors": 1825,
+      "visitors": 1826,
       "shown": true,
       "checked_on": "2026-12-26",
       "counter": "shared counter"
@@ -39,7 +39,7 @@
       "id": "coincide",
       "name": "coincide",
       "url": "https://coincide.dev",
-      "visitors": 1187,
+      "visitors": 1188,
       "shown": true,
       "checked_on": "2026-12-26",
       "counter": "shared counter"
