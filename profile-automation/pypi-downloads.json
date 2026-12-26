@@ -10,7 +10,7 @@
       "first_upload": "2026-10-21",
       "downloads": 3506,
       "badge": "3K+",
-      "checked_on": "2026-12-25",
+      "checked_on": "2026-12-26",
       "source": "https://api.pepy.tech/personalized-badge/store-release?period=total&units=none&left_text=downloads",
       "pypi": "https://pypi.org/project/store-release/",
       "config_sha256": "3eb421cd136020816001553c52b7d3fae52799999259d1d8a93b1f2ec84a890d"
@@ -22,7 +22,7 @@
       "first_upload": "2026-12-24",
       "downloads": 371,
       "badge": "300+",
-      "checked_on": "2026-12-25",
+      "checked_on": "2026-12-26",
       "source": "https://api.pepy.tech/personalized-badge/review-desk?period=total&units=none&left_text=downloads",
       "pypi": "https://pypi.org/project/review-desk/",
       "config_sha256": "446a66c5c3a4cbb8ee4b851b5a48d0caa7d4ddb5e025fbc1dacccf600326e563"
@@ -34,7 +34,7 @@
       "first_upload": "2026-12-24",
       "downloads": 373,
       "badge": "300+",
-      "checked_on": "2026-12-25",
+      "checked_on": "2026-12-26",
       "source": "https://api.pepy.tech/personalized-badge/job-calendar?period=total&units=none&left_text=downloads",
       "pypi": "https://pypi.org/project/job-calendar/",
       "config_sha256": "92d9c3ec204c0d62f1cf56676c1bf20b68f07218c4c7a9bd92985ab98c56799b"
@@ -46,7 +46,7 @@
       "first_upload": "2026-12-24",
       "downloads": 379,
       "badge": "300+",
-      "checked_on": "2026-12-25",
+      "checked_on": "2026-12-26",
       "source": "https://api.pepy.tech/personalized-badge/marketing-calendar?period=total&units=none&left_text=downloads",
       "pypi": "https://pypi.org/project/marketing-calendar/",
       "config_sha256": "3a24a63fe63532d2b151bdff664031113b2bb7e28ce6be5bb69295866374d9cd"

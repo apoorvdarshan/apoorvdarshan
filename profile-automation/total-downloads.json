@@ -1,22 +1,22 @@
 {
   "version": 1,
   "metric": "total downloads across every project with a download tile",
-  "total": 57294,
+  "total": 57519,
   "badge": "57K+",
   "projects_counted": 27,
-  "updated_on": "2026-12-25",
+  "updated_on": "2026-12-26",
   "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 21407,
+      "downloads": 21565,
       "source": "GitHub release downloads + npm downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6330,
+      "downloads": 6331,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -40,7 +40,7 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2821,
+      "downloads": 2827,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -52,13 +52,13 @@
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1740,
+      "downloads": 1769,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
-      "downloads": 1723,
+      "downloads": 1728,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
@@ -70,7 +70,7 @@
     {
       "name": "scowld",
       "link": "https://github.com/apoorvdarshan/scowld",
-      "downloads": 1014,
+      "downloads": 1017,
       "source": "App Store first-time downloads"
     },
     {
@@ -100,25 +100,25 @@
     {
       "name": "marketing-calendar",
       "link": "https://github.com/apoorvdarshan/marketing-calendar",
-      "downloads": 381,
-      "source": "GitHub release downloads + PyPI downloads"
-    },
-    {
-      "name": "job-calendar",
-      "link": "https://github.com/apoorvdarshan/job-calendar",
-      "downloads": 375,
+      "downloads": 385,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "github-readme-contribution-merger",
       "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "downloads": 374,
+      "downloads": 382,
       "source": "GitHub release downloads + npm downloads + Docker Hub pulls"
     },
     {
       "name": "review-desk",
       "link": "https://github.com/apoorvdarshan/review-desk",
-      "downloads": 374,
+      "downloads": 380,
+      "source": "GitHub release downloads + PyPI downloads"
+    },
+    {
+      "name": "job-calendar",
+      "link": "https://github.com/apoorvdarshan/job-calendar",
+      "downloads": 379,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
@@ -148,7 +148,7 @@
     {
       "name": "Last Bus to Bellwick",
       "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 27,
+      "downloads": 28,
       "source": "itch.io downloads + App Store + Google Play first-time downloads"
     },
     {

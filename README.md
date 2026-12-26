@@ -278,8 +278,8 @@
 
 <a href="https://github.com/apoorvdarshan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=31159bde03" />
-    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=31159bde03" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://apoorvdarshan.com/snake/github-dark.svg?v=f1087c1a32" />
+    <img src="https://apoorvdarshan.com/snake/github-light.svg?v=f1087c1a32" alt="A snake eating Apoorv Darshan’s GitHub contribution squares" />
   </picture>
 </a>
 

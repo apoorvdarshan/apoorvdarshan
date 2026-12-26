@@ -1,45 +1,45 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-12-23",
-  "checked_on": "2026-12-25",
+  "target_as_of": "2026-12-24",
+  "checked_on": "2026-12-26",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
-      "as_of": "2026-12-22",
-      "first_time": 12462,
-      "redownload": 649,
-      "ios_total_downloads": 13111,
-      "other_platform_downloads": 6347,
-      "display_total": 18809,
+      "as_of": "2026-12-23",
+      "first_time": 12522,
+      "redownload": 652,
+      "ios_total_downloads": 13174,
+      "other_platform_downloads": 6425,
+      "display_total": 18947,
       "badge": "18K+",
-      "android_as_of": "2026-12-20",
+      "android_as_of": "2026-12-21",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
       "name": "verceltics",
-      "as_of": "2026-12-22",
-      "first_time": 1587,
+      "as_of": "2026-12-23",
+      "first_time": 1591,
       "redownload": 64,
-      "ios_total_downloads": 1651,
-      "other_platform_downloads": 120,
-      "display_total": 1707,
+      "ios_total_downloads": 1655,
+      "other_platform_downloads": 121,
+      "display_total": 1712,
       "badge": "1K+",
-      "android_as_of": "2026-12-20",
+      "android_as_of": "2026-12-21",
       "android_package": "com.apoorvdarshan.verceltics"
     },
     "6760672848": {
       "name": "scowld",
-      "as_of": "2026-12-22",
-      "first_time": 1014,
+      "as_of": "2026-12-23",
+      "first_time": 1017,
       "redownload": 75,
-      "ios_total_downloads": 1089,
+      "ios_total_downloads": 1092,
       "other_platform_downloads": 0,
-      "display_total": 1014,
+      "display_total": 1017,
       "badge": "1K+"
     },
     "6760978934": {
       "name": "quit-all",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "first_time": 167,
       "redownload": 5,
       "ios_total_downloads": 172,
@@ -69,15 +69,15 @@
     },
     "6842866071": {
       "name": "Last Bus to Bellwick",
-      "as_of": "2026-12-22",
-      "first_time": 6,
+      "as_of": "2026-12-23",
+      "first_time": 7,
       "redownload": 0,
-      "ios_total_downloads": 6,
+      "ios_total_downloads": 7,
       "other_platform_downloads": 0,
-      "display_total": 6,
-      "badge": "6"
+      "display_total": 7,
+      "badge": "7"
     }
   },
   "as_of": "2026-12-20",
-  "latest_as_of": "2026-12-22"
+  "latest_as_of": "2026-12-23"
 }

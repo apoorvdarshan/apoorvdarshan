@@ -25,7 +25,7 @@
       "downloads": "21K+",
       "metric": "downloads",
       "siteVisits": "5K+",
-      "starCount": "617",
+      "starCount": "618",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -276,7 +276,7 @@
       "downloads": "2K+",
       "metric": "downloads",
       "siteVisits": "1K+",
-      "starCount": "6",
+      "starCount": "7",
       "logo": "/icons/projects/coincide.webp?v=cb3650a9"
     },
     {
@@ -876,7 +876,7 @@
           "downloads": "2K+",
           "metric": "downloads",
           "siteVisits": "1K+",
-          "starCount": "6",
+          "starCount": "7",
           "logo": "/icons/projects/coincide.webp?v=cb3650a9"
         },
         {
@@ -2356,7 +2356,7 @@
       "description": "solve: filter even numbers from array",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
-      "starCount": "531",
+      "starCount": "532",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888"
     },
     {
@@ -2410,7 +2410,7 @@
       "description": "add comprehensive unit tests for the String class",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
-      "starCount": "371",
+      "starCount": "372",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
       "logoKind": "mask"
     },
@@ -2543,7 +2543,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=31159bde03",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=f1087c1a32",
   "uses": {
     "hardware": [
       {
@@ -3048,7 +3048,7 @@
     }
   },
   "snake": {
-    "version": "31159bde03",
+    "version": "f1087c1a32",
     "width": 880,
     "height": 176
   }
