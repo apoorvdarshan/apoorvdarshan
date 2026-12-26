@@ -85,17 +85,6 @@
       "logo": "/icons/projects/the-moon-is-late.webp?v=18c22458"
     },
     {
-      "name": "Last Bus to Bellwick",
-      "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "description": "First-person horror on a night bus. Decide who gets aboard.",
-      "status": "closed source",
-      "starBadgeUrl": "",
-      "downloads": "20+",
-      "metric": "downloads",
-      "siteVisits": "90+",
-      "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
-    },
-    {
       "name": "abysm",
       "url": "https://github.com/apoorvdarshan/abysm",
       "description": "Calm pixel-art dive past 75 real sea creatures to Challenger Deep",
@@ -105,6 +94,17 @@
       "metric": "downloads",
       "siteVisits": "90+",
       "logo": "/icons/projects/abysm.webp?v=aa44e376"
+    },
+    {
+      "name": "Last Bus to Bellwick",
+      "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
+      "description": "First-person horror on a night bus. Decide who gets aboard.",
+      "status": "closed source",
+      "starBadgeUrl": "",
+      "downloads": "20+",
+      "metric": "downloads",
+      "siteVisits": "90+",
+      "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     }
   ],
   "featured": {
@@ -131,14 +131,6 @@
       "logo": "/icons/projects/x-country-filter.webp?v=2a405247"
     },
     {
-      "name": "newest-youtube-search",
-      "url": "https://github.com/apoorvdarshan/newest-youtube-search",
-      "description": "True newest-first YouTube search",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/newest-youtube-search.webp?v=438a1808"
-    },
-    {
       "name": "streaming-autopause",
       "url": "https://github.com/apoorvdarshan/streaming-autopause",
       "description": "Auto-pauses Netflix & Prime Video when you switch away",
@@ -147,6 +139,14 @@
       "downloads": "1K+",
       "metric": "downloads",
       "logo": "/icons/projects/streaming-autopause.webp?v=ca8bf722"
+    },
+    {
+      "name": "newest-youtube-search",
+      "url": "https://github.com/apoorvdarshan/newest-youtube-search",
+      "description": "True newest-first YouTube search",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/newest-youtube-search.webp?v=438a1808"
     },
     {
       "name": "streaming-indian-filter",
@@ -167,24 +167,6 @@
       "downloads": "1K+",
       "metric": "downloads",
       "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
-    },
-    {
-      "name": "opencode-fallback-chains",
-      "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "500+",
-      "metric": "downloads",
-      "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
-    },
-    {
-      "name": "opencode-rex",
-      "url": "https://github.com/apoorvdarshan/opencode-rex",
-      "description": "Get notified in Rex when OpenCode finishes or fails",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
     },
     {
       "name": "dot-bridge",
@@ -217,28 +199,14 @@
       "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
     },
     {
-      "name": "linkedin-connection-sender",
-      "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
-      "description": "Send requests by country/role at a human pace",
+      "name": "opencode-fallback-chains",
+      "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+      "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
       "status": "",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/linkedin-connection-sender.webp?v=56862f4a"
-    },
-    {
-      "name": "wellfound-bot",
-      "url": "https://github.com/apoorvdarshan/wellfound-bot",
-      "description": "Automate Wellfound job searches with Playwright",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/wellfound-bot.webp?v=35a2815d"
-    },
-    {
-      "name": "karasufumi",
-      "url": "https://github.com/apoorvdarshan/karasufumi",
-      "description": "Automated job hunt via Claude Code/Codex with Gmail MCP outreach",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/karasufumi.webp?v=85c368ec"
+      "downloads": "500+",
+      "metric": "downloads",
+      "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
     },
     {
       "name": "claw-c",
@@ -250,101 +218,44 @@
       "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
     },
     {
+      "name": "linkedin-connection-sender",
+      "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
+      "description": "Send requests by country/role at a human pace",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/linkedin-connection-sender.webp?v=56862f4a"
+    },
+    {
+      "name": "karasufumi",
+      "url": "https://github.com/apoorvdarshan/karasufumi",
+      "description": "Automated job hunt via Claude Code/Codex with Gmail MCP outreach",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/karasufumi.webp?v=85c368ec"
+    },
+    {
+      "name": "opencode-rex",
+      "url": "https://github.com/apoorvdarshan/opencode-rex",
+      "description": "Get notified in Rex when OpenCode finishes or fails",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
+    },
+    {
+      "name": "wellfound-bot",
+      "url": "https://github.com/apoorvdarshan/wellfound-bot",
+      "description": "Automate Wellfound job searches with Playwright",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/wellfound-bot.webp?v=35a2815d"
+    },
+    {
       "name": "prepay-bar",
       "url": "https://github.com/apoorvdarshan/prepay-bar",
       "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
-    },
-    {
-      "name": "review-desk",
-      "url": "https://github.com/apoorvdarshan/review-desk",
-      "description": "App Store and Play Store reviews on one local page, with AI replies",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "300+",
-      "metric": "downloads",
-      "logo": "/icons/projects/review-desk.webp?v=37681004"
-    },
-    {
-      "name": "cipher-hunt",
-      "url": "https://github.com/apoorvdarshan/cipher-hunt",
-      "description": "Rust solver and tools for reading unsolved historical ciphers",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
-    },
-    {
-      "name": "coincide",
-      "url": "https://github.com/apoorvdarshan/coincide",
-      "description": "AI spam and phishing filter for Apple Mail",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
-      "downloads": "2K+",
-      "metric": "downloads",
-      "siteVisits": "1K+",
-      "starCount": "7",
-      "logo": "/icons/projects/coincide.webp?v=cb3650a9"
-    },
-    {
-      "name": "job-calendar",
-      "url": "https://github.com/apoorvdarshan/job-calendar",
-      "description": "Local calendar of job applications, founder messages and follow-ups",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "300+",
-      "metric": "downloads",
-      "logo": "/icons/projects/job-calendar.webp?v=87108f78"
-    },
-    {
-      "name": "marketing-calendar",
-      "url": "https://github.com/apoorvdarshan/marketing-calendar",
-      "description": "Local calendar of scheduled marketing posts with previews and status",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "300+",
-      "metric": "downloads",
-      "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
-    },
-    {
-      "name": "store-release",
-      "url": "https://github.com/apoorvdarshan/store-release",
-      "description": "Ship iOS and Android apps to the stores with GitHub Actions",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "3K+",
-      "metric": "downloads",
-      "logo": "/icons/projects/store-release.webp?v=034eeddd"
-    },
-    {
-      "name": "github-backup",
-      "url": "https://github.com/apoorvdarshan/github-backup",
-      "description": "Daily GitHub backups to private GitLab with integrity checks",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/github-backup.webp?v=06a29c23"
-    },
-    {
-      "name": "lithosai-bar",
-      "url": "https://github.com/apoorvdarshan/lithosai-bar",
-      "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "7",
-      "metric": "downloads",
-      "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
-      "logoKind": "mask"
-    },
-    {
-      "name": "DesktopWorm",
-      "url": "https://github.com/apoorvdarshan/DesktopWorm",
-      "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "10+",
-      "metric": "downloads",
-      "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
     },
     {
       "name": "TetherShot",
@@ -369,6 +280,95 @@
       "siteVisits": "70+",
       "starCount": "16",
       "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
+    },
+    {
+      "name": "coincide",
+      "url": "https://github.com/apoorvdarshan/coincide",
+      "description": "AI spam and phishing filter for Apple Mail",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
+      "downloads": "2K+",
+      "metric": "downloads",
+      "siteVisits": "1K+",
+      "starCount": "7",
+      "logo": "/icons/projects/coincide.webp?v=cb3650a9"
+    },
+    {
+      "name": "store-release",
+      "url": "https://github.com/apoorvdarshan/store-release",
+      "description": "Ship iOS and Android apps to the stores with GitHub Actions",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "3K+",
+      "metric": "downloads",
+      "logo": "/icons/projects/store-release.webp?v=034eeddd"
+    },
+    {
+      "name": "review-desk",
+      "url": "https://github.com/apoorvdarshan/review-desk",
+      "description": "App Store and Play Store reviews on one local page, with AI replies",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
+      "logo": "/icons/projects/review-desk.webp?v=37681004"
+    },
+    {
+      "name": "job-calendar",
+      "url": "https://github.com/apoorvdarshan/job-calendar",
+      "description": "Local calendar of job applications, founder messages and follow-ups",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
+      "logo": "/icons/projects/job-calendar.webp?v=87108f78"
+    },
+    {
+      "name": "marketing-calendar",
+      "url": "https://github.com/apoorvdarshan/marketing-calendar",
+      "description": "Local calendar of scheduled marketing posts with previews and status",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
+      "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
+    },
+    {
+      "name": "DesktopWorm",
+      "url": "https://github.com/apoorvdarshan/DesktopWorm",
+      "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "10+",
+      "metric": "downloads",
+      "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
+    },
+    {
+      "name": "cipher-hunt",
+      "url": "https://github.com/apoorvdarshan/cipher-hunt",
+      "description": "Rust solver and tools for reading unsolved historical ciphers",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
+    },
+    {
+      "name": "github-backup",
+      "url": "https://github.com/apoorvdarshan/github-backup",
+      "description": "Daily GitHub backups to private GitLab with integrity checks",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/github-backup.webp?v=06a29c23"
+    },
+    {
+      "name": "lithosai-bar",
+      "url": "https://github.com/apoorvdarshan/lithosai-bar",
+      "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "7",
+      "metric": "downloads",
+      "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
+      "logoKind": "mask"
     },
     {
       "name": "hash-harbor",
@@ -422,15 +422,6 @@
       "logoKind": "mask"
     },
     {
-      "name": "omi-leaderboard",
-      "url": "https://github.com/apoorvdarshan/omi-leaderboard",
-      "description": "Omi contributor rankings, merged PRs, and shareable profiles",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
-      "logoKind": "mask"
-    },
-    {
       "name": "ringtone-cropper",
       "url": "https://github.com/apoorvdarshan/ringtone-cropper",
       "description": "Audio/YouTube to Android/iPhone ringtones",
@@ -438,19 +429,6 @@
       "starBadgeUrl": "",
       "visitors": "100+",
       "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
-    },
-    {
-      "name": "crossposter",
-      "url": "https://github.com/apoorvdarshan/crossposter",
-      "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
-      "downloads": "5K+",
-      "metric": "downloads",
-      "starCount": "40",
-      "logo": "/icons/projects/crossposter.webp?v=9bc4edd1",
-      "logoKind": "swap",
-      "logoAlt": "/icons/projects/crossposter.alt.webp?v=8d9c426c"
     },
     {
       "name": "apoorvdarshan",
@@ -493,16 +471,6 @@
       "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
     },
     {
-      "name": "Xscore",
-      "url": "https://github.com/apoorvdarshan/Xscore",
-      "description": "X engagement scorer using the open-source algorithm",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "500+",
-      "metric": "downloads",
-      "logo": "/icons/projects/xscore.webp?v=63ff60b4"
-    },
-    {
       "name": "zyro",
       "url": "https://github.com/apoorvdarshan/zyro",
       "description": "AI news website (GNews.io API, 100 req/day limit)",
@@ -542,6 +510,38 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
+    },
+    {
+      "name": "omi-leaderboard",
+      "url": "https://github.com/apoorvdarshan/omi-leaderboard",
+      "description": "Omi contributor rankings, merged PRs, and shareable profiles",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+      "logoKind": "mask"
+    },
+    {
+      "name": "crossposter",
+      "url": "https://github.com/apoorvdarshan/crossposter",
+      "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
+      "downloads": "5K+",
+      "metric": "downloads",
+      "starCount": "40",
+      "logo": "/icons/projects/crossposter.webp?v=9bc4edd1",
+      "logoKind": "swap",
+      "logoAlt": "/icons/projects/crossposter.alt.webp?v=8d9c426c"
+    },
+    {
+      "name": "Xscore",
+      "url": "https://github.com/apoorvdarshan/Xscore",
+      "description": "X engagement scorer using the open-source algorithm",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "500+",
+      "metric": "downloads",
+      "logo": "/icons/projects/xscore.webp?v=63ff60b4"
     },
     {
       "name": "eclipse-toggle",
@@ -634,14 +634,6 @@
       "logo": "/icons/projects/dax-in-rust.webp?v=45199759"
     },
     {
-      "name": "how-rich-are-you",
-      "url": "https://github.com/apoorvdarshan/how-rich-are-you",
-      "description": "90s-style income rankings with meme GIF reactions",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
-    },
-    {
       "name": "billionaire-smash",
       "url": "https://github.com/apoorvdarshan/billionaire-smash",
       "description": "Head-to-head voting on Forbes billionaires",
@@ -649,6 +641,14 @@
       "starBadgeUrl": "",
       "visitors": "6K+",
       "logo": "/icons/projects/billionaire-smash.webp?v=2e319a0a"
+    },
+    {
+      "name": "how-rich-are-you",
+      "url": "https://github.com/apoorvdarshan/how-rich-are-you",
+      "description": "90s-style income rankings with meme GIF reactions",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
     },
     {
       "name": "daxerly",
@@ -772,24 +772,6 @@
           "logo": "/icons/projects/opencode-extension.webp?v=3ba6aa10"
         },
         {
-          "name": "opencode-fallback-chains",
-          "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-          "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "500+",
-          "metric": "downloads",
-          "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
-        },
-        {
-          "name": "opencode-rex",
-          "url": "https://github.com/apoorvdarshan/opencode-rex",
-          "description": "Get notified in Rex when OpenCode finishes or fails",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
-        },
-        {
           "name": "dot-bridge",
           "url": "https://github.com/apoorvdarshan/dot-bridge",
           "description": "Connect ChatGPT dots to your Mac through MCP",
@@ -820,20 +802,31 @@
           "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
         },
         {
+          "name": "opencode-fallback-chains",
+          "url": "https://github.com/apoorvdarshan/opencode-fallback-chains",
+          "description": "Per-provider fallback model chains for OpenCode when a model hits a limit",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "500+",
+          "metric": "downloads",
+          "logo": "/icons/projects/opencode-fallback-chains.webp?v=0f6e56e6"
+        },
+        {
+          "name": "claw-c",
+          "url": "https://github.com/apoorvdarshan/claw-c",
+          "description": "Independent coding agent written in C, inspired by Claude Code",
+          "status": "",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
+          "starCount": "6",
+          "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
+        },
+        {
           "name": "linkedin-connection-sender",
           "url": "https://github.com/apoorvdarshan/linkedin-connection-sender",
           "description": "Send requests by country/role at a human pace",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/linkedin-connection-sender.webp?v=56862f4a"
-        },
-        {
-          "name": "wellfound-bot",
-          "url": "https://github.com/apoorvdarshan/wellfound-bot",
-          "description": "Automate Wellfound job searches with Playwright",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/wellfound-bot.webp?v=35a2815d"
         },
         {
           "name": "karasufumi",
@@ -844,13 +837,20 @@
           "logo": "/icons/projects/karasufumi.webp?v=85c368ec"
         },
         {
-          "name": "claw-c",
-          "url": "https://github.com/apoorvdarshan/claw-c",
-          "description": "Independent coding agent written in C, inspired by Claude Code",
+          "name": "opencode-rex",
+          "url": "https://github.com/apoorvdarshan/opencode-rex",
+          "description": "Get notified in Rex when OpenCode finishes or fails",
           "status": "",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/claw-c&v=4",
-          "starCount": "6",
-          "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
+        },
+        {
+          "name": "wellfound-bot",
+          "url": "https://github.com/apoorvdarshan/wellfound-bot",
+          "description": "Automate Wellfound job searches with Playwright",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/wellfound-bot.webp?v=35a2815d"
         }
       ]
     },
@@ -864,95 +864,6 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
-        },
-        {
-          "name": "review-desk",
-          "url": "https://github.com/apoorvdarshan/review-desk",
-          "description": "App Store and Play Store reviews on one local page, with AI replies",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "300+",
-          "metric": "downloads",
-          "logo": "/icons/projects/review-desk.webp?v=37681004"
-        },
-        {
-          "name": "cipher-hunt",
-          "url": "https://github.com/apoorvdarshan/cipher-hunt",
-          "description": "Rust solver and tools for reading unsolved historical ciphers",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
-        },
-        {
-          "name": "coincide",
-          "url": "https://github.com/apoorvdarshan/coincide",
-          "description": "AI spam and phishing filter for Apple Mail",
-          "status": "",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
-          "downloads": "2K+",
-          "metric": "downloads",
-          "siteVisits": "1K+",
-          "starCount": "7",
-          "logo": "/icons/projects/coincide.webp?v=cb3650a9"
-        },
-        {
-          "name": "job-calendar",
-          "url": "https://github.com/apoorvdarshan/job-calendar",
-          "description": "Local calendar of job applications, founder messages and follow-ups",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "300+",
-          "metric": "downloads",
-          "logo": "/icons/projects/job-calendar.webp?v=87108f78"
-        },
-        {
-          "name": "marketing-calendar",
-          "url": "https://github.com/apoorvdarshan/marketing-calendar",
-          "description": "Local calendar of scheduled marketing posts with previews and status",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "300+",
-          "metric": "downloads",
-          "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
-        },
-        {
-          "name": "store-release",
-          "url": "https://github.com/apoorvdarshan/store-release",
-          "description": "Ship iOS and Android apps to the stores with GitHub Actions",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "3K+",
-          "metric": "downloads",
-          "logo": "/icons/projects/store-release.webp?v=034eeddd"
-        },
-        {
-          "name": "github-backup",
-          "url": "https://github.com/apoorvdarshan/github-backup",
-          "description": "Daily GitHub backups to private GitLab with integrity checks",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/github-backup.webp?v=06a29c23"
-        },
-        {
-          "name": "lithosai-bar",
-          "url": "https://github.com/apoorvdarshan/lithosai-bar",
-          "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "7",
-          "metric": "downloads",
-          "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
-          "logoKind": "mask"
-        },
-        {
-          "name": "DesktopWorm",
-          "url": "https://github.com/apoorvdarshan/DesktopWorm",
-          "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "10+",
-          "metric": "downloads",
-          "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
         },
         {
           "name": "TetherShot",
@@ -977,6 +888,95 @@
           "siteVisits": "70+",
           "starCount": "16",
           "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
+        },
+        {
+          "name": "coincide",
+          "url": "https://github.com/apoorvdarshan/coincide",
+          "description": "AI spam and phishing filter for Apple Mail",
+          "status": "",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
+          "downloads": "2K+",
+          "metric": "downloads",
+          "siteVisits": "1K+",
+          "starCount": "7",
+          "logo": "/icons/projects/coincide.webp?v=cb3650a9"
+        },
+        {
+          "name": "store-release",
+          "url": "https://github.com/apoorvdarshan/store-release",
+          "description": "Ship iOS and Android apps to the stores with GitHub Actions",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "3K+",
+          "metric": "downloads",
+          "logo": "/icons/projects/store-release.webp?v=034eeddd"
+        },
+        {
+          "name": "review-desk",
+          "url": "https://github.com/apoorvdarshan/review-desk",
+          "description": "App Store and Play Store reviews on one local page, with AI replies",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
+          "logo": "/icons/projects/review-desk.webp?v=37681004"
+        },
+        {
+          "name": "job-calendar",
+          "url": "https://github.com/apoorvdarshan/job-calendar",
+          "description": "Local calendar of job applications, founder messages and follow-ups",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
+          "logo": "/icons/projects/job-calendar.webp?v=87108f78"
+        },
+        {
+          "name": "marketing-calendar",
+          "url": "https://github.com/apoorvdarshan/marketing-calendar",
+          "description": "Local calendar of scheduled marketing posts with previews and status",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
+          "logo": "/icons/projects/marketing-calendar.webp?v=68c38cac"
+        },
+        {
+          "name": "DesktopWorm",
+          "url": "https://github.com/apoorvdarshan/DesktopWorm",
+          "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "10+",
+          "metric": "downloads",
+          "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
+        },
+        {
+          "name": "cipher-hunt",
+          "url": "https://github.com/apoorvdarshan/cipher-hunt",
+          "description": "Rust solver and tools for reading unsolved historical ciphers",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
+        },
+        {
+          "name": "github-backup",
+          "url": "https://github.com/apoorvdarshan/github-backup",
+          "description": "Daily GitHub backups to private GitLab with integrity checks",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/github-backup.webp?v=06a29c23"
+        },
+        {
+          "name": "lithosai-bar",
+          "url": "https://github.com/apoorvdarshan/lithosai-bar",
+          "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "7",
+          "metric": "downloads",
+          "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
+          "logoKind": "mask"
         },
         {
           "name": "hash-harbor",
@@ -1035,15 +1035,6 @@
           "logoKind": "mask"
         },
         {
-          "name": "omi-leaderboard",
-          "url": "https://github.com/apoorvdarshan/omi-leaderboard",
-          "description": "Omi contributor rankings, merged PRs, and shareable profiles",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
-          "logoKind": "mask"
-        },
-        {
           "name": "ringtone-cropper",
           "url": "https://github.com/apoorvdarshan/ringtone-cropper",
           "description": "Audio/YouTube to Android/iPhone ringtones",
@@ -1051,19 +1042,6 @@
           "starBadgeUrl": "",
           "visitors": "100+",
           "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
-        },
-        {
-          "name": "crossposter",
-          "url": "https://github.com/apoorvdarshan/crossposter",
-          "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
-          "status": "",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
-          "downloads": "5K+",
-          "metric": "downloads",
-          "starCount": "40",
-          "logo": "/icons/projects/crossposter.webp?v=9bc4edd1",
-          "logoKind": "swap",
-          "logoAlt": "/icons/projects/crossposter.alt.webp?v=8d9c426c"
         },
         {
           "name": "apoorvdarshan",
@@ -1106,16 +1084,6 @@
           "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
         },
         {
-          "name": "Xscore",
-          "url": "https://github.com/apoorvdarshan/Xscore",
-          "description": "X engagement scorer using the open-source algorithm",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "500+",
-          "metric": "downloads",
-          "logo": "/icons/projects/xscore.webp?v=63ff60b4"
-        },
-        {
           "name": "zyro",
           "url": "https://github.com/apoorvdarshan/zyro",
           "description": "AI news website (GNews.io API, 100 req/day limit)",
@@ -1155,6 +1123,38 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
+        },
+        {
+          "name": "omi-leaderboard",
+          "url": "https://github.com/apoorvdarshan/omi-leaderboard",
+          "description": "Omi contributor rankings, merged PRs, and shareable profiles",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+          "logoKind": "mask"
+        },
+        {
+          "name": "crossposter",
+          "url": "https://github.com/apoorvdarshan/crossposter",
+          "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
+          "status": "",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/crossposter&v=4",
+          "downloads": "5K+",
+          "metric": "downloads",
+          "starCount": "40",
+          "logo": "/icons/projects/crossposter.webp?v=9bc4edd1",
+          "logoKind": "swap",
+          "logoAlt": "/icons/projects/crossposter.alt.webp?v=8d9c426c"
+        },
+        {
+          "name": "Xscore",
+          "url": "https://github.com/apoorvdarshan/Xscore",
+          "description": "X engagement scorer using the open-source algorithm",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "500+",
+          "metric": "downloads",
+          "logo": "/icons/projects/xscore.webp?v=63ff60b4"
         }
       ]
     },
@@ -1257,14 +1257,6 @@
           "logo": "/icons/projects/dax-in-rust.webp?v=45199759"
         },
         {
-          "name": "how-rich-are-you",
-          "url": "https://github.com/apoorvdarshan/how-rich-are-you",
-          "description": "90s-style income rankings with meme GIF reactions",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
-        },
-        {
           "name": "billionaire-smash",
           "url": "https://github.com/apoorvdarshan/billionaire-smash",
           "description": "Head-to-head voting on Forbes billionaires",
@@ -1272,6 +1264,14 @@
           "starBadgeUrl": "",
           "visitors": "6K+",
           "logo": "/icons/projects/billionaire-smash.webp?v=2e319a0a"
+        },
+        {
+          "name": "how-rich-are-you",
+          "url": "https://github.com/apoorvdarshan/how-rich-are-you",
+          "description": "90s-style income rankings with meme GIF reactions",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
         },
         {
           "name": "daxerly",

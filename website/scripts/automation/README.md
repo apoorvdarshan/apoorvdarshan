@@ -15,7 +15,7 @@ The workflow lives in `apoorvdarshan/apoorvdarshan/.github/workflows/refresh-pro
 1. Checks out this unified public repository with its workflow token.
 2. Paginates **all** merged PRs for **apoorvdarshan**, keeping only public repositories owned by other accounts. PR authors, merge timestamps, and API totals are verified. It refuses incomplete responses or loss of previously verified PRs.
 3. Saves all verified PR titles/links and current star counts to `profile-automation/contributions.json` in the README repository. Contribution rows start with the repository owner's icon and omit trailing linked “by” and “merged by” badges. Authored-commit entries without matching authored PRs remain intact. Historical editorial counts above API counts are preserved and called out in the run summary.
-4. Adds new contribution repositories with escaped, shortened PR titles. Repositories with multiple verified merges always get a current description from the newest distinct PR titles, ordered by merge time (PR number breaks ties). Uses three titles if they fit, otherwise two shortened titles; the full cumulative count and titles share a 90-character description budget. Repeated titles are shown once. Existing single-PR descriptions stay until another merge arrives. Existing multi-PR descriptions are refreshed on the first run of this policy, and later runs also pick up title corrections. This is deterministic title selection/shortening, with no AI or significance ranking. Sorts OSS by stars, with repository name as a stable tie-breaker; shows ten entries and folds the rest into Show More. Own project order is preserved; their star badges are refreshed, and configured iOS, Android, npm and PyPI download badges are refreshed daily as described below.
+4. Adds new contribution repositories with escaped, shortened PR titles. Repositories with multiple verified merges always get a current description from the newest distinct PR titles, ordered by merge time (PR number breaks ties). Uses three titles if they fit, otherwise two shortened titles; the full cumulative count and titles share a 90-character description budget. Repeated titles are shown once. Existing single-PR descriptions stay until another merge arrives. Existing multi-PR descriptions are refreshed on the first run of this policy, and later runs also pick up title corrections. This is deterministic title selection/shortening, with no AI or significance ranking. Sorts OSS by stars, with repository name as a stable tie-breaker; shows ten entries and folds the rest into Show More. Own projects are ordered by `project_order.py` (below); their star badges are refreshed, and configured iOS, Android, npm and PyPI download badges are refreshed daily as described below.
 5. Mirrors generated OSS descriptions into the resume along with links, counts, ordering, and stars. Single-PR descriptions follow the README wording too, keeping the resume's own "(by X)" placement; hand-kept multi-PR summaries with editorial counts are left alone. Preserves the resume header and other sections. Missing OSS entries are added. Project star counts are refreshed in place.
 6. Builds changed `resume/` LaTeX with pinned Tectonic 0.17.0. Checks page count, text bounds, required entries, and renders pages before copying the PDF to `public/Apoorv_Darshan_Resume.pdf`. TeX error excerpts and page renders are not uploaded. Unchanged source reuses the validated PDF.
 7. Builds the website from the exact local README and verified star snapshot, avoiding cached GitHub README/badge data.
@@ -48,7 +48,17 @@ PROFILE_RESUME_PATH=/path/to/resume/Apoorv_Darshan_Resume.tex python3 scripts/au
 PROFILE_README_PATH=/path/to/README.md PROFILE_STARS_PATH=/path/to/profile-automation/contributions.json npm run build
 ```
 
-All API validation completes before source files are written. There is no automatic deletion of contributions and no automatic discovery of new personal projects. New personal projects still go at the top of their selected category when requested.
+All API validation completes before source files are written. There is no automatic deletion of contributions and no automatic discovery of new personal projects. New personal projects are still added to the README and résumé by hand, when requested.
+
+## Project order
+
+`project_order.py` runs after every count and before the résumé and website builds. In the sections listed under `by_popularity` in `project-order.json`:
+
+1. The newest active project is first for its first 30 days, counted from the repository's creation. Projects without a repository take their date from `added`.
+2. Other active projects follow by score: downloads + site visits + 100 per star. A project passes the one above it only with a score more than 10% higher.
+3. Archived repositories come last.
+
+Sections under `by_hand` keep the README's order, with archived repositories last. To change their order, move the README rows. The résumé and website follow the README. If a count or a row can't be read, the last order stays and the next run retries.
 
 ## Daily App Store downloads
 

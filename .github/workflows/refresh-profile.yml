@@ -215,6 +215,18 @@ jobs:
         run: |
           echo '::warning::Visitor count check failed or a count is stale. The last verified counts are kept; the next run retries.'
           echo 'Visitor count check failed or a count is stale; kept the last verified counts. See the visitor step for details.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Order my projects by popularity
+        # Uses the counts above; the website build and the résumé below follow the README's order.
+        id: project-order
+        continue-on-error: true
+        run: python3 scripts/automation/project_order.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Keep the last project order if the ordering fails
+        if: steps.project-order.outcome == 'failure'
+        run: |
+          echo '::warning::Project ordering failed. The last order is kept; the next run retries.'
+          echo 'Project ordering failed; kept the last order. See the ordering step for details.' >> "$GITHUB_STEP_SUMMARY"
       - name: Install resume build tools
         run: |
           sudo apt-get update -qq
