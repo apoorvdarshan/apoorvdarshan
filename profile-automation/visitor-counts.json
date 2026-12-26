@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 19144,
+  "total": 19145,
   "badge": "19K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -102,7 +102,7 @@
       "id": "pcm-notes",
       "name": "pcm-notes",
       "url": "https://pcm-notes.apoorvdarshan.com",
-      "visitors": 105,
+      "visitors": 106,
       "shown": true,
       "checked_on": "2026-12-26",
       "counter": "shared counter"
