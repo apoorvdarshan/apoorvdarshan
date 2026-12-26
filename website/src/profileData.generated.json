@@ -85,17 +85,6 @@
       "logo": "/icons/projects/the-moon-is-late.webp?v=18c22458"
     },
     {
-      "name": "abysm",
-      "url": "https://github.com/apoorvdarshan/abysm",
-      "description": "Calm pixel-art dive past 75 real sea creatures to Challenger Deep",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "100+",
-      "metric": "downloads",
-      "siteVisits": "90+",
-      "logo": "/icons/projects/abysm.webp?v=aa44e376"
-    },
-    {
       "name": "Last Bus to Bellwick",
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
       "description": "First-person horror on a night bus. Decide who gets aboard.",
@@ -105,6 +94,17 @@
       "metric": "downloads",
       "siteVisits": "90+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
+    },
+    {
+      "name": "abysm",
+      "url": "https://github.com/apoorvdarshan/abysm",
+      "description": "Calm pixel-art dive past 75 real sea creatures to Challenger Deep",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "100+",
+      "metric": "downloads",
+      "siteVisits": "90+",
+      "logo": "/icons/projects/abysm.webp?v=aa44e376"
     }
   ],
   "featured": {
@@ -258,6 +258,24 @@
       "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
     },
     {
+      "name": "review-desk",
+      "url": "https://github.com/apoorvdarshan/review-desk",
+      "description": "App Store and Play Store reviews on one local page, with AI replies",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "300+",
+      "metric": "downloads",
+      "logo": "/icons/projects/review-desk.webp?v=37681004"
+    },
+    {
+      "name": "cipher-hunt",
+      "url": "https://github.com/apoorvdarshan/cipher-hunt",
+      "description": "Rust solver and tools for reading unsolved historical ciphers",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
+    },
+    {
       "name": "TetherShot",
       "url": "https://github.com/apoorvdarshan/TetherShot",
       "description": "Capture iPhone and Android screenshots on Mac",
@@ -304,16 +322,6 @@
       "logo": "/icons/projects/store-release.webp?v=034eeddd"
     },
     {
-      "name": "review-desk",
-      "url": "https://github.com/apoorvdarshan/review-desk",
-      "description": "App Store and Play Store reviews on one local page, with AI replies",
-      "status": "",
-      "starBadgeUrl": "",
-      "downloads": "300+",
-      "metric": "downloads",
-      "logo": "/icons/projects/review-desk.webp?v=37681004"
-    },
-    {
       "name": "job-calendar",
       "url": "https://github.com/apoorvdarshan/job-calendar",
       "description": "Local calendar of job applications, founder messages and follow-ups",
@@ -342,14 +350,6 @@
       "downloads": "10+",
       "metric": "downloads",
       "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
-    },
-    {
-      "name": "cipher-hunt",
-      "url": "https://github.com/apoorvdarshan/cipher-hunt",
-      "description": "Rust solver and tools for reading unsolved historical ciphers",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
     },
     {
       "name": "github-backup",
@@ -405,6 +405,27 @@
       "logo": "/icons/projects/tess-iris-transit.webp?v=74ca5d8f"
     },
     {
+      "name": "github-readme-contribution-merger",
+      "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
+      "description": "Combine contribution graphs into one SVG",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
+      "downloads": "400+",
+      "metric": "downloads",
+      "siteVisits": "50+",
+      "starCount": "17",
+      "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
+    },
+    {
+      "name": "ringtone-cropper",
+      "url": "https://github.com/apoorvdarshan/ringtone-cropper",
+      "description": "Audio/YouTube to Android/iPhone ringtones",
+      "status": "",
+      "starBadgeUrl": "",
+      "visitors": "100+",
+      "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
+    },
+    {
       "name": "glow-agent",
       "url": "https://github.com/apoorvdarshan/glow-agent",
       "description": "AI skin map, shade try-on and PayPal checkout agent",
@@ -420,24 +441,6 @@
       "starBadgeUrl": "",
       "logo": "/icons/projects/uopeople-journey.webp?v=39ab3032",
       "logoKind": "mask"
-    },
-    {
-      "name": "ringtone-cropper",
-      "url": "https://github.com/apoorvdarshan/ringtone-cropper",
-      "description": "Audio/YouTube to Android/iPhone ringtones",
-      "status": "",
-      "starBadgeUrl": "",
-      "visitors": "100+",
-      "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
-    },
-    {
-      "name": "apoorvdarshan",
-      "url": "https://github.com/apoorvdarshan/apoorvdarshan",
-      "description": "My GitHub profile, website, and résumé",
-      "status": "",
-      "starBadgeUrl": "",
-      "visitors": "1K+",
-      "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
     },
     {
       "name": "opengraph-studio",
@@ -459,16 +462,13 @@
       "logoKind": "mask"
     },
     {
-      "name": "github-readme-contribution-merger",
-      "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "description": "Combine contribution graphs into one SVG",
+      "name": "apoorvdarshan",
+      "url": "https://github.com/apoorvdarshan/apoorvdarshan",
+      "description": "My GitHub profile, website, and résumé",
       "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-      "downloads": "400+",
-      "metric": "downloads",
-      "siteVisits": "50+",
-      "starCount": "17",
-      "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
+      "starBadgeUrl": "",
+      "visitors": "1K+",
+      "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
     },
     {
       "name": "zyro",
@@ -477,23 +477,6 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/zyro.webp?v=c1290ed7"
-    },
-    {
-      "name": "axentra-os-affiliate",
-      "url": "https://affiliate.axentraos.com/",
-      "description": "CRM platform built during internship at XIRCLS",
-      "status": "closed source",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
-      "logoKind": "mask"
-    },
-    {
-      "name": "resume-codes",
-      "url": "https://github.com/apoorvdarshan/resume-codes",
-      "description": "Resume builder with live preview",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
     },
     {
       "name": "compress-image",
@@ -512,12 +495,20 @@
       "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
     },
     {
-      "name": "omi-leaderboard",
-      "url": "https://github.com/apoorvdarshan/omi-leaderboard",
-      "description": "Omi contributor rankings, merged PRs, and shareable profiles",
+      "name": "resume-codes",
+      "url": "https://github.com/apoorvdarshan/resume-codes",
+      "description": "Resume builder with live preview",
       "status": "",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
+    },
+    {
+      "name": "axentra-os-affiliate",
+      "url": "https://affiliate.axentraos.com/",
+      "description": "CRM platform built during internship at XIRCLS",
+      "status": "closed source",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
       "logoKind": "mask"
     },
     {
@@ -544,6 +535,15 @@
       "logo": "/icons/projects/xscore.webp?v=63ff60b4"
     },
     {
+      "name": "omi-leaderboard",
+      "url": "https://github.com/apoorvdarshan/omi-leaderboard",
+      "description": "Omi contributor rankings, merged PRs, and shareable profiles",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+      "logoKind": "mask"
+    },
+    {
       "name": "eclipse-toggle",
       "url": "https://github.com/apoorvdarshan/eclipse-toggle",
       "description": "Three.js dark mode toggle with a real-time solar eclipse",
@@ -559,6 +559,14 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/inkwind.webp?v=6cfd1965"
+    },
+    {
+      "name": "helios-01",
+      "url": "https://github.com/apoorvdarshan/helios-01",
+      "description": "Editable animated solar-system orrery in Blender",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/helios-01.webp?v=07aba971"
     },
     {
       "name": "tesla-roadster-flying-car",
@@ -577,36 +585,13 @@
       "logo": "/icons/projects/machina-cordis.webp?v=78c4f2e3"
     },
     {
-      "name": "helios-01",
-      "url": "https://github.com/apoorvdarshan/helios-01",
-      "description": "Editable animated solar-system orrery in Blender",
+      "name": "headshot-tracker",
+      "url": "https://github.com/apoorvdarshan/headshot-tracker",
+      "description": "Real-time face tracking with sci-fi HUD",
       "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/helios-01.webp?v=07aba971"
-    },
-    {
-      "name": "doodle-beats",
-      "url": "https://github.com/apoorvdarshan/doodle-beats",
-      "description": "Doodle-style web music player",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
-    },
-    {
-      "name": "gesture-keyboard",
-      "url": "https://github.com/apoorvdarshan/gesture-keyboard",
-      "description": "MediaPipe-powered hands-free virtual keyboard",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
-    },
-    {
-      "name": "drawtica",
-      "url": "https://github.com/apoorvdarshan/drawtica",
-      "description": "Hand-gesture drawing app",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/drawtica.webp?v=7e483775"
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
+      "starCount": "7",
+      "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
     },
     {
       "name": "peek-a-pupil",
@@ -617,13 +602,28 @@
       "logo": "/icons/projects/peek-a-pupil.webp?v=475bf8b7"
     },
     {
-      "name": "headshot-tracker",
-      "url": "https://github.com/apoorvdarshan/headshot-tracker",
-      "description": "Real-time face tracking with sci-fi HUD",
+      "name": "gesture-keyboard",
+      "url": "https://github.com/apoorvdarshan/gesture-keyboard",
+      "description": "MediaPipe-powered hands-free virtual keyboard",
       "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
-      "starCount": "7",
-      "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
+    },
+    {
+      "name": "doodle-beats",
+      "url": "https://github.com/apoorvdarshan/doodle-beats",
+      "description": "Doodle-style web music player",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
+    },
+    {
+      "name": "drawtica",
+      "url": "https://github.com/apoorvdarshan/drawtica",
+      "description": "Hand-gesture drawing app",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/drawtica.webp?v=7e483775"
     },
     {
       "name": "dax-in-rust",
@@ -668,14 +668,6 @@
       "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
     },
     {
-      "name": "slot-machine-date-picker",
-      "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
-      "description": "Slot machine date picker; intentionally bad UI",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
-    },
-    {
       "name": "zombie-game",
       "url": "https://github.com/apoorvdarshan/zombie-game",
       "description": "3D zombie survival FPS with Three.js",
@@ -684,20 +676,28 @@
       "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
     },
     {
+      "name": "spotify-clone",
+      "url": "https://github.com/apoorvdarshan/spotify-clone",
+      "description": "Spotify UI clone",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
+    },
+    {
+      "name": "slot-machine-date-picker",
+      "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
+      "description": "Slot machine date picker; intentionally bad UI",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
+    },
+    {
       "name": "dtu-clone",
       "url": "https://github.com/apoorvdarshan/dtu-clone",
       "description": "DTU website with cyberpunk UI",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
-    },
-    {
-      "name": "redbull",
-      "url": "https://github.com/apoorvdarshan/redbull",
-      "description": "Red Bull landing page reimagined",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/redbull.webp?v=32b7a87e"
     },
     {
       "name": "simon-says",
@@ -714,6 +714,14 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/toggle-button.webp?v=a864a11e"
+    },
+    {
+      "name": "redbull",
+      "url": "https://github.com/apoorvdarshan/redbull",
+      "description": "Red Bull landing page reimagined",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/redbull.webp?v=32b7a87e"
     },
     {
       "name": "bmw",
@@ -747,14 +755,6 @@
       "starBadgeUrl": "",
       "logo": "/icons/projects/random-cat-facts.webp?v=606c8c94",
       "logoKind": "mask"
-    },
-    {
-      "name": "spotify-clone",
-      "url": "https://github.com/apoorvdarshan/spotify-clone",
-      "description": "Spotify UI clone",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
     }
   ],
   "projectSections": [
@@ -866,6 +866,24 @@
           "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
         },
         {
+          "name": "review-desk",
+          "url": "https://github.com/apoorvdarshan/review-desk",
+          "description": "App Store and Play Store reviews on one local page, with AI replies",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "300+",
+          "metric": "downloads",
+          "logo": "/icons/projects/review-desk.webp?v=37681004"
+        },
+        {
+          "name": "cipher-hunt",
+          "url": "https://github.com/apoorvdarshan/cipher-hunt",
+          "description": "Rust solver and tools for reading unsolved historical ciphers",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
+        },
+        {
           "name": "TetherShot",
           "url": "https://github.com/apoorvdarshan/TetherShot",
           "description": "Capture iPhone and Android screenshots on Mac",
@@ -912,16 +930,6 @@
           "logo": "/icons/projects/store-release.webp?v=034eeddd"
         },
         {
-          "name": "review-desk",
-          "url": "https://github.com/apoorvdarshan/review-desk",
-          "description": "App Store and Play Store reviews on one local page, with AI replies",
-          "status": "",
-          "starBadgeUrl": "",
-          "downloads": "300+",
-          "metric": "downloads",
-          "logo": "/icons/projects/review-desk.webp?v=37681004"
-        },
-        {
           "name": "job-calendar",
           "url": "https://github.com/apoorvdarshan/job-calendar",
           "description": "Local calendar of job applications, founder messages and follow-ups",
@@ -950,14 +958,6 @@
           "downloads": "10+",
           "metric": "downloads",
           "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
-        },
-        {
-          "name": "cipher-hunt",
-          "url": "https://github.com/apoorvdarshan/cipher-hunt",
-          "description": "Rust solver and tools for reading unsolved historical ciphers",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/cipher-hunt.webp?v=eabeb376"
         },
         {
           "name": "github-backup",
@@ -1018,6 +1018,27 @@
           "logo": "/icons/projects/tess-iris-transit.webp?v=74ca5d8f"
         },
         {
+          "name": "github-readme-contribution-merger",
+          "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
+          "description": "Combine contribution graphs into one SVG",
+          "status": "",
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
+          "downloads": "400+",
+          "metric": "downloads",
+          "siteVisits": "50+",
+          "starCount": "17",
+          "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
+        },
+        {
+          "name": "ringtone-cropper",
+          "url": "https://github.com/apoorvdarshan/ringtone-cropper",
+          "description": "Audio/YouTube to Android/iPhone ringtones",
+          "status": "",
+          "starBadgeUrl": "",
+          "visitors": "100+",
+          "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
+        },
+        {
           "name": "glow-agent",
           "url": "https://github.com/apoorvdarshan/glow-agent",
           "description": "AI skin map, shade try-on and PayPal checkout agent",
@@ -1033,24 +1054,6 @@
           "starBadgeUrl": "",
           "logo": "/icons/projects/uopeople-journey.webp?v=39ab3032",
           "logoKind": "mask"
-        },
-        {
-          "name": "ringtone-cropper",
-          "url": "https://github.com/apoorvdarshan/ringtone-cropper",
-          "description": "Audio/YouTube to Android/iPhone ringtones",
-          "status": "",
-          "starBadgeUrl": "",
-          "visitors": "100+",
-          "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
-        },
-        {
-          "name": "apoorvdarshan",
-          "url": "https://github.com/apoorvdarshan/apoorvdarshan",
-          "description": "My GitHub profile, website, and résumé",
-          "status": "",
-          "starBadgeUrl": "",
-          "visitors": "1K+",
-          "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
         },
         {
           "name": "opengraph-studio",
@@ -1072,16 +1075,13 @@
           "logoKind": "mask"
         },
         {
-          "name": "github-readme-contribution-merger",
-          "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-          "description": "Combine contribution graphs into one SVG",
+          "name": "apoorvdarshan",
+          "url": "https://github.com/apoorvdarshan/apoorvdarshan",
+          "description": "My GitHub profile, website, and résumé",
           "status": "",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-          "downloads": "400+",
-          "metric": "downloads",
-          "siteVisits": "50+",
-          "starCount": "17",
-          "logo": "/icons/projects/github-readme-contribution-merger.webp?v=23b9001b"
+          "starBadgeUrl": "",
+          "visitors": "1K+",
+          "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
         },
         {
           "name": "zyro",
@@ -1090,23 +1090,6 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/zyro.webp?v=c1290ed7"
-        },
-        {
-          "name": "axentra-os-affiliate",
-          "url": "https://affiliate.axentraos.com/",
-          "description": "CRM platform built during internship at XIRCLS",
-          "status": "closed source",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
-          "logoKind": "mask"
-        },
-        {
-          "name": "resume-codes",
-          "url": "https://github.com/apoorvdarshan/resume-codes",
-          "description": "Resume builder with live preview",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
         },
         {
           "name": "compress-image",
@@ -1125,12 +1108,20 @@
           "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
         },
         {
-          "name": "omi-leaderboard",
-          "url": "https://github.com/apoorvdarshan/omi-leaderboard",
-          "description": "Omi contributor rankings, merged PRs, and shareable profiles",
+          "name": "resume-codes",
+          "url": "https://github.com/apoorvdarshan/resume-codes",
+          "description": "Resume builder with live preview",
           "status": "",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
+        },
+        {
+          "name": "axentra-os-affiliate",
+          "url": "https://affiliate.axentraos.com/",
+          "description": "CRM platform built during internship at XIRCLS",
+          "status": "closed source",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
           "logoKind": "mask"
         },
         {
@@ -1155,6 +1146,15 @@
           "downloads": "500+",
           "metric": "downloads",
           "logo": "/icons/projects/xscore.webp?v=63ff60b4"
+        },
+        {
+          "name": "omi-leaderboard",
+          "url": "https://github.com/apoorvdarshan/omi-leaderboard",
+          "description": "Omi contributor rankings, merged PRs, and shareable profiles",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/omi-leaderboard.webp?v=8c883863",
+          "logoKind": "mask"
         }
       ]
     },
@@ -1179,6 +1179,14 @@
           "logo": "/icons/projects/inkwind.webp?v=6cfd1965"
         },
         {
+          "name": "helios-01",
+          "url": "https://github.com/apoorvdarshan/helios-01",
+          "description": "Editable animated solar-system orrery in Blender",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/helios-01.webp?v=07aba971"
+        },
+        {
           "name": "tesla-roadster-flying-car",
           "url": "https://github.com/apoorvdarshan/tesla-roadster-flying-car",
           "description": "Blender flying-car demo, fully scripted",
@@ -1195,36 +1203,13 @@
           "logo": "/icons/projects/machina-cordis.webp?v=78c4f2e3"
         },
         {
-          "name": "helios-01",
-          "url": "https://github.com/apoorvdarshan/helios-01",
-          "description": "Editable animated solar-system orrery in Blender",
+          "name": "headshot-tracker",
+          "url": "https://github.com/apoorvdarshan/headshot-tracker",
+          "description": "Real-time face tracking with sci-fi HUD",
           "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/helios-01.webp?v=07aba971"
-        },
-        {
-          "name": "doodle-beats",
-          "url": "https://github.com/apoorvdarshan/doodle-beats",
-          "description": "Doodle-style web music player",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
-        },
-        {
-          "name": "gesture-keyboard",
-          "url": "https://github.com/apoorvdarshan/gesture-keyboard",
-          "description": "MediaPipe-powered hands-free virtual keyboard",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
-        },
-        {
-          "name": "drawtica",
-          "url": "https://github.com/apoorvdarshan/drawtica",
-          "description": "Hand-gesture drawing app",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/drawtica.webp?v=7e483775"
+          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
+          "starCount": "7",
+          "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
         },
         {
           "name": "peek-a-pupil",
@@ -1235,13 +1220,28 @@
           "logo": "/icons/projects/peek-a-pupil.webp?v=475bf8b7"
         },
         {
-          "name": "headshot-tracker",
-          "url": "https://github.com/apoorvdarshan/headshot-tracker",
-          "description": "Real-time face tracking with sci-fi HUD",
+          "name": "gesture-keyboard",
+          "url": "https://github.com/apoorvdarshan/gesture-keyboard",
+          "description": "MediaPipe-powered hands-free virtual keyboard",
           "status": "",
-          "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/headshot-tracker&v=4",
-          "starCount": "7",
-          "logo": "/icons/projects/headshot-tracker.webp?v=9168c239"
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
+        },
+        {
+          "name": "doodle-beats",
+          "url": "https://github.com/apoorvdarshan/doodle-beats",
+          "description": "Doodle-style web music player",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
+        },
+        {
+          "name": "drawtica",
+          "url": "https://github.com/apoorvdarshan/drawtica",
+          "description": "Hand-gesture drawing app",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/drawtica.webp?v=7e483775"
         }
       ]
     },
@@ -1291,14 +1291,6 @@
           "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
         },
         {
-          "name": "slot-machine-date-picker",
-          "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
-          "description": "Slot machine date picker; intentionally bad UI",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
-        },
-        {
           "name": "zombie-game",
           "url": "https://github.com/apoorvdarshan/zombie-game",
           "description": "3D zombie survival FPS with Three.js",
@@ -1307,20 +1299,28 @@
           "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
         },
         {
+          "name": "spotify-clone",
+          "url": "https://github.com/apoorvdarshan/spotify-clone",
+          "description": "Spotify UI clone",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
+        },
+        {
+          "name": "slot-machine-date-picker",
+          "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
+          "description": "Slot machine date picker; intentionally bad UI",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
+        },
+        {
           "name": "dtu-clone",
           "url": "https://github.com/apoorvdarshan/dtu-clone",
           "description": "DTU website with cyberpunk UI",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
-        },
-        {
-          "name": "redbull",
-          "url": "https://github.com/apoorvdarshan/redbull",
-          "description": "Red Bull landing page reimagined",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/redbull.webp?v=32b7a87e"
         },
         {
           "name": "simon-says",
@@ -1337,6 +1337,14 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/toggle-button.webp?v=a864a11e"
+        },
+        {
+          "name": "redbull",
+          "url": "https://github.com/apoorvdarshan/redbull",
+          "description": "Red Bull landing page reimagined",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/redbull.webp?v=32b7a87e"
         },
         {
           "name": "bmw",
@@ -1370,14 +1378,6 @@
           "starBadgeUrl": "",
           "logo": "/icons/projects/random-cat-facts.webp?v=606c8c94",
           "logoKind": "mask"
-        },
-        {
-          "name": "spotify-clone",
-          "url": "https://github.com/apoorvdarshan/spotify-clone",
-          "description": "Spotify UI clone",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
         }
       ]
     }

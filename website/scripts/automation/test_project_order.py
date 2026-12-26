@@ -6,7 +6,7 @@ import project_order as po
 TODAY = date(2026, 12, 27)
 
 
-def fact(score=0, archived=False, added=None):
+def fact(score=0, archived=False, added=date(2026, 6, 1)):
     return {'score': score, 'archived': archived, 'added': added}
 
 
@@ -18,16 +18,24 @@ class ProjectOrder(unittest.TestCase):
     def rank(self, facts, popular=True):
         return ''.join(po.rank(list(facts), facts, TODAY, popular))
 
-    def test_newest_first_then_score_then_archived(self):
-        facts = {'a': fact(900, archived=True), 'b': fact(50), 'c': fact(5, added=date(2026, 12, 20)),
-                 'd': fact(1, added=date(2026, 12, 26)), 'e': fact(400), 'f': fact(1000, archived=True)}
-        self.assertEqual(self.rank(facts), 'debcfa')
+    def test_three_newest_then_score_then_old_then_archived(self):
+        facts = {'a': fact(900, archived=True), 'b': fact(1900, added=date(2025, 12, 26)), 'c': fact(5, added=date(2026, 12, 20)),
+                 'd': fact(1, added=date(2026, 12, 26)), 'e': fact(400), 'f': fact(1000, archived=True),
+                 'g': fact(3, added=date(2026, 12, 22)), 'h': fact(90, added=date(2026, 12, 1)), 'i': fact(60)}
+        self.assertEqual(self.rank(facts), 'dgcehibfa')
 
-    def test_newest_loses_its_place_after_thirty_days(self):
+    def test_new_place_ends_after_thirty_days(self):
         self.assertEqual(self.rank({'a': fact(1, added=date(2026, 11, 28)), 'b': fact(9)}), 'ab')
         self.assertEqual(self.rank({'a': fact(1, added=date(2026, 11, 27)), 'b': fact(9)}), 'ba')
 
-    def test_an_archived_project_is_never_the_newest(self):
+    def test_old_projects_drop_only_when_small(self):
+        old = date(2025, 12, 26)
+        self.assertEqual(self.rank({'a': fact(1999, added=old), 'b': fact(9)}), 'ba')
+        self.assertEqual(self.rank({'a': fact(2000, added=old), 'b': fact(9)}), 'ab')
+        self.assertEqual(self.rank({'a': fact(1999, added=date(2025, 12, 27)), 'b': fact(9)}), 'ab')
+        self.assertEqual(self.rank({'a': fact(50, added=None), 'b': fact(9)}), 'ba')
+
+    def test_an_archived_project_is_never_new(self):
         self.assertEqual(self.rank({'a': fact(9, archived=True, added=TODAY), 'b': fact(1)}), 'ba')
 
     def test_close_scores_keep_their_order(self):

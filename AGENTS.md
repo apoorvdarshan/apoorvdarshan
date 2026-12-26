@@ -15,7 +15,7 @@ website/AGENTS.md for content/metrics rules. profile and rekisei are archived.
 
 When asked to add, update, rename, or remove a profile project, update the README,
 website, and applicable personal resume entry as one task unless scope is
-explicitly narrower. Keep curated ordering, concise one-line descriptions,
+explicitly narrower. Keep concise one-line descriptions,
 verified links/metrics, and the resume header unchanged. Connect, What I Use,
 and Agent Setup edits normally affect only README and website.
 
@@ -63,8 +63,10 @@ Philosophy and Random Facts out unless explicitly requested.
 
 | Section | Default position |
 |---------|-----------------|
-| Mobile Apps / Games / Chrome Extensions / AI & Agents / Apps & Utilities / Web Apps & Tools / Creative, 3D & Vision / Experiments & Fun | **Top of the category** unless the user says otherwise. If no category is given, pick the best fit. |
+| Mobile Apps / Games / Chrome Extensions / AI & Agents / Apps & Utilities / Web Apps & Tools / Creative, 3D & Vision / Experiments & Fun | **Top of the category**; the next refresh then sorts it (see below). If no category is given, pick the best fit. |
 | Open Source | **By star count** (descending). Fetch stars: `gh api repos/OWNER/REPO --jq '.stargazers_count'` |
+
+Project order is set by `website/scripts/automation/project_order.py` on every refresh, in every project category: up to three projects from the last 30 days first, then by score (downloads + site visits + 100 per star), then small projects over a year old, archived last. Don't reorder projects by hand.
 
 Show the first ten entries in each project category and in contributions.
 Keep the rest in order in a single `<details>` block with a descriptive

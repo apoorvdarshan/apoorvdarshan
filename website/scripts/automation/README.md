@@ -54,11 +54,12 @@ All API validation completes before source files are written. There is no automa
 
 `project_order.py` runs after every count and before the résumé and website builds. In the sections listed under `by_popularity` in `project-order.json`:
 
-1. The newest active project is first for its first 30 days, counted from the repository's creation. Projects without a repository take their date from `added`.
+1. Up to three active projects from the last 30 days come first, newest first. Age counts from the repository's creation; projects without a repository take their date from `added`.
 2. Other active projects follow by score: downloads + site visits + 100 per star. A project passes the one above it only with a score more than 10% higher.
-3. Archived repositories come last.
+3. Active projects over a year old that score under 2,000 follow, by score, so old demos stay below newer work. Bigger ones keep their place in step 2.
+4. Archived repositories come last.
 
-Sections under `by_hand` keep the README's order, with archived repositories last. To change their order, move the README rows. The résumé and website follow the README. If a count or a row can't be read, the last order stays and the next run retries.
+Every project section is listed there. A section moved to `by_hand` would keep the README's order, with only archived repositories moved last. The résumé and website follow the README. If a count or a row can't be read, the last order stays and the next run retries.
 
 ## Daily App Store downloads
 

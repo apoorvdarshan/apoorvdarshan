@@ -1,10 +1,11 @@
 """Order Apoorv's own projects in the README, and the résumé to match; the website follows the README.
 
 Sections ranked by popularity (project-order.json):
-1. The newest active project stays first for 30 days.
-2. The other active projects follow by score: downloads + site visits + 100 per star. A project moves
-   up only when its score is more than 10% higher, so close ones don't keep swapping places.
-3. Archived repositories come last.
+1. Up to three active projects from the last 30 days, newest first.
+2. The other active projects by score: downloads + site visits + 100 per star. A project moves up
+   only when its score is more than 10% higher, so close ones don't keep swapping places.
+3. Active projects over a year old that score under 2,000, by score, so old demos stay below newer work.
+4. Archived repositories.
 
 Sections ordered by hand keep their order, except that archived repositories come last there too.
 Runs after every count, on the exact numbers behind the badges. The first ten projects of a section
@@ -21,6 +22,9 @@ from total_stars import USER, fetch, public_repositories
 
 VISIBLE = 10
 NEW_DAYS = 30
+NEW_SHOWN = 3
+OLD_DAYS = 365
+OLD_KEEPS_PLACE = 2000
 STAR_POINTS = 100
 LEAD = 1.1
 ROW = re.compile(r'<div><a href="[^"]+" aria-label="[^"]+">.*<strong><a href="([^"]+)">([^<]+)</a></strong>.*</div>')
@@ -33,10 +37,14 @@ def rank(links, facts, today, popular):
     archived = [link for link in links if facts[link]['archived']]
     if not popular:
         return active + archived
-    recent = [link for link in active if facts[link]['added'] and 0 <= (today - facts[link]['added']).days < NEW_DAYS]
-    newest = max(recent, key=lambda link: facts[link]['added'], default=None)
-    rest = [link for link in active if link != newest]
-    return ([newest] if newest else []) + by_score(rest, facts) + by_score(archived, facts)
+
+    def age(link):  # A project without a known date counts as old.
+        return (today - facts[link]['added']).days if facts[link]['added'] else OLD_DAYS + 1
+
+    new = sorted((link for link in active if age(link) < NEW_DAYS), key=age)[:NEW_SHOWN]
+    old = [link for link in active if age(link) > OLD_DAYS and facts[link]['score'] < OLD_KEEPS_PLACE]
+    rest = [link for link in active if link not in new and link not in old]
+    return new + by_score(rest, facts) + by_score(old, facts) + by_score(archived, facts)
 
 
 def by_score(links, facts):
