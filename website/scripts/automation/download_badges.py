@@ -9,6 +9,10 @@ from urllib.parse import quote
 DOWNLOAD_COUNT = re.compile(r'\$\\downarrow\$ [^}\s]+(?: users)?|(?<![^\s{])\d[\d.,]*[KkMm]?\+? (?:downloads|users)\b')
 
 
+# A project shows its downloads from this many, on the README, the site and the résumé.
+DOWNLOADS_SHOW_AT = 50
+
+
 class _ResumeDownloads:
     """Find or replace the download count in a résumé heading, never inside its description."""
 
@@ -61,27 +65,34 @@ def project_tile(kind, label):
     return f'<img alt="{kind}: {label}" src="{url}" height="18" align="absmiddle">'
 
 
+def enough(label):
+    """Whether a download count is high enough to show; smaller ones still count toward the total."""
+    return 'K' in label or 'M' in label or int(label.rstrip('+')) >= DOWNLOADS_SHOW_AT
+
+
+def hide_download_copy(readme, resume, link):
+    """Remove one project's README download tile and résumé download count, if it has them."""
+    rows = readme.splitlines(keepends=True)
+    rows = [re.sub(r' ?<img\b[^>]*alt="Downloads: [^"]*"[^>]*>', '', row) if f'<strong><a href="{link}">' in row else row
+            for row in rows]
+    lines = resume.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith(r'\resumeProjectHeading') and '\\href{' + link + '}' in line:
+            head, tail = RESUME_DOWNLOADS._split(line)
+            count = DOWNLOAD_COUNT.pattern
+            head = re.sub(r' \$\|\$ \{\\small (?:' + count + r')\}', '', head)  # In its own small group.
+            head = re.sub(r' \$\|\$ (?:' + count + r')', '', head)  # After a star count, in the same group.
+            lines[i] = head + tail
+    return ''.join(rows), ''.join(lines)
+
+
 def update_download_copy(readme, resume, entries):
+    """Refresh projects that must be in both the README and the résumé."""
     for item in entries:
-        label = item['badge']
-        check(re.fullmatch(r'\d{1,6}[KM]?\+?', label), 'Invalid download label')
-        image = project_tile('Downloads', label)
-        rows = readme.splitlines(keepends=True)
-        matched = [i for i, line in enumerate(rows) if f'<strong><a href="{item["link"]}">' in line]
-        check(len(matched) == 1, f'Expected one README entry for {item["name"]}')
-        i = matched[0]
-        rows[i], count = re.subn(r'<img\b[^>]*alt="Downloads: [^"]*"[^>]*>', lambda _: image, rows[i])
-        check(count == 1, f'Missing/duplicate download badge for {item["name"]}')
-        readme = ''.join(rows)
-        rows = resume.splitlines(keepends=True)
-        matched = [i for i, line in enumerate(rows)
-                   if line.lstrip().startswith(r'\resumeProjectHeading') and
-                   ('\\href{' + item['link'] + '}') in line]
-        check(len(matched) == 1, f'Expected one resume entry for {item["name"]}')
-        i = matched[0]
-        rows[i], count = RESUME_DOWNLOADS.subn(lambda _: resume_count(label), rows[i])
-        check(count == 1, f'Missing/duplicate resume count for {item["name"]}')
-        resume = ''.join(rows)
+        listed = [line for line in resume.splitlines() if line.lstrip().startswith(r'\resumeProjectHeading')
+                  and '\\href{' + item['link'] + '}' in line]
+        check(len(listed) == 1, f'Expected one resume entry for {item["name"]}')
+        readme, resume = upsert_download_copy(readme, resume, item, item['badge'])
     return readme, resume
 
 
@@ -92,6 +103,8 @@ def upsert_download_copy(readme, resume, item, label):
     rows = readme.splitlines(keepends=True)
     matched = [i for i, line in enumerate(rows) if f'<strong><a href="{item["link"]}">' in line]
     check(len(matched) == 1, f'Expected one README entry for {item["name"]}')
+    if not enough(label):
+        return hide_download_copy(readme, resume, item['link'])
     i = matched[0]
     pattern = r'<img\b[^>]*alt="Downloads: [^"]*"[^>]*>'
     found = len(re.findall(pattern, rows[i]))

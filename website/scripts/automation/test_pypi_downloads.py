@@ -147,20 +147,20 @@ class PypiDownloadTests(unittest.TestCase):
         readme = ('<li>🚀 <strong><a href="https://github.com/apoorvdarshan/example-tool">example-tool</a></strong> '
                   '<img alt="Stars" src="stars"> - Ship - apps</li>\n<li>Other - entry</li>\n')
         resume = r'\resumeProjectHeading{\textbf{\href{https://github.com/apoorvdarshan/other}{other}} \textnormal{ -- x}}{}'
-        out = pypi.upsert_download_copy(readme, resume, ITEM, '10+')
-        self.assertIn('<img alt="Stars" src="stars"> <img alt="Downloads: 10+" '
-                      'src="https://apoorvdarshan.com/badges/downloads/v1/10%2B.svg" height="18" align="absmiddle"> - Ship - apps</li>', out[0])
+        out = pypi.upsert_download_copy(readme, resume, ITEM, '60+')
+        self.assertIn('<img alt="Stars" src="stars"> <img alt="Downloads: 60+" '
+                      'src="https://apoorvdarshan.com/badges/downloads/v1/60%2B.svg" height="18" align="absmiddle"> - Ship - apps</li>', out[0])
         self.assertEqual(out[1], resume)
-        self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '10+'), out)
-        self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '20+')[0].count('Downloads: 20+'), 1)
+        self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '60+'), out)
+        self.assertEqual(pypi.upsert_download_copy(*out, ITEM, '70+')[0].count('Downloads: 70+'), 1)
         listed = resume + '\n' + r'\resumeProjectHeading{\textbf{\href{' + ITEM['link'] + r'}{example-tool}} \textnormal{ -- Ship}}{}'
-        changed = pypi.upsert_download_copy(readme, listed, ITEM, '10+')[1]
-        self.assertIn(r'{example-tool}} $|$ {\small 10+ downloads} \textnormal{ -- Ship}', changed)
-        self.assertIn(r'{\small 20+ downloads}', pypi.upsert_download_copy(readme, changed, ITEM, '20+')[1])
+        changed = pypi.upsert_download_copy(readme, listed, ITEM, '60+')[1]
+        self.assertIn(r'{example-tool}} $|$ {\small 60+ downloads} \textnormal{ -- Ship}', changed)
+        self.assertIn(r'{\small 70+ downloads}', pypi.upsert_download_copy(readme, changed, ITEM, '70+')[1])
         for text, other in [(readme + readme, resume), (readme, listed + '\n' + listed),
                             (readme.replace(' - Ship - apps', ' Ship apps'), resume)]:
             with self.subTest(text=text[:40]), self.assertRaises(ValueError):
-                pypi.upsert_download_copy(text, other, ITEM, '10+')
+                pypi.upsert_download_copy(text, other, ITEM, '60+')
 
     def test_configured_projects_are_explicit(self):
         config = json.loads(pypi.CONFIG.read_text())

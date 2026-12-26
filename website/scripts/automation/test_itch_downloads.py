@@ -151,12 +151,16 @@ class ItchDownloadsTest(unittest.TestCase):
             self.run_main(root, listing(0))
             self.assertEqual([readme.read_text(), resume.read_text()], before)
             self.assertEqual(json.loads(snapshot.read_text())['pending'], {'123': 'no downloads yet'})
-            self.run_main(root, listing(3))
-            self.assertIn('<em>(closed source)</em> <img alt="Downloads: 3" src="https://apoorvdarshan.com/badges/downloads/v1/3.svg" height="18" align="absmiddle"> - Keep description', readme.read_text())
-            self.assertIn(r'{Example Game}} $|$ {\small 3 downloads} \textnormal{ (closed source) -- x}', resume.read_text())
+            # Too few to show: counted, with no tile.
+            self.run_main(root, listing(3), force='true')
+            self.assertEqual([readme.read_text(), resume.read_text()], before)
+            self.assertEqual(json.loads(snapshot.read_text())['games']['123']['downloads'], 3)
+            self.run_main(root, listing(63), force='true')
+            self.assertIn('<em>(closed source)</em> <img alt="Downloads: 60+" src="https://apoorvdarshan.com/badges/downloads/v1/60%2B.svg" height="18" align="absmiddle"> - Keep description', readme.read_text())
+            self.assertIn(r'{Example Game}} $|$ {\small 60+ downloads} \textnormal{ (closed source) -- x}', resume.read_text())
             saved = json.loads(snapshot.read_text())
             self.assertNotIn('pending', saved)
-            self.assertEqual(saved['games']['123']['downloads'], 3)
+            self.assertEqual(saved['games']['123']['downloads'], 63)
             self.assertNotIn('secret-key', snapshot.read_text())
             outputs = [p.read_text() for p in (readme, resume, snapshot)]
             # The same UTC day reuses the verified check without any request.

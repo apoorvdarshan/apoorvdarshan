@@ -50,6 +50,10 @@ PROFILE_README_PATH=/path/to/README.md PROFILE_STARS_PATH=/path/to/profile-autom
 
 All API validation completes before source files are written. There is no automatic deletion of contributions and no automatic discovery of new personal projects. New personal projects are still added to the README and résumé by hand, when requested.
 
+## Minimum counts
+
+Own projects show stars from 5, downloads or installs from 50 (`DOWNLOADS_SHOW_AT` in `download_badges.py`) and site visits from 50 (`SHOW_AT` in `visitor_counts.py`), on the README, the website and the résumé. Lower counts are hidden and appear by themselves once they get there. They still count toward the header totals and the project order.
+
 ## Project order
 
 `project_order.py` runs after every count and before the résumé and website builds. In the sections listed under `by_popularity` in `project-order.json`:
@@ -323,7 +327,7 @@ once every six hours per IP address and browser (kept only as a salted hash).
 
 A project's green **Visitors** tile (`/badges/visitors/v2/<label>.svg`), its
 count on the site and its résumé heading count appear once it reaches 50 visitors
-and go away below that. An app project, whose README entry has a download tile,
+and go away below that. An app project (one with downloads, even too few to show)
 shows the same count as **Site visits** (`/badges/site-visits/v1/<label>.svg`,
 `N site visits` on the site and résumé) so it is never read as app users; the
 kind follows the entry, so a project that gains or loses a download tile switches

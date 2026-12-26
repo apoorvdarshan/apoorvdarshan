@@ -68,12 +68,12 @@ class TotalDownloadsTest(unittest.TestCase):
         self.write_readme()
         self.resume.write_text(RESUME)
 
-    def write_readme(self, extra='', cli='40+'):
+    def write_readme(self, extra='', cli=None, tool='100+'):
         self.readme.write_text(
             "# Hi, I'm Apoorv 👋\n\n📍 **Delhi**\n\n" + HEADER + '\n\n> Tagline\n\n## Mobile Apps\n<ul>\n'
-            + entry('https://github.com/o/app', 'app', '1K+') + entry('https://github.com/o/ios', 'ios', '0')
-            + entry('https://github.com/o/cli', 'cli', cli) + entry('https://github.com/o/tool', 'tool', '100+')
-            + entry('https://github.com/o/py', 'py', '900+') + entry('https://game.example/', 'Game', '4')
+            + entry('https://github.com/o/app', 'app', '1K+') + entry('https://github.com/o/ios', 'ios')
+            + entry('https://github.com/o/cli', 'cli', cli) + entry('https://github.com/o/tool', 'tool', tool)
+            + entry('https://github.com/o/py', 'py', '900+') + entry('https://game.example/', 'Game')
             + entry('https://github.com/o/ext', 'ext') + entry('https://github.com/o/new', 'new') + extra + '</ul>\n')
 
     def run_main(self, today='2026-12-15'):
@@ -87,7 +87,7 @@ class TotalDownloadsTest(unittest.TestCase):
     def test_combined_counts_replace_their_subtotals_and_every_project_counts_once(self):
         self.run_main()
         result = json.loads(self.snapshot.read_text())
-        # app 1520 (store 1500 + releases 20), py 930, tool 105, cli 40, Game 4; zero and unverified add nothing.
+        # app 1520 (store 1500 + releases 20), py 930, tool 105, cli 40, Game 4 (both too small for a tile); zero and unverified add nothing.
         self.assertEqual(result['total'], 2599)
         self.assertEqual(result['badge'], '2K+')
         self.assertEqual(result['projects_counted'], 5)
@@ -117,7 +117,11 @@ class TotalDownloadsTest(unittest.TestCase):
         self.assertFalse(self.snapshot.exists())
 
     def test_a_tile_that_disagrees_with_its_count_keeps_the_previous_total(self):
-        self.write_readme(cli='50+')
+        self.write_readme(tool='200+')
+        self.assert_nothing_written()
+        self.write_readme(tool=None)  # Enough downloads, but no tile.
+        self.assert_nothing_written()
+        self.write_readme(cli='40+')  # Too few downloads to show.
         self.assert_nothing_written()
 
     def test_a_tile_without_a_verified_count_keeps_the_previous_total(self):

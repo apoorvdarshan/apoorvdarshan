@@ -150,14 +150,14 @@ class DistributionTests(unittest.TestCase):
             env = {'PROFILE_README_PATH': str(readme), 'PROFILE_RESUME_PATH': str(resume), 'DISTRIBUTION_FORCE': 'true'}
             with patch.object(d, '__file__', str(root / 'distribution_counts.py')), patch.dict(os.environ, env), \
                  patch.object(d, 'release_count', side_effect=lambda item: {'count': 3}), \
-                 patch.object(d, 'docker_pulls', return_value={'image': 'owner/app', 'count': 40}):
+                 patch.object(d, 'docker_pulls', return_value={'image': 'owner/app', 'count': 60}):
                 d.main()
                 read = lambda: json.loads((audit / 'distribution-counts.json').read_text())['sources']['releases:owner/app']
-                self.assertEqual(read()['breakdown'], {'github_release_downloads': 3, 'docker_pulls': 40})
-                self.assertIn('Downloads: 40+', readme.read_text())
+                self.assertEqual(read()['breakdown'], {'github_release_downloads': 3, 'docker_pulls': 60})
+                self.assertIn('Downloads: 60+', readme.read_text())
                 pypi.write_text(json.dumps({'projects': {'app': {'downloads': 60, 'checked_on': '2026-10-11'}}}))
                 d.main()
-                self.assertEqual(read()['display_total'], 103)
+                self.assertEqual(read()['display_total'], 123)
                 pypi.write_text(json.dumps({'projects': {}}))
                 with self.assertRaises(ValueError):
                     d.main()
@@ -193,18 +193,23 @@ class DistributionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.docker_pulls('../app', lambda url: json.dumps(answer))
 
-    def test_zero_downloads_shows_no_count_anywhere(self):
+    def test_downloads_show_from_fifty_everywhere(self):
         item = {'name': 'app', 'repo': 'owner/app'}
         readme = '<li>X <strong><a href="https://github.com/owner/app">app</a></strong> - An app</li>\n'
         resume = '    \\resumeProjectHeading{\\textbf{\\href{https://github.com/owner/app}{app}} \\textnormal{ -- An app}}{}\n'
-        new_readme, new_resume = update_copy(readme, resume, item, '0')
-        self.assertEqual(new_readme, readme)
-        self.assertEqual(new_resume, resume)
-        new_readme, new_resume = update_copy(readme, resume, item, '5')
-        self.assertIn('Downloads: 5', new_readme)
-        self.assertIn(r'{app}} $|$ {\small 5 downloads} \textnormal{ -- An app}', new_resume)
-        self.assertNotIn('downarrow', new_resume)
-
+        for label in ('0', '5', '40+'):
+            self.assertEqual(update_copy(readme, resume, item, label), (readme, resume))
+        shown = update_copy(readme, resume, item, '50+')
+        self.assertIn('Downloads: 50+', shown[0])
+        self.assertIn(r'{app}} $|$ {\small 50+ downloads} \textnormal{ -- An app}', shown[1])
+        self.assertNotIn('downarrow', shown[1])
+        for label in ('0', '40+'):  # A count below fifty takes the tile away again, and only that.
+            self.assertEqual(update_copy(*shown, item, label), (readme, resume))
+        for label in ('100+', '1K+', '2M+'):
+            self.assertIn('Downloads: ' + label, update_copy(*shown, item, label)[0])
+        starred = resume.replace(r' \textnormal', r' $|$ {\small 12 stars $|$ 7 downloads} $|$ {\small 90+ site visits} \textnormal')
+        self.assertIn(r'{app}} $|$ {\small 12 stars} $|$ {\small 90+ site visits} \textnormal{ -- An app}',
+                      update_copy(readme, starred, item, '7')[1])
 
     def test_resume_count_is_words_and_never_touches_the_description(self):
         item = {'name': 'app', 'repo': 'owner/app'}

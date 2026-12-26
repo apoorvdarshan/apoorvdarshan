@@ -1,11 +1,12 @@
-"""Add the exact count behind every README download tile into one header total.
+"""Add the exact download count of every project into one header total.
 
 Runs after every per-source download step. Each source keeps its own verified
 snapshot and README tile; this step only reads them back, in the order the
 workflow writes those tiles, so a combined count from distribution_counts.py
 replaces the subtotal it already includes and every project counts once. Each
 visible tile is checked against its exact count before any file changes, so a
-mismatch keeps the previous total.
+mismatch keeps the previous total. Projects below DOWNLOADS_SHOW_AT downloads
+show no tile but still count toward the total.
 """
 import json
 import os
@@ -14,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from download_badges import badge, check
+from download_badges import DOWNLOADS_SHOW_AT, badge, check
 
 TILE = re.compile(r'<img\b[^>]*alt="Downloads: ([^"]*)"[^>]*>')
 ENTRY = re.compile(r'<strong><a href="([^"]+)">')
@@ -29,7 +30,8 @@ BREAKDOWN = {
     'store_first_time_downloads': 'App Store + Google Play first-time downloads',
     'chrome_installs': 'Chrome Web Store installs',
 }
-NOTE = ('Sum of the exact counts behind the README download tiles, one per project: first-time App Store '
+NOTE = ('Sum of the exact download counts of every project, those too small to show a tile '
+        f'(below {DOWNLOADS_SHOW_AT}) included, one per project: first-time App Store '
         'and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io '
         'download events. Repeat, CI and automated downloads are included, so this is not a count of unique '
         'users. The per-source snapshots in this folder have the details.')
@@ -89,7 +91,7 @@ def exact_counts(audit, resume_dir):
 
 
 def check_tiles(readme, counts):
-    """Every visible tile must show its exact count's label, and every counted project must show its tile."""
+    """Every visible tile must show its exact count's label, and every project with enough downloads must show its tile."""
     tiles = {}
     for line in readme.splitlines():
         labels = TILE.findall(line)
@@ -103,7 +105,7 @@ def check_tiles(readme, counts):
     check(not unknown, 'README download tiles without a verified count: ' + ', '.join(unknown))
     for link, row in counts.items():
         shown = tiles.get(link)
-        check(shown == badge(row['downloads']) or (shown is None and row['downloads'] == 0),
+        check(shown == (badge(row['downloads']) if row['downloads'] >= DOWNLOADS_SHOW_AT else None),
               f'README tile for {row["name"]} ({shown}) does not match its verified count {row["downloads"]}')
 
 
@@ -129,7 +131,7 @@ def main():
     unchanged = saved.get('projects') == projects
     result = {
         'version': 1,
-        'metric': 'total downloads across every project with a download tile',
+        'metric': 'total downloads across every project',
         'total': total,
         'badge': label,
         'projects_counted': len(projects),

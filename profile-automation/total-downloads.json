@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "metric": "total downloads across every project with a download tile",
+  "metric": "total downloads across every project",
   "total": 58624,
   "badge": "58K+",
   "projects_counted": 27,
   "updated_on": "2026-12-26",
-  "note": "Sum of the exact counts behind the README download tiles, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
+  "note": "Sum of the exact download counts of every project, those too small to show a tile (below 50) included, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",

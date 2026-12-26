@@ -208,6 +208,12 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertNotIn('Site visits', readme)
         self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ visitors} \textnormal{ -- Voting}', resume)
         self.assertNotIn('site visits}', resume.replace('total site visits}', ''))
+        # Too few downloads to show a tile: still an app, so still site visits.
+        (self.readme.parent / 'profile-automation/total-downloads.json').write_text(json.dumps(
+            {'projects': [{'link': 'https://github.com/apoorvdarshan/billionaire-smash', 'downloads': 28}]}))
+        self.update(counters())
+        self.assertIn('billionaire-smash</a></strong> <img alt="Site visits: 6K+"', self.readme.read_text())
+        self.assertIn(r'{billionaire-smash}} $|$ {\small 6K+ site visits}', self.resume.read_text())
 
     def test_every_shared_counter_site_counts_toward_the_header_total(self):
         # healthcare-dashboard has no profile entry: it adds to the total, never gets a tile or résumé count, and a

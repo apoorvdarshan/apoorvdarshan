@@ -4,7 +4,7 @@ Every refresh run reads each site's own visit counter: the shared counter at vis
 (visit-counter/ in this repository) for the sites without one of their own, and the counter built into
 billionaire-smash. Every counter already includes the visits its site had before it existed.
 A project shows its count (README tile, site entry and résumé heading) once it reaches SHOW_AT visitors: as site
-visits for an app project (its README entry has a download tile), so it is never read as app users, and as visitors
+visits for an app project (one with downloads, even too few to show), so it is never read as app users, and as visitors
 for everything else. The Total site visits figure adds up every site on the shared counter (those without a profile
 entry too) and the built-in counter. It is written to the README header badge and the résumé's Highlights
 line in the same run, and the site intro reads it from the README, so all three always agree. A counter that cannot be read, or that reads lower than before (a
@@ -40,7 +40,7 @@ HEADER = re.compile(r'<img alt="Total site visits: [^"]*" '
                     r'src="https://apoorvdarshan\.com/badges/total-site-visits/v[0-9]+/[^"]*\.svg">')
 # The résumé's Highlights line for the same total.
 RESUME_TOTAL = re.compile(r'(\\textbf\{)[^{}$\\]+( total site visits\})')
-# An app project's README entry has a download tile.
+# An app project's README entry has a download tile, unless it has too few downloads to show one.
 DOWNLOADS = re.compile(r'<img alt="Downloads: [^"]*"')
 NOTE = ("Sum of the latest visitor count of every site listed here, read from each site's own visit counter: every "
         'site on the shared counter at visits.apoorvdarshan.com, those without a profile entry too, and the counter '
@@ -154,10 +154,10 @@ def merge(sites, saved, counts, problems, today):
     return rows
 
 
-def set_tile(readme, site, label):
+def set_tile(readme, site, label, app=False):
     """Add, refresh or (label None) remove one project's README visitor tile; return the README and the tile's unit.
 
-    An app project (its entry has a download tile) gets a Site visits tile and everything else a Visitors tile, so a
+    An app project (`app`, or its entry has a download tile) gets a Site visits tile and everything else a Visitors tile, so a
     project that gains or loses a download tile switches kind on the next run.
     """
     rows = readme.splitlines(keepends=True)
@@ -166,7 +166,7 @@ def set_tile(readme, site, label):
     i = matched[0]
     line, found = TILE.subn('', rows[i])
     check(found <= 1, f'Duplicate visitor tile for {site["name"]}')
-    unit = 'site visits' if DOWNLOADS.search(line) else 'visitors'
+    unit = 'site visits' if app or DOWNLOADS.search(line) else 'visitors'
     if label is not None:
         # The tile goes after the name and any star or download badge, before the description.
         head, strong, tail = line.partition('</strong>')
@@ -240,6 +240,8 @@ def update(readme_path, resume_path, config, now, request=fetch):
         'sites': ordered,
     }
     readme, resume = readme_path.read_text(), resume_path.read_text()
+    downloads_path = readme_path.parent / 'profile-automation/total-downloads.json'
+    apps = {row['link'] for row in json.loads(downloads_path.read_text())['projects']} if downloads_path.exists() else set()
     image = (f'<img alt="Total site visits: {result["badge"]}" src="https://apoorvdarshan.com/badges/'
              f'total-site-visits/v1/{quote(result["badge"], safe="")}.svg">')
     readme, found = HEADER.subn(lambda _: image, readme)
@@ -250,7 +252,7 @@ def update(readme_path, resume_path, config, now, request=fetch):
         if row['id'] not in sites:
             continue  # No profile entry, so no tile.
         label = badge(row['visitors']) if row['shown'] else None
-        readme, unit = set_tile(readme, sites[row['id']], label)
+        readme, unit = set_tile(readme, sites[row['id']], label, sites[row['id']]['link'] in apps)
         resume = set_resume_count(resume, sites[row['id']], label, unit)
     # Every check passed; replace each managed file atomically, and only when it changed.
     outputs = {readme_path: readme, resume_path: resume, snapshot_path: json.dumps(result, indent=2) + '\n'}

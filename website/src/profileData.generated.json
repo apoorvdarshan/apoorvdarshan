@@ -90,8 +90,6 @@
       "description": "First-person horror on a night bus. Decide who gets aboard.",
       "status": "closed source",
       "starBadgeUrl": "",
-      "downloads": "20+",
-      "metric": "downloads",
       "siteVisits": "90+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     },
@@ -194,8 +192,6 @@
       "description": "Run agents with the lid closed and display off; reversible",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "4",
-      "metric": "downloads",
       "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
     },
     {
@@ -347,8 +343,6 @@
       "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "10+",
-      "metric": "downloads",
       "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
     },
     {
@@ -365,8 +359,6 @@
       "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "7",
-      "metric": "downloads",
       "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
       "logoKind": "mask"
     },
@@ -797,8 +789,6 @@
           "description": "Run agents with the lid closed and display off; reversible",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "4",
-          "metric": "downloads",
           "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
         },
         {
@@ -955,8 +945,6 @@
           "description": "macOS C. elegans simulation using the OpenWorm c302 connectome",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "10+",
-          "metric": "downloads",
           "logo": "/icons/projects/desktopworm.webp?v=2cfcc536"
         },
         {
@@ -973,8 +961,6 @@
           "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "7",
-          "metric": "downloads",
           "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
           "logoKind": "mask"
         },
