@@ -193,7 +193,7 @@ workflow step `cws-auth` gets a short-lived `chromewebstore.readonly` token thro
 Installs count every store install request, including automated ones; uninstalls are
 not subtracted.
 
-These repositories have stable release assets: Fud AI and Verceltics (APK only),
+These repositories have stable release assets: Fud AI (APK, computer programs, Mac and Windows app), Verceltics (APK only),
 store-release, Review desk and the two calendars (wheel and sdist only), LithosAI Bar,
 DesktopWorm, Browser Cookie Bridge, Hash Harbor, TetherShot, Coincide, Dot Bridge,
 MacBook 24x7 Agents, Fud Mail, the contribution merger and the two OpenCode plugins. Both releases and assets are paginated. Allowlisted distributables exclude signatures/checksums,
