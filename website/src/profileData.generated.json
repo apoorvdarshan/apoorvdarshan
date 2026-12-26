@@ -9,10 +9,10 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "57K+",
+    "totalDownloads": "58K+",
     "totalFollowers": "15K+",
-    "totalStars": "900+",
-    "totalSiteVisits": "18K+"
+    "totalStars": "1K+",
+    "totalSiteVisits": "19K+"
   },
   "technologies": [],
   "apps": [
@@ -22,10 +22,10 @@
       "description": "AI calorie tracker for iOS, Android and desktop",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
-      "downloads": "21K+",
+      "downloads": "22K+",
       "metric": "downloads",
       "siteVisits": "6K+",
-      "starCount": "621",
+      "starCount": "622",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -92,7 +92,7 @@
       "starBadgeUrl": "",
       "downloads": "20+",
       "metric": "downloads",
-      "siteVisits": "80+",
+      "siteVisits": "90+",
       "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     },
     {
@@ -486,7 +486,7 @@
       "description": "Combine contribution graphs into one SVG",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-      "downloads": "300+",
+      "downloads": "400+",
       "metric": "downloads",
       "siteVisits": "50+",
       "starCount": "17",
@@ -1099,7 +1099,7 @@
           "description": "Combine contribution graphs into one SVG",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/github-readme-contribution-merger&v=4",
-          "downloads": "300+",
+          "downloads": "400+",
           "metric": "downloads",
           "siteVisits": "50+",
           "starCount": "17",
@@ -2085,6 +2085,15 @@
       "logo": "https://github.com/vlondon.png?size=96"
     },
     {
+      "name": "awesome-swift-macos-apps",
+      "url": "https://github.com/jaywcjlove/awesome-swift-macos-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
+      "description": "2 merged PRs: Add Coincide to AI; Add TetherShot",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=4",
+      "starCount": "1.9k",
+      "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
+    },
+    {
       "name": "TEAMMATES",
       "url": "https://github.com/TEAMMATES/teammates/pull/13553",
       "description": "replace file-saver with native browser APIs",
@@ -2093,15 +2102,6 @@
       "starCount": "1.9k",
       "logo": "/icons/oss/teammates.webp?v=dcabfb83",
       "logoKind": "mask"
-    },
-    {
-      "name": "awesome-swift-macos-apps",
-      "url": "https://github.com/jaywcjlove/awesome-swift-macos-apps/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
-      "description": "2 merged PRs: Add Coincide to AI; Add TetherShot",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jaywcjlove/awesome-swift-macos-apps&v=4",
-      "starCount": "1.9k",
-      "logo": "/icons/oss/jaywcjlove.webp?v=dd650693"
     },
     {
       "name": "voluptuous",
@@ -2445,7 +2445,7 @@
       "description": "fix: inconsistent spectral_points reporting",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=4",
-      "starCount": "295",
+      "starCount": "296",
       "logo": "/icons/oss/radis.webp?v=70a043e8"
     },
     {
@@ -2491,7 +2491,7 @@
       "description": "fix: IndexError when source mixes lone CR with LF line endings",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=gristlabs/asttokens&v=4",
-      "starCount": "198",
+      "starCount": "199",
       "logo": "/icons/oss/gristlabs.webp?v=b998e542"
     },
     {
@@ -2500,7 +2500,7 @@
       "description": "fix: preserve time and timezone for regex-extracted dates",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=adbar/htmldate&v=4",
-      "starCount": "163",
+      "starCount": "164",
       "logo": "/icons/oss/adbar.webp?v=1050833d"
     },
     {
@@ -2568,7 +2568,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=3bd681276c",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=5decf2d932",
   "uses": {
     "hardware": [
       {
@@ -3073,7 +3073,7 @@
     }
   },
   "snake": {
-    "version": "3bd681276c",
+    "version": "5decf2d932",
     "width": 880,
     "height": 176
   }
