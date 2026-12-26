@@ -250,6 +250,14 @@
       "logo": "/icons/projects/claw-c.webp?v=8d0c9b3b"
     },
     {
+      "name": "prepay-bar",
+      "url": "https://github.com/apoorvdarshan/prepay-bar",
+      "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
+    },
+    {
       "name": "review-desk",
       "url": "https://github.com/apoorvdarshan/review-desk",
       "description": "App Store and Play Store reviews on one local page, with AI replies",
@@ -849,6 +857,14 @@
     {
       "name": "Apps & Utilities",
       "items": [
+        {
+          "name": "prepay-bar",
+          "url": "https://github.com/apoorvdarshan/prepay-bar",
+          "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
+        },
         {
           "name": "review-desk",
           "url": "https://github.com/apoorvdarshan/review-desk",

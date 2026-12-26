@@ -196,7 +196,7 @@ not subtracted.
 These repositories have stable release assets: Fud AI (APK, computer programs, Mac and Windows app), Verceltics (APK only),
 store-release, Review desk and the two calendars (wheel and sdist only), LithosAI Bar,
 DesktopWorm, Browser Cookie Bridge, Hash Harbor, TetherShot, Coincide, Dot Bridge,
-MacBook 24x7 Agents, Fud Mail, the contribution merger and the two OpenCode plugins. Both releases and assets are paginated. Allowlisted distributables exclude signatures/checksums,
+MacBook 24x7 Agents, Prepay Bar, Fud Mail, the contribution merger and the two OpenCode plugins. Both releases and assets are paginated. Allowlisted distributables exclude signatures/checksums,
 source auto-archives, draft/prerelease assets and publishing-only Android AAB files.
 Counts cover assets still available on GitHub; deleted assets cannot be recovered.
 
@@ -212,8 +212,8 @@ and automated pulls. The store snapshots in `resume/` keep their original metric
 Chrome installs are a separate lifetime total per extension and only go up.
 An extension with `asset_pattern` in the config (Streaming Autopause) adds its GitHub release zip downloads.
 
-TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge, DesktopWorm, Review desk and
-MacBook 24x7 Agents are in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
+TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge, DesktopWorm, Review desk,
+MacBook 24x7 Agents and Prepay Bar are in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
 in GitHub counts. There is no extra Homebrew total to add. Homebrew analytics
 are optional reporting over rolling windows, not a complete lifetime counter:
 https://docs.brew.sh/Analytics . Crossposter's README mentions brew, but the tap

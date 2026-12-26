@@ -65,6 +65,10 @@
       "src": "github:apoorvdarshan/coincide/App/Assets.xcassets/AppIcon.appiconset/icon_256x256.png",
       "clear": true
     },
+    "prepay-bar": {
+      "src": "github:apoorvdarshan/prepay-bar/docs/icon.png",
+      "clear": false
+    },
     "review-desk": {
       "src": "github:apoorvdarshan/review-desk/icons/logo.svg",
       "clear": false

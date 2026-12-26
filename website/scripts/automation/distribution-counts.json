@@ -82,6 +82,13 @@
       "homebrew": "apoorvdarshan/tap/macbook-24x7-agents"
     },
     {
+      "name": "prepay-bar",
+      "repo": "apoorvdarshan/prepay-bar",
+      "asset_pattern": "Prepay-Bar(-[0-9]+\\.[0-9]+\\.[0-9]+)?\\.dmg$",
+      "npm": "prepay-bar",
+      "homebrew": "apoorvdarshan/tap/prepay-bar"
+    },
+    {
       "name": "store-release",
       "repo": "apoorvdarshan/store-release",
       "asset_pattern": "store_release-[0-9][0-9A-Za-z.]*(-py3-none-any\\.whl|\\.tar\\.gz)",

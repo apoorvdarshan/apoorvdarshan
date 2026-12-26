@@ -1,0 +1,70 @@
+{
+  "slug": "prepay-bar",
+  "name": "prepay-bar",
+  "title": "Prepay Bar",
+  "tagline": "Mac menu bar app that shows your Gemini API prepaid credit and warns you before it runs out.",
+  "summary": [
+    "Google AI Studio shows the prepaid balance on one web page and offers no API for it. Prepay Bar puts that number in the menu bar next to a bored duck. Both turn red when credit is low.",
+    "Set a low-credit alert by dragging a slider or typing an amount. The app says how many days of warning the amount gives, based on recent spending. Each alert fires once and resets after a top-up. The menu also shows the days left, this month's spend and a 30-day chart.",
+    "It reads the balance with the Google sign-in already in Chrome, so there is no key to paste. Cookies are read on the Mac for each check, kept in memory and sent only to the Google services the billing page itself uses. The endpoints are undocumented, so if Google changes the page the app says it cannot read the balance instead of showing a wrong one.",
+    "It is written in AppKit and uses about 15 MB in the menu bar, where an empty menu bar app takes 14 MB. Each check runs in a helper process that exits after a few seconds. Install the signed and notarized app with Homebrew or npm, or download the DMG. The screenshots use made-up numbers."
+  ],
+  "features": [
+    "Gemini API credit in the menu bar, with an optional duck and Dock icon",
+    "Up to five low-credit notifications, set with a slider or typed",
+    "Days left, from the average spend of the last seven finished days",
+    "Month-to-date spend and a 30-day chart",
+    "Amounts in the billing account's currency, or converted to about 160 others",
+    "Notification when credit is added",
+    "No analytics and no server"
+  ],
+  "stack": [
+    "Swift",
+    "AppKit",
+    "Swift Package Manager",
+    "macOS Keychain"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/apoorvdarshan/prepay-bar"
+    },
+    {
+      "label": "Download",
+      "url": "https://github.com/apoorvdarshan/prepay-bar/releases/latest"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/prepay-bar"
+    },
+    {
+      "label": "Homebrew",
+      "url": "https://github.com/apoorvdarshan/homebrew-tap"
+    }
+  ],
+  "license": "MIT",
+  "updated": "2026-12-27",
+  "screenshots": [
+    {
+      "file": "menu",
+      "caption": "The menu, with the balance, days left and a 30-day chart (made-up numbers)",
+      "width": 840,
+      "height": 946
+    },
+    {
+      "file": "alerts",
+      "caption": "Low-credit alerts set with a slider (made-up numbers)",
+      "width": 800,
+      "height": 886
+    },
+    {
+      "file": "balance",
+      "caption": "The window, with the same balance and spend (made-up numbers)",
+      "width": 800,
+      "height": 762
+    }
+  ]
+}
