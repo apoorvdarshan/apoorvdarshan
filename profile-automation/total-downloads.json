@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project",
-  "total": 61068,
+  "total": 61070,
   "badge": "61K+",
   "projects_counted": 28,
   "updated_on": "2026-12-27",
@@ -16,7 +16,7 @@
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6339,
+      "downloads": 6340,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -40,7 +40,7 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2890,
+      "downloads": 2891,
       "source": "GitHub release downloads + npm downloads"
     },
     {

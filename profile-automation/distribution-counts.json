@@ -1286,13 +1286,13 @@
       }
     },
     "releases:apoorvdarshan/TetherShot": {
-      "count": 357,
+      "count": 358,
       "assets": [
         {
           "id": 912011870,
           "name": "TetherShot-1.0.24-universal.dmg",
           "tag": "v1.0.24",
-          "downloads": 22,
+          "downloads": 23,
           "url": "https://github.com/apoorvdarshan/TetherShot/releases/download/v1.0.24/TetherShot-1.0.24-universal.dmg"
         },
         {
@@ -1432,10 +1432,10 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 6339,
+      "display_total": 6340,
       "badge": "6K+",
       "breakdown": {
-        "github_release_downloads": 357,
+        "github_release_downloads": 358,
         "npm_downloads": 5982
       }
     },
@@ -1518,13 +1518,13 @@
       }
     },
     "releases:apoorvdarshan/coincide": {
-      "count": 288,
+      "count": 289,
       "assets": [
         {
           "id": 930793154,
           "name": "Coincide-0.3.1.dmg",
           "tag": "v0.3.1",
-          "downloads": 39,
+          "downloads": 40,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.3.1/Coincide-0.3.1.dmg"
         },
         {
@@ -1699,10 +1699,10 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 2890,
+      "display_total": 2891,
       "badge": "2K+",
       "breakdown": {
-        "github_release_downloads": 288,
+        "github_release_downloads": 289,
         "npm_downloads": 2602
       }
     },
