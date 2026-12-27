@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project",
-  "total": 61001,
+  "total": 61068,
   "badge": "61K+",
   "projects_counted": 28,
   "updated_on": "2026-12-27",
@@ -10,8 +10,8 @@
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 22745,
-      "source": "GitHub release downloads + npm downloads + App Store + Google Play first-time downloads"
+      "downloads": 22812,
+      "source": "GitHub release downloads + npm downloads + homebrew_installs + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",

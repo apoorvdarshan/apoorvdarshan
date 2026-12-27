@@ -25,7 +25,7 @@
       "downloads": "22K+",
       "metric": "downloads",
       "siteVisits": "6K+",
-      "starCount": "624",
+      "starCount": "625",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -291,7 +291,7 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
       "downloads": "5K+",
       "metric": "downloads",
-      "siteVisits": "70+",
+      "siteVisits": "80+",
       "starCount": "16",
       "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
     },
@@ -893,7 +893,7 @@
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/browser-cookie-bridge&v=4",
           "downloads": "5K+",
           "metric": "downloads",
-          "siteVisits": "70+",
+          "siteVisits": "80+",
           "starCount": "16",
           "logo": "/icons/projects/browser-cookie-bridge.webp?v=1fa94f2e"
         },
@@ -2035,15 +2035,6 @@
       "logo": "/icons/oss/mkleehammer.webp?v=6901744d"
     },
     {
-      "name": "Box",
-      "url": "https://github.com/cdgriffith/Box/pull/315",
-      "description": "Fix serialization of frozen_box with nested lists (#272)",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=cdgriffith/Box&v=4",
-      "starCount": "2.8k",
-      "logo": "/icons/oss/cdgriffith.webp?v=b0faa11c"
-    },
-    {
       "name": "Pint",
       "url": "https://github.com/hgrecco/pint/pull/2330",
       "description": "Support decimal points and fraction slashes in superscript exponents",
@@ -2051,6 +2042,15 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=hgrecco/pint&v=4",
       "starCount": "2.8k",
       "logo": "/icons/oss/hgrecco.webp?v=0644fd4b"
+    },
+    {
+      "name": "Box",
+      "url": "https://github.com/cdgriffith/Box/pull/315",
+      "description": "Fix serialization of frozen_box with nested lists (#272)",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=cdgriffith/Box&v=4",
+      "starCount": "2.8k",
+      "logo": "/icons/oss/cdgriffith.webp?v=b0faa11c"
     },
     {
       "name": "python-markdown2",
@@ -2167,7 +2167,7 @@
       "description": "docs: add Scowld companion client",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=DasterProkio/awesome-ai-companion&v=4",
-      "starCount": "1.4k",
+      "starCount": "1.5k",
       "logo": "/icons/oss/dasterprokio.webp?v=bba1111b"
     },
     {
@@ -2284,7 +2284,7 @@
       "description": "fix: export crash for generic GEOMETRY Z/M/ZM geometry types",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=4",
-      "starCount": "694",
+      "starCount": "695",
       "logo": "/icons/oss/koordinates.webp?v=33782b68",
       "logoKind": "mask"
     },
@@ -2376,7 +2376,7 @@
       "description": "solve: filter even numbers from array",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
-      "starCount": "533",
+      "starCount": "534",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888"
     },
     {

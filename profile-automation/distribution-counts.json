@@ -2,7 +2,7 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2736,
+      "count": 2799,
       "assets": [
         {
           "id": 949598820,
@@ -36,7 +36,7 @@
           "id": 949598833,
           "name": "Fud-AI-Setup.exe",
           "tag": "computer-v2.3.0",
-          "downloads": 9,
+          "downloads": 14,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/Fud-AI-Setup.exe"
         },
         {
@@ -57,7 +57,7 @@
           "id": 949598823,
           "name": "Fud-AI.dmg",
           "tag": "computer-v2.3.0",
-          "downloads": 5,
+          "downloads": 6,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/Fud-AI.dmg"
         },
         {
@@ -176,7 +176,7 @@
           "id": 949159156,
           "name": "fudai-v9.4.0.apk",
           "tag": "android-v9.4.0",
-          "downloads": 19,
+          "downloads": 73,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.4.0/fudai-v9.4.0.apk"
         },
         {
@@ -267,7 +267,7 @@
           "id": 934482838,
           "name": "fudai-v9.3.0.apk",
           "tag": "android-v9.3.0",
-          "downloads": 70,
+          "downloads": 71,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.3.0/fudai-v9.3.0.apk"
         },
         {
@@ -309,14 +309,14 @@
           "id": 717564572,
           "name": "fudai-v8.1.1.apk",
           "tag": "android-v8.1.1",
-          "downloads": 167,
+          "downloads": 168,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v8.1.1/fudai-v8.1.1.apk"
         },
         {
           "id": 709623494,
           "name": "fudai-v8.1.apk",
           "tag": "android-v8.1",
-          "downloads": 25,
+          "downloads": 26,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v8.1/fudai-v8.1.apk"
         },
         {
@@ -525,19 +525,21 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/fud-ai/releases",
-      "checked_on": "2026-12-27",
-      "config_sha256": "22985ce733def421b06fde2db833f51ad489a4a601d2b613e698db6dfc2211b1",
-      "npm_as_of": "2026-12-25",
-      "homebrew": {
-        "package": "apoorvdarshan/tap/fud-ai",
-        "counted_via": "github_release_downloads",
-        "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
+      "homebrew_core": {
+        "formula": "fud-ai",
+        "count": 4,
+        "counted_to": "2026-12-27",
+        "url": "https://formulae.brew.sh/formula/fud-ai"
       },
-      "display_total": 22745,
+      "checked_on": "2026-12-27",
+      "config_sha256": "038e6e12a02bc0de3cc28c21efe7a6b8c50fab54afb9d4bc9b2bc4f7d26837e2",
+      "npm_as_of": "2026-12-25",
+      "display_total": 22812,
       "badge": "22K+",
       "breakdown": {
-        "github_release_downloads": 2736,
+        "github_release_downloads": 2799,
         "npm_downloads": 931,
+        "homebrew_installs": 4,
         "store_first_time_downloads": 19078
       }
     },
@@ -2249,5 +2251,5 @@
       }
     }
   },
-  "note": "Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted."
+  "note": "Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Tap packages are included only via shared GitHub assets; formulae in Homebrew itself add its public install analytics. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted."
 }
