@@ -25,7 +25,7 @@
       "downloads": "22K+",
       "metric": "downloads",
       "siteVisits": "6K+",
-      "starCount": "625",
+      "starCount": "628",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -49,7 +49,7 @@
       "downloads": "1K+",
       "metric": "downloads",
       "siteVisits": "200+",
-      "starCount": "42",
+      "starCount": "43",
       "logo": "/icons/projects/scowld.webp?v=8852e370"
     },
     {
@@ -2040,7 +2040,7 @@
       "description": "Support decimal points and fraction slashes in superscript exponents",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=hgrecco/pint&v=4",
-      "starCount": "2.8k",
+      "starCount": "2.9k",
       "logo": "/icons/oss/hgrecco.webp?v=0644fd4b"
     },
     {
@@ -2257,7 +2257,7 @@
       "description": "fix: graph-level attribute masking node/edge default",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=4",
-      "starCount": "849",
+      "starCount": "848",
       "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
     },
     {
@@ -2284,7 +2284,7 @@
       "description": "fix: export crash for generic GEOMETRY Z/M/ZM geometry types",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=koordinates/kart&v=4",
-      "starCount": "695",
+      "starCount": "696",
       "logo": "/icons/oss/koordinates.webp?v=33782b68",
       "logoKind": "mask"
     },
@@ -2449,7 +2449,7 @@
       "description": "Add GitHub Readme Contribution Merger",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dhyeythumar/awesome-readme-tools&v=4",
-      "starCount": "281",
+      "starCount": "282",
       "logo": "/icons/oss/dhyeythumar.webp?v=bd4221d2"
     },
     {
@@ -2513,7 +2513,7 @@
       "description": "Add Coincide",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=4",
-      "starCount": "88",
+      "starCount": "89",
       "logo": "/icons/oss/pierrunoyt.webp?v=525a0a77",
       "logoKind": "mask"
     },
