@@ -1,40 +1,40 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-12-24",
-  "checked_on": "2026-12-26",
+  "target_as_of": "2026-12-25",
+  "checked_on": "2026-12-27",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
-      "as_of": "2026-12-23",
-      "first_time": 12522,
+      "as_of": "2026-12-24",
+      "first_time": 12579,
       "redownload": 652,
-      "ios_total_downloads": 13174,
-      "other_platform_downloads": 6425,
-      "display_total": 18947,
-      "badge": "18K+",
-      "android_as_of": "2026-12-21",
+      "ios_total_downloads": 13231,
+      "other_platform_downloads": 6499,
+      "display_total": 19078,
+      "badge": "19K+",
+      "android_as_of": "2026-12-22",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
       "name": "verceltics",
-      "as_of": "2026-12-23",
-      "first_time": 1591,
+      "as_of": "2026-12-24",
+      "first_time": 1593,
       "redownload": 64,
-      "ios_total_downloads": 1655,
-      "other_platform_downloads": 121,
-      "display_total": 1712,
+      "ios_total_downloads": 1657,
+      "other_platform_downloads": 124,
+      "display_total": 1717,
       "badge": "1K+",
-      "android_as_of": "2026-12-21",
+      "android_as_of": "2026-12-22",
       "android_package": "com.apoorvdarshan.verceltics"
     },
     "6760672848": {
       "name": "scowld",
-      "as_of": "2026-12-23",
-      "first_time": 1017,
-      "redownload": 75,
-      "ios_total_downloads": 1092,
+      "as_of": "2026-12-24",
+      "first_time": 1025,
+      "redownload": 76,
+      "ios_total_downloads": 1101,
       "other_platform_downloads": 0,
-      "display_total": 1017,
+      "display_total": 1025,
       "badge": "1K+"
     },
     "6760978934": {
@@ -49,7 +49,7 @@
     },
     "6792598227": {
       "name": "pcm-notes",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-24",
       "first_time": 143,
       "redownload": 20,
       "ios_total_downloads": 163,
@@ -59,7 +59,7 @@
     },
     "6783505799": {
       "name": "abysm",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-24",
       "first_time": 111,
       "redownload": 7,
       "ios_total_downloads": 118,
@@ -69,15 +69,15 @@
     },
     "6842866071": {
       "name": "Last Bus to Bellwick",
-      "as_of": "2026-12-23",
-      "first_time": 7,
+      "as_of": "2026-12-24",
+      "first_time": 8,
       "redownload": 0,
-      "ios_total_downloads": 7,
+      "ios_total_downloads": 8,
       "other_platform_downloads": 0,
-      "display_total": 7,
-      "badge": "7"
+      "display_total": 8,
+      "badge": "8"
     }
   },
-  "as_of": "2026-12-20",
-  "latest_as_of": "2026-12-23"
+  "as_of": "2026-12-23",
+  "latest_as_of": "2026-12-24"
 }

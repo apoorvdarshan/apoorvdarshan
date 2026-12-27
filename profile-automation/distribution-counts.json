@@ -2,63 +2,182 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2618,
+      "count": 2736,
       "assets": [
+        {
+          "id": 949598820,
+          "name": "fud-ai-linux-arm64.tar.gz",
+          "tag": "computer-v2.3.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-linux-arm64.tar.gz"
+        },
+        {
+          "id": 949598822,
+          "name": "fud-ai-linux-x64.tar.gz",
+          "tag": "computer-v2.3.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-linux-x64.tar.gz"
+        },
+        {
+          "id": 949598824,
+          "name": "fud-ai-macos-arm64.tar.gz",
+          "tag": "computer-v2.3.0",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-macos-arm64.tar.gz"
+        },
+        {
+          "id": 949599097,
+          "name": "fud-ai-macos-x64.tar.gz",
+          "tag": "computer-v2.3.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-macos-x64.tar.gz"
+        },
+        {
+          "id": 949598833,
+          "name": "Fud-AI-Setup.exe",
+          "tag": "computer-v2.3.0",
+          "downloads": 9,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/Fud-AI-Setup.exe"
+        },
+        {
+          "id": 949599115,
+          "name": "fud-ai-windows-arm64.zip",
+          "tag": "computer-v2.3.0",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-windows-arm64.zip"
+        },
+        {
+          "id": 949599116,
+          "name": "fud-ai-windows-x64.zip",
+          "tag": "computer-v2.3.0",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/fud-ai-windows-x64.zip"
+        },
+        {
+          "id": 949598823,
+          "name": "Fud-AI.dmg",
+          "tag": "computer-v2.3.0",
+          "downloads": 5,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/Fud-AI.dmg"
+        },
+        {
+          "id": 946877408,
+          "name": "fud-ai-linux-arm64.tar.gz",
+          "tag": "computer-v2.2.1",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-linux-arm64.tar.gz"
+        },
+        {
+          "id": 946877412,
+          "name": "fud-ai-linux-x64.tar.gz",
+          "tag": "computer-v2.2.1",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-linux-x64.tar.gz"
+        },
+        {
+          "id": 946877416,
+          "name": "fud-ai-macos-arm64.tar.gz",
+          "tag": "computer-v2.2.1",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-macos-arm64.tar.gz"
+        },
+        {
+          "id": 946877721,
+          "name": "fud-ai-macos-x64.tar.gz",
+          "tag": "computer-v2.2.1",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-macos-x64.tar.gz"
+        },
+        {
+          "id": 946877422,
+          "name": "Fud-AI-Setup.exe",
+          "tag": "computer-v2.2.1",
+          "downloads": 5,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/Fud-AI-Setup.exe"
+        },
+        {
+          "id": 946877753,
+          "name": "fud-ai-windows-arm64.zip",
+          "tag": "computer-v2.2.1",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-windows-arm64.zip"
+        },
+        {
+          "id": 946877770,
+          "name": "fud-ai-windows-x64.zip",
+          "tag": "computer-v2.2.1",
+          "downloads": 2,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-windows-x64.zip"
+        },
+        {
+          "id": 946877410,
+          "name": "Fud-AI.dmg",
+          "tag": "computer-v2.2.1",
+          "downloads": 5,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/Fud-AI.dmg"
+        },
         {
           "id": 943634759,
           "name": "fud-ai-linux-arm64.tar.gz",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-linux-arm64.tar.gz"
         },
         {
           "id": 943634758,
           "name": "fud-ai-linux-x64.tar.gz",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-linux-x64.tar.gz"
         },
         {
           "id": 943634750,
           "name": "fud-ai-macos-arm64.tar.gz",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-macos-arm64.tar.gz"
         },
         {
           "id": 943634841,
           "name": "fud-ai-macos-x64.tar.gz",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-macos-x64.tar.gz"
         },
         {
           "id": 943634762,
           "name": "Fud-AI-Setup.exe",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 15,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/Fud-AI-Setup.exe"
         },
         {
           "id": 943634854,
           "name": "fud-ai-windows-arm64.zip",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-windows-arm64.zip"
         },
         {
           "id": 943634886,
           "name": "fud-ai-windows-x64.zip",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 4,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-windows-x64.zip"
         },
         {
           "id": 943634763,
           "name": "Fud-AI.dmg",
           "tag": "computer-v2.2.0",
-          "downloads": 0,
+          "downloads": 7,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/Fud-AI.dmg"
+        },
+        {
+          "id": 949159156,
+          "name": "fudai-v9.4.0.apk",
+          "tag": "android-v9.4.0",
+          "downloads": 19,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.4.0/fudai-v9.4.0.apk"
         },
         {
           "id": 943269339,
@@ -148,7 +267,7 @@
           "id": 934482838,
           "name": "fudai-v9.3.0.apk",
           "tag": "android-v9.3.0",
-          "downloads": 61,
+          "downloads": 70,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.3.0/fudai-v9.3.0.apk"
         },
         {
@@ -211,7 +330,7 @@
           "id": 623024405,
           "name": "fudai-v7.2.apk",
           "tag": "android-v7.2",
-          "downloads": 194,
+          "downloads": 195,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v7.2/fudai-v7.2.apk"
         },
         {
@@ -406,7 +525,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/fud-ai/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "22985ce733def421b06fde2db833f51ad489a4a601d2b613e698db6dfc2211b1",
       "npm_as_of": "2026-12-25",
       "homebrew": {
@@ -414,12 +533,12 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 22496,
+      "display_total": 22745,
       "badge": "22K+",
       "breakdown": {
-        "github_release_downloads": 2618,
+        "github_release_downloads": 2736,
         "npm_downloads": 931,
-        "store_first_time_downloads": 18947
+        "store_first_time_downloads": 19078
       }
     },
     "releases:apoorvdarshan/lithosai-bar": {
@@ -435,7 +554,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/lithosai-bar/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "cee05da977f2d8a121aba20364494bef10299302aaf794aca3d65d7dd1a99893",
       "display_total": 7,
       "badge": "7",
@@ -463,7 +582,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/DesktopWorm/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "ae8a4894e9e719724e01cadb276f46f59ae5cacaded43b72320c04177857f1d8",
       "homebrew": {
         "package": "apoorvdarshan/tap/desktopworm",
@@ -477,7 +596,7 @@
       }
     },
     "releases:apoorvdarshan/browser-cookie-bridge": {
-      "count": 487,
+      "count": 495,
       "assets": [
         {
           "id": 911292244,
@@ -490,14 +609,14 @@
           "id": 911292233,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.7.0",
-          "downloads": 13,
+          "downloads": 15,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.7.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 911292240,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.7.0",
-          "downloads": 9,
+          "downloads": 10,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.7.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
@@ -511,28 +630,28 @@
           "id": 880869913,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.6.0",
-          "downloads": 13,
+          "downloads": 14,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.6.0/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 880869902,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.6.0",
-          "downloads": 4,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.6.0/Browser-Cookie-Bridge-x64.dmg"
         },
         {
           "id": 567067483,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.10",
-          "downloads": 131,
+          "downloads": 132,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
           "id": 567067480,
           "name": "Browser-Cookie-Bridge-x64.dmg",
           "tag": "v1.5.10",
-          "downloads": 25,
+          "downloads": 26,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.10/Browser-Cookie-Bridge-x64.dmg"
         },
         {
@@ -546,7 +665,7 @@
           "id": 566880099,
           "name": "Browser-Cookie-Bridge-arm64.dmg",
           "tag": "v1.5.6",
-          "downloads": 8,
+          "downloads": 9,
           "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v1.5.6/Browser-Cookie-Bridge-arm64.dmg"
         },
         {
@@ -923,7 +1042,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/browser-cookie-bridge/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "583a568a4afb53bb6a9b566f14c0736f8075ecd47ba94ea1ea5dee21c6b9c7ed",
       "npm_as_of": "2026-12-25",
       "homebrew": {
@@ -931,10 +1050,10 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 5176,
+      "display_total": 5184,
       "badge": "5K+",
       "breakdown": {
-        "github_release_downloads": 487,
+        "github_release_downloads": 495,
         "npm_downloads": 4689
       }
     },
@@ -1154,7 +1273,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/hash-harbor/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "d43a99f8690a375d31d7d9dc5ba11587b3e1a17f31f03ad7721ec1a4d1821d59",
       "npm_as_of": "2026-12-25",
       "display_total": 1009,
@@ -1165,13 +1284,13 @@
       }
     },
     "releases:apoorvdarshan/TetherShot": {
-      "count": 356,
+      "count": 357,
       "assets": [
         {
           "id": 912011870,
           "name": "TetherShot-1.0.24-universal.dmg",
           "tag": "v1.0.24",
-          "downloads": 21,
+          "downloads": 22,
           "url": "https://github.com/apoorvdarshan/TetherShot/releases/download/v1.0.24/TetherShot-1.0.24-universal.dmg"
         },
         {
@@ -1303,7 +1422,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/TetherShot/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "73602770a1effa88601d597595f91e966db53bd78de8870350a059a10c6c53eb",
       "npm_as_of": "2026-12-25",
       "homebrew": {
@@ -1311,32 +1430,32 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 6338,
+      "display_total": 6339,
       "badge": "6K+",
       "breakdown": {
-        "github_release_downloads": 356,
+        "github_release_downloads": 357,
         "npm_downloads": 5982
       }
     },
     "extensions:apoorvdarshan/x-country-filter": {
-      "count": 1769,
+      "count": 1796,
       "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
       "history_start": "2026-07-05",
-      "days": 172,
+      "days": 173,
       "url": "https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "5111a493a0d319be4f721a14819e14df662a86909c893650b7589021dfe8935d",
-      "display_total": 1769,
+      "display_total": 1796,
       "badge": "1K+",
       "breakdown": {
-        "chrome_installs": 1769
+        "chrome_installs": 1796
       }
     },
     "extensions:apoorvdarshan/streaming-autopause": {
-      "count": 1615,
+      "count": 1642,
       "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
       "history_start": "2026-07-05",
-      "days": 169,
+      "days": 170,
       "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl",
       "github": {
         "count": 3,
@@ -1352,12 +1471,12 @@
         "metric": "downloads of available stable release assets",
         "url": "https://github.com/apoorvdarshan/streaming-autopause/releases"
       },
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "8095aab2e43ff7e1e4e63281d508d33232e7a8cb8465102d1d69ac815a49d8c7",
-      "display_total": 1618,
+      "display_total": 1645,
       "badge": "1K+",
       "breakdown": {
-        "chrome_installs": 1615,
+        "chrome_installs": 1642,
         "github_release_downloads": 3
       }
     },
@@ -1381,7 +1500,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/dot-bridge/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "457ede04d8ecd94655cdd978d62637005bf66bb18bd14ea02b93ea4c3538ea47",
       "npm_as_of": "2026-12-25",
       "homebrew": {
@@ -1397,20 +1516,20 @@
       }
     },
     "releases:apoorvdarshan/coincide": {
-      "count": 277,
+      "count": 288,
       "assets": [
         {
           "id": 930793154,
           "name": "Coincide-0.3.1.dmg",
           "tag": "v0.3.1",
-          "downloads": 32,
+          "downloads": 39,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.3.1/Coincide-0.3.1.dmg"
         },
         {
           "id": 930793821,
           "name": "Coincide.dmg",
           "tag": "v0.3.1",
-          "downloads": 5,
+          "downloads": 9,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.3.1/Coincide.dmg"
         },
         {
@@ -1570,7 +1689,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/coincide/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "a09b8317c572f1cf9464318ce058a04be6dfbc53cd86cb00b16a17af60cc283c",
       "npm_as_of": "2026-12-25",
       "homebrew": {
@@ -1578,10 +1697,10 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 2879,
+      "display_total": 2890,
       "badge": "2K+",
       "breakdown": {
-        "github_release_downloads": 277,
+        "github_release_downloads": 288,
         "npm_downloads": 2602
       }
     },
@@ -1612,13 +1731,13 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/verceltics/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "4fbc7046c63cdc4f340e4b46ef3e034ebc051903bc7f9f02ceb0438be03269ca",
-      "display_total": 1728,
+      "display_total": 1733,
       "badge": "1K+",
       "breakdown": {
         "github_release_downloads": 16,
-        "store_first_time_downloads": 1712
+        "store_first_time_downloads": 1717
       }
     },
     "releases:apoorvdarshan/store-release": {
@@ -1711,14 +1830,14 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/store-release/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "89a91e37a3a32a3cb4a46865017a5c635c31828149573eeb7f54a4c5e5628958",
-      "pypi_as_of": "2026-12-26",
-      "display_total": 3542,
+      "pypi_as_of": "2026-12-27",
+      "display_total": 3556,
       "badge": "3K+",
       "breakdown": {
         "github_release_downloads": 36,
-        "pypi_downloads": 3506
+        "pypi_downloads": 3520
       }
     },
     "releases:apoorvdarshan/opencode-extension": {
@@ -1776,7 +1895,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/opencode-extension/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "c1779dfacdb1763b073baa15a2d950340d069146fc994a153f60cddaecb2ab57",
       "npm_as_of": "2026-12-25",
       "display_total": 1827,
@@ -1806,7 +1925,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/opencode-fallback-chains/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "fd09533df4fea752b8525953c8a25cfe93a7009b5004e30e16251afff1669ac1",
       "npm_as_of": "2026-12-25",
       "display_total": 558,
@@ -1817,13 +1936,13 @@
       }
     },
     "releases:apoorvdarshan/macbook-24x7-agents": {
-      "count": 4,
+      "count": 5,
       "assets": [
         {
           "id": 936012362,
           "name": "macbook-24x7-agents-1.1.0.tar.gz",
           "tag": "v1.1.0",
-          "downloads": 2,
+          "downloads": 3,
           "url": "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/download/v1.1.0/macbook-24x7-agents-1.1.0.tar.gz"
         },
         {
@@ -1836,17 +1955,17 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "591b9be30f2f9863d89ffd06131ddb2131b0290d6afb9fb12319ae93c4c02dde",
       "homebrew": {
         "package": "apoorvdarshan/tap/macbook-24x7-agents",
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 4,
-      "badge": "4",
+      "display_total": 5,
+      "badge": "5",
       "breakdown": {
-        "github_release_downloads": 4
+        "github_release_downloads": 5
       }
     },
     "releases:apoorvdarshan/fud-mail": {
@@ -1862,7 +1981,7 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/fud-mail/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "af061ffdbbb10761fe4c3e7ff5abf5eb21c19332814938f4a43f17aa83372c02",
       "npm_as_of": "2026-12-25",
       "display_total": 356,
@@ -1920,19 +2039,19 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/review-desk/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "72ee28b4d8963de5798f1443e2c02c1b08b60a8b48a55c96aeef080ee2f3e545",
-      "pypi_as_of": "2026-12-26",
+      "pypi_as_of": "2026-12-27",
       "homebrew": {
         "package": "apoorvdarshan/tap/review-desk",
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 380,
-      "badge": "300+",
+      "display_total": 1037,
+      "badge": "1K+",
       "breakdown": {
         "github_release_downloads": 9,
-        "pypi_downloads": 371
+        "pypi_downloads": 1028
       }
     },
     "releases:apoorvdarshan/job-calendar": {
@@ -1983,14 +2102,14 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/job-calendar/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "d60605e5f105ec24d6746fb1a8da3f208656040989b3beea900ef2584bd506d7",
-      "pypi_as_of": "2026-12-26",
-      "display_total": 379,
-      "badge": "300+",
+      "pypi_as_of": "2026-12-27",
+      "display_total": 1065,
+      "badge": "1K+",
       "breakdown": {
         "github_release_downloads": 6,
-        "pypi_downloads": 373
+        "pypi_downloads": 1059
       }
     },
     "releases:apoorvdarshan/marketing-calendar": {
@@ -2041,14 +2160,14 @@
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/marketing-calendar/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "86888be2e57a881eca6196fd3188c912bab5d9087d06689baf5c8b75bcf2598c",
-      "pypi_as_of": "2026-12-26",
-      "display_total": 385,
-      "badge": "300+",
+      "pypi_as_of": "2026-12-27",
+      "display_total": 1048,
+      "badge": "1K+",
       "breakdown": {
         "github_release_downloads": 6,
-        "pypi_downloads": 379
+        "pypi_downloads": 1042
       }
     },
     "releases:apoorvdarshan/github-readme-contribution-merger": {
@@ -2069,7 +2188,7 @@
         "count": 63,
         "url": "https://hub.docker.com/v2/repositories/apoorvdarshan/github-contribution-merger/"
       },
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "a53337a978ea971850bebbec428bb75e6023d715b7b7caa69fb984e43f4330c1",
       "npm_as_of": "2026-12-25",
       "display_total": 409,
@@ -2081,26 +2200,40 @@
       }
     },
     "releases:apoorvdarshan/prepay-bar": {
-      "count": 0,
+      "count": 16,
       "assets": [
+        {
+          "id": 949030845,
+          "name": "Prepay-Bar-1.0.1.dmg",
+          "tag": "v1.0.1",
+          "downloads": 6,
+          "url": "https://github.com/apoorvdarshan/prepay-bar/releases/download/v1.0.1/Prepay-Bar-1.0.1.dmg"
+        },
+        {
+          "id": 949031096,
+          "name": "Prepay-Bar.dmg",
+          "tag": "v1.0.1",
+          "downloads": 3,
+          "url": "https://github.com/apoorvdarshan/prepay-bar/releases/download/v1.0.1/Prepay-Bar.dmg"
+        },
         {
           "id": 948806518,
           "name": "Prepay-Bar-1.0.0.dmg",
           "tag": "v1.0.0",
-          "downloads": 0,
+          "downloads": 5,
           "url": "https://github.com/apoorvdarshan/prepay-bar/releases/download/v1.0.0/Prepay-Bar-1.0.0.dmg"
         },
         {
           "id": 948806743,
           "name": "Prepay-Bar.dmg",
           "tag": "v1.0.0",
-          "downloads": 0,
+          "downloads": 2,
           "url": "https://github.com/apoorvdarshan/prepay-bar/releases/download/v1.0.0/Prepay-Bar.dmg"
         }
       ],
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/prepay-bar/releases",
-      "checked_on": "2026-12-26",
+      "checked_on": "2026-12-27",
       "config_sha256": "0fa5c4c39860e6d6f42728a5df6d977ab8daa6c4cc220b305a9a27349ae12f7b",
       "npm_as_of": "2026-12-25",
       "homebrew": {
@@ -2108,10 +2241,10 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 0,
-      "badge": "0",
+      "display_total": 16,
+      "badge": "10+",
       "breakdown": {
-        "github_release_downloads": 0,
+        "github_release_downloads": 16,
         "npm_downloads": 0
       }
     }
