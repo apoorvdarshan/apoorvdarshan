@@ -2,9 +2,10 @@
 
 npm + release assets count requests, not unique installs. Homebrew casks fetch
 these same release assets, so Homebrew is attribution, never an additional sum.
-Docker Hub pulls are separate files, so they are added.
+Docker Hub pulls are separate files, so they are added. Formulae in Homebrew itself
+are built and served by Homebrew, so their installs are added too.
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ from download_badges import RESUME_DOWNLOADS, badge, check, enough, hide_downloa
 
 def fetch(url, github=False, chrome=False):
     parsed = urlparse(url)
-    check(parsed.scheme == 'https' and parsed.hostname in ('api.github.com', 'chromewebstore.googleapis.com', 'hub.docker.com'), 'Unexpected distribution API URL')
+    check(parsed.scheme == 'https' and parsed.hostname in ('api.github.com', 'chromewebstore.googleapis.com', 'hub.docker.com', 'formulae.brew.sh'), 'Unexpected distribution API URL')
     headers = {'User-Agent': 'apoorvdarshan-profile-metrics', 'Accept-Language': 'en-US,en;q=0.9'}
     if chrome:
         check(url.startswith('https://chromewebstore.googleapis.com/v2/publishers/'), 'Unexpected authenticated host')
@@ -92,6 +93,35 @@ def docker_pulls(image, request=fetch):
     count = data.get('pull_count')
     check(type(count) is int and count >= 0, 'Invalid Docker pull count')
     return {'image': image, 'count': count, 'url': url}
+
+
+def homebrew_installs(item, previous, today, request=fetch):
+    """Installs of a formula in Homebrew itself, from its public opt-out analytics.
+
+    Homebrew only publishes the last 30, 90 and 365 days. In a formula's first year the
+    365-day figure is its whole life. After that, each full 30 days are added to the last
+    saved total, so no day is counted twice.
+    """
+    check(re.fullmatch('[a-z0-9][a-z0-9@+_.-]*', item['formula']), 'Invalid formula')
+    url = f'https://formulae.brew.sh/api/formula/{item["formula"]}.json'
+    data = json.loads(request(url))
+    check(data.get('name') == item['formula'] and data.get('tap') == 'homebrew/core', 'Homebrew returned a different formula')
+
+    def window(days):
+        rows = data['analytics']['install'][days].values()
+        check(all(type(n) is int and n >= 0 for n in rows), 'Invalid Homebrew install count')
+        return sum(rows)
+
+    count, counted_to = (previous['count'], previous['counted_to']) if previous else (0, item['since'])
+    now = date.fromisoformat(today)
+    if (now - date.fromisoformat(item['since'])).days < 365:
+        count, counted_to = max(count, window('365d')), today
+    else:
+        check(previous, 'The first year of Homebrew installs is missing')
+        if (now - date.fromisoformat(counted_to)).days >= 30:
+            count, counted_to = count + window('30d'), today
+    return {'formula': item['formula'], 'count': count, 'counted_to': counted_to,
+            'url': f'https://formulae.brew.sh/formula/{item["formula"]}'}
 
 
 def chrome_installs(item, publisher, today, request=fetch):
@@ -206,6 +236,8 @@ def main():
                         result = release_count(item)
                         if item.get('docker'):
                             result['docker'] = docker_pulls(item['docker'])
+                        if item.get('homebrew_core'):
+                            result['homebrew_core'] = homebrew_installs(item['homebrew_core'], (previous or {}).get('homebrew_core'), today)
                     else:
                         check(re.fullmatch('[a-z0-9-]+', item['slug']), 'Invalid store slug')
                         result = chrome_installs(item, config['chrome_publisher'], today)
@@ -246,6 +278,10 @@ def main():
                 number = result['docker']['count']
                 total += number
                 breakdown['docker_pulls'] = number
+            if item.get('homebrew_core'):
+                number = result['homebrew_core']['count']
+                total += number
+                breakdown['homebrew_installs'] = number
             if item.get('mobile'):
                 c = next(c for c in mobile_configs if c['name'] == item['name'])
                 row = ios['apps'][c['id']]
@@ -260,7 +296,7 @@ def main():
             result.update(display_total=total, badge=label, breakdown=breakdown)
             readme, resume = update_copy(readme, resume, item, label)
             saved['sources'][key] = result
-    saved['note'] = 'Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Homebrew is included only via shared GitHub assets. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted.'
+    saved['note'] = 'Download events include repeat, CI and updater requests, not unique users. PyPI totals come from pepy; GitHub wheel/sdist downloads are separate files. npm installers may fetch GitHub assets too. Tap packages are included only via shared GitHub assets; formulae in Homebrew itself add its public install analytics. Deleted releases cannot be reconstructed. Chrome installs are the store lifetime install requests from the publisher metrics API, uninstalls not subtracted.'
     for path, text in [(readme_path, readme), (resume_path, resume), (snapshot_path, json.dumps(saved, indent=2) + '\n')]:
         if not path.exists() or path.read_text() != text:
             path.parent.mkdir(parents=True, exist_ok=True)

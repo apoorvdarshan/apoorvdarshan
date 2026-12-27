@@ -111,6 +111,24 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(row['homebrew']['counted_via'], 'github_release_downloads')
 
 
+    def test_homebrew_installs_never_count_a_day_twice(self):
+        item = {'formula': 'app', 'since': '2026-01-01'}
+        def reply(month, year, tap='homebrew/core'):
+            windows = {'30d': {'app': month}, '365d': {'app': year, 'app --HEAD': 1}}
+            return lambda url: json.dumps({'name': 'app', 'tap': tap, 'analytics': {'install': windows}})
+        first = d.homebrew_installs(item, None, '2026-06-01', reply(5, 40))
+        self.assertEqual((first['count'], first['counted_to']), (41, '2026-06-01'))
+        year = d.homebrew_installs(item, first, '2026-12-31', reply(5, 99))
+        self.assertEqual(year['count'], 100)
+        early = d.homebrew_installs(item, year, '2027-01-29', reply(5, 70))
+        self.assertEqual((early['count'], early['counted_to']), (100, '2026-12-31'))
+        later = d.homebrew_installs(item, early, '2027-01-30', reply(5, 70))
+        self.assertEqual((later['count'], later['counted_to']), (105, '2027-01-30'))
+        with self.assertRaises(ValueError):
+            d.homebrew_installs(item, None, '2027-06-01', reply(5, 70))
+        with self.assertRaises(ValueError):
+            d.homebrew_installs(item, None, '2026-06-01', reply(5, 40, 'someone/tap'))
+
     def test_pypi_total_is_added_to_release_downloads(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

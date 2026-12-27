@@ -231,7 +231,16 @@ TetherShot, Browser Cookie Bridge, Coincide, Dot Bridge, DesktopWorm, Review des
 MacBook 24x7 Agents and Prepay Bar are in `apoorvdarshan/homebrew-tap`. Homebrew fetches the same GitHub release files, so those fetches are already represented
 in GitHub counts. There is no extra Homebrew total to add. Homebrew analytics
 are optional reporting over rolling windows, not a complete lifetime counter:
-https://docs.brew.sh/Analytics . Crossposter's README mentions brew, but the tap
+https://docs.brew.sh/Analytics .
+
+Fud AI is in Homebrew itself (`homebrew_core` in the config, since 2026-12-27).
+Homebrew builds and serves those files, so GitHub doesn't count them and their
+installs are added. Homebrew publishes only the last 30, 90 and 365 days: in the
+first year the 365-day figure is the lifetime total, and after that each full 30
+days are added to the saved total. People who turned Homebrew's analytics off are
+missing, so it is a low count.
+
+Crossposter's README mentions brew, but the tap
 currently has no corresponding formula; do not treat that command as proof of
 an available package or invent its usage.
 
