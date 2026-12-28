@@ -2,6 +2,7 @@
 // (React renders them at build time and is never sent to visitors); this script is
 // inlined into each one by scripts/inline-assets.mjs, so keep it small.
 import { archiveStatus, filterGroups, normalize } from './archiveSearch.js'
+import { installFollowHand } from './followHand.js'
 import { installLogoLight } from './logoLight.js'
 
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)]
@@ -175,6 +176,7 @@ export function install() {
   installLogoLight()
   whenShown(installVisitors)
   whenShown(installLiveCounts)
+  whenShown(installFollowHand)
   // iOS Safari only applies :active (the rows' pressed state) once a touch listener exists.
   document.addEventListener('touchstart', () => {}, { passive: true })
 }

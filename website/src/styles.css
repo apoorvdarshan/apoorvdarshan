@@ -68,6 +68,7 @@ ul { list-style: none; padding: 0; }
 }
 
 .intro {
+  position: relative; isolation: isolate;
   display: grid; grid-template-columns: minmax(0, 1fr) 36%; gap: 5%;
   align-items: center; padding-block: 1.5rem;
 }
@@ -75,6 +76,13 @@ ul { list-style: none; padding: 0; }
 .intro-deck { font-size: clamp(1.45rem, 2.7vw, 1.9rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
 .intro-follow { margin-top: 1.25rem; }
 .intro-follow svg { width: 1em; height: 1em; }
+/* followHand.js stretches this arm from the black hole to the button. */
+.follow-arm, .follow-hand { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+.follow-arm { width: 100%; height: 100%; overflow: visible; }
+.follow-arm path { fill: none; stroke: url(#arm); stroke-linecap: round; stroke-dasharray: 1 2; }
+.intro-copy { position: relative; z-index: 1; }
+.follow-hand { z-index: 2; }
+.follow-hand svg { position: absolute; left: -33px; top: -63px; width: 54px; height: 67px; overflow: visible; filter: drop-shadow(0 0 10px #ff8a1f73); }
 .intro-total { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem 1rem; max-width: 24rem; color: var(--secondary); font-size: .95rem; margin-top: 1.25rem; }
 .intro-total strong { display: inline-block; min-width: 4ch; color: var(--text); font: 600 1rem/1.4 var(--mono); }
 .intro-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .85rem; font-size: .95rem; }

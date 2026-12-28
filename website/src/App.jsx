@@ -350,6 +350,35 @@ for (const item of profile.connect) {
 // The main call to action links to the same X account as the Connect section.
 const X_PROFILE = profile.connect.find(({ name }) => name === 'X')
 
+// Hidden until followHand.js stretches the arm from the black hole to the follow button.
+// The arm is drawn over the photo but behind the text, and the hand's wrist sits at 0,0.
+function FollowHand() {
+  return (
+    <>
+      <svg className="follow-arm" aria-hidden="true">
+        <linearGradient id="arm" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#8f2404" stopOpacity="0" /><stop offset=".22" stopColor="#c33f08" /><stop offset="1" stopColor="#ff9d38" />
+        </linearGradient>
+        <path strokeWidth="24" opacity=".1" pathLength="1" />
+        <path strokeWidth="16" opacity=".18" pathLength="1" />
+        <path strokeWidth="9" pathLength="1" />
+      </svg>
+      <span className="follow-hand" aria-hidden="true">
+        <svg viewBox="0 0 50 62">
+          <linearGradient id="ember" x1=".35" y1="0" x2=".55" y2="1">
+            <stop stopColor="#fff1cf" /><stop offset=".45" stopColor="#ffbd63" /><stop offset="1" stopColor="#f0761b" />
+          </linearGradient>
+          <g fill="none" stroke="#1c0a03" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+            <path fill="url(#ember)" d="M15 7a4.5 4.5 0 0 1 9 0v16a4 4 0 0 1 8 1v1a4 4 0 0 1 7.5 1.5v1.2a3.6 3.6 0 0 1 6.5 2V38c0 10-6 17-15 17h-3c-6 0-9.5-3-13-8.5L5.5 34c-2.2-3.6 1.8-7.6 5.2-5.2L15 32z" />
+            <path d="M24 23v7.5M32 25v6.5M39.5 27.5v5" />
+            <rect fill="#fff1cf" x="19" y="52" width="23" height="8" rx="4" />
+          </g>
+        </svg>
+      </span>
+    </>
+  )
+}
+
 function ReadmeDetails() {
   return (
     <>
@@ -522,6 +551,7 @@ function HomePage() {
             <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer" target="_blank">CC BY 4.0</a>
           </figcaption>
         </figure>
+        <FollowHand />
       </section>
 
       <ExperienceSection />
