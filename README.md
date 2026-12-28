@@ -5,7 +5,7 @@
 <p align="center">👋 <strong>I build things people actually use: apps, tools, and open-source fixes.</strong></p>
 
 <p align="center">
-  <a href="https://x.com/apoorvdarshan"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/follow-x-dark.svg"><img src=".github/follow-x.svg" alt="Follow me on X" width="172" height="40"></picture></a>
+  <a href="https://x.com/apoorvdarshan"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/follow-x-dark.svg"><img src=".github/follow-x.svg" alt="Follow me on X" width="156" height="40"></picture></a>
 </p>
 
 <p align="center">

@@ -487,9 +487,10 @@ function HomePage() {
           <p className="intro-deck">{profile.intro.statement}</p>
           {X_PROFILE && (
             <p className="intro-follow">
-              <ExternalLink className="action-button action-button-primary" href={X_PROFILE.url}>
+              <ExternalLink className="action-button action-button-primary action-internal" href={X_PROFILE.url}>
+                Follow me on
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={X_PROFILE.icon.d} /></svg>
-                Follow me on X
+                <span className="visually-hidden">X</span>
               </ExternalLink>
             </p>
           )}
