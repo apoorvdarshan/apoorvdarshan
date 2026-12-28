@@ -1,130 +1,136 @@
 {
   "version": 1,
   "metric": "total downloads across every project",
-  "total": 61070,
-  "badge": "61K+",
+  "total": 63108,
+  "badge": "63K+",
   "projects_counted": 28,
-  "updated_on": "2026-12-27",
+  "updated_on": "2026-12-28",
   "note": "Sum of the exact download counts of every project, those too small to show a tile (below 50) included, one per project: first-time App Store and Google Play downloads, Chrome Web Store installs, and npm, PyPI, Docker Hub, GitHub release and itch.io download events. Repeat, CI and automated downloads are included, so this is not a count of unique users. The per-source snapshots in this folder have the details.",
   "projects": [
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 22812,
+      "downloads": 23513,
       "source": "GitHub release downloads + npm downloads + homebrew_installs + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6340,
+      "downloads": 6368,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 5184,
+      "downloads": 5200,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "crossposter",
       "link": "https://github.com/apoorvdarshan/crossposter",
-      "downloads": 5146,
+      "downloads": 5156,
       "source": "npm downloads"
     },
     {
       "name": "store-release",
       "link": "https://github.com/apoorvdarshan/store-release",
-      "downloads": 3556,
+      "downloads": 3587,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2891,
+      "downloads": 2916,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "opencode-extension",
       "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1827,
+      "downloads": 1851,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1796,
+      "downloads": 1823,
       "source": "Chrome Web Store installs"
     },
     {
       "name": "verceltics",
       "link": "https://github.com/apoorvdarshan/verceltics",
-      "downloads": 1733,
+      "downloads": 1736,
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
       "name": "streaming-autopause",
       "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1645,
+      "downloads": 1671,
       "source": "Chrome Web Store installs + GitHub release downloads"
     },
     {
       "name": "job-calendar",
       "link": "https://github.com/apoorvdarshan/job-calendar",
-      "downloads": 1065,
-      "source": "GitHub release downloads + PyPI downloads"
-    },
-    {
-      "name": "marketing-calendar",
-      "link": "https://github.com/apoorvdarshan/marketing-calendar",
-      "downloads": 1048,
+      "downloads": 1237,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "review-desk",
       "link": "https://github.com/apoorvdarshan/review-desk",
-      "downloads": 1037,
+      "downloads": 1229,
+      "source": "GitHub release downloads + PyPI downloads"
+    },
+    {
+      "name": "marketing-calendar",
+      "link": "https://github.com/apoorvdarshan/marketing-calendar",
+      "downloads": 1213,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "scowld",
       "link": "https://github.com/apoorvdarshan/scowld",
-      "downloads": 1025,
+      "downloads": 1032,
       "source": "App Store first-time downloads"
     },
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 1009,
+      "downloads": 1017,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 588,
+      "downloads": 594,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "prepay-bar",
+      "link": "https://github.com/apoorvdarshan/prepay-bar",
+      "downloads": 573,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 558,
+      "downloads": 562,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "Xscore",
       "link": "https://github.com/apoorvdarshan/Xscore",
-      "downloads": 554,
+      "downloads": 556,
       "source": "npm downloads"
     },
     {
       "name": "github-readme-contribution-merger",
       "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "downloads": 409,
+      "downloads": 421,
       "source": "GitHub release downloads + npm downloads + Docker Hub pulls"
     },
     {
       "name": "fud-mail",
       "link": "https://github.com/apoorvdarshan/fud-mail",
-      "downloads": 356,
+      "downloads": 374,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -136,26 +142,20 @@
     {
       "name": "pcm-notes",
       "link": "https://github.com/apoorvdarshan/pcm-notes",
-      "downloads": 143,
+      "downloads": 144,
       "source": "App Store first-time downloads"
     },
     {
       "name": "abysm",
       "link": "https://github.com/apoorvdarshan/abysm",
-      "downloads": 111,
+      "downloads": 112,
       "source": "App Store first-time downloads"
     },
     {
       "name": "Last Bus to Bellwick",
       "link": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "downloads": 32,
+      "downloads": 34,
       "source": "itch.io downloads + App Store + Google Play first-time downloads"
-    },
-    {
-      "name": "prepay-bar",
-      "link": "https://github.com/apoorvdarshan/prepay-bar",
-      "downloads": 16,
-      "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "DesktopWorm",

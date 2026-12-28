@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "61K+",
+    "totalDownloads": "63K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
     "totalSiteVisits": "19K+"
@@ -22,7 +22,7 @@
       "description": "AI calorie tracker for iOS, Android and desktop",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
-      "downloads": "22K+",
+      "downloads": "23K+",
       "metric": "downloads",
       "siteVisits": "6K+",
       "starCount": "628",
@@ -251,6 +251,8 @@
       "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
       "status": "",
       "starBadgeUrl": "",
+      "downloads": "500+",
+      "metric": "downloads",
       "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
     },
     {
@@ -853,6 +855,8 @@
           "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
           "status": "",
           "starBadgeUrl": "",
+          "downloads": "500+",
+          "metric": "downloads",
           "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
         },
         {
@@ -2257,7 +2261,7 @@
       "description": "fix: graph-level attribute masking node/edge default",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=pygraphviz/pygraphviz&v=4",
-      "starCount": "848",
+      "starCount": "849",
       "logo": "/icons/oss/pygraphviz.webp?v=308ba1a9"
     },
     {
@@ -2294,7 +2298,7 @@
       "description": "fix: make Code128 build() deterministic across repeated calls",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=WhyNotHugo/python-barcode&v=4",
-      "starCount": "655",
+      "starCount": "656",
       "logo": "/icons/oss/whynothugo.webp?v=89b32856"
     },
     {
@@ -2563,7 +2567,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=027ee687a3",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=557cf9967e",
   "uses": {
     "hardware": [
       {
@@ -3068,7 +3072,7 @@
     }
   },
   "snake": {
-    "version": "027ee687a3",
+    "version": "557cf9967e",
     "width": 880,
     "height": 176
   }
