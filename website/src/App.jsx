@@ -347,6 +347,9 @@ for (const item of profile.connect) {
   CONNECT_GROUPS.at(-1).items.push(item)
 }
 
+// The main call to action links to the same X account as the Connect section.
+const X_PROFILE = profile.connect.find(({ name }) => name === 'X')
+
 function ReadmeDetails() {
   return (
     <>
@@ -482,6 +485,14 @@ function HomePage() {
         <div className="intro-copy">
           <div className="intro-role">Agentic Engineer · Open Source</div>
           <p className="intro-deck">{profile.intro.statement}</p>
+          {X_PROFILE && (
+            <p className="intro-follow">
+              <ExternalLink className="action-button action-button-primary" href={X_PROFILE.url}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={X_PROFILE.icon.d} /></svg>
+                Follow me on X
+              </ExternalLink>
+            </p>
+          )}
           {INTRO_TOTALS.length > 0 && (
             <p className="intro-total">
               {INTRO_TOTALS.map(({ value, label }) => (

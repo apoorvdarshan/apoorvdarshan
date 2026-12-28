@@ -5,6 +5,10 @@
 <p align="center">👋 <strong>I build things people actually use: apps, tools, and open-source fixes.</strong></p>
 
 <p align="center">
+  <a href="https://x.com/apoorvdarshan"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/follow-x-dark.svg"><img src=".github/follow-x.svg" alt="Follow me on X" width="172" height="40"></picture></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-downloads.json"><img alt="Total downloads: 63K+" src="https://apoorvdarshan.com/badges/total-downloads/v2/63K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-followers.json"><img alt="Total followers: 15K+" src="https://apoorvdarshan.com/badges/total-followers/v3/15K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/total-stars.json"><img alt="Total stars: 1K+" src="https://apoorvdarshan.com/badges/total-stars/v3/1K%2B.svg"></a> <a href="https://github.com/apoorvdarshan/apoorvdarshan/blob/main/profile-automation/visitor-counts.json"><img alt="Total site visits: 19K+" src="https://apoorvdarshan.com/badges/total-site-visits/v1/19K%2B.svg"></a> <a href="https://visits.apoorvdarshan.com/github/profile-views"><img alt="GitHub profile views" src="https://visits.apoorvdarshan.com/github/profile-views.svg"></a>
 </p>
 
