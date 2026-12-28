@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 1009,
+  "total": 1010,
   "badge": "1K+",
   "repositories_counted": 98,
   "updated_on": "2026-12-28",
@@ -60,6 +60,11 @@
       "stars": 7
     },
     {
+      "name": "compilm",
+      "url": "https://github.com/apoorvdarshan/compilm",
+      "stars": 7
+    },
+    {
       "name": "headshot-tracker",
       "url": "https://github.com/apoorvdarshan/headshot-tracker",
       "stars": 7
@@ -69,11 +74,6 @@
       "url": "https://github.com/apoorvdarshan/claw-c",
       "stars": 6,
       "archived": true
-    },
-    {
-      "name": "compilm",
-      "url": "https://github.com/apoorvdarshan/compilm",
-      "stars": 6
     },
     {
       "name": "newest-youtube-search",

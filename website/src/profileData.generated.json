@@ -12,7 +12,7 @@
     "totalDownloads": "63K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
-    "totalSiteVisits": "19K+"
+    "totalSiteVisits": "20K+"
   },
   "technologies": [],
   "apps": [
@@ -113,7 +113,7 @@
     "imageSet": "/featured/compilm-featured-800.webp 800w, /featured/compilm-featured-1200.webp 1200w, /featured/compilm-featured.webp 1500w",
     "imageAlt": "Compilm: short films made entirely in code",
     "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/compilm&v=4",
-    "starCount": "6",
+    "starCount": "7",
     "logo": "/icons/projects/compilm.webp?v=87542247",
     "logoKind": "mask"
   },
@@ -1883,15 +1883,6 @@
       "logo": "/icons/oss/rmosolgo.webp?v=67e97590"
     },
     {
-      "name": "typeshed",
-      "url": "https://github.com/python/typeshed/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
-      "description": "2 merged PRs: Add functools.partial.__get__ for…; Fix frozendict constructor: drop…",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&v=4",
-      "starCount": "5.2k",
-      "logo": "/icons/oss/python.webp?v=485c6067"
-    },
-    {
       "name": "awesome-opensource-ai",
       "url": "https://github.com/tonyzedginidze/awesome-opensource-ai/pull/664",
       "description": "docs: add Scowld mobile AI companion",
@@ -1899,6 +1890,15 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tonyzedginidze/awesome-opensource-ai&v=4",
       "starCount": "5.2k",
       "logo": "/icons/oss/tonyzedginidze.webp?v=085b0ba4"
+    },
+    {
+      "name": "typeshed",
+      "url": "https://github.com/python/typeshed/pulls?q=is%3Apr%20is%3Amerged%20author%3Aapoorvdarshan",
+      "description": "2 merged PRs: Add functools.partial.__get__ for…; Fix frozendict constructor: drop…",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=python/typeshed&v=4",
+      "starCount": "5.2k",
+      "logo": "/icons/oss/python.webp?v=485c6067"
     },
     {
       "name": "akka.net",
@@ -2243,7 +2243,7 @@
       "description": "fix: FunctionMaker.create() with return type annotation",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=micheles/decorator&v=4",
-      "starCount": "905",
+      "starCount": "906",
       "logo": "/icons/oss/micheles.webp?v=6ad52f24"
     },
     {
@@ -2325,7 +2325,7 @@
       "description": "feat: better order of validation for command running",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=resend/resend-mcp&v=4",
-      "starCount": "594",
+      "starCount": "595",
       "logo": "/icons/oss/resend.webp?v=eb6e0a77",
       "logoKind": "mask"
     },
@@ -2335,7 +2335,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "584",
+      "starCount": "585",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
@@ -2567,7 +2567,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=8c21cdb54d",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=34202ce1a6",
   "uses": {
     "hardware": [
       {
@@ -3072,7 +3072,7 @@
     }
   },
   "snake": {
-    "version": "8c21cdb54d",
+    "version": "34202ce1a6",
     "width": 880,
     "height": 176
   }
