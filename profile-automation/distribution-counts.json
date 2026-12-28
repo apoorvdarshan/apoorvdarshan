@@ -2,8 +2,113 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 2855,
+      "count": 2893,
       "assets": [
+        {
+          "id": 958399244,
+          "name": "Fud-AI-linux-arm64.AppImage",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-arm64.AppImage"
+        },
+        {
+          "id": 958399245,
+          "name": "Fud-AI-linux-arm64.deb",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-arm64.deb"
+        },
+        {
+          "id": 958399246,
+          "name": "Fud-AI-linux-arm64.rpm",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-arm64.rpm"
+        },
+        {
+          "id": 958399591,
+          "name": "fud-ai-linux-arm64.tar.gz",
+          "tag": "computer-v2.4.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/fud-ai-linux-arm64.tar.gz"
+        },
+        {
+          "id": 958399240,
+          "name": "Fud-AI-linux-x64.AppImage",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-x64.AppImage"
+        },
+        {
+          "id": 958399490,
+          "name": "Fud-AI-linux-x64.deb",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-x64.deb"
+        },
+        {
+          "id": 958399526,
+          "name": "Fud-AI-linux-x64.rpm",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-x64.rpm"
+        },
+        {
+          "id": 958400070,
+          "name": "fud-ai-linux-x64.tar.gz",
+          "tag": "computer-v2.4.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/fud-ai-linux-x64.tar.gz"
+        },
+        {
+          "id": 958400238,
+          "name": "fud-ai-macos-arm64.tar.gz",
+          "tag": "computer-v2.4.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/fud-ai-macos-arm64.tar.gz"
+        },
+        {
+          "id": 958400255,
+          "name": "fud-ai-macos-x64.tar.gz",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/fud-ai-macos-x64.tar.gz"
+        },
+        {
+          "id": 958399248,
+          "name": "Fud-AI-Setup.exe",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-Setup.exe"
+        },
+        {
+          "id": 958400303,
+          "name": "fud-ai-windows-arm64.zip",
+          "tag": "computer-v2.4.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/fud-ai-windows-arm64.zip"
+        },
+        {
+          "id": 958400417,
+          "name": "fud-ai-windows-x64.zip",
+          "tag": "computer-v2.4.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/fud-ai-windows-x64.zip"
+        },
+        {
+          "id": 958399548,
+          "name": "Fud-AI.dmg",
+          "tag": "computer-v2.4.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI.dmg"
+        },
+        {
+          "id": 958031639,
+          "name": "fudai-v9.5.0.apk",
+          "tag": "android-v9.5.0",
+          "downloads": 21,
+          "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.5.0/fudai-v9.5.0.apk"
+        },
         {
           "id": 949598820,
           "name": "fud-ai-linux-arm64.tar.gz",
@@ -36,7 +141,7 @@
           "id": 949598833,
           "name": "Fud-AI-Setup.exe",
           "tag": "computer-v2.3.0",
-          "downloads": 29,
+          "downloads": 34,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/Fud-AI-Setup.exe"
         },
         {
@@ -57,7 +162,7 @@
           "id": 949598823,
           "name": "Fud-AI.dmg",
           "tag": "computer-v2.3.0",
-          "downloads": 12,
+          "downloads": 13,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.3.0/Fud-AI.dmg"
         },
         {
@@ -176,7 +281,7 @@
           "id": 949159156,
           "name": "fudai-v9.4.0.apk",
           "tag": "android-v9.4.0",
-          "downloads": 104,
+          "downloads": 105,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.4.0/fudai-v9.4.0.apk"
         },
         {
@@ -344,7 +449,7 @@
           "id": 587916243,
           "name": "fudai-v7.1.apk",
           "tag": "android-v7.1",
-          "downloads": 16,
+          "downloads": 17,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v7.1/fudai-v7.1.apk"
         },
         {
@@ -531,15 +636,23 @@
         "counted_to": "2026-12-28",
         "url": "https://formulae.brew.sh/formula/fud-ai"
       },
+      "chrome_store": {
+        "count": 0,
+        "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
+        "history_start": null,
+        "days": 0,
+        "url": "https://chromewebstore.google.com/detail/fud-ai-calorie-tracker/apoohfnngiccnjocgejnadcfabfnakna"
+      },
       "checked_on": "2026-12-28",
-      "config_sha256": "038e6e12a02bc0de3cc28c21efe7a6b8c50fab54afb9d4bc9b2bc4f7d26837e2",
+      "config_sha256": "ddb6e3b1ce9ca0260b6a6cc2bf16f339ffac2b1953d5deb68078ac998c0eca48",
       "npm_as_of": "2026-12-26",
-      "display_total": 23513,
+      "display_total": 23551,
       "badge": "23K+",
       "breakdown": {
-        "github_release_downloads": 2855,
+        "github_release_downloads": 2893,
         "npm_downloads": 1458,
         "homebrew_installs": 19,
+        "chrome_installs": 0,
         "store_first_time_downloads": 19181
       }
     },

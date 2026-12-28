@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 19829,
+  "total": 19957,
   "badge": "19K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -21,7 +21,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 6618,
+      "visitors": 6722,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -30,7 +30,7 @@
       "id": "verceltics",
       "name": "verceltics",
       "url": "https://verceltics.com",
-      "visitors": 1871,
+      "visitors": 1882,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -39,7 +39,7 @@
       "id": "coincide",
       "name": "coincide",
       "url": "https://coincide.dev",
-      "visitors": 1247,
+      "visitors": 1249,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -57,7 +57,7 @@
       "id": "compilm",
       "name": "Compilm",
       "url": "https://compilm.com",
-      "visitors": 341,
+      "visitors": 345,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -66,7 +66,7 @@
       "id": "tethershot",
       "name": "TetherShot",
       "url": "https://tethershot.apoorvdarshan.com",
-      "visitors": 250,
+      "visitors": 252,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -75,7 +75,7 @@
       "id": "scowld",
       "name": "scowld",
       "url": "https://scowld.xyz",
-      "visitors": 247,
+      "visitors": 248,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -84,7 +84,7 @@
       "id": "eclipse-toggle",
       "name": "eclipse-toggle",
       "url": "https://eclipse.apoorvdarshan.com/",
-      "visitors": 147,
+      "visitors": 149,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -102,7 +102,7 @@
       "id": "pcm-notes",
       "name": "pcm-notes",
       "url": "https://pcm-notes.apoorvdarshan.com",
-      "visitors": 108,
+      "visitors": 109,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
@@ -120,7 +120,7 @@
       "id": "last-bus-to-bellwick",
       "name": "Last Bus to Bellwick",
       "url": "https://last-bus-to-bellwick.apoorvdarshan.com",
-      "visitors": 90,
+      "visitors": 91,
       "shown": true,
       "checked_on": "2026-12-28",
       "counter": "shared counter"
