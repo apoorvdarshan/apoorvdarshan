@@ -124,11 +124,12 @@ def homebrew_installs(item, previous, today, request=fetch):
             'url': f'https://formulae.brew.sh/formula/{item["formula"]}'}
 
 
-def chrome_installs(item, publisher, today, request=fetch):
+def chrome_installs(item, publisher, today, request=fetch, new=False):
     """Lifetime Chrome Web Store installs: the sum of the store's daily install counts.
 
     The store counts every install request, including automated ones, and never
     subtracts uninstalls. This is the publisher-only figure, not the public user count.
+    An item that isn't public yet has no history: with `new` it counts as 0.
     """
     check(re.fullmatch('[a-p]{32}', item['id']), 'Invalid store ID')
     check(re.fullmatch('[0-9a-f-]{36}', publisher), 'Invalid publisher ID')
@@ -157,10 +158,10 @@ def chrome_installs(item, publisher, today, request=fetch):
             break
     else:
         raise ValueError('Chrome metrics pagination limit exceeded')
-    check(dates, 'No Chrome install history returned')
-    first = min(dates)
+    check(dates or new, 'No Chrome install history returned')
+    first = min(dates) if dates else None
     return {'count': total, 'metric': 'lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)',
-            'history_start': f'{first[0]:04d}-{first[1]:02d}-{first[2]:02d}', 'days': len(dates),
+            'history_start': f'{first[0]:04d}-{first[1]:02d}-{first[2]:02d}' if first else None, 'days': len(dates),
             'url': 'https://chromewebstore.google.com/detail/' + item['slug'] + '/' + item['id']}
 
 
@@ -238,6 +239,10 @@ def main():
                             result['docker'] = docker_pulls(item['docker'])
                         if item.get('homebrew_core'):
                             result['homebrew_core'] = homebrew_installs(item['homebrew_core'], (previous or {}).get('homebrew_core'), today)
+                        if item.get('chrome_store'):
+                            before = (previous or {}).get('chrome_store')
+                            result['chrome_store'] = chrome_installs(item['chrome_store'], config['chrome_publisher'], today,
+                                                                     new=not (before and before['count']))
                     else:
                         check(re.fullmatch('[a-z0-9-]+', item['slug']), 'Invalid store slug')
                         result = chrome_installs(item, config['chrome_publisher'], today)
@@ -282,6 +287,10 @@ def main():
                 number = result['homebrew_core']['count']
                 total += number
                 breakdown['homebrew_installs'] = number
+            if item.get('chrome_store'):
+                number = result['chrome_store']['count']
+                total += number
+                breakdown['chrome_installs'] = number
             if item.get('mobile'):
                 c = next(c for c in mobile_configs if c['name'] == item['name'])
                 row = ios['apps'][c['id']]

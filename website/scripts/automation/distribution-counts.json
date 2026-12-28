@@ -33,11 +33,15 @@
     {
       "name": "fud-ai",
       "repo": "apoorvdarshan/fud-ai",
-      "asset_pattern": "(?:.*\\.apk|fud-ai-(?:macos|linux|windows)-(?:arm64|x64)\\.(?:tar\\.gz|zip)|Fud-AI\\.dmg|Fud-AI-Setup\\.exe)$",
+      "asset_pattern": "(?:.*\\.apk|fud-ai-(?:macos|linux|windows)-(?:arm64|x64)\\.(?:tar\\.gz|zip)|Fud-AI\\.dmg|Fud-AI-Setup\\.exe|Fud-AI-linux-(?:x64|arm64)\\.(?:AppImage|deb|rpm))$",
       "npm": "fud-ai",
       "homebrew_core": {
         "formula": "fud-ai",
         "since": "2026-12-27"
+      },
+      "chrome_store": {
+        "id": "apoohfnngiccnjocgejnadcfabfnakna",
+        "slug": "fud-ai-calorie-tracker"
       },
       "mobile": true
     },

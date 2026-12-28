@@ -240,6 +240,10 @@ first year the 365-day figure is the lifetime total, and after that each full 30
 days are added to the saved total. People who turned Homebrew's analytics off are
 missing, so it is a low count.
 
+Fud AI's Chrome extension (`chrome_store` in the config) adds its lifetime Chrome Web
+Store installs to the same total. It counts as 0 until the store has published it. Its
+app for Linux (`Fud-AI-linux-*`) is counted with the other GitHub release files.
+
 Crossposter's README mentions brew, but the tap
 currently has no corresponding formula; do not treat that command as proof of
 an available package or invent its usage.

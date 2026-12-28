@@ -41,6 +41,7 @@ class DistributionTests(unittest.TestCase):
                 chrome_installs(item, publisher, '2026-12-15', lambda url, chrome: bad)
         with self.assertRaises(ValueError):
             chrome_installs({'id': 'bad', 'slug': 'app'}, publisher, '2026-12-15', fetch)
+        self.assertEqual(chrome_installs(item, publisher, '2026-12-15', lambda url, chrome: {}, new=True)['count'], 0)
 
     def test_chrome_fetch_requires_token_and_fixed_host(self):
         with patch.dict(os.environ, {}, clear=True), self.assertRaises(ValueError):
