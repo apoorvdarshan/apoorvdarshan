@@ -20,15 +20,11 @@
   ],
   "links": [
     {
-      "label": "Live demo",
-      "url": "https://spotify-clone.apoorvdarshan.com/"
-    },
-    {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/spotify-clone"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "screenshots": [
     {
       "file": "preview",
