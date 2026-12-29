@@ -7,7 +7,7 @@
     "Review the portion size and nutrients before saving an AI estimate, or enter a meal manually. The same diary tracks water, fasting, weight, body fat and workouts. The core tracker works without an account and has no ads or analytics.",
     "AI requests work on a bring-your-own-key basis: the user picks one of 16 providers, such as Gemini, OpenAI, Claude or a local Ollama server, and requests go directly from the device to that provider. Keys are stored in the iOS Keychain or in EncryptedSharedPreferences on Android. On-device options and an optional hosted Plus or Pro subscription are available for people who do not want to manage a key. The Coach chat fetches only the ranges of logged data it needs through tool calls.",
     "The iOS app is written in Swift and SwiftUI and the Android app in Kotlin and Jetpack Compose. Data is stored locally, with optional sync to Apple Health or Health Connect and an optional iCloud or Google Drive backup that is off by default. Both apps are localized into 19 languages.",
-    "For computers there is an app for Mac, Windows and Linux with its own window, and a program that opens the tracker in a browser or a terminal on macOS, Windows and Linux. Both are written in Rust. They work without a phone, or show and change the diary on one over the local network. They can use an API key, a local model, or a program the person is signed in to already, such as Claude Code or Codex. Both are also a local MCP server."
+    "For computers there is an app for Mac, Windows and Linux with its own window, and a program that opens the tracker in a browser or a terminal on macOS, Windows and Linux. Both are written in Rust. They work without a phone, or show and change the diary on one over the local network. They can use an API key, a local model, or a program the person is signed in to already, such as Claude Code or Codex. Both are also a local MCP server. A Chrome extension, built from the same Rust code as WebAssembly, keeps its own diary in the browser and works on Chromebooks."
   ],
   "features": [
     "Food logging by photo (up to 10 images at once), barcode, voice, text or manual entry, with a review step before saving",
@@ -19,7 +19,8 @@
     "Listen-only Bluetooth scale support that logs weight while the app is open",
     "Home and Lock Screen widgets, an Apple Watch app and Siri Shortcuts on iOS, Glance widgets on Android",
     "App for Mac, Windows and Linux with its own window",
-    "Web and terminal versions for macOS, Windows and Linux: npx fud-ai web or npx fud-ai tui"
+    "Web and terminal versions for macOS, Windows and Linux: npx fud-ai web or npx fud-ai tui",
+    "Chrome extension that also works on Chromebooks, Edge and Brave"
   ],
   "stack": [
     "Swift",
@@ -38,7 +39,8 @@
     "Android",
     "macOS",
     "Windows",
-    "Linux"
+    "Linux",
+    "Chrome"
   ],
   "links": [
     {
@@ -58,6 +60,10 @@
       "url": "https://www.fud-ai.app/download"
     },
     {
+      "label": "Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/apoohfnngiccnjocgejnadcfabfnakna"
+    },
+    {
       "label": "npm",
       "url": "https://www.npmjs.com/package/fud-ai"
     },
@@ -67,7 +73,7 @@
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "screenshots": [
     {
       "file": "home",
