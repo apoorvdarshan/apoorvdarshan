@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 1013,
+  "total": 1015,
   "badge": "1K+",
   "repositories_counted": 98,
   "updated_on": "2026-12-29",
@@ -10,7 +10,7 @@
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "stars": 631
+      "stars": 632
     },
     {
       "name": "verceltics",
@@ -172,6 +172,11 @@
       "stars": 2
     },
     {
+      "name": "eclipse-toggle",
+      "url": "https://github.com/apoorvdarshan/eclipse-toggle",
+      "stars": 2
+    },
+    {
       "name": "gesture-keyboard",
       "url": "https://github.com/apoorvdarshan/gesture-keyboard",
       "stars": 2
@@ -288,11 +293,6 @@
     {
       "name": "dot-bridge",
       "url": "https://github.com/apoorvdarshan/dot-bridge",
-      "stars": 1
-    },
-    {
-      "name": "eclipse-toggle",
-      "url": "https://github.com/apoorvdarshan/eclipse-toggle",
       "stars": 1
     },
     {
