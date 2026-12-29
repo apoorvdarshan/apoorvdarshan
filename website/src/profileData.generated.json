@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "63K+",
+    "totalDownloads": "64K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
     "totalSiteVisits": "20K+"
@@ -19,13 +19,13 @@
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "description": "AI calorie tracker for iOS, Android and desktop",
+      "description": "AI calorie tracker for iOS, Android, desktop and Chrome",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
-      "downloads": "23K+",
+      "downloads": "24K+",
       "metric": "downloads",
-      "siteVisits": "6K+",
-      "starCount": "629",
+      "siteVisits": "7K+",
+      "starCount": "631",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -172,7 +172,7 @@
       "description": "Connect ChatGPT dots to your Mac through MCP",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "500+",
+      "downloads": "600+",
       "metric": "downloads",
       "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
     },
@@ -251,7 +251,7 @@
       "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "500+",
+      "downloads": "600+",
       "metric": "downloads",
       "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
     },
@@ -637,20 +637,20 @@
       "logo": "/icons/projects/billionaire-smash.webp?v=2e319a0a"
     },
     {
-      "name": "how-rich-are-you",
-      "url": "https://github.com/apoorvdarshan/how-rich-are-you",
-      "description": "90s-style income rankings with meme GIF reactions",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
-    },
-    {
       "name": "daxerly",
       "url": "https://github.com/apoorvdarshan/daxerly",
       "description": "Proof of work as a priced receipt",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/daxerly.webp?v=7ec177d4"
+    },
+    {
+      "name": "how-rich-are-you",
+      "url": "https://github.com/apoorvdarshan/how-rich-are-you",
+      "description": "90s-style income rankings with meme GIF reactions",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
     },
     {
       "name": "dob-selector",
@@ -771,7 +771,7 @@
           "description": "Connect ChatGPT dots to your Mac through MCP",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "500+",
+          "downloads": "600+",
           "metric": "downloads",
           "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
         },
@@ -855,7 +855,7 @@
           "description": "Gemini API credit in the Mac menu bar, with an alert before it runs out",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "500+",
+          "downloads": "600+",
           "metric": "downloads",
           "logo": "/icons/projects/prepay-bar.webp?v=03d72114"
         },
@@ -1256,20 +1256,20 @@
           "logo": "/icons/projects/billionaire-smash.webp?v=2e319a0a"
         },
         {
-          "name": "how-rich-are-you",
-          "url": "https://github.com/apoorvdarshan/how-rich-are-you",
-          "description": "90s-style income rankings with meme GIF reactions",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
-        },
-        {
           "name": "daxerly",
           "url": "https://github.com/apoorvdarshan/daxerly",
           "description": "Proof of work as a priced receipt",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/daxerly.webp?v=7ec177d4"
+        },
+        {
+          "name": "how-rich-are-you",
+          "url": "https://github.com/apoorvdarshan/how-rich-are-you",
+          "description": "90s-style income rankings with meme GIF reactions",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/how-rich-are-you.webp?v=8d3ee071"
         },
         {
           "name": "dob-selector",
@@ -1842,7 +1842,7 @@
       "description": "8 merged PRs: Add Verceltics project; Add Fud AI project; Add Nornlore project",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=up-for-grabs/up-for-grabs.net&v=4",
-      "starCount": "6.1k",
+      "starCount": "6k",
       "logo": "/icons/oss/up-for-grabs.webp?v=4602e3fd"
     },
     {
@@ -2362,7 +2362,7 @@
       "description": "fix: redirected bank URLs reported by link checker",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=guibranco/BancosBrasileiros&v=4",
-      "starCount": "560",
+      "starCount": "559",
       "logo": "/icons/oss/guibranco.webp?v=5b44afae"
     },
     {
@@ -2567,7 +2567,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=34202ce1a6",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=8cf277cc2c",
   "uses": {
     "hardware": [
       {
@@ -3072,7 +3072,7 @@
     }
   },
   "snake": {
-    "version": "34202ce1a6",
+    "version": "8cf277cc2c",
     "width": 880,
     "height": 176
   }
