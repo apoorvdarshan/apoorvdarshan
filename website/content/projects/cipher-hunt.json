@@ -6,7 +6,9 @@
   "listing": "Historical correspondence research using the DECODE archive",
   "summary": [
     "Many letters in European archives survive as pages of unfamiliar symbols. Cipher Hunt brings together work on these historical documents and early modern letter writing.",
-    "The collection is a research project in progress. Its presence here does not imply that any particular manuscript has been deciphered."
+    "The first published result is a letter written wholly in cipher. On 24 April 1522 Juan Manuel, the ambassador in Rome, wrote to Charles V about the siege of Pavia and the wavering of Florence and Siena, and warned him not to trust to luck. The working paper gives the transcription, the key with its sources, a reading in Spanish and an English translation.",
+    "The code was already known from other letters, and a decipherment made in 1522 may still exist in the archive, so the paper does not claim to be the first. Of the 936 signs that carry text, 926 take a value from a source outside the letter, 7 are read from context and 3 are still open. AI agents did most of the work, and no independent palaeographer has checked it. The manuscript belongs to the Real Academia de la Historia in Madrid, whose Library gave permission to publish the transcriptions.",
+    "The rest of the collection is research in progress. Its presence here does not imply that any other manuscript has been deciphered."
   ],
   "stack": [
     "Rust",
@@ -14,9 +16,13 @@
   ],
   "links": [
     {
+      "label": "Paper on Zenodo",
+      "url": "https://doi.org/10.5281/zenodo.25760361"
+    },
+    {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/cipher-hunt"
     }
   ],
-  "updated": "2026-12-21"
+  "updated": "2026-12-29"
 }
