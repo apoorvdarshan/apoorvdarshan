@@ -189,7 +189,7 @@
     {
       "name": "macbook-24x7-agents",
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
-      "description": "Mac app that keeps agents running with the lid closed or the screen black",
+      "description": "Mac app that keeps AI agents running with the lid closed",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/macbook-24x7-agents.webp?v=5b11a593"
@@ -788,7 +788,7 @@
         {
           "name": "macbook-24x7-agents",
           "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
-          "description": "Mac app that keeps agents running with the lid closed or the screen black",
+          "description": "Mac app that keeps AI agents running with the lid closed",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/macbook-24x7-agents.webp?v=5b11a593"

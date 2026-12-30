@@ -2,17 +2,15 @@
   "slug": "macbook-24x7-agents",
   "name": "macbook-24x7-agents",
   "title": "Mac24x7: MacBook 24x7 AI Agents",
-  "tagline": "A Mac app and command that keep AI agents running with the lid closed, or with everything black after a tap of the power button.",
+  "tagline": "A Mac app and command that keep AI agents running with the lid closed and the display off.",
   "summary": [
-    "Closing the lid can interrupt a long Claude Code or Codex task, an SSH session or a background job. Mac24x7 keeps the Mac running with the lid closed and the display off. With the lid open, a tap of the power button turns the screens and the keyboard light off and mutes the sound, and another tap brings everything back as it was. The app has a switch for each option, and the mac24x7 command does the same from Terminal or over SSH.",
+    "Closing the lid can interrupt a long Claude Code or Codex task, an SSH session or a background job. Mac24x7 keeps the Mac running with the lid closed and the display off. The app has a switch for each option, and the mac24x7 command does the same from Terminal or over SSH.",
     "For the lid, it uses pmset to turn off idle sleep and set disablesleep, which stops the lid from sleeping the system. With that set, macOS leaves the screen on inside the closed lid, so a small Swift program turns it off instead. macOS tells it when the lid closes, and it also checks the lid sensor every 2 seconds in case a report is missed. A LaunchAgent keeps it running and starts it at login.",
-    "Going black doesn't put the displays to sleep. They are set to show black and the backlight is turned down, so agents that take screenshots still see the real desktop. An optional setting ignores the keyboard, mouse and trackpad meanwhile, while clicks and typing from agents still get through. The original levels are saved first, so they return even after a crash. There are caveats: keep the Mac plugged in, give it airflow, and note that manual sleep stops working while the lid option is active."
+    "It can also mute the sound while the lid is closed, and turn a display off again when a call, the charger or an app wakes it. There are caveats: keep the Mac plugged in, give it airflow, and note that manual sleep stops working while it is on."
   ],
   "features": [
     "Signed and notarized Mac app, or only the command through Homebrew",
     "Lid-closed operation through pmset disablesleep, with the display off",
-    "Everything black with a tap of the power button or Control-Option-Command-B",
-    "Optional blocking of typing and clicks while black, except from agents",
     "Optional mode that turns displays off again when a call, charger or app wakes them",
     "Optional muting while the lid is closed, with the previous mute state restored on open",
     "Optional menu bar icon with on and off switches",
@@ -56,7 +54,7 @@
       "file": "app",
       "caption": "The Mac24x7 window, with a switch for each option",
       "width": 920,
-      "height": 1150
+      "height": 758
     }
   ]
 }
