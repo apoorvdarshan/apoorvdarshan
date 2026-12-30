@@ -2,6 +2,7 @@
   "slug": "x-country-filter",
   "name": "x-country-filter",
   "title": "Country Filter for X",
+  "metaTitle": "Country Filter for X (Twitter): Hide Posts by Country",
   "tagline": "Chrome extension that hides posts from countries or regions you pick in X's recommended Home feeds.",
   "summary": [
     "Filtering applies to For You and selected topic tabs on x.com and X Pro. Following, notifications, open conversations, profiles and search results stay untouched. The catalogue covers 249 countries and areas across 10 regions.",
@@ -43,5 +44,5 @@
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2026-12-30"
 }

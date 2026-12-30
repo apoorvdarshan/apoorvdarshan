@@ -68,6 +68,9 @@ function clip(text, max) {
   return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 30)).replace(/[\s,;:.]+$/, '')}…`
 }
 
+// Search results cut titles off at about 60 characters, so the name is only added where it fits.
+const ownTitle = (title) => (title.length <= 43 ? `${title} — Apoorv Darshan` : title)
+
 // iOS and macOS keep their lower-case first letter at the start of a label.
 const sentenceCase = (text) => (/^(iOS|macOS)\b/.test(text) ? text : `${text.charAt(0).toUpperCase()}${text.slice(1)}`)
 // "an SEO developer", "an MCP server developer": a spelled-out acronym takes
@@ -350,7 +353,7 @@ function buildProjectPages(content, pages) {
     const kind = page.preprint ? 'Research' : item.category?.title.replace(/\b(app|game|extension|experiment)s$/i, '$1') ?? 'Project'
     pages.push({
       path: page.path,
-      title: `${page.title} — ${clip(`${kind} by Apoorv Darshan`, 60)}`,
+      title: page.metaTitle ?? `${page.title} — ${clip(`${kind} by Apoorv Darshan`, 60)}`,
       description: clip(page.tagline, 158),
       html,
       lastmod: isoDate(page.updated) || CONTENT_UPDATED,
@@ -433,7 +436,7 @@ function buildOpenSourcePages(content, pages) {
 
     pages.push({
       path: page.path,
-      title: `${clip(page.title, 70)} — Apoorv Darshan`,
+      title: ownTitle(clip(page.title, 70)),
       description: clip(`${page.tagline ?? ''} ${strings(page.problem)[0] ?? ''}`, 158),
       html: [
         crumbs(trail),

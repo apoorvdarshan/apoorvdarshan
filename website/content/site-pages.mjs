@@ -7,7 +7,7 @@
 
 export const CONTENT_UPDATED = '2026-12-07'
 // Last change to the hire, services, about and contact pages in this file.
-export const SITE_PAGES_UPDATED = '2026-12-24'
+export const SITE_PAGES_UPDATED = '2026-12-30'
 
 export const CONTACT = {
   email: 'apoorv@fud-ai.app',
@@ -246,6 +246,28 @@ export const HIRE_PAGES = [
       'Saves, localisation and releases on the stores and itch.io',
     ],
     proof: ['Last Bus to Bellwick', 'abysm', 'zombie-game'],
+  },
+  {
+    slug: 'spritekit-developer',
+    title: 'SpriteKit developer',
+    metaTitle: 'Hire a SpriteKit Developer for Your iPhone or iPad Game',
+    description: 'Hire Apoorv Darshan, a SpriteKit developer with a game on the App Store, to build, finish or fix a 2D iPhone and iPad game in Swift. Remote, contract work.',
+    lede: 'I build 2D games for iPhone and iPad in Swift and SpriteKit, and take them all the way to the App Store.',
+    paragraphs: [
+      'ABYSM is my SpriteKit game: a pixel-art dive from the surface to the Challenger Deep, past 75 real sea creatures at their true depths. It is on the App Store, and its full source code is on GitHub, so you can read how I write SpriteKit before you hire me.',
+      'Its textures and depth gradients are generated in code instead of shipping as large image files. Light and water use custom shaders, bubbles and particles use emitters, and the ambient sound is mixed by depth with AVFoundation. It plays with an on-screen joystick or a game controller, with haptics, in 16 languages.',
+      'The parts around the game are done too: a one-time in-app purchase through RevenueCat, saved progress, unit and UI tests, and releases built and uploaded from GitHub Actions. If SpriteKit is not the right fit, for example because you also need Android or 3D, I will say so; I have shipped a game in Godot as well.',
+    ],
+    services: [
+      'New 2D games for iPhone and iPad in Swift and SpriteKit',
+      'Finishing or fixing an existing SpriteKit game',
+      'Scenes, cameras, particles, shaders and procedural textures',
+      'Touch controls, game controller support and haptics',
+      'In-app purchases, saves and localisation',
+      'Tests, TestFlight builds and the App Store release',
+    ],
+    proof: ['abysm', 'Last Bus to Bellwick', 'store-release'],
+    packages: ['store-releases'],
   },
   {
     slug: 'mobile-release-engineer',
