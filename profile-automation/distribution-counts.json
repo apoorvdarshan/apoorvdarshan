@@ -2,7 +2,7 @@
   "version": 1,
   "sources": {
     "releases:apoorvdarshan/fud-ai": {
-      "count": 3150,
+      "count": 3184,
       "assets": [
         {
           "id": 958399244,
@@ -43,7 +43,7 @@
           "id": 958399490,
           "name": "Fud-AI-linux-x64.deb",
           "tag": "computer-v2.4.0",
-          "downloads": 9,
+          "downloads": 10,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-linux-x64.deb"
         },
         {
@@ -78,7 +78,7 @@
           "id": 958399248,
           "name": "Fud-AI-Setup.exe",
           "tag": "computer-v2.4.0",
-          "downloads": 32,
+          "downloads": 40,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI-Setup.exe"
         },
         {
@@ -99,14 +99,14 @@
           "id": 958399548,
           "name": "Fud-AI.dmg",
           "tag": "computer-v2.4.0",
-          "downloads": 18,
+          "downloads": 24,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.4.0/Fud-AI.dmg"
         },
         {
           "id": 960063227,
           "name": "fudai-v9.6.0.apk",
           "tag": "android-v9.6.0",
-          "downloads": 84,
+          "downloads": 103,
           "url": "https://github.com/apoorvdarshan/fud-ai/releases/download/android-v9.6.0/fudai-v9.6.0.apk"
         },
         {
@@ -644,22 +644,22 @@
         "url": "https://formulae.brew.sh/formula/fud-ai"
       },
       "chrome_store": {
-        "count": 0,
+        "count": 19,
         "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
-        "history_start": null,
-        "days": 0,
+        "history_start": "2026-12-29",
+        "days": 1,
         "url": "https://chromewebstore.google.com/detail/fud-ai-calorie-tracker/apoohfnngiccnjocgejnadcfabfnakna"
       },
       "checked_on": "2026-12-30",
       "config_sha256": "ddb6e3b1ce9ca0260b6a6cc2bf16f339ffac2b1953d5deb68078ac998c0eca48",
       "npm_as_of": "2026-12-28",
-      "display_total": 24752,
+      "display_total": 24805,
       "badge": "24K+",
       "breakdown": {
-        "github_release_downloads": 3150,
+        "github_release_downloads": 3184,
         "npm_downloads": 2086,
         "homebrew_installs": 29,
-        "chrome_installs": 0,
+        "chrome_installs": 19,
         "store_first_time_downloads": 19487
       }
     },
@@ -1406,13 +1406,13 @@
       }
     },
     "releases:apoorvdarshan/TetherShot": {
-      "count": 364,
+      "count": 365,
       "assets": [
         {
           "id": 912011870,
           "name": "TetherShot-1.0.24-universal.dmg",
           "tag": "v1.0.24",
-          "downloads": 29,
+          "downloads": 30,
           "url": "https://github.com/apoorvdarshan/TetherShot/releases/download/v1.0.24/TetherShot-1.0.24-universal.dmg"
         },
         {
@@ -1552,32 +1552,32 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 6444,
+      "display_total": 6445,
       "badge": "6K+",
       "breakdown": {
-        "github_release_downloads": 364,
+        "github_release_downloads": 365,
         "npm_downloads": 6080
       }
     },
     "extensions:apoorvdarshan/x-country-filter": {
-      "count": 1880,
+      "count": 1914,
       "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
       "history_start": "2026-07-05",
-      "days": 176,
+      "days": 177,
       "url": "https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa",
       "checked_on": "2026-12-30",
       "config_sha256": "5111a493a0d319be4f721a14819e14df662a86909c893650b7589021dfe8935d",
-      "display_total": 1880,
+      "display_total": 1914,
       "badge": "1K+",
       "breakdown": {
-        "chrome_installs": 1880
+        "chrome_installs": 1914
       }
     },
     "extensions:apoorvdarshan/streaming-autopause": {
-      "count": 1719,
+      "count": 1746,
       "metric": "lifetime Chrome Web Store installs (store install requests, uninstalls not subtracted)",
       "history_start": "2026-07-05",
-      "days": 173,
+      "days": 174,
       "url": "https://chromewebstore.google.com/detail/streaming-auto-pauseresum/nafnjeielmlkeinkmbfppfecpfebgcbl",
       "github": {
         "count": 3,
@@ -1595,10 +1595,10 @@
       },
       "checked_on": "2026-12-30",
       "config_sha256": "8095aab2e43ff7e1e4e63281d508d33232e7a8cb8465102d1d69ac815a49d8c7",
-      "display_total": 1722,
+      "display_total": 1749,
       "badge": "1K+",
       "breakdown": {
-        "chrome_installs": 1719,
+        "chrome_installs": 1746,
         "github_release_downloads": 3
       }
     },
@@ -1638,20 +1638,20 @@
       }
     },
     "releases:apoorvdarshan/coincide": {
-      "count": 303,
+      "count": 306,
       "assets": [
         {
           "id": 930793154,
           "name": "Coincide-0.3.1.dmg",
           "tag": "v0.3.1",
-          "downloads": 51,
+          "downloads": 52,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.3.1/Coincide-0.3.1.dmg"
         },
         {
           "id": 930793821,
           "name": "Coincide.dmg",
           "tag": "v0.3.1",
-          "downloads": 12,
+          "downloads": 14,
           "url": "https://github.com/apoorvdarshan/coincide/releases/download/v0.3.1/Coincide.dmg"
         },
         {
@@ -1819,10 +1819,10 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 2951,
+      "display_total": 2954,
       "badge": "2K+",
       "breakdown": {
-        "github_release_downloads": 303,
+        "github_release_downloads": 306,
         "npm_downloads": 2648
       }
     },
@@ -1963,13 +1963,13 @@
       }
     },
     "releases:apoorvdarshan/opencode-extension": {
-      "count": 22,
+      "count": 23,
       "assets": [
         {
           "id": 900863587,
           "name": "apoorvdarshan-opencode-extension-2.0.0.tgz",
           "tag": "v2.0.0",
-          "downloads": 6,
+          "downloads": 7,
           "url": "https://github.com/apoorvdarshan/opencode-extension/releases/download/v2.0.0/apoorvdarshan-opencode-extension-2.0.0.tgz"
         },
         {
@@ -2020,10 +2020,10 @@
       "checked_on": "2026-12-30",
       "config_sha256": "c1779dfacdb1763b073baa15a2d950340d069146fc994a153f60cddaecb2ab57",
       "npm_as_of": "2026-12-28",
-      "display_total": 1906,
+      "display_total": 1907,
       "badge": "1K+",
       "breakdown": {
-        "github_release_downloads": 22,
+        "github_release_downloads": 23,
         "npm_downloads": 1884
       }
     },
@@ -2061,6 +2061,20 @@
       "count": 8,
       "assets": [
         {
+          "id": 974216316,
+          "name": "Mac24x7.dmg",
+          "tag": "v1.2.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/download/v1.2.0/Mac24x7.dmg"
+        },
+        {
+          "id": 974216310,
+          "name": "macbook-24x7-agents-1.2.0.tar.gz",
+          "tag": "v1.2.0",
+          "downloads": 0,
+          "url": "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/download/v1.2.0/macbook-24x7-agents-1.2.0.tar.gz"
+        },
+        {
           "id": 958057391,
           "name": "macbook-24x7-agents-1.1.1.tar.gz",
           "tag": "v1.1.1",
@@ -2085,7 +2099,7 @@
       "metric": "downloads of available stable release assets",
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents/releases",
       "checked_on": "2026-12-30",
-      "config_sha256": "591b9be30f2f9863d89ffd06131ddb2131b0290d6afb9fb12319ae93c4c02dde",
+      "config_sha256": "bee066f474fbbc88da5410790aeebf99e1a4d65f9da2761c192f77d86401c684",
       "homebrew": {
         "package": "apoorvdarshan/tap/macbook-24x7-agents",
         "counted_via": "github_release_downloads",
@@ -2121,8 +2135,36 @@
       }
     },
     "releases:apoorvdarshan/review-desk": {
-      "count": 9,
+      "count": 13,
       "assets": [
+        {
+          "id": 973775206,
+          "name": "review_desk-1.0.4-py3-none-any.whl",
+          "tag": "v1.0.4",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/review-desk/releases/download/v1.0.4/review_desk-1.0.4-py3-none-any.whl"
+        },
+        {
+          "id": 973775208,
+          "name": "review_desk-1.0.4.tar.gz",
+          "tag": "v1.0.4",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/review-desk/releases/download/v1.0.4/review_desk-1.0.4.tar.gz"
+        },
+        {
+          "id": 973705890,
+          "name": "review_desk-1.0.3-py3-none-any.whl",
+          "tag": "v1.0.3",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/review-desk/releases/download/v1.0.3/review_desk-1.0.3-py3-none-any.whl"
+        },
+        {
+          "id": 973705889,
+          "name": "review_desk-1.0.3.tar.gz",
+          "tag": "v1.0.3",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/review-desk/releases/download/v1.0.3/review_desk-1.0.3.tar.gz"
+        },
         {
           "id": 943107548,
           "name": "review_desk-1.0.2-py3-none-any.whl",
@@ -2176,16 +2218,30 @@
         "counted_via": "github_release_downloads",
         "note": "Homebrew fetches the same GitHub assets; never add Homebrew installs again."
       },
-      "display_total": 1304,
+      "display_total": 1308,
       "badge": "1K+",
       "breakdown": {
-        "github_release_downloads": 9,
+        "github_release_downloads": 13,
         "pypi_downloads": 1295
       }
     },
     "releases:apoorvdarshan/job-calendar": {
-      "count": 6,
+      "count": 8,
       "assets": [
+        {
+          "id": 973907868,
+          "name": "job_calendar-1.1.0-py3-none-any.whl",
+          "tag": "v1.1.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/job-calendar/releases/download/v1.1.0/job_calendar-1.1.0-py3-none-any.whl"
+        },
+        {
+          "id": 973907870,
+          "name": "job_calendar-1.1.0.tar.gz",
+          "tag": "v1.1.0",
+          "downloads": 1,
+          "url": "https://github.com/apoorvdarshan/job-calendar/releases/download/v1.1.0/job_calendar-1.1.0.tar.gz"
+        },
         {
           "id": 943104473,
           "name": "job_calendar-1.0.2-py3-none-any.whl",
@@ -2234,10 +2290,10 @@
       "checked_on": "2026-12-30",
       "config_sha256": "d60605e5f105ec24d6746fb1a8da3f208656040989b3beea900ef2584bd506d7",
       "pypi_as_of": "2026-12-30",
-      "display_total": 1338,
+      "display_total": 1340,
       "badge": "1K+",
       "breakdown": {
-        "github_release_downloads": 6,
+        "github_release_downloads": 8,
         "pypi_downloads": 1332
       }
     },
@@ -2314,18 +2370,18 @@
       "url": "https://github.com/apoorvdarshan/github-readme-contribution-merger/releases",
       "docker": {
         "image": "apoorvdarshan/github-contribution-merger",
-        "count": 63,
+        "count": 67,
         "url": "https://hub.docker.com/v2/repositories/apoorvdarshan/github-contribution-merger/"
       },
       "checked_on": "2026-12-30",
       "config_sha256": "a53337a978ea971850bebbec428bb75e6023d715b7b7caa69fb984e43f4330c1",
       "npm_as_of": "2026-12-28",
-      "display_total": 439,
+      "display_total": 443,
       "badge": "400+",
       "breakdown": {
         "github_release_downloads": 1,
         "npm_downloads": 375,
-        "docker_pulls": 63
+        "docker_pulls": 67
       }
     },
     "releases:apoorvdarshan/prepay-bar": {

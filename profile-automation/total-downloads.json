@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project",
-  "total": 65215,
+  "total": 65344,
   "badge": "65K+",
   "projects_counted": 28,
   "updated_on": "2026-12-30",
@@ -10,13 +10,13 @@
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 24752,
+      "downloads": 24805,
       "source": "GitHub release downloads + npm downloads + homebrew_installs + Chrome Web Store installs + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6444,
+      "downloads": 6445,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -40,20 +40,26 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2951,
-      "source": "GitHub release downloads + npm downloads"
-    },
-    {
-      "name": "opencode-extension",
-      "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1906,
+      "downloads": 2954,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "x-country-filter",
       "link": "https://github.com/apoorvdarshan/x-country-filter",
-      "downloads": 1880,
+      "downloads": 1914,
       "source": "Chrome Web Store installs"
+    },
+    {
+      "name": "opencode-extension",
+      "link": "https://github.com/apoorvdarshan/opencode-extension",
+      "downloads": 1907,
+      "source": "GitHub release downloads + npm downloads"
+    },
+    {
+      "name": "streaming-autopause",
+      "link": "https://github.com/apoorvdarshan/streaming-autopause",
+      "downloads": 1749,
+      "source": "Chrome Web Store installs + GitHub release downloads"
     },
     {
       "name": "verceltics",
@@ -62,21 +68,15 @@
       "source": "GitHub release downloads + App Store + Google Play first-time downloads"
     },
     {
-      "name": "streaming-autopause",
-      "link": "https://github.com/apoorvdarshan/streaming-autopause",
-      "downloads": 1722,
-      "source": "Chrome Web Store installs + GitHub release downloads"
-    },
-    {
       "name": "job-calendar",
       "link": "https://github.com/apoorvdarshan/job-calendar",
-      "downloads": 1338,
+      "downloads": 1340,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
       "name": "review-desk",
       "link": "https://github.com/apoorvdarshan/review-desk",
-      "downloads": 1304,
+      "downloads": 1308,
       "source": "GitHub release downloads + PyPI downloads"
     },
     {
@@ -124,7 +124,7 @@
     {
       "name": "github-readme-contribution-merger",
       "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "downloads": 439,
+      "downloads": 443,
       "source": "GitHub release downloads + npm downloads + Docker Hub pulls"
     },
     {

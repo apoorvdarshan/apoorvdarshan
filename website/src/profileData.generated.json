@@ -12,7 +12,7 @@
     "totalDownloads": "65K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
-    "totalSiteVisits": "20K+"
+    "totalSiteVisits": "21K+"
   },
   "technologies": [],
   "apps": [
@@ -25,7 +25,7 @@
       "downloads": "24K+",
       "metric": "downloads",
       "siteVisits": "7K+",
-      "starCount": "632",
+      "starCount": "635",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -1537,7 +1537,7 @@
       "description": "fix graph reports for non-string identity values",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&v=4",
-      "starCount": "42k",
+      "starCount": "43k",
       "logo": "/icons/oss/soxoj.webp?v=6b7cfebd"
     },
     {
@@ -1910,15 +1910,6 @@
       "logo": "/icons/oss/akkadotnet.webp?v=bcaa7b8d"
     },
     {
-      "name": "python-qrcode",
-      "url": "https://github.com/lincolnloop/python-qrcode/pull/430",
-      "description": "Honor --ascii when writing to a file (#428)",
-      "status": "",
-      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lincolnloop/python-qrcode&v=4",
-      "starCount": "5k",
-      "logo": "/icons/oss/lincolnloop.webp?v=64d4c512"
-    },
-    {
       "name": "agent-client-protocol",
       "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
       "description": "add Coincide to Desktop and Web",
@@ -1927,6 +1918,15 @@
       "starCount": "5k",
       "logo": "/icons/oss/agentclientprotocol.webp?v=f8ed33f1",
       "logoKind": "mask"
+    },
+    {
+      "name": "python-qrcode",
+      "url": "https://github.com/lincolnloop/python-qrcode/pull/430",
+      "description": "Honor --ascii when writing to a file (#428)",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=lincolnloop/python-qrcode&v=4",
+      "starCount": "5k",
+      "logo": "/icons/oss/lincolnloop.webp?v=64d4c512"
     },
     {
       "name": "geopy",
@@ -2225,7 +2225,7 @@
       "description": "fix: keep template variable in HTML attribute name on one line",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=djlint/djLint&v=4",
-      "starCount": "977",
+      "starCount": "976",
       "logo": "/icons/oss/djlint.webp?v=a115f1ec"
     },
     {
@@ -2517,7 +2517,7 @@
       "description": "Add Coincide",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=PierrunoYT/awesome-ai-dev-tools&v=4",
-      "starCount": "90",
+      "starCount": "91",
       "logo": "/icons/oss/pierrunoyt.webp?v=525a0a77",
       "logoKind": "mask"
     },
@@ -2567,7 +2567,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=df619292bf",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=a9f4dac75a",
   "uses": {
     "hardware": [
       {
@@ -3063,7 +3063,7 @@
     }
   },
   "snake": {
-    "version": "df619292bf",
+    "version": "a9f4dac75a",
     "width": 880,
     "height": 176
   }
