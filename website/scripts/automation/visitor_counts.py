@@ -27,9 +27,9 @@ STALE_DAYS = 7
 SHARED = 'https://visits.apoorvdarshan.com/v1'
 HOSTS = {'visits.apoorvdarshan.com', 'bsmash.apoorvdarshan.com'}
 ID = re.compile(r'[a-z0-9-]{1,64}')
-# A project's README link: its repository, or for a closed-source project its own website on apoorvdarshan.com or its
-# Rive Realm page (The Moon Is Late). Only the website's own visits are counted, never plays on Realm.
-LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/'
+# A project's README link: its repository, or for a closed-source project its own website on apoorvdarshan.com, quit-all.com
+# or its Rive Realm page (The Moon Is Late). Only the website's own visits are counted, never plays on Realm.
+LINK = re.compile(r'https://(?:github\.com/apoorvdarshan/[A-Za-z0-9._-]{1,100}|(?:[a-z0-9-]{1,63}\.)?apoorvdarshan\.com/|quit-all\.com'
                   r'|rive\.app/realm/posts/[a-z0-9-]{1,100})')
 TILE = re.compile(r' <img alt="(?:Visitors|Site visits): [^"]*" '
                   r'src="https://apoorvdarshan\.com/badges/(?:visitors|site-visits)/v[0-9]+/[^"]*\.svg"[^>]*>')

@@ -178,6 +178,8 @@ class VisitorCountsTest(unittest.TestCase):
         self.assertIn(r'{\small 4 downloads} $|$ {\small 50+ site visits} \textnormal{ (closed source)',
                       self.resume.read_text())
         # Only Apoorv's own sites can stand in for a repository link.
+        self.assertTrue(vc.LINK.fullmatch('https://quit-all.com'))
+        self.assertFalse(vc.LINK.fullmatch('https://quit-all.com.evil.example'))
         for link in ('https://evil.example/', 'https://apoorvdarshan.com.evil.example/',
                      'http://last-bus-to-bellwick.apoorvdarshan.com/', 'https://last-bus-to-bellwick.apoorvdarshan.com/x'):
             bad = json.loads(json.dumps(config))

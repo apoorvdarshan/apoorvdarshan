@@ -6,7 +6,7 @@
   "summary": [
     "Track smoking, vaping, alcohol, porn, social media, weed, gambling, overspending or caffeine separately. Each streak counts toward the next milestone. During a craving, the SOS button fills the screen with GIFs, offline video loops and memes to interrupt the urge.",
     "The app is written in Swift and SwiftUI and keeps its data in CoreData on the device, with no backend for user data. Craving patterns are analysed on the device as hourly heatmaps and trigger summaries. GIFs come from KLIPY through a Cloudflare Worker proxy, so the API key never ships in the app, and bundled MP4 loops cover the offline case. Property-based tests check that the proxy cannot leak its key or leave the KLIPY origin.",
-    "The repository is a monorepo holding the iOS app and its marketing site, which is static HTML built from TypeScript templates and served by Cloudflare Workers. The app is sold through a paywall with a 7-day free trial, using RevenueCat and StoreKit 2. Releases are built, signed and uploaded by GitHub Actions."
+    "The marketing site is static HTML built from TypeScript templates and served by Cloudflare Workers. The app is sold through a paywall with a 7-day free trial, using RevenueCat and StoreKit 2. The source code is private."
   ],
   "features": [
     "Tracks nine habits in one app, each with its own streak",
@@ -33,10 +33,6 @@
   ],
   "links": [
     {
-      "label": "GitHub",
-      "url": "https://github.com/apoorvdarshan/quit-all"
-    },
-    {
       "label": "App Store",
       "url": "https://apps.apple.com/us/app/quit-all-break-every-habit/id6760978934"
     },
@@ -45,8 +41,7 @@
       "url": "https://quit-all.com"
     }
   ],
-  "license": "MIT",
-  "updated": "2026-12-18",
+  "updated": "2026-12-31",
   "screenshots": [
     {
       "file": "habits",
