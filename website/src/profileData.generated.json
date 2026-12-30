@@ -65,9 +65,9 @@
     },
     {
       "name": "pcm-notes",
-      "url": "https://github.com/apoorvdarshan/pcm-notes",
+      "url": "https://pcm-notes.apoorvdarshan.com/",
       "description": "Offline PCM notes for JEE Main/Advanced & NEET (iPhone/iPad)",
-      "status": "",
+      "status": "closed source",
       "starBadgeUrl": "",
       "downloads": "100+",
       "metric": "downloads",
