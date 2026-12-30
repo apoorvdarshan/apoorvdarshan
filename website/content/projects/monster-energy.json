@@ -21,15 +21,11 @@
   ],
   "links": [
     {
-      "label": "Live demo",
-      "url": "https://monster-energy.apoorvdarshan.com/"
-    },
-    {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/monster-energy"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "screenshots": [
     {
       "file": "preview",
