@@ -255,7 +255,7 @@ function contactBlock() {
   return section('Get in touch', `<ul class="bullet-list plain-list">
 <li>Email ${link(`mailto:${CONTACT.email}`, CONTACT.email)}</li>
 <li>${external(CONTACT.booking, 'Book a call')}</li>
-<li>Hire me on ${external(CONTACT.upwork, 'Upwork')} or ${external(CONTACT.contra, 'Contra')}</li>
+<li>Hire me on ${external(CONTACT.contra, 'Contra')}</li>
 <li>${link('/services', 'Fixed-price packages')}</li>
 <li>${link('/contact', 'More ways to reach me')}</li>
 </ul>`)
@@ -713,7 +713,6 @@ ${list(strings(service.includes).map(escapeHtml), 'bullet-list plain-list compac
         `Call: ${external(CONTACT.booking, 'book a time on X Calls')}`,
         `GitHub: ${external(CONTACT.github, 'github.com/apoorvdarshan')}`,
         `LinkedIn: ${external(CONTACT.linkedin, 'linkedin.com/in/apoorvdarshan')}`,
-        `Upwork: ${external(CONTACT.upwork, 'upwork.com/freelancers/apoorvdarshan')}`,
         `Contra: ${external(CONTACT.contra, 'contra.com/apoorvxi')}`,
       ])),
       section('Looking to hire?', `<p>${link('/hire', 'See what I build and the work behind it')}, or ${link('/services', 'pick a fixed-price package')}.</p>`),

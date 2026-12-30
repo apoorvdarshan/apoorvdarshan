@@ -31,7 +31,6 @@ export const SOCIAL_PROFILES = [
   'https://www.linkedin.com/in/apoorvdarshan/',
   'https://x.com/apoorvdarshan',
   'https://www.youtube.com/@apoorvdarshan',
-  'https://www.upwork.com/freelancers/apoorvdarshan',
   'https://contra.com/apoorvxi',
   'https://www.producthunt.com/@apoorvdarshan',
   'https://gitlab.com/apoorvdarshan',
