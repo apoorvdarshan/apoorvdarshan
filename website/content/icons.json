@@ -10,7 +10,7 @@
     "opencode-fallback-chains": { "symbol": "workflow", "stroke": "#3680d0" },
     "opencode-rex": { "symbol": "bell-ring", "stroke": "#bb7416" },
     "fud-mail": { "src": "repo:website/content/icon-sources/fud-mail.png", "clear": false },
-    "macbook-24x7-agents": { "symbol": "laptop-minimal", "stroke": "#33848f" },
+    "macbook-24x7-agents": { "src": "repo:website/content/icon-sources/macbook-24x7-agents.png", "clear": false },
     "linkedin-connection-sender": { "symbol": "user-round-plus", "stroke": "#3680d0" },
     "wellfound-bot": { "symbol": "briefcase-business", "stroke": "#bb7416" },
     "karasufumi": { "symbol": "send", "stroke": "#8766cf" },

@@ -1,25 +1,27 @@
 {
   "slug": "macbook-24x7-agents",
   "name": "macbook-24x7-agents",
-  "title": "MacBook 24x7 AI Agents",
-  "tagline": "Keeps a MacBook running AI agents with the lid closed and the display off, and undoes it with one command.",
+  "title": "Mac24x7: MacBook 24x7 AI Agents",
+  "tagline": "A Mac app and command that keep AI agents running with the lid closed, or with everything black after a tap of the power button.",
   "summary": [
-    "Closing the lid can interrupt a long Claude Code or Codex task, an SSH session or a background job. Install it with Homebrew, run mac24x7 on to change the sleep settings, and mac24x7 off to go back to normal sleep.",
-    "The on command uses pmset to turn off idle sleep and set disablesleep, which stops the lid from sleeping the system. With that set, macOS leaves the screen on inside the closed lid, so a small Swift program turns it off instead. macOS tells it when the lid closes, and it also checks the lid sensor every 2 seconds in case a report is missed. A LaunchAgent keeps it running and starts it at login. It uses about 16 seconds of CPU time a day, measured on an M4 MacBook with the lid open.",
-    "Two optional flags extend the watcher. One re-blanks external displays after keyboard or mouse input while the lid is closed. The other mutes output audio while closed and restores the previous mute state on opening. There are caveats: keep the Mac plugged in, give it airflow, and note that manual sleep stops working while the setting is active."
+    "Closing the lid can interrupt a long Claude Code or Codex task, an SSH session or a background job. Mac24x7 keeps the Mac running with the lid closed and the display off. With the lid open, a tap of the power button turns the screens and the keyboard light off and mutes the sound, and another tap brings everything back as it was. The app has a switch for each option, and the mac24x7 command does the same from Terminal or over SSH.",
+    "For the lid, it uses pmset to turn off idle sleep and set disablesleep, which stops the lid from sleeping the system. With that set, macOS leaves the screen on inside the closed lid, so a small Swift program turns it off instead. macOS tells it when the lid closes, and it also checks the lid sensor every 2 seconds in case a report is missed. A LaunchAgent keeps it running and starts it at login.",
+    "Going black doesn't put the displays to sleep. They are set to show black and the backlight is turned down, so agents that take screenshots still see the real desktop. An optional setting ignores the keyboard, mouse and trackpad meanwhile, while clicks and typing from agents still get through. The original levels are saved first, so they return even after a crash. There are caveats: keep the Mac plugged in, give it airflow, and note that manual sleep stops working while the lid option is active."
   ],
   "features": [
-    "Homebrew install, with one command to turn it on, off or check its status",
-    "Lid-closed operation through pmset disablesleep",
-    "Display turns off when macOS reports the lid closing, with a 2-second check as backup",
-    "Optional mode that keeps external displays off after keyboard or mouse input",
+    "Signed and notarized Mac app, or only the command through Homebrew",
+    "Lid-closed operation through pmset disablesleep, with the display off",
+    "Everything black with a tap of the power button or Control-Option-Command-B",
+    "Optional blocking of typing and clicks while black, except from agents",
+    "Optional mode that turns displays off again when a call, charger or app wakes them",
     "Optional muting while the lid is closed, with the previous mute state restored on open",
-    "mac24x7 off returns macOS to normal sleep and removes the watcher",
-    "Built for Apple Silicon and Intel, macOS 11 or newer",
-    "Tests that run the command against mocked macOS commands and the watcher against a pretend Mac"
+    "Optional menu bar icon with on and off switches",
+    "Turning it off returns macOS to normal sleep and removes the watcher"
   ],
   "stack": [
     "Swift",
+    "SwiftUI",
+    "AppKit",
     "Shell",
     "IOKit",
     "CoreAudio",
@@ -35,10 +37,26 @@
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents"
     },
     {
+      "label": "Website",
+      "url": "https://mac24x7.apoorvdarshan.com"
+    },
+    {
+      "label": "Download",
+      "url": "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/latest"
+    },
+    {
       "label": "Homebrew",
       "url": "https://github.com/apoorvdarshan/homebrew-tap"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-24"
+  "updated": "2026-12-31",
+  "screenshots": [
+    {
+      "file": "app",
+      "caption": "The Mac24x7 window, with a switch for each option",
+      "width": 920,
+      "height": 1150
+    }
+  ]
 }

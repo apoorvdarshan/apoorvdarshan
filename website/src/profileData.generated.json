@@ -189,10 +189,10 @@
     {
       "name": "macbook-24x7-agents",
       "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
-      "description": "Run agents with the lid closed and display off; reversible",
+      "description": "Mac app that keeps agents running with the lid closed or the screen black",
       "status": "",
       "starBadgeUrl": "",
-      "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
+      "logo": "/icons/projects/macbook-24x7-agents.webp?v=5b11a593"
     },
     {
       "name": "opencode-fallback-chains",
@@ -788,10 +788,10 @@
         {
           "name": "macbook-24x7-agents",
           "url": "https://github.com/apoorvdarshan/macbook-24x7-agents",
-          "description": "Run agents with the lid closed and display off; reversible",
+          "description": "Mac app that keeps agents running with the lid closed or the screen black",
           "status": "",
           "starBadgeUrl": "",
-          "logo": "/icons/projects/macbook-24x7-agents.webp?v=fab3c639"
+          "logo": "/icons/projects/macbook-24x7-agents.webp?v=5b11a593"
         },
         {
           "name": "opencode-fallback-chains",
