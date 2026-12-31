@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "65K+",
+    "totalDownloads": "67K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
     "totalSiteVisits": "21K+"
@@ -22,7 +22,7 @@
       "description": "AI calorie tracker for iOS, Android, desktop and Chrome",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
-      "downloads": "24K+",
+      "downloads": "25K+",
       "metric": "downloads",
       "siteVisits": "7K+",
       "starCount": "635",
@@ -85,15 +85,6 @@
       "logo": "/icons/projects/the-moon-is-late.webp?v=18c22458"
     },
     {
-      "name": "Last Bus to Bellwick",
-      "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
-      "description": "First-person horror on a night bus. Decide who gets aboard.",
-      "status": "closed source",
-      "starBadgeUrl": "",
-      "siteVisits": "90+",
-      "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
-    },
-    {
       "name": "abysm",
       "url": "https://github.com/apoorvdarshan/abysm",
       "description": "Calm pixel-art dive past 75 real sea creatures to Challenger Deep",
@@ -103,6 +94,15 @@
       "metric": "downloads",
       "siteVisits": "90+",
       "logo": "/icons/projects/abysm.webp?v=aa44e376"
+    },
+    {
+      "name": "Last Bus to Bellwick",
+      "url": "https://last-bus-to-bellwick.apoorvdarshan.com/",
+      "description": "First-person horror on a night bus. Decide who gets aboard.",
+      "status": "closed source",
+      "starBadgeUrl": "",
+      "siteVisits": "90+",
+      "logo": "/icons/projects/last-bus-to-bellwick.webp?v=7422bbb8"
     }
   ],
   "featured": {
@@ -261,7 +261,7 @@
       "description": "App Store and Play Store reviews on one local page, with AI replies",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "1K+",
+      "downloads": "2K+",
       "metric": "downloads",
       "logo": "/icons/projects/review-desk.webp?v=37681004"
     },
@@ -425,6 +425,7 @@
       "description": "AI skin map, shade try-on and PayPal checkout agent",
       "status": "",
       "starBadgeUrl": "",
+      "visitors": "50+",
       "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
     },
     {
@@ -865,7 +866,7 @@
           "description": "App Store and Play Store reviews on one local page, with AI replies",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "1K+",
+          "downloads": "2K+",
           "metric": "downloads",
           "logo": "/icons/projects/review-desk.webp?v=37681004"
         },
@@ -1034,6 +1035,7 @@
           "description": "AI skin map, shade try-on and PayPal checkout agent",
           "status": "",
           "starBadgeUrl": "",
+          "visitors": "50+",
           "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
         },
         {
@@ -2335,7 +2337,7 @@
       "description": "add Fud AI to the OpenRouter app directory",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=OpenRouterTeam/awesome-openrouter&v=4",
-      "starCount": "586",
+      "starCount": "587",
       "logo": "/icons/oss/openrouterteam.webp?v=edd3fb11"
     },
     {
@@ -2567,7 +2569,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=a9f4dac75a",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=7f5d8eb11a",
   "uses": {
     "hardware": [
       {
@@ -3063,7 +3065,7 @@
     }
   },
   "snake": {
-    "version": "a9f4dac75a",
+    "version": "7f5d8eb11a",
     "width": 880,
     "height": 176
   }

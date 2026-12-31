@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "checked_on": "2026-12-30",
+  "checked_on": "2026-12-31",
   "config_sha256": "36c01ef7aa3ae5a5a24b165cab73f5b3b5c47065796fb28252943bc5b79465ae",
   "metric": "sum of Daily User Installs in complete overview report history",
   "apps": {
     "com.apoorvdarshan.calorietracker": {
       "history_start": "2026-04-25",
-      "as_of": "2026-12-25",
-      "days": 245,
-      "user_installs": 6674,
-      "install_events": 7415,
+      "as_of": "2026-12-26",
+      "days": 246,
+      "user_installs": 6749,
+      "install_events": 7506,
       "reports": [
         {
           "object": "stats/installs/installs_com.apoorvdarshan.calorietracker_202604_overview.csv",
@@ -25,8 +25,8 @@
         },
         {
           "object": "stats/installs/installs_com.apoorvdarshan.calorietracker_202606_overview.csv",
-          "generation": "1783856792048912",
-          "md5": "Q7z6ScOeu87hK/CQLAubcQ==",
+          "generation": "1798677563902628",
+          "md5": "ENLl2+gL5h85J7Kqa0JsSg==",
           "rows": 30
         },
         {
@@ -43,8 +43,8 @@
         },
         {
           "object": "stats/installs/installs_com.apoorvdarshan.calorietracker_202609_overview.csv",
-          "generation": "1792681341632086",
-          "md5": "ecflaF/x/ex91ZD7ybLIjw==",
+          "generation": "1798664736837208",
+          "md5": "ain0n0qLds6y1XEoP+8CDg==",
           "rows": 30
         },
         {
@@ -61,39 +61,39 @@
         },
         {
           "object": "stats/installs/installs_com.apoorvdarshan.calorietracker_202612_overview.csv",
-          "generation": "1798557077983588",
-          "md5": "C5X6iidt7zRA1vYJLhSqeg==",
-          "rows": 25
+          "generation": "1798630865225831",
+          "md5": "VZmBUs5sqA8jkuYfuzL0fQ==",
+          "rows": 26
         }
       ],
       "name": "fud-ai",
-      "first_time": 6674,
+      "first_time": 6749,
       "metric_validation": "Daily User Installs summed from the first report matches Play Console Statistics > New user acquisitions > Cumulative: 2579 through 2026-10-07, checked 2026-10-11."
     },
     "com.apoorvdarshan.lastbustobellwick": {
       "history_start": "2026-12-10",
-      "as_of": "2026-12-25",
-      "days": 16,
-      "user_installs": 26,
-      "install_events": 27,
+      "as_of": "2026-12-26",
+      "days": 17,
+      "user_installs": 28,
+      "install_events": 29,
       "reports": [
         {
           "object": "stats/installs/installs_com.apoorvdarshan.lastbustobellwick_202612_overview.csv",
-          "generation": "1798557080710889",
-          "md5": "V5TVRoOHZIRy2+fQnv/m/w==",
-          "rows": 16
+          "generation": "1798630857155595",
+          "md5": "vB1TJr8g7A3hiqqtTCnWmA==",
+          "rows": 17
         }
       ],
       "name": "Last Bus to Bellwick",
-      "first_time": 26,
+      "first_time": 28,
       "metric_validation": "First Play overview report row is 2026-12-10, the first day with installs after production approval; Daily User Installs summed the same way as Fud AI. Checked 2026-12-15."
     },
     "com.apoorvdarshan.verceltics": {
       "history_start": "2026-10-09",
-      "as_of": "2026-12-25",
-      "days": 78,
-      "user_installs": 134,
-      "install_events": 149,
+      "as_of": "2026-12-26",
+      "days": 79,
+      "user_installs": 136,
+      "install_events": 152,
       "reports": [
         {
           "object": "stats/installs/installs_com.apoorvdarshan.verceltics_202610_overview.csv",
@@ -109,13 +109,13 @@
         },
         {
           "object": "stats/installs/installs_com.apoorvdarshan.verceltics_202612_overview.csv",
-          "generation": "1798557087102773",
-          "md5": "BRLrf/7/jfndxOni68/lBg==",
-          "rows": 25
+          "generation": "1798630861997443",
+          "md5": "YxaDZkzfDHGAqOS2rg4tFQ==",
+          "rows": 26
         }
       ],
       "name": "verceltics",
-      "first_time": 134,
+      "first_time": 136,
       "metric_validation": "First Play overview report row is 2026-10-09; 63 contiguous days through 2026-12-10 sum to 89 Daily User Installs (95 install events). Summed the same way as Fud AI; not cross-checked against the Play Console UI. Checked 2026-12-15."
     }
   },
