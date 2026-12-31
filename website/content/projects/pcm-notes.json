@@ -2,14 +2,14 @@
   "slug": "pcm-notes",
   "name": "pcm-notes",
   "title": "PCM Notes",
-  "tagline": "Offline handwritten Physics, Chemistry and Maths revision notes for JEE and NEET, in a native iPhone and iPad reader.",
+  "tagline": "Offline handwritten Physics, Chemistry and Maths revision notes for JEE and NEET, in native iPhone, iPad and Android apps.",
   "summary": [
     "The archive spans 91 chapters and 2,173 pages. Physics and Chemistry cover both JEE and NEET. Mathematics is organised for JEE Main and Advanced. The collection excludes Biology.",
-    "All 91 chapter PDFs are bundled with the app, so reading works without a connection. A build tool converts the tracked JPEG pages into chapter PDFs during the Xcode build, and PDFKit renders them. A shared catalog.json file drives both the app and the website, and the build rejects a catalog that differs from the source page files. Progress, layout and appearance are stored locally in UserDefaults.",
-    "The app has no account, subscription or paywall. A Support tab offers four optional tips through StoreKit and RevenueCat, which add no content or features. PCM Notes is closed source, and the handwritten notes, chapter PDFs, icon and branding are all rights reserved."
+    "All 91 chapters are bundled with the apps, so reading works without a connection. On iPhone and iPad, a build tool converts the tracked JPEG pages into chapter PDFs during the Xcode build, and PDFKit renders them. The Android app, written in Kotlin with Jetpack Compose, decodes the same page images directly. A shared catalog.json file drives both apps and the website, and the build rejects a catalog that differs from the source page files. Progress, layout and appearance stay on the device.",
+    "The apps have no account, subscription or paywall. A Support tab offers optional tips through the App Store or Google Play and RevenueCat, which add no content or features. PCM Notes is closed source, and the handwritten notes, chapter PDFs, icon and branding are all rights reserved."
   ],
   "features": [
-    "91 chapter PDFs bundled for fully offline reading",
+    "All 91 chapters bundled for fully offline reading",
     "Full-screen PDF reader that opens straight from the chapter list",
     "Per-chapter reading progress with one-tap resume",
     "Page slider, previous and next controls, pinch-to-zoom and PDF sharing",
@@ -20,6 +20,8 @@
   ],
   "stack": [
     "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "PDFKit",
     "StoreKit",
     "RevenueCat",
@@ -30,12 +32,17 @@
   "platforms": [
     "iOS",
     "iPadOS",
+    "Android",
     "Web"
   ],
   "links": [
     {
       "label": "App Store",
       "url": "https://apps.apple.com/us/app/pcm-notes-jee-neet/id6792598227"
+    },
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.apoorvdarshan.pcmnotes"
     },
     {
       "label": "Website",
