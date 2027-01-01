@@ -21,15 +21,11 @@
   ],
   "links": [
     {
-      "label": "Live demo",
-      "url": "https://toggle-button.apoorvdarshan.com/"
-    },
-    {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/toggle-button"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2027-01-02",
   "screenshots": [
     {
       "file": "preview",

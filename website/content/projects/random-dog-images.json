@@ -21,15 +21,11 @@
   ],
   "links": [
     {
-      "label": "Live demo",
-      "url": "https://random-dog-images.apoorvdarshan.com/"
-    },
-    {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/random-dog-images"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2027-01-02",
   "screenshots": [
     {
       "file": "preview",
