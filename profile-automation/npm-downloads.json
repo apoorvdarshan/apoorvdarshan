@@ -1,90 +1,90 @@
 {
   "version": 1,
   "metric": "lifetime npm package downloads",
-  "checked_on": "2026-12-31",
-  "as_of": "2026-12-29",
+  "checked_on": "2027-01-01",
+  "as_of": "2026-12-30",
   "packages": {
     "prepay-bar": {
       "name": "prepay-bar",
       "created": "2026-12-26",
-      "downloads": 660,
+      "downloads": 667,
       "badge": "600+",
       "reports": [
         {
           "start": "2026-12-26",
-          "end": "2026-12-29",
-          "downloads": 660,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-26:2026-12-29/prepay-bar"
+          "end": "2026-12-30",
+          "downloads": 667,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-26:2026-12-30/prepay-bar"
         }
       ]
     },
     "fud-ai": {
       "name": "fud-ai",
       "created": "2026-12-25",
-      "downloads": 2168,
+      "downloads": 2197,
       "badge": "2K+",
       "reports": [
         {
           "start": "2026-12-25",
-          "end": "2026-12-29",
-          "downloads": 2168,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-25:2026-12-29/fud-ai"
+          "end": "2026-12-30",
+          "downloads": 2197,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-25:2026-12-30/fud-ai"
         }
       ]
     },
     "fud-mail": {
       "name": "fud-mail",
       "created": "2026-12-24",
-      "downloads": 398,
-      "badge": "300+",
+      "downloads": 400,
+      "badge": "400+",
       "reports": [
         {
           "start": "2026-12-24",
-          "end": "2026-12-29",
-          "downloads": 398,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-24:2026-12-29/fud-mail"
+          "end": "2026-12-30",
+          "downloads": 400,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-24:2026-12-30/fud-mail"
         }
       ]
     },
     "github-contribution-merger": {
       "name": "github-readme-contribution-merger",
       "created": "2026-12-24",
-      "downloads": 381,
+      "downloads": 385,
       "badge": "300+",
       "reports": [
         {
           "start": "2026-12-24",
-          "end": "2026-12-29",
-          "downloads": 381,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-24:2026-12-29/github-contribution-merger"
+          "end": "2026-12-30",
+          "downloads": 385,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-24:2026-12-30/github-contribution-merger"
         }
       ]
     },
     "@apoorvdarshan/opencode-extension": {
       "name": "opencode-extension",
       "created": "2026-12-17",
-      "downloads": 1311,
+      "downloads": 1330,
       "badge": "1K+",
       "reports": [
         {
           "start": "2026-12-17",
-          "end": "2026-12-29",
-          "downloads": 1311,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-17:2026-12-29/@apoorvdarshan%2Fopencode-extension"
+          "end": "2026-12-30",
+          "downloads": 1330,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-17:2026-12-30/@apoorvdarshan%2Fopencode-extension"
         }
       ]
     },
     "@apoorvdarshan/opencode-image-gen": {
       "name": "opencode-extension",
       "created": "2026-12-16",
-      "downloads": 609,
+      "downloads": 613,
       "badge": "600+",
       "reports": [
         {
           "start": "2026-12-16",
-          "end": "2026-12-29",
-          "downloads": 609,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-29/@apoorvdarshan%2Fopencode-image-gen"
+          "end": "2026-12-30",
+          "downloads": 613,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-30/@apoorvdarshan%2Fopencode-image-gen"
         }
       ]
     },
@@ -96,51 +96,51 @@
       "reports": [
         {
           "start": "2026-12-16",
-          "end": "2026-12-29",
+          "end": "2026-12-30",
           "downloads": 573,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-29/@apoorvdarshan%2Fopencode-fallback-chains"
+          "url": "https://api.npmjs.org/downloads/point/2026-12-16:2026-12-30/@apoorvdarshan%2Fopencode-fallback-chains"
         }
       ]
     },
     "coincide-mail": {
       "name": "coincide",
       "created": "2026-12-05",
-      "downloads": 2662,
+      "downloads": 2672,
       "badge": "2K+",
       "reports": [
         {
           "start": "2026-12-05",
-          "end": "2026-12-29",
-          "downloads": 2662,
-          "url": "https://api.npmjs.org/downloads/point/2026-12-05:2026-12-29/coincide-mail"
+          "end": "2026-12-30",
+          "downloads": 2672,
+          "url": "https://api.npmjs.org/downloads/point/2026-12-05:2026-12-30/coincide-mail"
         }
       ]
     },
     "dot-bridge": {
       "name": "dot-bridge",
       "created": "2026-11-27",
-      "downloads": 600,
+      "downloads": 602,
       "badge": "600+",
       "reports": [
         {
           "start": "2026-11-27",
-          "end": "2026-12-29",
-          "downloads": 600,
-          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-29/dot-bridge"
+          "end": "2026-12-30",
+          "downloads": 602,
+          "url": "https://api.npmjs.org/downloads/point/2026-11-27:2026-12-30/dot-bridge"
         }
       ]
     },
     "browser-cookie-bridge": {
       "name": "browser-cookie-bridge",
       "created": "2026-08-10",
-      "downloads": 4758,
+      "downloads": 4778,
       "badge": "4K+",
       "reports": [
         {
           "start": "2026-08-10",
-          "end": "2026-12-29",
-          "downloads": 4758,
-          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-29/browser-cookie-bridge"
+          "end": "2026-12-30",
+          "downloads": 4778,
+          "url": "https://api.npmjs.org/downloads/point/2026-08-10:2026-12-30/browser-cookie-bridge"
         }
       ]
     },
@@ -152,23 +152,23 @@
       "reports": [
         {
           "start": "2026-07-26",
-          "end": "2026-12-29",
+          "end": "2026-12-30",
           "downloads": 977,
-          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-29/hash-harbor"
+          "url": "https://api.npmjs.org/downloads/point/2026-07-26:2026-12-30/hash-harbor"
         }
       ]
     },
     "tethershot": {
       "name": "TetherShot",
       "created": "2026-06-10",
-      "downloads": 6108,
+      "downloads": 6117,
       "badge": "6K+",
       "reports": [
         {
           "start": "2026-06-10",
-          "end": "2026-12-29",
-          "downloads": 6108,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-29/tethershot"
+          "end": "2026-12-30",
+          "downloads": 6117,
+          "url": "https://api.npmjs.org/downloads/point/2026-06-10:2026-12-30/tethershot"
         }
       ]
     },
@@ -180,23 +180,23 @@
       "reports": [
         {
           "start": "2026-06-05",
-          "end": "2026-12-29",
+          "end": "2026-12-30",
           "downloads": 5246,
-          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-29/@apoorvdarshan%2Fcrossposter"
+          "url": "https://api.npmjs.org/downloads/point/2026-06-05:2026-12-30/@apoorvdarshan%2Fcrossposter"
         }
       ]
     },
     "@apoorvdarshan/xscore": {
       "name": "Xscore",
       "created": "2026-03-18",
-      "downloads": 565,
+      "downloads": 568,
       "badge": "500+",
       "reports": [
         {
           "start": "2026-03-18",
-          "end": "2026-12-29",
-          "downloads": 565,
-          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-29/@apoorvdarshan%2Fxscore"
+          "end": "2026-12-30",
+          "downloads": 568,
+          "url": "https://api.npmjs.org/downloads/point/2026-03-18:2026-12-30/@apoorvdarshan%2Fxscore"
         }
       ]
     }

@@ -12,7 +12,7 @@
     "totalDownloads": "67K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
-    "totalSiteVisits": "21K+"
+    "totalSiteVisits": "22K+"
   },
   "technologies": [],
   "apps": [
@@ -24,8 +24,8 @@
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/fud-ai&v=4",
       "downloads": "25K+",
       "metric": "downloads",
-      "siteVisits": "7K+",
-      "starCount": "638",
+      "siteVisits": "8K+",
+      "starCount": "639",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -182,7 +182,7 @@
       "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
       "status": "",
       "starBadgeUrl": "",
-      "downloads": "300+",
+      "downloads": "400+",
       "metric": "downloads",
       "logo": "/icons/projects/fud-mail.webp?v=833cc79b"
     },
@@ -782,7 +782,7 @@
           "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
           "status": "",
           "starBadgeUrl": "",
-          "downloads": "300+",
+          "downloads": "400+",
           "metric": "downloads",
           "logo": "/icons/projects/fud-mail.webp?v=833cc79b"
         },
@@ -1391,7 +1391,7 @@
       "description": "fix: resource misclassification for unsorted read-only inputs",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tensorflow/tensorflow&v=4",
-      "starCount": "200k",
+      "starCount": "201k",
       "logo": "/icons/oss/tensorflow.webp?v=5d18e253"
     },
     {
@@ -1912,6 +1912,15 @@
       "logo": "/icons/oss/akkadotnet.webp?v=bcaa7b8d"
     },
     {
+      "name": "vulture",
+      "url": "https://github.com/jendrikseipp/vulture/pull/423",
+      "description": "Don't flag unreachable code containing a yield as removable (#422)",
+      "status": "",
+      "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jendrikseipp/vulture&v=4",
+      "starCount": "5.1k",
+      "logo": "https://github.com/jendrikseipp.png?size=96"
+    },
+    {
       "name": "agent-client-protocol",
       "url": "https://github.com/agentclientprotocol/agent-client-protocol/pull/2742",
       "description": "add Coincide to Desktop and Web",
@@ -2382,7 +2391,7 @@
       "description": "solve: filter even numbers from array",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
-      "starCount": "534",
+      "starCount": "535",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888"
     },
     {
@@ -2436,7 +2445,7 @@
       "description": "add comprehensive unit tests for the String class",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=aregtech/areg-sdk&v=4",
-      "starCount": "372",
+      "starCount": "371",
       "logo": "/icons/oss/aregtech.webp?v=aadd9d2d",
       "logoKind": "mask"
     },
@@ -2569,7 +2578,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=ab37b51b91",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=335dc346a8",
   "uses": {
     "hardware": [
       {
@@ -3065,7 +3074,7 @@
     }
   },
   "snake": {
-    "version": "ab37b51b91",
+    "version": "335dc346a8",
     "width": 880,
     "height": 176
   }
