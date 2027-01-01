@@ -67,7 +67,8 @@
     {
       "name": "headshot-tracker",
       "url": "https://github.com/apoorvdarshan/headshot-tracker",
-      "stars": 7
+      "stars": 7,
+      "archived": true
     },
     {
       "name": "claw-c",
@@ -89,7 +90,8 @@
     {
       "name": "zombie-game",
       "url": "https://github.com/apoorvdarshan/zombie-game",
-      "stars": 4
+      "stars": 4,
+      "archived": true
     },
     {
       "name": "delts",
@@ -111,7 +113,8 @@
     {
       "name": "peek-a-pupil",
       "url": "https://github.com/apoorvdarshan/peek-a-pupil",
-      "stars": 3
+      "stars": 3,
+      "archived": true
     },
     {
       "name": "simon-says",
@@ -175,7 +178,8 @@
     {
       "name": "drawtica",
       "url": "https://github.com/apoorvdarshan/drawtica",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "eclipse-toggle",
@@ -185,7 +189,8 @@
     {
       "name": "gesture-keyboard",
       "url": "https://github.com/apoorvdarshan/gesture-keyboard",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "healthcare-dashboard",

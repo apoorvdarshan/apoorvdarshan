@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 22371,
+  "total": 22372,
   "badge": "22K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -12,7 +12,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 8299,
+      "visitors": 8300,
       "shown": true,
       "checked_on": "2027-01-01",
       "counter": "shared counter"

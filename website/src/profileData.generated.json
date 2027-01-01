@@ -571,6 +571,14 @@
       "logo": "/icons/projects/machina-cordis.webp?v=78c4f2e3"
     },
     {
+      "name": "doodle-beats",
+      "url": "https://github.com/apoorvdarshan/doodle-beats",
+      "description": "Doodle-style web music player",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
+    },
+    {
       "name": "headshot-tracker",
       "url": "https://github.com/apoorvdarshan/headshot-tracker",
       "description": "Real-time face tracking with sci-fi HUD",
@@ -594,14 +602,6 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
-    },
-    {
-      "name": "doodle-beats",
-      "url": "https://github.com/apoorvdarshan/doodle-beats",
-      "description": "Doodle-style web music player",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
     },
     {
       "name": "drawtica",
@@ -654,14 +654,6 @@
       "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
     },
     {
-      "name": "zombie-game",
-      "url": "https://github.com/apoorvdarshan/zombie-game",
-      "description": "3D zombie survival FPS with Three.js",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
-    },
-    {
       "name": "slot-machine-date-picker",
       "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
       "description": "Slot machine date picker; intentionally bad UI",
@@ -676,6 +668,14 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/simon-says.webp?v=90bcbf8f"
+    },
+    {
+      "name": "zombie-game",
+      "url": "https://github.com/apoorvdarshan/zombie-game",
+      "description": "3D zombie survival FPS with Three.js",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
     },
     {
       "name": "spotify-clone",
@@ -1177,6 +1177,14 @@
           "logo": "/icons/projects/machina-cordis.webp?v=78c4f2e3"
         },
         {
+          "name": "doodle-beats",
+          "url": "https://github.com/apoorvdarshan/doodle-beats",
+          "description": "Doodle-style web music player",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
+        },
+        {
           "name": "headshot-tracker",
           "url": "https://github.com/apoorvdarshan/headshot-tracker",
           "description": "Real-time face tracking with sci-fi HUD",
@@ -1200,14 +1208,6 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/gesture-keyboard.webp?v=0b230d5a"
-        },
-        {
-          "name": "doodle-beats",
-          "url": "https://github.com/apoorvdarshan/doodle-beats",
-          "description": "Doodle-style web music player",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/doodle-beats.webp?v=c380837b"
         },
         {
           "name": "drawtica",
@@ -1265,14 +1265,6 @@
           "logo": "/icons/projects/dob-selector.webp?v=8f5176a1"
         },
         {
-          "name": "zombie-game",
-          "url": "https://github.com/apoorvdarshan/zombie-game",
-          "description": "3D zombie survival FPS with Three.js",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
-        },
-        {
           "name": "slot-machine-date-picker",
           "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
           "description": "Slot machine date picker; intentionally bad UI",
@@ -1287,6 +1279,14 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/simon-says.webp?v=90bcbf8f"
+        },
+        {
+          "name": "zombie-game",
+          "url": "https://github.com/apoorvdarshan/zombie-game",
+          "description": "3D zombie survival FPS with Three.js",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
         },
         {
           "name": "spotify-clone",
