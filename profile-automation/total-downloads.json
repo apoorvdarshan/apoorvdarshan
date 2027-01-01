@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "total downloads across every project",
-  "total": 67753,
+  "total": 67876,
   "badge": "67K+",
   "projects_counted": 28,
   "updated_on": "2027-01-01",
@@ -10,25 +10,25 @@
     {
       "name": "fud-ai",
       "link": "https://github.com/apoorvdarshan/fud-ai",
-      "downloads": 25438,
+      "downloads": 25474,
       "source": "GitHub release downloads + npm downloads + homebrew_installs + Chrome Web Store installs + App Store + Google Play first-time downloads"
     },
     {
       "name": "TetherShot",
       "link": "https://github.com/apoorvdarshan/TetherShot",
-      "downloads": 6484,
+      "downloads": 6486,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "browser-cookie-bridge",
       "link": "https://github.com/apoorvdarshan/browser-cookie-bridge",
-      "downloads": 5277,
+      "downloads": 5278,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "crossposter",
       "link": "https://github.com/apoorvdarshan/crossposter",
-      "downloads": 5246,
+      "downloads": 5249,
       "source": "npm downloads"
     },
     {
@@ -40,7 +40,7 @@
     {
       "name": "coincide",
       "link": "https://github.com/apoorvdarshan/coincide",
-      "downloads": 2983,
+      "downloads": 2993,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "opencode-extension",
       "link": "https://github.com/apoorvdarshan/opencode-extension",
-      "downloads": 1966,
+      "downloads": 2002,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -94,25 +94,25 @@
     {
       "name": "hash-harbor",
       "link": "https://github.com/apoorvdarshan/hash-harbor",
-      "downloads": 1030,
+      "downloads": 1031,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "prepay-bar",
       "link": "https://github.com/apoorvdarshan/prepay-bar",
-      "downloads": 683,
+      "downloads": 687,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "dot-bridge",
       "link": "https://github.com/apoorvdarshan/dot-bridge",
-      "downloads": 626,
+      "downloads": 636,
       "source": "GitHub release downloads + npm downloads"
     },
     {
       "name": "opencode-fallback-chains",
       "link": "https://github.com/apoorvdarshan/opencode-fallback-chains",
-      "downloads": 578,
+      "downloads": 586,
       "source": "GitHub release downloads + npm downloads"
     },
     {
@@ -124,13 +124,13 @@
     {
       "name": "github-readme-contribution-merger",
       "link": "https://github.com/apoorvdarshan/github-readme-contribution-merger",
-      "downloads": 453,
+      "downloads": 458,
       "source": "GitHub release downloads + npm downloads + Docker Hub pulls"
     },
     {
       "name": "fud-mail",
       "link": "https://github.com/apoorvdarshan/fud-mail",
-      "downloads": 401,
+      "downloads": 408,
       "source": "GitHub release downloads + npm downloads"
     },
     {

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "GitHub stars on Apoorv Darshan's own public repositories, forks excluded",
-  "total": 1019,
+  "total": 1022,
   "badge": "1K+",
   "repositories_counted": 96,
   "updated_on": "2027-01-01",
@@ -10,7 +10,7 @@
     {
       "name": "fud-ai",
       "url": "https://github.com/apoorvdarshan/fud-ai",
-      "stars": 639
+      "stars": 642
     },
     {
       "name": "verceltics",
@@ -378,8 +378,7 @@
     {
       "name": "opencode-rex",
       "url": "https://github.com/apoorvdarshan/opencode-rex",
-      "stars": 1,
-      "archived": true
+      "stars": 1
     },
     {
       "name": "opengraph-studio",
