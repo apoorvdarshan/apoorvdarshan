@@ -28,12 +28,8 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/drawtica"
-    },
-    {
-      "label": "Website",
-      "url": "https://drawtica.apoorvdarshan.com/"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-23"
+  "updated": "2027-01-02"
 }

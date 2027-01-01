@@ -27,12 +27,8 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/headshot-tracker"
-    },
-    {
-      "label": "Website",
-      "url": "https://headshot-tracker.apoorvdarshan.com/"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-23"
+  "updated": "2027-01-02"
 }

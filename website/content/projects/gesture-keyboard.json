@@ -29,12 +29,8 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/gesture-keyboard"
-    },
-    {
-      "label": "Website",
-      "url": "https://gesture-keyboard.apoorvdarshan.com/"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-23"
+  "updated": "2027-01-02"
 }
