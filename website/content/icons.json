@@ -143,11 +143,6 @@
     "zyro": {
       "src": "github:apoorvdarshan/zyro/favicon.png"
     },
-    "axentra-os-affiliate": {
-      "src": "https://axentraos.com/assets/axentra-Dk52gnHu.png",
-      "mono": "dark",
-      "padding": 0.06
-    },
     "resume-codes": {
       "src": "github:apoorvdarshan/resume-codes/favicon.png",
       "clear": true

@@ -459,7 +459,7 @@
     {
       "name": "zyro",
       "url": "https://github.com/apoorvdarshan/zyro",
-      "description": "AI news website (GNews.io API, 100 req/day limit)",
+      "description": "news website with live New York Times headlines",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/zyro.webp?v=c1290ed7"
@@ -479,15 +479,6 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/resume-codes.webp?v=917c776e"
-    },
-    {
-      "name": "axentra-os-affiliate",
-      "url": "https://affiliate.axentraos.com/",
-      "description": "CRM platform built during internship at XIRCLS",
-      "status": "closed source",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
-      "logoKind": "mask"
     },
     {
       "name": "crossposter",
@@ -1069,7 +1060,7 @@
         {
           "name": "zyro",
           "url": "https://github.com/apoorvdarshan/zyro",
-          "description": "AI news website (GNews.io API, 100 req/day limit)",
+          "description": "news website with live New York Times headlines",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/zyro.webp?v=c1290ed7"
@@ -1089,15 +1080,6 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/resume-codes.webp?v=917c776e"
-        },
-        {
-          "name": "axentra-os-affiliate",
-          "url": "https://affiliate.axentraos.com/",
-          "description": "CRM platform built during internship at XIRCLS",
-          "status": "closed source",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/axentra-os-affiliate.webp?v=2d5ca4b3",
-          "logoKind": "mask"
         },
         {
           "name": "crossposter",

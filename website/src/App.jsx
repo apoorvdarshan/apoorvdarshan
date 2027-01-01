@@ -43,7 +43,6 @@ const NAME_OVERRIDES = {
   'github-readme-contribution-merger': 'GitHub README Contribution Merger',
   'macbook-24x7-agents': 'MacBook 24×7 Agents',
   'linkedin-connection-sender': 'LinkedIn Connection Sender',
-  'axentra-os-affiliate': 'Axentra OS Affiliate',
   'pcm-notes': 'PCM Notes',
   Xscore: 'XScore',
   WeasyPrint: 'WeasyPrint',

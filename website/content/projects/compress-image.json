@@ -22,15 +22,11 @@
   ],
   "links": [
     {
-      "label": "Live demo",
-      "url": "https://compress-image.apoorvdarshan.com/"
-    },
-    {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/compress-image"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2027-01-02",
   "screenshots": [
     {
       "file": "preview",
