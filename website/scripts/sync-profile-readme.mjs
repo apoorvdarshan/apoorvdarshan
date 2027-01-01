@@ -18,7 +18,7 @@ const COLOR_LOGOS = {
 }
 // Square app icons and pictures use rounded corners. Standalone marks keep their full bounds.
 const APP_ICONS = {
-  OpenCode: 'opencode.png', Browse: 'browse-extension.png', Darkline: 'darkline-small.png', CodexBar: 'codexbar.png',
+  Rex: 'rex.png', OpenCode: 'opencode.png', Browse: 'browse-extension.png', Darkline: 'darkline-small.png', CodexBar: 'codexbar.png',
   Hex: 'hex.svg', TrustMRR: 'trustmrr.png',
   Contra: 'contra.png', Credly: 'credly.png',
   'daily.dev': 'daily-dev.png',
