@@ -214,6 +214,11 @@ test('every count badge the README links is one the Worker answers', async () =>
   const paths = new Set([...readme.matchAll(/https:\/\/apoorvdarshan\.com(\/badges\/[^"\s)]+)/g)].map(match => match[1]))
   assert.ok(paths.size > 10)
   for (const path of paths) {
+    // Logo badges such as rex.svg are plain files in public/badges, not counts.
+    if (/^\/badges\/[\w-]+\.svg$/.test(path)) {
+      assert.match(readFileSync(new URL(`../../public${path}`, import.meta.url), 'utf8'), /<svg/, path)
+      continue
+    }
     const response = await worker.fetch(new Request(`${origin}${path}`), noAssets)
     assert.equal(response.status, 200, path)
     assert.match(response.headers.get('Content-Type'), /^image\/svg\+xml/, path)
