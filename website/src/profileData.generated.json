@@ -457,6 +457,14 @@
       "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
     },
     {
+      "name": "resume-codes",
+      "url": "https://github.com/apoorvdarshan/resume-codes",
+      "description": "Resume builder with live preview",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
+    },
+    {
       "name": "crossposter",
       "url": "https://github.com/apoorvdarshan/crossposter",
       "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
@@ -511,14 +519,6 @@
       "starBadgeUrl": "",
       "visitors": "50+",
       "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
-    },
-    {
-      "name": "resume-codes",
-      "url": "https://github.com/apoorvdarshan/resume-codes",
-      "description": "Resume builder with live preview",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
     },
     {
       "name": "omi-leaderboard",
@@ -1058,6 +1058,14 @@
           "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
         },
         {
+          "name": "resume-codes",
+          "url": "https://github.com/apoorvdarshan/resume-codes",
+          "description": "Resume builder with live preview",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
+        },
+        {
           "name": "crossposter",
           "url": "https://github.com/apoorvdarshan/crossposter",
           "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
@@ -1112,14 +1120,6 @@
           "starBadgeUrl": "",
           "visitors": "50+",
           "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
-        },
-        {
-          "name": "resume-codes",
-          "url": "https://github.com/apoorvdarshan/resume-codes",
-          "description": "Resume builder with live preview",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
         },
         {
           "name": "omi-leaderboard",
