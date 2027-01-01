@@ -1,0 +1,16 @@
+{
+  "slug": "awesome-swiftui-vlondon",
+  "name": "awesome-swiftui",
+  "repo": "vlondon/awesome-swiftui",
+  "kind": "listing",
+  "title": "Verceltics added to awesome-swiftui",
+  "tagline": "Added Verceltics, an open-source SwiftUI app for hosting, domains, DNS and analytics, to the Open Source Apps examples in awesome-swiftui.",
+  "prs": [
+    {
+      "number": 67,
+      "title": "Add Verceltics to Open Source Apps",
+      "url": "https://github.com/vlondon/awesome-swiftui/pull/67",
+      "merged_at": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "homebrew-core-fud-ai-formula",
+  "name": "homebrew-core",
+  "repo": "Homebrew/homebrew-core",
+  "kind": "feature",
+  "language": "Ruby",
+  "title": "Adding the fud-ai command to Homebrew",
+  "tagline": "Added a formula to Homebrew’s main repository, so Fud AI for the browser and terminal installs with brew install fud-ai.",
+  "problem": [
+    "Fud AI, Apoorv’s open-source calorie tracker, has a command written in Rust that runs the tracker in the browser and terminal and works as a local MCP server. It had no formula in homebrew-core, the repository that Homebrew installs from by default."
+  ],
+  "change": [
+    "The pull request added Formula/f/fud-ai.rb at version 2.2.0. The formula builds the command from source with Rust, uses the SQLite library provided by macOS, generates shell completions and blocks network access outside the download step.",
+    "The source comes from a separate archive on the release, because the whole repository, with the phone apps, is over 1 GB. A livecheck rule finds new versions. The formula’s test checks the version, then asks the MCP server for its tools and looks for log_meal, with no account, key or phone needed."
+  ],
+  "files": [
+    "Formula/f/fud-ai.rb"
+  ],
+  "prs": [
+    {
+      "number": 334937,
+      "title": "fud-ai 2.2.0 (new formula)",
+      "url": "https://github.com/Homebrew/homebrew-core/pull/334937",
+      "merged_at": "2026-12-27"
+    }
+  ]
+}

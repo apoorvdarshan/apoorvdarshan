@@ -1,0 +1,29 @@
+{
+  "slug": "vulture-unreachable-yield",
+  "name": "vulture",
+  "repo": "jendrikseipp/vulture",
+  "kind": "fix",
+  "language": "Python",
+  "title": "Keeping unreachable yields that make a function a generator",
+  "tagline": "Stopped vulture from reporting an unreachable yield as dead code when removing it would change what the function returns.",
+  "problem": [
+    "vulture finds dead code in Python programs. It reported code after a return, or inside if False, as unreachable with 100% confidence even when that code contained a yield. A yield makes its function a generator even if it never runs, so deleting the reported lines would turn an empty async generator into a coroutine, or an empty generator into a regular function. This was issue 422."
+  ],
+  "change": [
+    "The pull request made the checks in vulture/reachability.py look for a yield or yield from in the unreachable code, ignoring those that belong to a nested function or lambda. Dead code without a yield is still reported.",
+    "Before merging, the maintainer, Jendrik Seipp, refined the rule and simplified the code: an unreachable yield is still reported when the function has another yield that keeps it a generator. Tests in tests/test_reachability.py cover yields after return, in if False, in loops, in ternaries and in nested functions. CHANGELOG.md was updated."
+  ],
+  "files": [
+    "vulture/reachability.py",
+    "tests/test_reachability.py",
+    "CHANGELOG.md"
+  ],
+  "prs": [
+    {
+      "number": 423,
+      "title": "Don't flag unreachable code containing a yield as removable (#422)",
+      "url": "https://github.com/jendrikseipp/vulture/pull/423",
+      "merged_at": "2026-12-31"
+    }
+  ]
+}
