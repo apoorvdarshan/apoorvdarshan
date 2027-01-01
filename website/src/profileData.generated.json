@@ -232,7 +232,7 @@
     {
       "name": "opencode-rex",
       "url": "https://github.com/apoorvdarshan/opencode-rex",
-      "description": "Get notified in Rex when OpenCode finishes or fails",
+      "description": "Reopen OpenCode chats after a restart in Rex, with clean tab titles and done alerts",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
@@ -832,7 +832,7 @@
         {
           "name": "opencode-rex",
           "url": "https://github.com/apoorvdarshan/opencode-rex",
-          "description": "Get notified in Rex when OpenCode finishes or fails",
+          "description": "Reopen OpenCode chats after a restart in Rex, with clean tab titles and done alerts",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"

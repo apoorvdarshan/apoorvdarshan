@@ -1,6 +1,7 @@
 {
   "maintainer": "apoorvdarshan",
   "packages": [
+    {"name": "opencode-rex", "package": "@apoorvdarshan/opencode-rex", "created": "2027-01-01", "link": "https://github.com/apoorvdarshan/opencode-rex", "distribution_only": true},
     {"name": "prepay-bar", "package": "prepay-bar", "created": "2026-12-26", "link": "https://github.com/apoorvdarshan/prepay-bar", "distribution_only": true},
     {"name": "fud-ai", "package": "fud-ai", "created": "2026-12-25", "link": "https://github.com/apoorvdarshan/fud-ai", "distribution_only": true},
     {"name": "fud-mail", "package": "fud-mail", "created": "2026-12-24", "link": "https://github.com/apoorvdarshan/fud-mail", "distribution_only": true},

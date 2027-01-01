@@ -2,11 +2,11 @@
   "slug": "opencode-rex",
   "name": "opencode-rex",
   "title": "opencode-rex",
-  "tagline": "An OpenCode plugin that reports done and error status to the Rex terminal, resumes sessions after restarts and cleans tab titles.",
+  "tagline": "An OpenCode plugin for the Rex terminal: tabs reopen their sessions after a restart, show done and error status, and have clean titles.",
   "summary": [
     "A finished session in a background tab can look idle because OpenCode normally reports only working and blocked states to Rex. The plugin fills in the missing states so the terminal can show completion and failure notifications.",
     "Status is reported over Rex's OSC 7501 program status protocol. A finished session produces a notification with the session title and a plain-text preview of the reply, and a failed one produces an error notification. The plugin also implements the Program Resume Protocol (OSC 7577): it reports the command opencode --session with the current session id, so each tab reopens its own session after Rex restarts.",
-    "A third part replaces OpenCode's hardcoded \"OC | \" terminal title prefix with the plain session title. Each part can be turned off through plugin options. The done and error status is adapted from opencode-rex-status by Martin Miglio. The plugin requires OpenCode 2.2 or later and is installed by cloning the repository into OpenCode's plugin folder."
+    "A third part replaces OpenCode's hardcoded \"OC | \" terminal title prefix with the plain session title. Each part can be turned off through plugin options. The done and error status is adapted from opencode-rex-status by Martin Miglio. It installs from npm and works in both OpenCode (2.2 or later) and opencode-native, the Rust preview, which has status, resume and staying on a session built in and needs the plugin only for titles."
   ],
   "features": [
     "Done notification with the session title and a preview of the reply",
@@ -30,8 +30,12 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/opencode-rex"
+    },
+    {
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/@apoorvdarshan/opencode-rex"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2027-01-01"
 }
