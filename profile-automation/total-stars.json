@@ -83,7 +83,8 @@
     {
       "name": "spotify-clone",
       "url": "https://github.com/apoorvdarshan/spotify-clone",
-      "stars": 4
+      "stars": 4,
+      "archived": true
     },
     {
       "name": "zombie-game",
@@ -99,7 +100,8 @@
     {
       "name": "dtu-clone",
       "url": "https://github.com/apoorvdarshan/dtu-clone",
-      "stars": 3
+      "stars": 3,
+      "archived": true
     },
     {
       "name": "macbook-24x7-agents",
@@ -124,7 +126,8 @@
     {
       "name": "toggle-button",
       "url": "https://github.com/apoorvdarshan/toggle-button",
-      "stars": 3
+      "stars": 3,
+      "archived": true
     },
     {
       "name": "x-country-filter",
@@ -139,12 +142,14 @@
     {
       "name": "bmw",
       "url": "https://github.com/apoorvdarshan/bmw",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "chatcraft-frontend",
       "url": "https://github.com/apoorvdarshan/chatcraft-frontend",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "compress-image",
@@ -184,7 +189,8 @@
     {
       "name": "healthcare-dashboard",
       "url": "https://github.com/apoorvdarshan/healthcare-dashboard",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "helios-01",
@@ -206,7 +212,8 @@
     {
       "name": "monster-energy",
       "url": "https://github.com/apoorvdarshan/monster-energy",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "opencode-extension",
@@ -216,12 +223,14 @@
     {
       "name": "random-cat-facts",
       "url": "https://github.com/apoorvdarshan/random-cat-facts",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "random-dog-images",
       "url": "https://github.com/apoorvdarshan/random-dog-images",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "re7-mac-controller-fix",
@@ -231,17 +240,20 @@
     {
       "name": "redbull",
       "url": "https://github.com/apoorvdarshan/redbull",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "sidebar-menu-panel",
       "url": "https://github.com/apoorvdarshan/sidebar-menu-panel",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "todo-app",
       "url": "https://github.com/apoorvdarshan/todo-app",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "zyro",
@@ -304,12 +316,14 @@
     {
       "name": "github-star-badge",
       "url": "https://github.com/apoorvdarshan/github-star-badge",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "glow-agent",
       "url": "https://github.com/apoorvdarshan/glow-agent",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "hash-harbor",
@@ -340,7 +354,8 @@
     {
       "name": "lithosai-bar",
       "url": "https://github.com/apoorvdarshan/lithosai-bar",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "machina-cordis",
@@ -483,12 +498,14 @@
     {
       "name": "verceltics-test-one",
       "url": "https://github.com/apoorvdarshan/verceltics-test-one",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "verceltics-test-two",
       "url": "https://github.com/apoorvdarshan/verceltics-test-two",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "verceltics-web",

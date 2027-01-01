@@ -356,15 +356,6 @@
       "logo": "/icons/projects/github-backup.webp?v=06a29c23"
     },
     {
-      "name": "lithosai-bar",
-      "url": "https://github.com/apoorvdarshan/lithosai-bar",
-      "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
-      "logoKind": "mask"
-    },
-    {
       "name": "hash-harbor",
       "url": "https://github.com/apoorvdarshan/hash-harbor",
       "description": "Local torrent streamer/downloader with a browser UI",
@@ -373,6 +364,15 @@
       "downloads": "1K+",
       "metric": "downloads",
       "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
+    },
+    {
+      "name": "lithosai-bar",
+      "url": "https://github.com/apoorvdarshan/lithosai-bar",
+      "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
+      "logoKind": "mask"
     },
     {
       "name": "tess-asteroid-dips",
@@ -418,15 +418,6 @@
       "starBadgeUrl": "",
       "visitors": "100+",
       "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
-    },
-    {
-      "name": "glow-agent",
-      "url": "https://github.com/apoorvdarshan/glow-agent",
-      "description": "AI skin map, shade try-on and PayPal checkout agent",
-      "status": "",
-      "starBadgeUrl": "",
-      "visitors": "50+",
-      "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
     },
     {
       "name": "uopeople-journey",
@@ -482,14 +473,6 @@
       "logo": "/icons/projects/compress-image.webp?v=f9196490"
     },
     {
-      "name": "todo-app",
-      "url": "https://github.com/apoorvdarshan/todo-app",
-      "description": "Harry Potter-themed To-Do app",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
-    },
-    {
       "name": "resume-codes",
       "url": "https://github.com/apoorvdarshan/resume-codes",
       "description": "Resume builder with live preview",
@@ -528,6 +511,23 @@
       "downloads": "500+",
       "metric": "downloads",
       "logo": "/icons/projects/xscore.webp?v=63ff60b4"
+    },
+    {
+      "name": "todo-app",
+      "url": "https://github.com/apoorvdarshan/todo-app",
+      "description": "Harry Potter-themed To-Do app",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
+    },
+    {
+      "name": "glow-agent",
+      "url": "https://github.com/apoorvdarshan/glow-agent",
+      "description": "AI skin map, shade try-on and PayPal checkout agent",
+      "status": "",
+      "starBadgeUrl": "",
+      "visitors": "50+",
+      "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
     },
     {
       "name": "omi-leaderboard",
@@ -671,14 +671,6 @@
       "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
     },
     {
-      "name": "spotify-clone",
-      "url": "https://github.com/apoorvdarshan/spotify-clone",
-      "description": "Spotify UI clone",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
-    },
-    {
       "name": "slot-machine-date-picker",
       "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
       "description": "Slot machine date picker; intentionally bad UI",
@@ -687,20 +679,28 @@
       "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
     },
     {
-      "name": "dtu-clone",
-      "url": "https://github.com/apoorvdarshan/dtu-clone",
-      "description": "DTU website with cyberpunk UI",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
-    },
-    {
       "name": "simon-says",
       "url": "https://github.com/apoorvdarshan/simon-says",
       "description": "Fantasy-themed Simon Says memory game",
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/simon-says.webp?v=90bcbf8f"
+    },
+    {
+      "name": "spotify-clone",
+      "url": "https://github.com/apoorvdarshan/spotify-clone",
+      "description": "Spotify UI clone",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
+    },
+    {
+      "name": "dtu-clone",
+      "url": "https://github.com/apoorvdarshan/dtu-clone",
+      "description": "DTU website with cyberpunk UI",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
     },
     {
       "name": "toggle-button",
@@ -961,15 +961,6 @@
           "logo": "/icons/projects/github-backup.webp?v=06a29c23"
         },
         {
-          "name": "lithosai-bar",
-          "url": "https://github.com/apoorvdarshan/lithosai-bar",
-          "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
-          "logoKind": "mask"
-        },
-        {
           "name": "hash-harbor",
           "url": "https://github.com/apoorvdarshan/hash-harbor",
           "description": "Local torrent streamer/downloader with a browser UI",
@@ -978,6 +969,15 @@
           "downloads": "1K+",
           "metric": "downloads",
           "logo": "/icons/projects/hash-harbor.webp?v=c851af4f"
+        },
+        {
+          "name": "lithosai-bar",
+          "url": "https://github.com/apoorvdarshan/lithosai-bar",
+          "description": "LithosAI balance, daily usage, and model spend in the macOS menu bar",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/lithosai-bar.webp?v=b6bb3b64",
+          "logoKind": "mask"
         }
       ]
     },
@@ -1028,15 +1028,6 @@
           "starBadgeUrl": "",
           "visitors": "100+",
           "logo": "/icons/projects/ringtone-cropper.webp?v=6526e3f1"
-        },
-        {
-          "name": "glow-agent",
-          "url": "https://github.com/apoorvdarshan/glow-agent",
-          "description": "AI skin map, shade try-on and PayPal checkout agent",
-          "status": "",
-          "starBadgeUrl": "",
-          "visitors": "50+",
-          "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
         },
         {
           "name": "uopeople-journey",
@@ -1092,14 +1083,6 @@
           "logo": "/icons/projects/compress-image.webp?v=f9196490"
         },
         {
-          "name": "todo-app",
-          "url": "https://github.com/apoorvdarshan/todo-app",
-          "description": "Harry Potter-themed To-Do app",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
-        },
-        {
           "name": "resume-codes",
           "url": "https://github.com/apoorvdarshan/resume-codes",
           "description": "Resume builder with live preview",
@@ -1138,6 +1121,23 @@
           "downloads": "500+",
           "metric": "downloads",
           "logo": "/icons/projects/xscore.webp?v=63ff60b4"
+        },
+        {
+          "name": "todo-app",
+          "url": "https://github.com/apoorvdarshan/todo-app",
+          "description": "Harry Potter-themed To-Do app",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/todo-app.webp?v=1635c5b8"
+        },
+        {
+          "name": "glow-agent",
+          "url": "https://github.com/apoorvdarshan/glow-agent",
+          "description": "AI skin map, shade try-on and PayPal checkout agent",
+          "status": "",
+          "starBadgeUrl": "",
+          "visitors": "50+",
+          "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
         },
         {
           "name": "omi-leaderboard",
@@ -1291,14 +1291,6 @@
           "logo": "/icons/projects/zombie-game.webp?v=ca1eb7dd"
         },
         {
-          "name": "spotify-clone",
-          "url": "https://github.com/apoorvdarshan/spotify-clone",
-          "description": "Spotify UI clone",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
-        },
-        {
           "name": "slot-machine-date-picker",
           "url": "https://github.com/apoorvdarshan/slot-machine-date-picker",
           "description": "Slot machine date picker; intentionally bad UI",
@@ -1307,20 +1299,28 @@
           "logo": "/icons/projects/slot-machine-date-picker.webp?v=b6995658"
         },
         {
-          "name": "dtu-clone",
-          "url": "https://github.com/apoorvdarshan/dtu-clone",
-          "description": "DTU website with cyberpunk UI",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
-        },
-        {
           "name": "simon-says",
           "url": "https://github.com/apoorvdarshan/simon-says",
           "description": "Fantasy-themed Simon Says memory game",
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/simon-says.webp?v=90bcbf8f"
+        },
+        {
+          "name": "spotify-clone",
+          "url": "https://github.com/apoorvdarshan/spotify-clone",
+          "description": "Spotify UI clone",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/spotify-clone.webp?v=228cec69"
+        },
+        {
+          "name": "dtu-clone",
+          "url": "https://github.com/apoorvdarshan/dtu-clone",
+          "description": "DTU website with cyberpunk UI",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/dtu-clone.webp?v=0bbe5e1b"
         },
         {
           "name": "toggle-button",
@@ -1539,7 +1539,7 @@
       "description": "fix graph reports for non-string identity values",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=soxoj/maigret&v=4",
-      "starCount": "43k",
+      "starCount": "44k",
       "logo": "/icons/oss/soxoj.webp?v=6b7cfebd"
     },
     {
@@ -2391,7 +2391,7 @@
       "description": "solve: filter even numbers from array",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=fork-commit-merge/fork-commit-merge&v=4",
-      "starCount": "535",
+      "starCount": "536",
       "logo": "/icons/oss/fork-commit-merge.webp?v=fbec3888"
     },
     {
