@@ -33,12 +33,8 @@
     {
       "label": "GitHub",
       "url": "https://github.com/apoorvdarshan/glow-agent"
-    },
-    {
-      "label": "Live demo",
-      "url": "https://glow.apoorvdarshan.com"
     }
   ],
   "license": "MIT",
-  "updated": "2026-12-18"
+  "updated": "2027-01-02"
 }
