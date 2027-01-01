@@ -457,30 +457,6 @@
       "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
     },
     {
-      "name": "zyro",
-      "url": "https://github.com/apoorvdarshan/zyro",
-      "description": "news website with live New York Times headlines",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/zyro.webp?v=c1290ed7"
-    },
-    {
-      "name": "compress-image",
-      "url": "https://github.com/apoorvdarshan/compress-image",
-      "description": "Client-side image compression (browser-only, nothing uploaded)",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/compress-image.webp?v=f9196490"
-    },
-    {
-      "name": "resume-codes",
-      "url": "https://github.com/apoorvdarshan/resume-codes",
-      "description": "Resume builder with live preview",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
-    },
-    {
       "name": "crossposter",
       "url": "https://github.com/apoorvdarshan/crossposter",
       "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
@@ -504,6 +480,22 @@
       "logo": "/icons/projects/xscore.webp?v=63ff60b4"
     },
     {
+      "name": "zyro",
+      "url": "https://github.com/apoorvdarshan/zyro",
+      "description": "news website with live New York Times headlines",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/zyro.webp?v=c1290ed7"
+    },
+    {
+      "name": "compress-image",
+      "url": "https://github.com/apoorvdarshan/compress-image",
+      "description": "Client-side image compression (browser-only, nothing uploaded)",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/compress-image.webp?v=f9196490"
+    },
+    {
       "name": "todo-app",
       "url": "https://github.com/apoorvdarshan/todo-app",
       "description": "Harry Potter-themed To-Do app",
@@ -519,6 +511,14 @@
       "starBadgeUrl": "",
       "visitors": "50+",
       "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
+    },
+    {
+      "name": "resume-codes",
+      "url": "https://github.com/apoorvdarshan/resume-codes",
+      "description": "Resume builder with live preview",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
     },
     {
       "name": "omi-leaderboard",
@@ -1058,30 +1058,6 @@
           "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
         },
         {
-          "name": "zyro",
-          "url": "https://github.com/apoorvdarshan/zyro",
-          "description": "news website with live New York Times headlines",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/zyro.webp?v=c1290ed7"
-        },
-        {
-          "name": "compress-image",
-          "url": "https://github.com/apoorvdarshan/compress-image",
-          "description": "Client-side image compression (browser-only, nothing uploaded)",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/compress-image.webp?v=f9196490"
-        },
-        {
-          "name": "resume-codes",
-          "url": "https://github.com/apoorvdarshan/resume-codes",
-          "description": "Resume builder with live preview",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
-        },
-        {
           "name": "crossposter",
           "url": "https://github.com/apoorvdarshan/crossposter",
           "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
@@ -1105,6 +1081,22 @@
           "logo": "/icons/projects/xscore.webp?v=63ff60b4"
         },
         {
+          "name": "zyro",
+          "url": "https://github.com/apoorvdarshan/zyro",
+          "description": "news website with live New York Times headlines",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/zyro.webp?v=c1290ed7"
+        },
+        {
+          "name": "compress-image",
+          "url": "https://github.com/apoorvdarshan/compress-image",
+          "description": "Client-side image compression (browser-only, nothing uploaded)",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/compress-image.webp?v=f9196490"
+        },
+        {
           "name": "todo-app",
           "url": "https://github.com/apoorvdarshan/todo-app",
           "description": "Harry Potter-themed To-Do app",
@@ -1120,6 +1112,14 @@
           "starBadgeUrl": "",
           "visitors": "50+",
           "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
+        },
+        {
+          "name": "resume-codes",
+          "url": "https://github.com/apoorvdarshan/resume-codes",
+          "description": "Resume builder with live preview",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
         },
         {
           "name": "omi-leaderboard",
@@ -2437,7 +2437,7 @@
       "description": "fix: inconsistent spectral_points reporting",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=radis/radis&v=4",
-      "starCount": "297",
+      "starCount": "298",
       "logo": "/icons/oss/radis.webp?v=70a043e8"
     },
     {

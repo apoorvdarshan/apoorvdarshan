@@ -154,7 +154,8 @@
     {
       "name": "compress-image",
       "url": "https://github.com/apoorvdarshan/compress-image",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "daxerly",
@@ -258,7 +259,8 @@
     {
       "name": "zyro",
       "url": "https://github.com/apoorvdarshan/zyro",
-      "stars": 2
+      "stars": 2,
+      "archived": true
     },
     {
       "name": "abysm",
@@ -432,7 +434,8 @@
     {
       "name": "resume-codes",
       "url": "https://github.com/apoorvdarshan/resume-codes",
-      "stars": 1
+      "stars": 1,
+      "archived": true
     },
     {
       "name": "review-desk",

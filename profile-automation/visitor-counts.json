@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 22365,
+  "total": 22371,
   "badge": "22K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -12,7 +12,7 @@
       "id": "fud-ai",
       "name": "fud-ai",
       "url": "https://www.fud-ai.app",
-      "visitors": 8297,
+      "visitors": 8299,
       "shown": true,
       "checked_on": "2027-01-01",
       "counter": "shared counter"
@@ -39,7 +39,7 @@
       "id": "coincide",
       "name": "coincide",
       "url": "https://coincide.dev",
-      "visitors": 1348,
+      "visitors": 1350,
       "shown": true,
       "checked_on": "2027-01-01",
       "counter": "shared counter"
@@ -306,19 +306,19 @@
       "counter": "shared counter"
     },
     {
-      "id": "zyro",
-      "name": "zyro",
-      "url": "https://zyro.apoorvdarshan.com/",
+      "id": "headshot-tracker",
+      "name": "headshot-tracker",
+      "url": "https://headshot-tracker.apoorvdarshan.com/",
       "visitors": 12,
       "shown": false,
       "checked_on": "2027-01-01",
       "counter": "shared counter"
     },
     {
-      "id": "headshot-tracker",
-      "name": "headshot-tracker",
-      "url": "https://headshot-tracker.apoorvdarshan.com/",
-      "visitors": 11,
+      "id": "zyro",
+      "name": "zyro",
+      "url": "https://zyro.apoorvdarshan.com/",
+      "visitors": 12,
       "shown": false,
       "checked_on": "2027-01-01",
       "counter": "shared counter"
@@ -342,6 +342,15 @@
       "counter": "shared counter"
     },
     {
+      "id": "peek-a-pupil",
+      "name": "peek-a-pupil",
+      "url": "https://peek-a-pupil.apoorvdarshan.com/",
+      "visitors": 9,
+      "shown": false,
+      "checked_on": "2027-01-01",
+      "counter": "shared counter"
+    },
+    {
       "id": "toggle-button",
       "name": "toggle-button",
       "url": "https://toggle-button.apoorvdarshan.com/",
@@ -354,15 +363,6 @@
       "id": "doodle-beats",
       "name": "doodle-beats",
       "url": "https://doodle-beats.apoorvdarshan.com/",
-      "visitors": 8,
-      "shown": false,
-      "checked_on": "2027-01-01",
-      "counter": "shared counter"
-    },
-    {
-      "id": "peek-a-pupil",
-      "name": "peek-a-pupil",
-      "url": "https://peek-a-pupil.apoorvdarshan.com/",
       "visitors": 8,
       "shown": false,
       "checked_on": "2027-01-01",
