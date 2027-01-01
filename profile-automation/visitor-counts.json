@@ -1,7 +1,7 @@
 {
   "version": 1,
   "metric": "site visits across Apoorv Darshan's websites, from each site's own visit counter",
-  "total": 22372,
+  "total": 22373,
   "badge": "22K+",
   "show_at": 50,
   "sites_counted": 50,
@@ -327,7 +327,7 @@
       "id": "simon-says",
       "name": "simon-says",
       "url": "https://simon-says.apoorvdarshan.com/",
-      "visitors": 10,
+      "visitors": 11,
       "shown": false,
       "checked_on": "2027-01-01",
       "counter": "shared counter"
