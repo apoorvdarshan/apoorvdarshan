@@ -1,55 +1,55 @@
 {
   "metric": "lifetime first-time App Store downloads",
-  "target_as_of": "2026-12-30",
-  "checked_on": "2027-01-01",
+  "target_as_of": "2026-12-31",
+  "checked_on": "2027-01-02",
   "apps": {
     "6758935726": {
       "name": "fud-ai",
-      "as_of": "2026-12-29",
-      "first_time": 13063,
-      "redownload": 685,
-      "ios_total_downloads": 13748,
-      "other_platform_downloads": 6865,
-      "display_total": 19928,
-      "badge": "19K+",
-      "android_as_of": "2026-12-27",
+      "as_of": "2026-12-30",
+      "first_time": 13185,
+      "redownload": 687,
+      "ios_total_downloads": 13872,
+      "other_platform_downloads": 6978,
+      "display_total": 20163,
+      "badge": "20K+",
+      "android_as_of": "2026-12-28",
       "android_package": "com.apoorvdarshan.calorietracker"
     },
     "6761645656": {
       "name": "verceltics",
-      "as_of": "2026-12-29",
-      "first_time": 1603,
+      "as_of": "2026-12-30",
+      "first_time": 1609,
       "redownload": 65,
-      "ios_total_downloads": 1668,
-      "other_platform_downloads": 138,
-      "display_total": 1741,
+      "ios_total_downloads": 1674,
+      "other_platform_downloads": 143,
+      "display_total": 1752,
       "badge": "1K+",
-      "android_as_of": "2026-12-27",
+      "android_as_of": "2026-12-28",
       "android_package": "com.apoorvdarshan.verceltics"
     },
     "6760672848": {
       "name": "scowld",
-      "as_of": "2026-12-29",
-      "first_time": 1051,
-      "redownload": 79,
-      "ios_total_downloads": 1130,
+      "as_of": "2026-12-30",
+      "first_time": 1057,
+      "redownload": 80,
+      "ios_total_downloads": 1137,
       "other_platform_downloads": 0,
-      "display_total": 1051,
+      "display_total": 1057,
       "badge": "1K+"
     },
     "6760978934": {
       "name": "quit-all",
-      "as_of": "2026-12-29",
-      "first_time": 170,
+      "as_of": "2026-12-30",
+      "first_time": 171,
       "redownload": 5,
-      "ios_total_downloads": 175,
+      "ios_total_downloads": 176,
       "other_platform_downloads": 0,
-      "display_total": 170,
+      "display_total": 171,
       "badge": "100+"
     },
     "6792598227": {
       "name": "pcm-notes",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-30",
       "first_time": 154,
       "redownload": 20,
       "ios_total_downloads": 174,
@@ -59,7 +59,7 @@
     },
     "6783505799": {
       "name": "abysm",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-30",
       "first_time": 114,
       "redownload": 7,
       "ios_total_downloads": 121,
@@ -79,5 +79,5 @@
     }
   },
   "as_of": "2026-12-29",
-  "latest_as_of": "2026-12-29"
+  "latest_as_of": "2026-12-30"
 }

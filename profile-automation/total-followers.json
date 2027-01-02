@@ -1,12 +1,12 @@
 {
   "version": 1,
   "metric": "total followers across Apoorv Darshan's social accounts and his products' accounts",
-  "total": 15793,
+  "total": 15796,
   "badge": "15K+",
   "accounts_counted": 19,
-  "updated_on": "2027-01-01",
-  "public_checked_on": "2027-01-01",
-  "signed_in_checked_at": "2026-12-31T23:50:31Z",
+  "updated_on": "2027-01-02",
+  "public_checked_on": "2027-01-02",
+  "signed_in_checked_at": "2027-01-01T23:50:33Z",
   "note": "Sum of the latest follower count of every account listed here: Apoorv Darshan's social accounts and the accounts of his products (Fud AI, Verceltics and Compilm). Someone who follows on two platforms counts twice. Public accounts are read from their public APIs once a day; the others are read signed in on Apoorv's Mac once a day. An account that cannot be read keeps its last count.",
   "accounts": [
     {
@@ -14,15 +14,15 @@
       "name": "LinkedIn",
       "url": "https://www.linkedin.com/in/apoorvdarshan/",
       "followers": 14184,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
       "id": "x:apoorvdarshan",
       "name": "X",
       "url": "https://x.com/apoorvdarshan",
-      "followers": 791,
-      "checked_on": "2026-12-31",
+      "followers": 794,
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -30,7 +30,7 @@
       "name": "GitHub",
       "url": "https://github.com/apoorvdarshan",
       "followers": 218,
-      "checked_on": "2027-01-01",
+      "checked_on": "2027-01-02",
       "read": "public API"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Fud AI on LinkedIn",
       "url": "https://www.linkedin.com/company/fud-ai-app/",
       "followers": 211,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -46,7 +46,7 @@
       "name": "Verceltics on LinkedIn",
       "url": "https://www.linkedin.com/company/verceltics/",
       "followers": 123,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -54,7 +54,7 @@
       "name": "DEV",
       "url": "https://dev.to/apoorvdarshan",
       "followers": 72,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -62,15 +62,15 @@
       "name": "Instagram",
       "url": "https://www.instagram.com/apoorvxi/",
       "followers": 62,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
       "id": "instagram:fudaiapp",
       "name": "Fud AI on Instagram",
       "url": "https://www.instagram.com/fudaiapp/",
-      "followers": 44,
-      "checked_on": "2026-12-31",
+      "followers": 45,
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -78,7 +78,7 @@
       "name": "YouTube",
       "url": "https://www.youtube.com/@apoorvdarshan",
       "followers": 26,
-      "checked_on": "2027-01-01",
+      "checked_on": "2027-01-02",
       "read": "public API"
     },
     {
@@ -86,7 +86,7 @@
       "name": "Fud AI on X",
       "url": "https://x.com/fudaiapp",
       "followers": 21,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -94,15 +94,15 @@
       "name": "Compilm on Instagram",
       "url": "https://www.instagram.com/compilmstudio/",
       "followers": 10,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
       "id": "mastodon:apoorvcodes",
       "name": "Mastodon",
       "url": "https://mastodon.social/@apoorvcodes",
-      "followers": 10,
-      "checked_on": "2027-01-01",
+      "followers": 9,
+      "checked_on": "2027-01-02",
       "read": "public API"
     },
     {
@@ -110,7 +110,7 @@
       "name": "Product Hunt",
       "url": "https://www.producthunt.com/@apoorvdarshan",
       "followers": 9,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -118,7 +118,7 @@
       "name": "Bluesky",
       "url": "https://bsky.app/profile/apoorvdarshan.com",
       "followers": 8,
-      "checked_on": "2027-01-01",
+      "checked_on": "2027-01-02",
       "read": "public API"
     },
     {
@@ -126,7 +126,7 @@
       "name": "Medium",
       "url": "https://apoorvdarshan.medium.com/",
       "followers": 1,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -134,7 +134,7 @@
       "name": "Pinterest",
       "url": "https://www.pinterest.com/apoorvdarshan/",
       "followers": 1,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -142,7 +142,7 @@
       "name": "Spotify",
       "url": "https://open.spotify.com/user/31lawlmexv2yrccl6xbhxggb6bza",
       "followers": 1,
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "read": "signed in on the Mac"
     },
     {
@@ -150,7 +150,7 @@
       "name": "Twitch",
       "url": "https://www.twitch.tv/apoorvv",
       "followers": 1,
-      "checked_on": "2027-01-01",
+      "checked_on": "2027-01-02",
       "read": "public API"
     },
     {
@@ -158,7 +158,7 @@
       "name": "daily.dev",
       "url": "https://daily.dev/apoorvdarshan",
       "followers": 0,
-      "checked_on": "2027-01-01",
+      "checked_on": "2027-01-02",
       "read": "public API"
     }
   ],

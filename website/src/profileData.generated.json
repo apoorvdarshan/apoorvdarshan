@@ -9,7 +9,7 @@
     "location": "Delhi",
     "tagline": "",
     "statement": "I build things people actually use: apps, tools, and open-source fixes.",
-    "totalDownloads": "67K+",
+    "totalDownloads": "69K+",
     "totalFollowers": "15K+",
     "totalStars": "1K+",
     "totalSiteVisits": "22K+"
@@ -25,7 +25,7 @@
       "downloads": "25K+",
       "metric": "downloads",
       "siteVisits": "8K+",
-      "starCount": "642",
+      "starCount": "644",
       "logo": "/icons/projects/fud-ai.webp?v=84cf8a32"
     },
     {
@@ -177,6 +177,16 @@
       "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
     },
     {
+      "name": "opencode-rex",
+      "url": "https://github.com/apoorvdarshan/opencode-rex",
+      "description": "Reopen OpenCode chats after a restart in Rex, with clean tab titles and done alerts",
+      "status": "",
+      "starBadgeUrl": "",
+      "downloads": "600+",
+      "metric": "downloads",
+      "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
+    },
+    {
       "name": "fud-mail",
       "url": "https://github.com/apoorvdarshan/fud-mail",
       "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
@@ -193,14 +203,6 @@
       "status": "",
       "starBadgeUrl": "",
       "logo": "/icons/projects/macbook-24x7-agents.webp?v=5b11a593"
-    },
-    {
-      "name": "opencode-rex",
-      "url": "https://github.com/apoorvdarshan/opencode-rex",
-      "description": "Reopen OpenCode chats after a restart in Rex, with clean tab titles and done alerts",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
     },
     {
       "name": "opencode-fallback-chains",
@@ -303,7 +305,7 @@
       "description": "AI spam and phishing filter for Apple Mail",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
-      "downloads": "2K+",
+      "downloads": "3K+",
       "metric": "downloads",
       "siteVisits": "1K+",
       "starCount": "7",
@@ -457,14 +459,6 @@
       "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
     },
     {
-      "name": "resume-codes",
-      "url": "https://github.com/apoorvdarshan/resume-codes",
-      "description": "Resume builder with live preview",
-      "status": "",
-      "starBadgeUrl": "",
-      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
-    },
-    {
       "name": "crossposter",
       "url": "https://github.com/apoorvdarshan/crossposter",
       "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
@@ -519,6 +513,14 @@
       "starBadgeUrl": "",
       "visitors": "50+",
       "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
+    },
+    {
+      "name": "resume-codes",
+      "url": "https://github.com/apoorvdarshan/resume-codes",
+      "description": "Resume builder with live preview",
+      "status": "",
+      "starBadgeUrl": "",
+      "logo": "/icons/projects/resume-codes.webp?v=917c776e"
     },
     {
       "name": "omi-leaderboard",
@@ -768,6 +770,16 @@
           "logo": "/icons/projects/dot-bridge.webp?v=e6884bc1"
         },
         {
+          "name": "opencode-rex",
+          "url": "https://github.com/apoorvdarshan/opencode-rex",
+          "description": "Reopen OpenCode chats after a restart in Rex, with clean tab titles and done alerts",
+          "status": "",
+          "starBadgeUrl": "",
+          "downloads": "600+",
+          "metric": "downloads",
+          "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
+        },
+        {
           "name": "fud-mail",
           "url": "https://github.com/apoorvdarshan/fud-mail",
           "description": "Multi-account Gmail MCP for Codex, Claude Code, and OpenCode",
@@ -784,14 +796,6 @@
           "status": "",
           "starBadgeUrl": "",
           "logo": "/icons/projects/macbook-24x7-agents.webp?v=5b11a593"
-        },
-        {
-          "name": "opencode-rex",
-          "url": "https://github.com/apoorvdarshan/opencode-rex",
-          "description": "Reopen OpenCode chats after a restart in Rex, with clean tab titles and done alerts",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/opencode-rex.webp?v=3b741b05"
         },
         {
           "name": "opencode-fallback-chains",
@@ -899,7 +903,7 @@
           "description": "AI spam and phishing filter for Apple Mail",
           "status": "",
           "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=apoorvdarshan/coincide&v=4",
-          "downloads": "2K+",
+          "downloads": "3K+",
           "metric": "downloads",
           "siteVisits": "1K+",
           "starCount": "7",
@@ -1058,14 +1062,6 @@
           "logo": "/icons/projects/apoorvdarshan.webp?v=eff7385f"
         },
         {
-          "name": "resume-codes",
-          "url": "https://github.com/apoorvdarshan/resume-codes",
-          "description": "Resume builder with live preview",
-          "status": "",
-          "starBadgeUrl": "",
-          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
-        },
-        {
           "name": "crossposter",
           "url": "https://github.com/apoorvdarshan/crossposter",
           "description": "Post to X, LinkedIn, Bluesky, Mastodon, IG, YouTube & more",
@@ -1120,6 +1116,14 @@
           "starBadgeUrl": "",
           "visitors": "50+",
           "logo": "/icons/projects/glow-agent.webp?v=d7edd947"
+        },
+        {
+          "name": "resume-codes",
+          "url": "https://github.com/apoorvdarshan/resume-codes",
+          "description": "Resume builder with live preview",
+          "status": "",
+          "starBadgeUrl": "",
+          "logo": "/icons/projects/resume-codes.webp?v=917c776e"
         },
         {
           "name": "omi-leaderboard",
@@ -1854,7 +1858,7 @@
       "description": "fix: IntEnumField/CharEnumField return type to Field[EnumType]",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=tortoise/tortoise-orm&v=4",
-      "starCount": "5.6k",
+      "starCount": "5.7k",
       "logo": "/icons/oss/tortoise.webp?v=ca9bd00c"
     },
     {
@@ -2227,7 +2231,7 @@
       "description": "2 merged PRs: Fix null pointer dereference in…; Fix configuration file parsing bugs…",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=CCExtractor/ccextractor&v=4",
-      "starCount": "925",
+      "starCount": "926",
       "logo": "/icons/oss/ccextractor.webp?v=b5b5d1f2"
     },
     {
@@ -2346,7 +2350,7 @@
       "description": "fix: use continue instead of return in handleEdgesChange",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=giselles-ai/giselle&v=4",
-      "starCount": "565",
+      "starCount": "564",
       "logo": "/icons/oss/giselles-ai.webp?v=d4d152a5"
     },
     {
@@ -2473,7 +2477,7 @@
       "description": "fix: MD001 heading violations in WinForms docs",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=dotnet/docs-desktop&v=4",
-      "starCount": "242",
+      "starCount": "243",
       "logo": "/icons/oss/dotnet.webp?v=30fb93fd",
       "logoKind": "mask"
     },
@@ -2501,7 +2505,7 @@
       "description": "Add Fud AI to Open Source Tools",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=jrhizor/awesome-nutrition-tracking&v=4",
-      "starCount": "158",
+      "starCount": "159",
       "logo": "/icons/oss/jrhizor.webp?v=17e4e6b7"
     },
     {
@@ -2529,7 +2533,7 @@
       "description": "4 merged PRs: add TetherShot to screen capture; Add MacBook 24x7 Agents",
       "status": "",
       "starBadgeUrl": "https://github-star-badge.apoorvdarshan.com/api/stars?repo=abordage/awesome-mac&v=4",
-      "starCount": "56",
+      "starCount": "58",
       "logo": "/icons/oss/abordage.webp?v=6790d395"
     },
     {
@@ -2560,7 +2564,7 @@
       "logo": "/icons/oss/kailiu42.webp?v=61432e70"
     }
   ],
-  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=335dc346a8",
+  "activityImage": "https://apoorvdarshan.com/snake/github-light.svg?v=c2a7995fac",
   "uses": {
     "hardware": [
       {
@@ -3065,7 +3069,7 @@
     }
   },
   "snake": {
-    "version": "335dc346a8",
+    "version": "c2a7995fac",
     "width": 880,
     "height": 176
   }
